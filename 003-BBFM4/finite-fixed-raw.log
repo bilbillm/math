@@ -1,0 +1,44 @@
+Cutoff 32768 small n < 768 first recursive n = 262152
+Q^4 OK at all k through 32768
+expected exception n=3
+expected exception n=5
+expected exception n=6
+expected exception n=7
+n=768 checks=50201246 exact fallback=511862 time=39.6671s
+n=8192 checks=271312710 exact fallback=6668749 time=55.3916s
+n=16384 checks=472655685 exact fallback=12316905 time=71.5118s
+n=24576 checks=629259417 exact fallback=16680554 time=84.7142s
+n=32768 checks=741123908 exact fallback=19883309 time=94.9316s
+n=40960 checks=825018179 exact fallback=22368086 time=103.313s
+n=49152 checks=897727641 exact fallback=24523175 time=111.022s
+n=57344 checks=959252289 exact fallback=26366755 time=116.62s
+n=65536 checks=1009592132 exact fallback=27914473 time=121.431s
+n=73728 checks=1052937367 exact fallback=29272162 time=125.556s
+n=81920 checks=1093486403 exact fallback=30538922 time=129.464s
+n=90112 checks=1131239231 exact fallback=31718098 time=133.058s
+n=98304 checks=1166195865 exact fallback=32812007 time=136.568s
+n=106496 checks=1198356287 exact fallback=33823135 time=139.698s
+n=114688 checks=1227720513 exact fallback=34754213 time=142.613s
+n=122880 checks=1254288529 exact fallback=35606395 time=145.145s
+n=131072 checks=1278060356 exact fallback=36382045 time=147.514s
+n=139264 checks=1300082495 exact fallback=37107607 time=150.031s
+n=147456 checks=1321405591 exact fallback=37808508 time=152.117s
+n=155648 checks=1342029627 exact fallback=38485386 time=154.162s
+n=163840 checks=1361954627 exact fallback=39138657 time=156.346s
+n=172032 checks=1381180561 exact fallback=39768734 time=158.31s
+n=180224 checks=1399707455 exact fallback=40375901 time=160.095s
+n=188416 checks=1417535287 exact fallback=40960622 time=161.869s
+n=196608 checks=1434664089 exact fallback=41523111 time=163.591s
+n=204800 checks=1451093819 exact fallback=42063816 time=165.599s
+n=212992 checks=1466824511 exact fallback=42583049 time=167.743s
+n=221184 checks=1481856139 exact fallback=43081019 time=169.863s
+n=229376 checks=1496188737 exact fallback=43557921 time=171.835s
+n=237568 checks=1509822263 exact fallback=44014316 time=173.696s
+n=245760 checks=1522756753 exact fallback=44450202 time=175.161s
+n=253952 checks=1534992177 exact fallback=44866235 time=176.269s
+n=262144 checks=1546528580 exact fallback=45261985 time=177.347s
+PASS. n=1..262151; K=32768, N=768; 1546528580 checked, 45261985 exact fallback. 177.347s
+
+real	2m57.357s
+user	2m56.786s
+sys	0m0.427s

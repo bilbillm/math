@@ -1,0 +1,22 @@
+Certificate: 11 x 9 interpolation grid passed.
+Binomial sum vs lattice paths: all 501 indices 0..500 passed.
+Proposed recurrence: all 497 indices 4..500 passed.
+All prefixes for 4 <= n <= 120 passed, including both endpoints.
+ODE: coefficients of degrees 0..498 passed.
+Table SHA-256: 91e00bb9348c259d5b8d1bafc9e4c937be5fb90ca9dbfcd6f2f00972d71c6964
+OEIS b137644.txt: all 501 entries 0..500 match.
+k^5: -9*n*(n - 1)
+k^4: -n*(n - 1)*(133*n - 129)
+k^3: -n*(n - 1)*(534*n**2 - 1468*n + 693)
+k^2: -n*(n - 1)*(982*n**3 - 4682*n**2 + 6215*n - 1791)
+k^1: -n*(n - 1)*(881*n**4 - 6228*n**3 + 14731*n**2 - 12746*n + 2490)
+k^0: -n*(n - 3)*(n - 2)*(n - 1)*(341*n**3 - 1628*n**2 + 2015*n - 540)
+T(Q) - P = 0; Q agrees with audit.py.
+2012 GF: A(x(t)) = (-t - 1)/(2*t**3 + 4*t**2 + 2*t - 1)
+2012 GF: differential equation residual = 0
+2025 jOEIS coefficients (current term first):
+   5*n*(n - 1)*(70*n - 113)
+   -24*(n - 1)*(105*n**2 - 222*n + 86)
+   4*(n - 1)*(70*n**2 - 183*n + 122)
+   -2*(n - 2)*(2*n - 3)*(70*n - 43)
+9 J(n) + 2 J(n-1) - (70n-113) M(n) coefficient list: [0, 0, 0, 0, 0]

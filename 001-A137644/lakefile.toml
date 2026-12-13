@@ -1,0 +1,7 @@
+name = "A137644Proof"
+version = "1.0.0"
+defaultTargets = ["A137644"]
+
+[[lean_lib]]
+name = "A137644"
+roots = ["A137644", "Fischer"]

@@ -1,0 +1,14 @@
+m=2,q=1: order=3, symbolic identity OK, n=0..57 OK
+  forward coefficients: [-2*(n + 1)*(2*n + 3)*(70*n + 167), 4*(n + 2)*(70*n**2 + 237*n + 203), -24*(n + 2)*(105*n**2 + 408*n + 365), 5*(n + 2)*(n + 3)*(70*n + 97)]
+  jOEIS recurrence matches, coefficient gcd constant
+m=2,q=2: order=2, symbolic identity OK, n=0..58 OK
+  forward coefficients: [4*(2*n + 3), 23*n + 34, -3*(n + 2)]
+m=2,q=3: order=3, symbolic identity OK, n=0..57 OK
+m=3,q=2: order=4, symbolic identity OK, n=0..56 OK
+m=4,q=2: order=4, symbolic identity OK, n=0..56 OK
+m=4,q=1: order=5, symbolic identity OK, n=0..55 OK
+m=5,q=1: order=6, symbolic identity OK, n=0..54 OK
+q=0: order=2, symbolic identity OK, n=0..58 OK
+repeated: order=3, symbolic identity OK, n=0..57 OK
+m=2: discriminant in x = 16*(q - 2)*(27*q**2 + 9*q - 1)**3
+m=2,q=(sqrt(21)-3)/18: a double root in the critical-value polynomial

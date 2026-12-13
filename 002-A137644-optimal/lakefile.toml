@@ -1,0 +1,12 @@
+name = "LongJump"
+version = "1.0.0"
+defaultTargets = ["LongJump"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "LongJump"
+roots = ["A137644","Fischer","RationalOrder","ComplexOrder","Witnesses","Optimal","Family","SeriesBridge","RecurrenceODE","UpperAux","Certificate","Transport","CertTransport","Width","SeriesFraction","Dimension","EulerRelation","Degree","RFDiff","RFLink","RFOps","RFEquation","RFDegree","RFWidth","RFLocal","RFStep","RFCount","RFWitness","RFBasis","RFSeparate","RFIsolate","RFEmploy","RFSpecial","RFPole","RFLower","RFClass","GeneralLower","Radical","GeneralUpper","GeneralTransport","GeneralMinima","Delannoy","PascalBridge"]

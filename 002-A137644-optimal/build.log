@@ -1,0 +1,194 @@
+⚠ [6235/6335] Built UpperAux (2.6s)
+warning: UpperAux.lean: imports `Mathlib.RingTheory.Polynomial.DegreeLT` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UpperAux.lean: imports `Mathlib.LinearAlgebra.Dimension.StrongRankCondition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UpperAux.lean: imports `Mathlib.Basic.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UpperAux.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UpperAux.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UpperAux.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: UpperAux.lean:83:0: 'LongJump.dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6236/6335] Ran UpperAux:irArts
+warning: UpperAux.lean: imports `Mathlib.RingTheory.Polynomial.DegreeLT` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UpperAux.lean: imports `Mathlib.LinearAlgebra.Dimension.StrongRankCondition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UpperAux.lean: imports `Mathlib.Basic.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UpperAux.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UpperAux.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UpperAux.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [6822/6906] Built A137644 (6.1s)
+info: A137644.lean:119:0: 'A137644.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A137644.lean:259:0: 'A137644.mathar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A137644.lean:292:0: 'A137644.ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6824/6906] Built Family (4.5s)
+warning: Family.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.FieldTheory.Separable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Family.lean:215:0: 'LongJump.simpleRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Family.lean:216:0: 'LongJump.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Family.lean:217:0: 'LongJump.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6825/6906] Ran Family:irArts
+warning: Family.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.FieldTheory.Separable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Family.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [6826/6906] Built Fischer (1.2s)
+info: Fischer.lean:63:0: 'A137644.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fischer.lean:64:0: 'A137644.of_fischer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fischer.lean:65:0: 'A137644.to_fischer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fischer.lean:66:0: 'A137644.fischer' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6828/6906] Built SeriesBridge (3.1s)
+warning: SeriesBridge.lean: imports `Mathlib.RingTheory.PowerSeries.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: SeriesBridge.lean: imports `Mathlib.RingTheory.PowerSeries.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: SeriesBridge.lean:130:0: 'LongJump.trf_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeriesBridge.lean:131:0: 'LongJump.trf_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeriesBridge.lean:132:0: 'LongJump.trf_R_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6829/6906] Ran SeriesBridge:irArts
+warning: SeriesBridge.lean: imports `Mathlib.RingTheory.PowerSeries.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: SeriesBridge.lean: imports `Mathlib.RingTheory.PowerSeries.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6830/6906] Built RationalOrder (3.9s)
+warning: RationalOrder.lean: imports `Mathlib.Algebra.Polynomial.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Algebra.Polynomial.Degree.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Tactic.ComputeDegree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6831/6906] Ran RationalOrder:irArts
+warning: RationalOrder.lean: imports `Mathlib.Algebra.Polynomial.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Algebra.Polynomial.Degree.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RationalOrder.lean: imports `Mathlib.Tactic.ComputeDegree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [6832/6906] Built RecurrenceODE (4.0s)
+info: RecurrenceODE.lean:111:0: 'LongJump.weighted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RecurrenceODE.lean:112:0: 'LongJump.long_jump_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6834/6906] Built Transport (4.0s)
+info: Transport.lean:99:0: 'LongJump.Cert.zero_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transport.lean:100:0: 'LongJump.Cert.step_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6836/6906] Built ComplexOrder (3.8s)
+warning: ComplexOrder.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ComplexOrder.lean: imports `Mathlib.Basic.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ComplexOrder.lean: imports `Mathlib.Algebra.Algebra.Rat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: ComplexOrder.lean:89:0: 'A137644Minimal.two_zero_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexOrder.lean:90:0: 'A137644Minimal.width_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6837/6906] Ran ComplexOrder:irArts
+warning: ComplexOrder.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ComplexOrder.lean: imports `Mathlib.Basic.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ComplexOrder.lean: imports `Mathlib.Algebra.Algebra.Rat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [6838/6906] Built Certificate (3.9s)
+info: Certificate.lean:85:0: 'LongJump.Cert.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6840/6906] Built RFDiff (5.1s)
+warning: RFDiff.lean: imports `Mathlib.FieldTheory.RatFunc.IntermediateField` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: RFDiff.lean:112:0: 'LongJump.RF.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RFDiff.lean:113:0: 'LongJump.RF.d_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6841/6906] Ran RFDiff:irArts
+warning: RFDiff.lean: imports `Mathlib.FieldTheory.RatFunc.IntermediateField` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [6842/6906] Built Witnesses (4.9s)
+info: Witnesses.lean:88:0: 'A137644Minimal.fits33' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Witnesses.lean:89:0: 'A137644Minimal.fits42' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6844/6906] Built CertTransport (4.1s)
+info: CertTransport.lean:108:0: 'LongJump.Cert.exacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6846/6906] Built RFLink (3.4s)
+info: RFLink.lean:143:0: 'LongJump.RF.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6848/6906] Built Optimal (3.2s)
+warning: Optimal.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Optimal.lean:155:0: 'A137644Minimal.mandatory_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Optimal.lean:156:0: 'A137644Minimal.degree_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Optimal.lean:157:0: 'A137644Minimal.degree_at_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Optimal.lean:158:0: 'A137644Minimal.pareto' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6849/6906] Ran Optimal:irArts
+warning: Optimal.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [6850/6906] Built Width (4.3s)
+info: Width.lean:98:0: 'LongJump.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width.lean:99:0: 'LongJump.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width.lean:100:0: 'LongJump.long_jump_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6852/6906] Built RFOps (4.1s)
+info: RFOps.lean:93:0: 'LongJump.RF.op_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6854/6906] Built SeriesFraction (2.6s)
+info: SeriesFraction.lean:88:0: 'LongJump.Fraction.iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeriesFraction.lean:89:0: 'LongJump.Fraction.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6856/6906] Built Dimension (3.2s)
+info: Dimension.lean:118:0: 'LongJump.dim_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6858/6906] Built RFEquation (3.3s)
+info: RFEquation.lean:64:0: 'LongJump.RF.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6860/6906] Built EulerRelation (2.8s)
+info: EulerRelation.lean:70:0: 'LongJump.existence_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6862/6906] Built RFDegree (3.9s)
+info: RFDegree.lean:164:0: 'LongJump.RF.degree_of_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6864/6906] Built Degree (2.3s)
+info: Degree.lean:97:0: 'LongJump.trf_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Degree.lean:98:0: 'LongJump.degree_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Degree.lean:99:0: 'LongJump.long_jump_degree_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6866/6906] Built RFWidth (2.9s)
+info: RFWidth.lean:226:0: 'LongJump.RF.width_of_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6868/6906] Built RFLocal (2.5s)
+ℹ [6870/6906] Built RFStep (2.4s)
+info: RFStep.lean:160:0: 'LongJump.RF.Place.euler_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6872/6906] Built RFCount (2.6s)
+info: RFCount.lean:139:0: 'LongJump.RF.Site.op_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6874/6906] Built RFWitness (2.5s)
+info: RFWitness.lean:184:0: 'LongJump.RF.width_at_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6876/6906] Built RFBasis (11s)
+info: RFBasis.lean:138:0: 'LongJump.RF.low_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RFBasis.lean:139:0: 'LongJump.RF.low_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6878/6906] Built RFSeparate (2.4s)
+info: RFSeparate.lean:102:0: 'LongJump.RF.cannot_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6880/6906] Built RFIsolate (2.6s)
+info: RFIsolate.lean:117:0: 'LongJump.RF.separated_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6882/6906] Built RFEmploy (2.5s)
+info: RFEmploy.lean:96:0: 'LongJump.RF.cyclic_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6884/6906] Built RFSpecial (2.6s)
+info: RFSpecial.lean:103:0: 'LongJump.RF.polynomial_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RFSpecial.lean:104:0: 'LongJump.RF.polynomial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6886/6906] Built RFPole (2.8s)
+info: RFPole.lean:113:0: 'LongJump.RF.pole_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6888/6906] Built RFLower (2.7s)
+info: RFLower.lean:99:0: 'LongJump.RF.pole_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RFLower.lean:100:0: 'LongJump.RF.simple_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6890/6906] Built RFClass (2.2s)
+info: RFClass.lean:34:0: 'LongJump.long_jump_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RFClass.lean:35:0: 'LongJump.exact_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6892/6906] Built GeneralLower (2.6s)
+info: GeneralLower.lean:125:0: 'LongJump.RF.polynomial_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GeneralLower.lean:126:0: 'LongJump.RF.pole_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6894/6906] Built Radical (3.7s)
+info: Radical.lean:127:0: 'LongJump.Cert.split_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Radical.lean:128:0: 'LongJump.Cert.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6896/6906] Built GeneralUpper (3.3s)
+info: GeneralUpper.lean:62:0: 'LongJump.Cert.redKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6898/6906] Built GeneralTransport (3.8s)
+info: GeneralTransport.lean:89:0: 'LongJump.Cert.red_exacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6900/6906] Built GeneralMinima (2.8s)
+info: GeneralMinima.lean:78:0: 'LongJump.general_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6902/6906] Built Delannoy (3.4s)
+warning: Delannoy.lean:22:45: This simp argument is unused:
+  derivative_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [P, derivative_mul, derivative_X, map_mul, map_sub, map_one, aeval_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Delannoy.lean:34:0: 'LongJump.delannoy_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6904/6906] Built PascalBridge (3.7s)
+warning: PascalBridge.lean:76:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PascalBridge.lean:76:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PascalBridge.lean:88:0: 'LongJump.at_pascal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PascalBridge.lean:89:0: 'LongJump.weighted_pareto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6906 jobs).

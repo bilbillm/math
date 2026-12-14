@@ -1,0 +1,44 @@
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+07d1a68476041f980615e89cf4d9aa69f93691dac2873010c135ab0721796654  BoundedGap.lean
+4f27d9ef950b2535936f5eb69f97655709e11fabd2415768c9247efa891ba4a1  PointerGap.lean
+1fcfff6190994c71ecbb468a0f4a31e1343caa94cf48f6b31295b6925982c276  TightCycles.lean
+PointerGap.lean: OK
+BoundedGap.lean: OK
+TightCycles.lean: OK
+'Tight.tight_cycle_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.tight_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.tight_cycle_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.hypergraph_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.lee_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.sidExp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.sidExp_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.lee_61_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.strict_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.strict_sidExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.tight_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.lee_conjecture_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Turn.tight_cycle_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Turn.tight_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Turn.ordered_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Turn.hypergraph_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Turn.additive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Turn.bounded_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Turn.triple_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Ptr.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Ptr.injective_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Ptr.series_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Ptr.choose_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Ptr.finite_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Ptr.lower_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Ptr.lower_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Ptr.sharp_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.Ptr.triple_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Clean source build passed.

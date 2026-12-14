@@ -1,0 +1,644 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=29mm,vmargin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{23,66,90}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdftitle={The additive error in tight-cycle Sidorenko exponents}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\nd}{\mathbf 1}
+\newcommand{\cycle}{C^{(r)}_n}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\vol}{\mu}
+\newcommand{\wset}{\mathcal W}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\title{\textbf{The additive error in tight-cycle\\ Sidorenko exponents}\\[4pt]
+\large A variational growth lemma and a sparse pointer construction}
+\author{\small AI-assisted research manuscript for independent review}
+\date{\small 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $C^{(r)}_n$ be the tight $r$-uniform cycle of length $n$, where $r\mid n$ and $n\ge2r$.
+For every fixed $r\ge3$ its Sidorenko exponent satisfies
+\[
+ s(C^{(r)}_n)-n=\Theta_r(1).
+\]
+For the upper bound we prove a counting inequality for arbitrary ordered relations.
+A score depending on the measures of occupied lines identifies a direction
+of growth. Stopping the two scans at different phases lets both use that
+direction; a telescoping factor controls the accumulated cost.
+For the converse, a finite random host uses two local patterns on faces.
+One is selected with probability of order $1/n$. Counting the resulting
+changes of state by blocks gives a density shortfall bounded away from zero.
+The two bounds are formalized in Lean over finite types.
+\end{abstract}
+
+\section{The error after the linear term}\label{sec:main}
+Let $H$ be a finite simple $r$-uniform hypergraph on a nonempty vertex set.
+Its edge density $p(H)$ is the probability that $r$ independent uniform
+samples form an edge. Write $t(F,H)$ for the probability that an independent
+uniform assignment of vertices of $H$ to the vertices of $F$ maps each
+edge to an edge. These are probabilities over \emph{all} maps. In particular
+$p(H)=r!|E(H)|/|V(H)|^r$.
+
+Following Hyunwoo Lee \cite[Definition 1.2]{Lee}, let $s(F)$ be the
+supremum of the nonnegative $s$ attained as $t(F,H)=p(H)^s>0$ by such
+hosts. For the patterns here, $p(H)>0$ implies $0<t(F,H)\le1$, and
+$p(H)<1$ because repeated samples are possible. Thus a uniform lower
+bound on $t$ gives an \emph{upper} bound on $s$. The tight cycle
+$C^{(r)}_n$ has vertices $\ZZ/n\ZZ$ and edges
+$\{i,i+1,\ldots,i+r-1\}$ for all $i$. When $n=rq$, repeating any
+ordered edge $q$ times witnesses positive homomorphism density.
+
+\begin{theorem}\label{thm:main}
+For every integer $r\ge3$ there is a constant $c_r>0$ such that
+for all integers $q\ge2$,
+\[
+ rq+c_r<s(C^{(r)}_{rq})\le rq+C_r,\qquad
+ C_r=\max\{3^r,\;r+(10r+1)2^r\}.
+\]
+In particular, the excess for triples is bounded away from zero and is
+at most $251$, independently of the length.
+\end{theorem}
+
+Lee \cite[Theorem 2.2 and Conjecture 6.1]{Lee} proved the upper bound
+$7q$ for triples and asked for $(3+o(1))q$. An earlier manuscript
+\cite{Prev} obtained $rq+O_r(\sqrt q)$ for all fixed $r\ge3$ together
+with strict failure of the Sidorenko inequality at every such length.
+That left two possibilities: the excess might grow without bound, or
+it might decay to zero. We exclude both. We do not determine the
+optimal constants, or whether the excess has a limit.
+
+There are important antecedents for strict failure. Conlon, Lee and
+Sidorenko \cite[Theorems 3.3 and 3.5]{CLS} treated triples and the
+length-$2r$ case in odd uniformity. Conlon, Lee and Versteegen
+\cite[Theorem 1.5]{CLV} covered all odd uniformities and gave a route
+for even uniformities via graph positivity \cite[Section 3]{CLV};
+a proof of the positive graph conjecture was subsequently announced
+\cite{CL}. We use only the finite strict theorem of \cite{Prev} to
+cover finitely many short lengths. The new long-length construction
+does not require a positivity theorem.
+
+The two estimates have different scopes. The upper bound on $s$ comes
+from a lower bound on the frequency of words with prescribed local
+constraints. No symmetry assumption is needed there. For the lower
+bound on $s$, the examples must be ordinary unordered hypergraphs:
+using the order of a window to define its edge predicate would not suffice.
+
+\section{Ordered relations and moving phases}\label{sec:ordered}
+Let $\Omega$ be a finite alphabet of size $N>0$ and put $X=\Omega^r$.
+Write $\mu$ for the uniform probability measure on $X$, and let
+$E\subseteq X$ have density $p=\mu(E)$. In a cyclic word of length
+$n=rq$, assign position $j$ to register $j\bmod r$. Let $T_n(E)$
+be the fraction of words in which each consecutive window of length
+$r$, written in \emph{register order}, belongs to $E$. If $E$
+consists of all orderings of edges of $H$, this is $t(C^{(r)}_n,H)$.
+
+\begin{theorem}\label{thm:ordered}
+For $r\ge2$, $M\ge1$ and $q\ge2M+2$, writing $b=2^r$,
+\begin{equation}\label{eq:order}
+ T_n(E)\ge p^{(4r+1)b+(n+r)(1+b/M)} .
+\end{equation}
+\end{theorem}
+
+For $q\ge4$ use $M=\lfloor(q-2)/2\rfloor$, so $(q+1)/M\le6$.
+The exponent is at most $n+r+(10r+1)b$. For $q=2,3$ use the box
+bound $T_n(E)\ge p^{q^r}$: sample $q$ independent letters for each
+register and require every transversal to lie in $E$. To see the box
+bound, duplicate a register to $q$ copies, conditioning on the other
+registers and all their copies. The conditional probability of
+success for all $q$ copies is the $q$th power of that for one.
+Jensen's inequality and induction over the registers give the claim.
+Thus Theorem~\ref{thm:ordered} implies the upper bound in
+Theorem~\ref{thm:main}.
+
+\subsection{Kernels}
+All integrations below are with respect to the full ambient $\mu$.
+Let $P_i(x,y)$ be $N^{r-1}$ when $x,y\in E$ and the two states
+agree off register $i$, and zero otherwise. It is the transition
+density for replacing letter $i$ by a uniform letter, requiring
+both states to be legal. Each $P_i$ is symmetric. Use normalized
+convolution $(AB)(x,y)=\int A(x,z)B(z,y)\dd\mu(z)$.
+Write
+\[
+ K(c,s)=P_cP_{c+1}\cdots P_{c+s-1},
+ \qquad K(c,0)(x,y)=|X|\nd_{x=y},
+\]
+with register indices modulo $r$. The phase $c$ is the \emph{next}
+register to be updated. Concatenation requires the phases to agree:
+$K(c,s)K(c+s,t)=K(c,s+t)$. We never assume commutativity.
+
+A complete scan of $r$ updates has kernel zero or one, since its final
+state fixes all replacement letters. For any phase $c$,
+\begin{equation}\label{eq:trace}
+ T_n(E)=\int K(c,n)(w,w)\dd\mu(w).
+\end{equation}
+Indeed a closed legal trajectory is determined by its $n$ replacement
+letters: the last $r$ force its initial state. Conversely the consecutive
+windows in register order give the successive states. Starting at
+another phase just reads this cyclic list starting at the corresponding
+position. Each admissible update has ordinary transition weight
+$P_i(x,y)/|X|=1/N$; integration on the diagonal sums the ordinary
+weights of closed trajectories.
+
+\subsection{Growth paid for by occupied lines}
+An $i$-line is a fibre with all other registers fixed. Let $H_i(A)$
+be the union of the full $i$-lines meeting $A$, and write
+$W(A)=\sum_i\mu(H_i(A))$. A set is $t$-thick if every line meeting it,
+in any direction, has at least a $t$ fraction of its points in the set.
+From a point in such a set a prescribed list of $s$ replacements stays
+inside with probability at least $t^s$. In particular a nonempty such
+set has measure at least $t^r$, by a complete scan.
+
+Assume $p>0$ and put
+\begin{equation}\label{eq:params}
+ \delta=p/(4r),\qquad a=\delta^b,\qquad
+ \eta=\delta^{1+b/M}/(64r^2).
+\end{equation}
+There exists a $\delta$-thick $F\subseteq E$ of measure at least $p/2$:
+maximize $\mu(F)-2\delta W(F)$ over subsets of $E$. The value at $E$
+is at least $p/2$. Removing the occupied points of a deficient line
+would lose less than $\delta N^{1-r}$ in measure and decrease $W$ by
+at least $N^{1-r}$, a contradiction.
+
+\begin{lemma}\label{lem:score}
+Let $\varnothing\ne A\subseteq F$. Either $A$ contains a nonempty
+$\eta$-thick subset or there exist $0<t<\eta$, a nonempty $t$-thick
+$C\subseteq A$ and a register $i$ such that, for
+$A'=F\cap H_i(C)$ and $\lambda=\mu(A')/\mu(A)$,
+\[
+ \lambda\ge2\delta^{-b/M},\qquad \lambda^2t\ge\delta .
+\]
+\end{lemma}
+\begin{proof}
+Set $m=\mu(A)$. Among $C\subseteq A$ maximize
+\[
+ S(C)=\mu(C)+\frac{m^2}{2D(C)},\qquad D(C)=m+8\eta W(C).
+\]
+We have $\mu(C)\ge m/2$ by comparison with $A$. The set $C$ is
+$t$-thick for $t=4\eta m^2/D(C)^2$. Indeed removing the points
+of a deficient line gives $C'$ with $\Delta W=W(C)-W(C')\ge N^{1-r}$.
+The increase in the second term is
+$4\eta m^2\Delta W/(D(C')D(C))\ge t\Delta W$, more than the
+measure lost.
+
+If $t\ge\eta$ we are done. Otherwise $D(C)>2m$ and
+$D(C)\le16\eta W(C)$. Choose $i$ with $\mu(H_i(C))\ge W(C)/r$.
+Each of these lines has $F$-degree at least $\delta$, giving
+\[
+ \lambda\ge\frac{\delta W(C)}{rm}>
+ \frac{\delta}{8r\eta}\ge 2\delta^{-b/M},\qquad
+ \lambda^2t\ge\frac{\delta^2}{64r^2\eta}\ge\delta .
+\]
+\end{proof}
+
+
+\section{Two-sided access and closure}\label{sec:closure}
+Call $A_1(u)$ the set of $y$ such that all $2^r$ coordinatewise
+mixtures of $u,y$ belong to $F$. By the box argument,
+\[
+ \int\mu(A_1(u))\dd\mu(u)\ge \mu(F)^b\ge2a .
+\]
+Consequently $U=\{u:\mu(A_1(u))\ge a\}$ has measure at least $a$.
+We use $U$ to find a single region that can be reached from a common
+start in both directions. The proof in \cite{Prev} used full scans to
+grow such regions. Here the two lengths move independently.
+
+\begin{lemma}\label{lem:access}
+For every $u\in U$ there exist lengths $r\le f,g\le Mr$ and a nonempty
+$\eta$-thick $B\subseteq F$ such that for all $x,y\in B$,
+\begin{equation}\label{eq:access}
+ K(0,f)(u,x)\ge a^{2r}\delta^{f-r},
+ \qquad K(-g,g)(y,u)\ge a^{2r}\delta^{g-r}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with $f=g=r$ and $A=A_1(u)$. Maintain for every $y\in A$ the
+stronger bounds
+\begin{align*}
+ K(0,f)(u,y)&\ge (a/\mu(A))^{2r}\delta^{f-r},\\
+ K(-g,g)(y,u)&\ge (a/\mu(A))^{2r}\delta^{g-r}.
+\end{align*}
+Both kernels are initially one on the indicated pairs.
+
+Stop if $A$ contains a nonempty $\eta$-thick $B$. Otherwise take
+$t,C,i,A',\lambda$ from Lemma~\ref{lem:score}. Choose $d,e\in\{1,\dots,r\}$
+so that
+\[
+ f+d-1\equiv i,\qquad -g-e\equiv i\pmod r .
+\]
+Thus the forward scan from $u$ appends registers $f,\dots,f+d-1$.
+The backward scan from $u$ appends $-g-1,\dots,-g-e$. Both make their
+\emph{last} replacement in register $i$.
+
+For $y\in A'$, undo either appended list from $y$. The first update
+enters $C$ with probability at least $t$ because its $i$-line meets
+$C$; the remaining ones stay in $C$ with conditional probability at
+least $t$ each. Symmetry of the individual kernels gives
+\[
+ \int_A K(f,d)(x,y)\dd\mu(x)\ge t^d,\qquad
+ \int_A K(-g-e,e)(y,x)\dd\mu(x)\ge t^e .
+\]
+All required states lie in $E$. Convolution gives the new forward
+bound
+\[
+ (a/\mu(A))^{2r}\delta^{f-r}t^d
+ \ \ge\ (a/\mu(A'))^{2r}\delta^{f+d-r}
+\]
+because $\lambda^{2r}\ge(\delta/t)^r\ge(\delta/t)^d$. The same
+argument applies to $g,e$. This is the telescoping step: the cost of
+using a thinner set is paid by the increase in measure.
+
+After $M$ growths the measure would be at least
+$a(2\delta^{-b/M})^M=2^M$, impossible. Hence the lengths at stopping
+are at most $Mr$, and using $\mu(A)\le1$ proves \eqref{eq:access}.
+\end{proof}
+
+\subsection{Joining the two ends}
+One must integrate over possible intermediate states, not force the
+path through a single state of arbitrarily small mass. Set
+\[
+ \tau=\frac{a\eta^{2r}}{4(Mr+1)^2}.
+\]
+For given $f,g$ in the lemma, call $(y,x)$ bad at $u$ if both inequalities
+in \eqref{eq:access} hold there but
+\begin{equation}\label{eq:bad}
+ K(-g,g+f)(y,x)<\tau a^{4r}\delta^{f+g-2r}.
+\end{equation}
+For fixed $y,x$ the measure of bad $u$ is at most $\tau$ by the
+convolution identity $K(-g,g+f)=K(-g,g)K(0,f)$. Summing over all
+length pairs and using $\mu(U)\ge a$, we can choose $u\in U$ at
+which the sum of the ambient measures of bad pairs is at most
+$\eta^{2r}/2$. Take its $f,g,B$ from Lemma~\ref{lem:access}.
+Within $B\times B$, \eqref{eq:bad} can now hold on measure at most
+$\eta^{2r}/2$.
+
+Fix $z,w\in B$. A complete scan from $z$ at phase $-g$ staying in
+$B$ reaches a set of $y\in B$ of measure at least $\eta^r$.
+A reversed complete scan from $w$ with final forward phase $f$
+gives a set of $x\in B$ of the same minimum measure. The two
+full-scan kernels equal one on the corresponding pairs. Excluding
+bad pairs therefore gives
+\begin{equation}\label{eq:bridge}
+ K(-g,g+f+2r)(z,w)\ge \tfrac12\tau a^{4r}\delta^{f+g-2r}\eta^{2r}.
+\end{equation}
+For clarity, with $L=n-f-g-2r\ge0$ the entire cyclic product is
+\[
+ \underbrace{K(f,L)}_{w\ \mathrm{to}\ z}
+ \underbrace{K(-g,r)}_{z\ \mathrm{to}\ y}
+ \underbrace{K(-g,g+f)}_{y\ \mathrm{to}\ x}
+ \underbrace{K(f,r)}_{x\ \mathrm{to}\ w}.
+\]
+The middle transition integrates over all intermediate states at
+phase zero. The first length need not be a multiple of $r$:
+$f+L\equiv-g$ even when $L=0$.
+
+For each $w\in B$, $\int_B K(f,L)(w,z)\dd\mu(z)\ge\eta^L$.
+Using $\mu(B)\ge\eta^r$, \eqref{eq:trace}, \eqref{eq:bridge}
+and $\delta\ge\eta$ gives
+\[
+ T_n(E)\ge\tfrac12\tau a^{4r}\delta^{f+g-2r}\eta^{L+3r}
+ \ge\frac{a^{4r+1}\eta^{n+r}}{8(Mr+1)^2}.
+\]
+By \eqref{eq:params} this is the right side of \eqref{eq:order}
+times a positive factor depending only on $r,q,M$. Apply this
+inequality on $\Omega^h$ with the relation required independently
+in all $h$ coordinates. The density and the word fraction become
+$p^h$ and $T_n(E)^h$. Taking $h$th roots and letting $h$ grow
+removes the factor. This proves Theorem~\ref{thm:ordered}.
+
+
+\section{Sparse changes of state}\label{sec:lower}
+We turn to the opposite inequality. Set
+\[
+ p_0=r^{-r},\qquad d_r=\frac1{40e^r},\qquad
+ Q_r=\max\{30000,\;2r,\;40e^{2r}r^3\}.
+\]
+\begin{proposition}\label{prop:finite}
+If $r\ge3$ and $q\ge Q_r$, there exists a finite simple $r$-graph $H$
+with $0<t(C^{(r)}_n,H)<p(H)^{n+\gamma_r}$, where
+\[
+ \gamma_r=\frac{\log(1-d_r/2)}{\log(p_0/2)}>0 .
+\]
+\end{proposition}
+The constants and threshold are chosen for a uniform elementary proof,
+not for numerical efficiency.
+
+\subsection{Two local patterns}
+On $m\ge n$ vertices, for each unordered $(r-1)$-set independently
+choose a pointer uniformly among its $r-1$ vertices and a blank symbol.
+For an $r$-set $S$, interpret a blank on $S\setminus\{x\}$ as pointing
+to $x$. Consider the following patterns:
+\begin{itemize}
+\item[(A)] All $r$ interpreted pointers point to the same vertex.
+\item[(B)] All $r$ pointers are blank.
+\end{itemize}
+The patterns have respective probabilities $r^{1-r}$ and $r^{-r}$.
+Fix an integer $M\ge2$ for the experiment (unrelated to the parameter
+in Theorem~\ref{thm:ordered}). For each $S$, independently of the
+pointers and of all other $r$-sets, toss a uniform $M$-valued coin
+and a uniform $r$-valued coin, each with a distinguished outcome zero.
+If the first coin is zero, include $S$ exactly for (B). Otherwise
+include $S$ exactly for (A) and second coin zero. This is an unordered
+simple host. For $\eps=1/M$ the marginal on a fixed $S$ is
+$\eps r^{-r}+(1-\eps)r^{1-r}/r=p_0$, irrespective of $M$.
+
+\paragraph{Relation to earlier patterns.}
+For $r=3$, (A) is precisely the cherry of Kam\v cev, Letzter and
+Pokrovskiy \cite[Sections 2--3]{KLP}: mark a blank blue and a pointer
+red with the marked vertex as its tail. In general (A) is the
+distinguished-vertex instance of accordant oriented colourings
+\cite[Section 3]{Sankar}. For $r=4$ it is the palette of
+\cite[(4.2), Lemma 4.2]{LSZ} for the natural action on four points:
+list each face increasingly followed by the omitted vertex, and
+encode the distinguished vertex by its position, with position four
+meaning blank. The uniform Tur\'an problem there concerns nonzero
+residues of the length. Here we count at zero residue, mixing (A)
+and (B) with \emph{length-dependent} weights. Random tournament
+models for tight-cycle counts also appear in
+\cite[Proposition 3.7]{CLV}.
+
+\subsection{Injective placements}
+Fix an injective placement $x_0,\ldots,x_{n-1}$, indexed cyclically.
+Give $x_i$ register $i\bmod r$. Each window
+$e_i=\{x_i,\ldots,x_{i+r-1}\}$ has one of each register. Its outgoing
+face $e_i\cap e_{i+1}$ omits register $i$ in both windows. Its
+interpreted pointer therefore has the same register $z_i$ in both,
+even when a blank names two different physical vertices. For
+$1\le h<n$ the intersection of windows at distance $h$ has size
+\[
+ \max(r-h,0)+\max(r-n+h,0).
+\]
+As $n\ge2r$, exactly the two neighbours share faces with $e_i$.
+The $z_i$ are independent uniform registers. The other $r-2$ faces
+per window are private, including at $n=2r$.
+
+Given $z=(z_i)$, these private choices and the coins are independent
+across windows. In window $i$ the success probability is
+\[
+ r^{-(r-2)}\left[
+ \frac{1-\eps}{r}\nd_{z_{i-1}=z_i}
+ +\eps\nd_{z_{i-1}=i-1,\ z_i=i}
+ \right] ,
+\]
+with register comparisons modulo $r$. In (A) every private pointer
+must choose the common register, in (B) all must be blank.
+
+Call $z$ allowed if at each step it either stays or jumps, where a
+jump at $i$ requires $z_{i-1}=i-1$ and $z_i=i$. Write $J(z)$ for
+the number of jumps. With $\beta=r/(M-1)$, we obtain
+\begin{equation}\label{eq:words}
+ \frac{\PP[\text{all windows are edges}]}{p_0^n}
+ =\frac{\sum_{z\ \mathrm{allowed}}\beta^{J(z)}}{(1+\beta/r)^{rq}} .
+\end{equation}
+Indeed the probability $r^{-n}$ of each shared word, times
+$r^{-(r-1)n}$ from the private choices and the second coins, is
+$p_0^n$. The remaining common factor is
+$(1-\eps)^n=(1+\beta/r)^{-n}$.
+
+\subsection{An encoding by blocks}
+Split the positions into $q$ blocks of $r$ updates, in register order.
+An allowed word is determined by $z_{n-1}$ and the numbers of jumps
+in its blocks. In fact in a block entered at register $u$ the $j$th
+jump must occur at residue $u+j$ for $j$ starting at one. Each residue
+occurs once in that block. The exit state is $u$ plus the number of
+jumps, so the data determine all blocks successively. This is an
+injection; some lists of jump counts need not be feasible.
+Closure requires $r\mid J(z)$.
+
+Put $b_k=\binom qk\beta^k$ for $0\le k\le q$.
+For profiles with at most one jump per block the weighted count is
+at most $r\sum_{r\mid k} b_k$. For all remaining profiles we may
+ignore divisibility and use the product rule. For $0<\beta<1$ this gives
+\begin{equation}\label{eq:count}
+ \sum_{z\ \mathrm{allowed}}\beta^{J(z)}
+ \le r\sum_{r\mid k}b_k+
+ r\left[(1-\beta)^{-q}-(1+\beta)^q\right],
+\end{equation}
+since the total weight per block is at most
+$1+\beta+\cdots+\beta^r\le(1-\beta)^{-1}$.
+
+\begin{remark}\label{rem:cls}
+An exact counting identity explains a link to \cite{CLS}.
+The gaps between consecutive jumps are $1$ modulo $r$. If there
+are $rj>0$ jumps, one may tile the labelled circle with $rj$ singletons
+(the jumps) and $q-j$ tiles of length $r$ between them. This is
+bijective: jumps fix the state and the intervening steps are stays.
+Distinguishing a tile boundary and then forgetting it gives
+\[
+ \frac{rq}{q+(r-1)j}\binom{q+(r-1)j}{rj}
+\]
+words. For $j=0$ the same formula gives the $r$ constant words.
+At $r=3$ these numbers are exactly the coefficients in
+\cite[Lemma 3.6]{CLS}. That argument evaluates a signed polynomial
+in a small perturbation to prove strict failure at a given length.
+Here the weights in \eqref{eq:words} are positive, and the comparison
+with its denominator must have a uniform margin. We use only the
+injection above for the proof.
+\end{remark}
+
+
+\section{A return deficit bounded away from zero}\label{sec:scalar}
+Assume $q\ge Q_r$. Choose
+\begin{equation}\label{eq:M}
+ M=\begin{cases}
+ 2q-r+1,&r\ge4,\\
+ q+\lfloor q/2\rfloor+1,&r=3 .
+ \end{cases}
+\end{equation}
+Then $0<\beta\le1/2$ and $q\beta\le r$.
+
+\begin{lemma}\label{lem:binom}
+For the choice \eqref{eq:M},
+\[
+ r\sum_{0\le k\le q,\ r\mid k} b_k+\frac1{20}\ \le\ (1+\beta)^q .
+\]
+\end{lemma}
+\begin{proof}
+We compare the terms at multiples of $r$ with their neighbours.
+Throughout,
+\[
+ \frac{b_k}{b_{k-1}}=\frac{(q-k+1)\beta}{k}\qquad(1\le k\le q).
+\]
+First let $r\ge4$, so $\beta=r/(2q-r)$. The ratio is at least one
+when $2k\le r$, at most one when $2k>r$, using $q\ge r$. Hence for
+$1\le k<r$ and $j=\min(k,r-k)$,
+\[
+ b_j\ge b_1\ge r/2,\qquad b_{r-j}\ge b_{r-1}\ge2b_r .
+\]
+The last comparison uses $q-r+1\le(2q-r)/2$.
+Consequently $b_k+b_{r-k}\ge2+2b_r$. We gain at least $1/2$ in
+one comparison: for $r\ge5$ take $k=1$. For $r=4$ take $k=2$;
+then $b_2\ge2$ and $b_2\ge3b_4$ since
+\[
+ \frac{b_{r-2}}{b_r}
+ =\frac{r(r-1)}{\beta^2(q-r+1)(q-r+2)}
+ \ge\frac{4(r-1)}r\ge3.
+\]
+Thus $b_2-2b_4\ge b_2/3$. Summing all the comparisons and adding
+the two endpoints gives
+\[
+ \sum_{k=0}^r b_k\ge r(1+b_r)+\frac14 .
+\]
+For each later multiple $k\ge2r$, the $r$ terms with indices
+$k-r+1,\ldots,k$ are all at least $b_k$. These intervals are disjoint
+and avoid the initial block.
+
+Now let $r=3$. For $q\ge30000$ we have $\beta\le1/10000$ and
+$2\le q\beta\le 2001/1000$. For $1\le k\le6$ it follows that
+\[
+ \frac{(1999/1000)^k}{k!}\le b_k\le \frac{(2001/1000)^k}{k!}.
+\]
+Writing $u=1999/1000$ and $v=2001/1000$, we obtain
+\begin{align*}
+ \sum_{k=0}^{6} b_k-3(1+b_3+b_6)
+ &\ge u+\frac{u^2}{2}+\frac{u^4}{24}+\frac{u^5}{120}
+ -2\left(1+\frac{v^3}{6}+\frac{v^6}{720}\right)\\
+ &>\frac1{20}.
+\end{align*}
+For each later multiple $k\ge9$ use the three terms at $k-2,k-1,k$.
+The ratios after index six are at most one. Summing and using
+$\sum b_k=(1+\beta)^q$ proves the lemma in both cases.
+\end{proof}
+
+\subsection{Controlling blocks with several jumps}
+The error in \eqref{eq:count} is small at the chosen scale:
+\begin{align*}
+ r\left[(1-\beta)^{-q}-(1+\beta)^q\right]
+ &=r(1-\beta)^{-q}\left[1-(1-\beta^2)^q\right]\\
+ &\le re^{2r}q\beta^2\le e^{2r}r^3/q\le1/40.
+\end{align*}
+Here $(1-\beta)^{-1}\le1+2\beta$ and we used Bernoulli's inequality.
+The denominator $D=(1+\beta/r)^{rq}$ in \eqref{eq:words} satisfies
+$(1+\beta)^q\le D\le e^r$, again by Bernoulli and $1+x\le e^x$.
+Lemma~\ref{lem:binom} and \eqref{eq:count} give a numerator at most
+$D-1/40\le(1-d_r)D$. In particular the injective success probability
+is at most $(1-d_r)p_0^n$.
+
+\subsection{Removing the randomness}\label{sec:finite}
+Write $P=p(H)$ and $T=t(C^{(r)}_n,H)$ for the random host.
+Two union bounds for repeated images give
+\[
+ p_0-\frac{r^2}m\le\EE P\le1,\qquad
+ \EE T\le(1-d_r)p_0^n+\frac{n^2}m .
+\]
+Keep $n$ fixed and choose $m$ so large that
+\[
+ r^2/m\le p_0/2,\qquad
+ (n^2+nr^2)/m < p_0^n d_r/2 .
+\]
+On $[0,1]$ the map $u\mapsto u^n$ is $n$-Lipschitz. Thus
+\begin{align*}
+ \EE T
+ &< (1-d_r/2)(\EE P)^n\\
+ &\le(\EE P)^{n+\gamma_r}
+ \le\EE[P^{n+\gamma_r}],
+\end{align*}
+where $(\EE P)^{\gamma_r}\ge(p_0/2)^{\gamma_r}=1-d_r/2$
+and the last step is Jensen's inequality. Some finite simple host
+satisfies $T<P^{n+\gamma_r}$. It has positive edge density, hence
+positive $T$ by repeating an edge. This proves
+Proposition~\ref{prop:finite}.
+
+For each fixed $r$, take $c_r$ to be the smaller of $\gamma_r$ and
+half the minimum of the finitely many differences
+$s(C^{(r)}_{rq})-rq$ for $2\le q<Q_r$. Each difference is positive
+by \cite{Prev}. This completes the proof of Theorem~\ref{thm:main}.
+
+
+\section{Formal statements and disclosure}\label{sec:formal}
+The Lean development shares the finite definitions of \cite{Prev}.
+In particular \code{Tight.edge} requires injectivity on each edge,
+\code{Tight.homDensity} averages over all assignments, and
+\code{Tight.sidExp} is the supremum of the attained exponents, not a
+quantity defined by either of our bounds.
+
+In \code{BoundedGap.lean}, the integer-power version
+\code{Tight.Turn.tight_cycle_pow} asserts
+\[
+ p^{b(4r+1)M+(M+b)r(q+1)}\le T_n(E)^M.
+\]
+The real-power form \code{Tight.Turn.tight_cycle} gives
+\eqref{eq:order}. The proof uses normalized finite kernels and
+nonnegative representatives of the cyclic phases.
+
+In \code{PointerGap.lean}, the namespace \code{Tight.Ptr} contains
+the random experiment, the path encoding and the scalar estimates.
+Only the upper bound direction of \eqref{eq:words} is required:
+\code{injective_upper} covers the successful outcomes by the events
+indexed by allowed words. The formalization does not use
+Remark~\ref{rem:cls}. The theorem \code{finite_host} produces a
+predicate on finite subsets of an actual finite vertex type.
+Theorems \code{lower_uniform} and \code{sharp_additive} give the
+uniform lower bound and Theorem~\ref{thm:main} respectively.
+The numerical specialization is \code{triple_sharp}.
+
+\paragraph{AI use and scope.}
+An OpenAI assistant developed the arguments, wrote this manuscript
+and the Lean files, and searched the literature. Additional AI-assisted
+checks informed the preparation. This is a research manuscript for
+independent human review, not a report of peer review. Formal checking
+concerns the stated mathematical declarations, not historical priority
+or the bibliographic comparisons.
+
+\begin{thebibliography}{9}
+\bibitem{CL}
+D.~Conlon and J.~Lee, \emph{The positive graph theorem}.
+Joint work announced in J.~Lee's
+\href{https://dimag.ibs.re.kr/event/2026-11-17/}{IBS Discrete
+Math Seminar}, 17 November 2026.
+See also the
+\href{https://dimag.ibs.re.kr/2026/joonkyung-lee-2026-seminar/}{seminar report}.
+
+\bibitem{CLS}
+D.~Conlon, J.~Lee and A.~Sidorenko,
+\emph{Extremal numbers and Sidorenko's conjecture},
+Int. Math. Res. Not. \textbf{2024} (2024), 10285--10297.
+\href{https://arxiv.org/abs/2307.04588v2}{arXiv:2307.04588v2}.
+
+\bibitem{CLV}
+D.~Conlon, J.~Lee and L.~Versteegen,
+\emph{Around the positive graph conjecture},
+to appear in Combin.\ Probab.\ Comput.
+\href{https://arxiv.org/abs/2404.17467v1}{arXiv:2404.17467v1} (2024).
+
+\bibitem{KLP}
+N.~Kam\v cev, S.~Letzter and A.~Pokrovskiy,
+\emph{The Tur\'an density of tight cycles in three-uniform hypergraphs},
+Int. Math. Res. Not. \textbf{2024} (2024), 4804--4841.
+\href{https://arxiv.org/abs/2209.08134v3}{arXiv:2209.08134v3}.
+
+\bibitem{LSZ}
+A.~Lamaison, G.~Sun and W.~Zhou,
+\emph{Uniform Tur\'an densities of tight cycles in hypergraphs}.
+\href{https://arxiv.org/abs/2612.14943v1}{arXiv:2612.14943v1} (2026).
+
+\bibitem{Lee}
+H.~Lee, \emph{On Sidorenko exponents of hypergraphs}.
+\href{https://arxiv.org/abs/2509.08680v2}{arXiv:2509.08680v2} (2025).
+
+\bibitem{Sankar}
+M.~Sankar, \emph{The Tur\'an density of 4-uniform tight cycles}.
+\href{https://arxiv.org/abs/2411.01782v2}{arXiv:2411.01782v2}.
+
+\bibitem{Prev}
+\emph{Sidorenko exponents of tight cycles: two-direction sweeps and
+a signed face construction}. AI-assisted research manuscript with
+Lean source, 14 December 2026.
+\href{https://github.com/bilbillm/math/tree/d59fa9b37dadf3b29efb40270b7c66ab37b44b4b/004-tight-cycles}{Version \code{d59fa9b}, directory \code{004-tight-cycles}}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{19,67,87}
+\definecolor{mist}{RGB}{81,103,116}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.025}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\draftmark}{\noindent{\small\color{mist}\textbf{Extremal combinatorics}\hfill Research manuscript\enspace$\cdot$\enspace December 2026}\par\vspace{4pt}\hrule\vspace{15pt}}
+\newcommand{\docname}[1]{\noindent{\color{ink}\LARGE\bfseries #1\par}\vspace{6pt}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.1ex \@plus -1ex \@minus -.2ex}{1.6ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.6ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\makeatother
+\hypersetup{pdftitle={A sub-half Turán bound for long tight cycles in five-uniform hypergraphs}}
+\begin{document}
+\draftmark
+\docname{A sub-half Turán bound for long tight cycles\\[2pt] in five-uniform hypergraphs}
+\begin{abstract}
+We give a computer-assisted upper bound of $0.4983262205$ for the ordinary Turán density of a five-uniform tight cycle of length $L$ whenever $5\nmid L$ and $L\ge 100$. The proof uses a graph of triangle exchanges and an exact inequality on seven positions. We verify the latter over $1{,}044$ graph representatives, optimizing marks separately at each occupied core under one-step transport tests. The bound is strictly below one half, but does not reach the density of the conjectured iterated construction.
+\end{abstract}
+\noindent\textit{Status.} AI-assisted research manuscript; not peer reviewed. The finite certificate uses integer arithmetic. No end-to-end Lean verification is claimed.
+
+\section{Statement and context}
+All hypergraphs in this note are finite, simple and unordered. The five-uniform tight cycle $C_L$ on $\ZZ/L\ZZ$, $L>5$, has the $L$ sets of five consecutive vertices as edges. A homomorphism may identify vertices provided every edge maps onto a five-set that is an edge. The ordered edge probability of a nonempty $N$-vertex host $H$ is
+\[
+    p(H)=5!\,|E(H)|/N^5.
+\]
+This is the probability that five independent uniform draws form an edge. The ordinary Turán density $\pi(C_L)$ is the limit of the maximum of $|E(H)|/\binom N5$ over $N$-vertex hosts with no \emph{injective} copy of $C_L$. The limit exists by averaging induced subgraphs. The distinction between injective copies and homomorphisms is addressed in Section~\ref{sec:transfer}.
+
+\begin{theorem}\label{thm:main}
+For every integer $L\ge100$ with $5\nmid L$,
+\[
+    \pi(C_L)\le \frac{996652441}{2000000000}
+           =0.4983262205<0.49833.
+\]
+If a host avoids a homomorphism of this single $C_L$, its ordered edge probability is at most the same bound.
+\end{theorem}
+
+The cutoff is for convenience. In uniformity three, Kamčev, Letzter and Pokrovskiy \cite{KLP} determined the density for sufficiently long nonpartite tight cycles. In uniformity four, Sankar \cite{S} determined the analogous densities and developed the general permutation and coloring framework that underlies our proof. The constraints in the present problem are different from minimum codegree \cite{BLS,MR} or uniform Turán density \cite{LSZ}. We use conditional squares of the kind central to flag algebras \cite{R}. Our specific ingredients are a two-size system of role flags, the integer inequality of Section~\ref{sec:seven}, and the independent one-step mark tests.
+
+\subsection{Comparison with the conjectured construction}
+In Sankar's construction \cite[Fig.~8 and Conj.~7.4, pp.~46--47]{S}, split the vertices into $A$ and $B$, with relative size $a$ in $A$. Take all five-sets meeting $A$ in two or four vertices, then iterate in $B$. An edge at a given level has at least two vertices in that level's $A$ and at most three in its $B$, so a chain of edges sharing four vertices at each step cannot change level. Nor can a single exchange change the nonzero even intersection size at that level. Along a homomorphic tight cycle the resulting bits therefore satisfy $c_i=c_{i+5}$. When $5\nmid L$, this would force all bits to coincide, which is impossible. The iterated density is
+\[
+  \frac{1+(1-2a)^5-2(1-a)^5}{2\bigl(1-(1-a)^5\bigr)}.
+\]
+Indeed the numerator divided by two is the one-level contribution and the continuation factor is $(1-a)^5$. The value at $a=0.6482$ exceeds $0.49614105$. The gap to Theorem~\ref{thm:main} remains open in this argument; no classification of the exact five-uniform extremizers is asserted.
+
+\section{A graph of short exchanges}
+At a five-set edge $X$, a move replaces one vertex by a different one to obtain another edge. The move transports vertices by fixing the four common vertices and sending the departing vertex to the entering one. The transports compose along paths and are inverted by reversal.
+
+Suppose $i,j\in X$ are distinct and some letter $v$ can replace either one successfully. Then $v\notin X$, and there is a three-move closed path
+\[
+ X\ \longrightarrow\ X-i+v\ \longrightarrow\ X-j+v\
+      \longrightarrow\ X
+\]
+interchanging $i$ and $j$. Call this a triangle exchange.
+
+For each actual edge $X$ form a graph $G_X$ on its five vertices. Join two vertices when they are interchanged by a triangle exchange on $X$, or by a triangle exchange on any neighbor $Y$ of $X$ pulled back across the move from $X$ to $Y$. Each edge in this graph is a transposition realized by a closed path based at $X$ of at most five moves.
+
+\begin{lemma}\label{lem:perm}
+If the host is $C_L$-hom-free, $5\nmid L$ and $L\ge100$, then $G_X$ is disconnected at every edge.
+\end{lemma}
+\begin{proof}
+Otherwise choose a spanning tree of $G_X$. The product of its four transpositions, each used once, is a five-cycle. Indeed the components of the partially used tree are the cycles of the partial product: each next transposition joins two different components and merges their two permutation cycles. Concatenating the four closed paths realizes this five-cycle in $b\le20$ moves.
+
+Place the five vertices in an ordered row. One move is implemented by five tight shifts: append the old row in order, changing just the replaced position when it comes up. Each intermediate window is the old or new edge. The resulting row after all $5b$ shifts has undergone the five-cycle. Choose the initial ordering so that the resulting row is the initial row rotated right by $L$ modulo five; this is possible since the two permutations are five-cycles. Append $L-5b$ idle shifts, each appending the first letter of the current window. The row returns to its starting order, giving a periodic legal word of length $L$ and the forbidden homomorphism.
+\end{proof}
+
+Choose as a mark $A$ of $X$ one smallest component of $G_X$, breaking ties arbitrarily once and for all. It has one or two elements. For any new letter $v$, the positions it can replace are all in $A$ or all outside $A$, since each pair of such positions is a triangle exchange. If a tested letter is already in $X$, only its own position can be replaced. The same property holds on every neighbor $Y$ for the mark obtained by transporting $A$ to $Y$, by the definition of $G_X$. Crucially, this transported mark need \emph{not} be the mark chosen independently at $Y$.
+
+\section{An integer inequality on seven positions}\label{sec:seven}
+Consider any simple five-graph on seven formal positions. At each occupied five-set $X$ choose a mark of size one or two subject to the following local condition.
+\begin{itemize}
+\item On $X$ and separately on each occupied five-set $Y$ sharing four positions with $X$, test each of the two outside positions for all its possible single replacements. For each outside position its replaceable positions may not straddle the mark. On $Y$ use the mark transported from $X$ for this test.
+\end{itemize}
+Transport here fixes the four common positions and maps the departed position to the new one. There is no constraint identifying marks from different cores. For a core $X$ of five positions, let $u,v$ be the remaining positions and put
+\[
+ F=\{i\in X:X-i+v\text{ is occupied}\},\qquad
+ G=\{i\in X:X-i+u\text{ is occupied}\}.
+\]
+For any set of $h\ge2$ positions containing $F,G$, define
+\[
+ K_h(F,G)=\frac{2(h|F\cap G|-|F||G|)}{h(h-1)} .
+\]
+This is the average of $(\one_F(i)-\one_F(j))(\one_G(i)-\one_G(j))$ over ordered distinct $i,j$ in the set; in particular $|K_h|\le1$. Put $D=100000$, with the following arrays indexed from zero:
+\[
+\begin{aligned}
+ U&=(-8203,28981,1281,-1926,-17590,14532),\\
+ W&=(-70114,-58143,-3326,5002,45730,132679),\\
+ Z&=(0,-35895,-842,-1267,-22954,0),\\
+ R_1&=(18193,48717,0,0,2267,-27298),\\
+ R_2&=(0,0,-35972,0,0,54128),\\
+ T&=49380 .
+\end{aligned}
+\]
+For an empty core (one which is not an edge), set $a=|F|$, $b=|G|$, and assign the score
+\[
+ \mathcal B(X)=[U_aU_b+W_aW_b+Z_aZ_b K_5(F,G)]/D^2 .
+\]
+For an occupied core with mark $A$ of size $k$, each of $F,G$ lies in $A$ or in its complement in $X$, by the local condition. Set $I(F)=|F|$ if $F\subseteq A$ and $I(F)=k+|F|$ otherwise. With $i=I(F)$, $j=I(G)$ put
+\[
+ \mathcal B(X)=1+
+   [R_k(i)R_k(j)+\one_{\{k=1,\,i=j=4\}}T^2 K_4(F,G)]/D^2 .
+\]
+The contrast $K_4$ is used only on the indicated event, with the four positions $X\setminus A$. All scores are at most two: for an empty core use $0.29^2+1.33^2+0.36^2<2$, and otherwise use $1+0.55^2+0.50^2<2$.
+
+\begin{lemma}\label{lem:integer}
+The average score over the 21 cores is at most $B=996652441/2000000000$.
+\end{lemma}
+\begin{proof}[Finite verification]
+The accompanying script \texttt{certificate5.py} uses Python integers. Complement each occupied five-set among the seven positions to get an ordinary graph $G_0$. All $2^{21}$ masks are covered: each unvisited mask is used once and all its $7!$ relabelings are marked visited. The maximum over admissible markings is invariant under relabeling. This gives 1,044 representatives.
+
+For each pair $u,v$ the two replacement sets on the complementary five-set are $N_{G_0}(u)\setminus\{v\}$ and $N_{G_0}(v)\setminus\{u\}$. The core is occupied exactly when $uv$ is an edge. At an occupied core the script tries all $5+10$ candidate marks. For each mark it first checks the two replacement sets at this core, then checks them at every neighboring occupied core with the transported mark. For example, the change of vacant pair from $\{u,v\}$ to $\{u,w\}$ transports the membership bit of $w$ to $v$. If some occupied core has no surviving mark, the graph can be discarded. Otherwise the scores are maximized \emph{independently} at the 21 cores.
+
+There remain 325 graph representatives. The script sums $30D^2\mathcal B(X)$, clearing the contrast denominators $5\cdot4$ and $4\cdot3$ after the numerator factor two. The maximum sum is $3139455189150$. Dividing by $21\cdot30D^2$ gives $B$. Run \texttt{python3 -B certificate5.py} without disabling assertions. No numerical optimizer is needed to check this calculation.
+\end{proof}
+
+\section{Averaging the scores}\label{sec:average}
+Sample seven iid uniform host vertices, allowing repetitions, and pull the five-graph back to these formal positions. On an occupied core pull back the chosen component of $G_X$ of its actual image $X$. The core maps injectively to $X$. Passing to a neighboring occupied core induces either a move between actual edges or the identity on their common image if the two exchanged letters agree. In both cases the formal transport projects to that actual transport. Thus the last paragraph of Section~2 supplies exactly the local condition of Section~3, including the case of repeated letters.
+
+Conditional on the five letters of a fixed core, the mark if present is fixed, and the two added letters are independent with the same law. Each correction term in the conditional expected score is nonnegative. Scalar products give squares of conditional means. For a contrast, average over distinct positions the square of the conditional mean of the scalar factor times $\one_F(i)-\one_F(j)$; in the last term the scalar includes the indicator $I(F)=4$. Thus Lemma~\ref{lem:integer} gives
+\[
+         p(H)\le\EE\!\left[\frac1{21}\sum_X\mathcal B(X)\right]\le B.
+\]
+The same argument applies to an arbitrary iid vertex law, with $p(H)$ the resulting edge probability.
+
+\section{From homomorphisms to ordinary density}\label{sec:transfer}
+For a sequence of $C_L$-free hosts $H_N$ with $N\to\infty$, the ordered homomorphism density $t(C_L,H_N)$ is at most $\binom L2/N$ by collisions. Fix $M$. Sample $M$ vertices with replacement and pull the host back to the formal positions, obtaining $K_M$. With probability tending to one this admits no $C_L$-homomorphism. To see this, consider each of the $M^L$ proposed maps which do not collapse two vertices of an edge. Form the simple quotient $Q$ by its fibers, deleting duplicate edges. The success probability is $t(Q,H_N)$.
+
+Duplicating a vertex of a pattern as an independent twin gives homomorphism density at least the previous value squared by conditioning on all other vertices and applying Cauchy--Schwarz. After at most $L$ duplications we obtain a pattern containing $C_L$, so
+\[
+                  t(C_L,H_N)\ge t(Q,H_N)^{2^L}.
+\]
+This proves the assertion by a finite union bound. The expected ordered probability of $K_M$ is $(M)_5p(H_N)/M^5$ with $(M)_5=M(M-1)\cdots(M-4)$. Apply Section~\ref{sec:average}, bounding the probability by one on the exceptional event. Let $N\to\infty$ first and then $M\to\infty$; the ordered and ordinary edge densities differ by $o(1)$. This proves Theorem~\ref{thm:main}.
+
+\section*{Reproducibility and disclosure}
+This proof and its certificate were developed with substantial AI assistance. Integer enumeration verifies Lemma~\ref{lem:integer}; it does not itself verify the surrounding mathematical deductions. The search for the weights used numerical optimization. The proof requires only the listed integers and exhaustive checking. No claim of journal acceptance, peer review or guaranteed historical priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{BLS} J. Balogh, H. Luo and M. Sankar, \emph{A jump in the codegree Turán densities of long tight cycles}, \href{https://arxiv.org/abs/2602.18398}{arXiv:2602.18398}.
+\bibitem{KLP} N. Kamčev, S. Letzter and A. Pokrovskiy, \emph{The Turán density of tight cycles in three-uniform hypergraphs}, \href{https://arxiv.org/abs/2209.08134}{arXiv:2209.08134}.
+\bibitem{LSZ} A. Lamaison, G. Sun and W. Zhou, \emph{Uniform Turán densities of tight cycles in hypergraphs}, \href{https://arxiv.org/abs/2612.14943}{arXiv:2612.14943}.
+\bibitem{MR} J. Ma and M. Rong, \emph{The codegree Turán density of tight cycles}, \href{https://arxiv.org/abs/2512.23011}{arXiv:2512.23011}.
+\bibitem{R} A. A. Razborov, \emph{Flag algebras}, Journal of Symbolic Logic \textbf{72} (2007), 1239--1282.
+\bibitem{S} M. Sankar, \emph{The Turán density of 4-uniform tight cycles}, Advances in Combinatorics \textbf{2026:4}, 57 pp., \href{https://doi.org/10.19086/aic.2026.4}{doi:10.19086/aic.2026.4}. See also \href{https://arxiv.org/pdf/2411.01782v3}{arXiv:2411.01782v3}.
+\end{thebibliography}
+\end{document}

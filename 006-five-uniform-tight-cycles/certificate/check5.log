@@ -1,0 +1,4 @@
+representatives; admissible; local choices (including empty cores): 1044 325 12321
+maximum integer and a maximizing graph mask: (3139455189150, 0)
+maximum rational: 996652441/2000000000
+PASS: independent one-step marks suffice.

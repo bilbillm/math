@@ -1,0 +1,223 @@
+README.md: OK
+README.en.md: OK
+FORMAL.md: OK
+PRIOR-ART.md: OK
+check.sh: OK
+lean-toolchain: OK
+paper/FiveUniformCycles.pdf: OK
+paper/FiveUniformCycles.tex: OK
+certificate/certificate5.py: OK
+certificate/check5.log: OK
+formal/FiveAugment.lean: OK
+formal/FiveBits.lean: OK
+formal/FiveBoxes.lean: OK
+formal/FiveBridge.lean: OK
+formal/FiveHom.lean: OK
+formal/FiveOrdinary.lean: OK
+formal/FivePatterns.lean: OK
+formal/FiveSamples.lean: OK
+formal/FiveSquares.lean: OK
+formal/FiveTrees.lean: OK
+formal/FiveWindows.lean: OK
+formal/LEAN-SHA256: OK
+formal/genfive.py: OK
+formal/genmark.py: OK
+representatives; admissible; local choices (including empty cores): 1044 325 12321
+maximum integer and a maximizing graph mask: (3139455189150, 0)
+maximum rational: 996652441/2000000000
+PASS: independent one-step marks suffice.
+Python certificate replay matched.
+representative counts: [1, 1, 2, 4, 11, 34, 156, 1044]
+7 1044 entries 33 modules
+6 9984 entries 26 modules
+5 1088 entries 4 modules
+4 176 entries 2 modules
+3 32 entries 1 modules
+2 8 entries 1 modules
+1 2 entries 1 modules
+0 1 entries 1 modules
+masks with a small component / spanning tree: 296 728
+FiveAugment.lean: OK
+FiveBits.lean: OK
+FiveBoxes.lean: OK
+FiveBridge.lean: OK
+FiveHom.lean: OK
+FiveLevel0Part0.lean: OK
+FiveLevel1Part0.lean: OK
+FiveLevel2Part0.lean: OK
+FiveLevel3Part0.lean: OK
+FiveLevel4Part0.lean: OK
+FiveLevel4Part1.lean: OK
+FiveLevel5Part0.lean: OK
+FiveLevel5Part1.lean: OK
+FiveLevel5Part2.lean: OK
+FiveLevel5Part3.lean: OK
+FiveLevel6Part0.lean: OK
+FiveLevel6Part1.lean: OK
+FiveLevel6Part10.lean: OK
+FiveLevel6Part11.lean: OK
+FiveLevel6Part12.lean: OK
+FiveLevel6Part13.lean: OK
+FiveLevel6Part14.lean: OK
+FiveLevel6Part15.lean: OK
+FiveLevel6Part16.lean: OK
+FiveLevel6Part17.lean: OK
+FiveLevel6Part18.lean: OK
+FiveLevel6Part19.lean: OK
+FiveLevel6Part2.lean: OK
+FiveLevel6Part20.lean: OK
+FiveLevel6Part21.lean: OK
+FiveLevel6Part22.lean: OK
+FiveLevel6Part23.lean: OK
+FiveLevel6Part24.lean: OK
+FiveLevel6Part25.lean: OK
+FiveLevel6Part3.lean: OK
+FiveLevel6Part4.lean: OK
+FiveLevel6Part5.lean: OK
+FiveLevel6Part6.lean: OK
+FiveLevel6Part7.lean: OK
+FiveLevel6Part8.lean: OK
+FiveLevel6Part9.lean: OK
+FiveLevel7Part0.lean: OK
+FiveLevel7Part1.lean: OK
+FiveLevel7Part10.lean: OK
+FiveLevel7Part11.lean: OK
+FiveLevel7Part12.lean: OK
+FiveLevel7Part13.lean: OK
+FiveLevel7Part14.lean: OK
+FiveLevel7Part15.lean: OK
+FiveLevel7Part16.lean: OK
+FiveLevel7Part17.lean: OK
+FiveLevel7Part18.lean: OK
+FiveLevel7Part19.lean: OK
+FiveLevel7Part2.lean: OK
+FiveLevel7Part20.lean: OK
+FiveLevel7Part21.lean: OK
+FiveLevel7Part22.lean: OK
+FiveLevel7Part23.lean: OK
+FiveLevel7Part24.lean: OK
+FiveLevel7Part25.lean: OK
+FiveLevel7Part26.lean: OK
+FiveLevel7Part27.lean: OK
+FiveLevel7Part28.lean: OK
+FiveLevel7Part29.lean: OK
+FiveLevel7Part3.lean: OK
+FiveLevel7Part30.lean: OK
+FiveLevel7Part31.lean: OK
+FiveLevel7Part32.lean: OK
+FiveLevel7Part4.lean: OK
+FiveLevel7Part5.lean: OK
+FiveLevel7Part6.lean: OK
+FiveLevel7Part7.lean: OK
+FiveLevel7Part8.lean: OK
+FiveLevel7Part9.lean: OK
+FiveMark.lean: OK
+FiveOrdinary.lean: OK
+FivePatterns.lean: OK
+FiveSamples.lean: OK
+FiveSquares.lean: OK
+FiveTrees.lean: OK
+FiveWindows.lean: OK
+Five.order: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiling FiveBits
+'TightTuran.Five.cert_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TightTuran.Five.size_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TightTuran.Five.marks_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiveAugment
+'TightTuran.Five.covers_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiveLevel7Part0
+Compiling FiveLevel7Part1
+Compiling FiveLevel7Part2
+Compiling FiveLevel7Part3
+Compiling FiveLevel7Part4
+Compiling FiveLevel7Part5
+Compiling FiveLevel7Part6
+Compiling FiveLevel7Part7
+Compiling FiveLevel7Part8
+Compiling FiveLevel7Part9
+Compiling FiveLevel7Part10
+Compiling FiveLevel7Part11
+Compiling FiveLevel7Part12
+Compiling FiveLevel7Part13
+Compiling FiveLevel7Part14
+Compiling FiveLevel7Part15
+Compiling FiveLevel7Part16
+Compiling FiveLevel7Part17
+Compiling FiveLevel7Part18
+Compiling FiveLevel7Part19
+Compiling FiveLevel7Part20
+Compiling FiveLevel7Part21
+Compiling FiveLevel7Part22
+Compiling FiveLevel7Part23
+Compiling FiveLevel7Part24
+Compiling FiveLevel7Part25
+Compiling FiveLevel7Part26
+Compiling FiveLevel7Part27
+Compiling FiveLevel7Part28
+Compiling FiveLevel7Part29
+Compiling FiveLevel7Part30
+Compiling FiveLevel7Part31
+Compiling FiveLevel7Part32
+Compiling FiveLevel6Part0
+Compiling FiveLevel6Part1
+Compiling FiveLevel6Part2
+Compiling FiveLevel6Part3
+Compiling FiveLevel6Part4
+Compiling FiveLevel6Part5
+Compiling FiveLevel6Part6
+Compiling FiveLevel6Part7
+Compiling FiveLevel6Part8
+Compiling FiveLevel6Part9
+Compiling FiveLevel6Part10
+Compiling FiveLevel6Part11
+Compiling FiveLevel6Part12
+Compiling FiveLevel6Part13
+Compiling FiveLevel6Part14
+Compiling FiveLevel6Part15
+Compiling FiveLevel6Part16
+Compiling FiveLevel6Part17
+Compiling FiveLevel6Part18
+Compiling FiveLevel6Part19
+Compiling FiveLevel6Part20
+Compiling FiveLevel6Part21
+Compiling FiveLevel6Part22
+Compiling FiveLevel6Part23
+Compiling FiveLevel6Part24
+Compiling FiveLevel6Part25
+Compiling FiveLevel5Part0
+Compiling FiveLevel5Part1
+Compiling FiveLevel5Part2
+Compiling FiveLevel5Part3
+Compiling FiveLevel4Part0
+Compiling FiveLevel4Part1
+Compiling FiveLevel3Part0
+Compiling FiveLevel2Part0
+Compiling FiveLevel1Part0
+Compiling FiveLevel0Part0
+'TightTuran.Five.every_seven_point_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiveWindows
+'TightTuran.Five.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TightTuran.Five.four_closed' depends on axioms: [propext, Quot.sound]
+Compiling FiveTrees
+'TightTuran.Five.mark_of_verdict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TightTuran.Five.local_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiveMark
+'TightTuran.Five.exists_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiveBridge
+'TightTuran.Five.seven_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiveSquares
+'TightTuran.Five.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiveHom
+'TightTuran.Five.direct_hom_free_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiveBoxes
+'TightTuran.Five.dense_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FivePatterns
+'TightTuran.Five.pattern_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiveSamples
+'TightTuran.Five.sample_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TightTuran.Five.distinct_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TightTuran.Five.sample_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiveOrdinary
+'TightTuran.Five.ordinary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 81 modules rebuilt; 19 axiom reports within the Lean standard set.

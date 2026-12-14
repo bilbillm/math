@@ -1,0 +1,566 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=29mm,vmargin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{23,66,90}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdftitle={Sidorenko exponents of tight cycles}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\nd}{\mathbf 1}
+\newcommand{\cycle}{C^{(r)}_n}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\vol}{\mu}
+\newcommand{\wset}{\mathcal W}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{Sidorenko exponents of tight cycles}\\[4pt]
+\large Two-direction sweeps and a signed face construction}
+\author{\small AI-assisted research manuscript for independent review}
+\date{\small 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed $r\ge3$, we prove that the Sidorenko exponent of
+the $r$-uniform tight cycle of length $n$, with $r\mid n$, is
+strictly larger than $n$ for $n\ge 2r$ and at most $n+O_r(\sqrt n)$.
+In particular, this gives the asymptotic formula proposed by
+Hyunwoo Lee for $r=3$. The upper bound holds for arbitrary finite
+ordered relations. Its proof grows a set of tuples that are accessible
+from a common start in both directions of a prescribed scan, then closes
+a long path at the required length. The strict lower bound uses
+independent signs on faces together with a labelling by the cycle
+itself. It treats odd and even uniformities in the same way. The main
+finite estimates and the limit theorem are formalized in Lean.
+\end{abstract}
+
+\section{Results and context}
+
+An $r$-graph is a finite simple $r$-uniform hypergraph. A map from
+$V(F)$ to $V(H)$ is a homomorphism if it sends every edge of $F$
+onto an edge of $H$. Let $t(F,H)$ denote the fraction of all maps
+that are homomorphisms. A host vertex may be used more than once, but not within
+a single edge.
+For $|V(H)|=N>0$ let
+\[
+ p(H)=t(K_r^{(r)},H)=\frac{r!\,|E(H)|}{N^r}.
+\]
+Here $K_r^{(r)}$ consists of a single $r$-edge. Following Lee
+\cite[Definition 1.2]{Lee}, define
+\[
+ s(F)=\sup\{s\ge0:\ t(F,H)=p(H)^s>0
+                         \text{ for some }r\text{-graph } H\}.
+\]
+For the $r$-partite patterns below and $r\ge2$, a host with at least
+one edge has $0<p(H)<1$ and $t(F,H)>0$. Thus $s(F)$ is the least
+exponent for a universal lower bound $t(F,H)\ge p(H)^{s(F)}$,
+provided the supremum is finite. The reversal of inequalities in the
+exponent is important here.
+
+The tight cycle $\cycle$ has vertex set $\ZZ/n\ZZ$ and edges
+$e_i=\{i,i+1,\ldots,i+r-1\}$ for $i\in\ZZ/n\ZZ$. We consider
+$n=rq$, $q\ge2$, so that the positions modulo $r$ form an
+$r$-partition.
+
+\begin{theorem}\label{thm:main}
+For $r\ge3$ and $q\ge2$,
+\[
+ rq < s(C^{(r)}_{rq}).
+\]
+For $q\ge16$ one also has
+\[
+ s(C^{(r)}_{rq})\le rq + (8r\,2^r+2r+2^r)\lfloor\sqrt q\rfloor.
+\]
+In particular, for fixed $r\ge3$,
+$\lim_{q\to\infty}s(C^{(r)}_{rq})/q=r$.
+\end{theorem}
+
+For $r=3$, Hyunwoo Lee \cite[Theorem 2.2]{Lee} proved
+$s(C^{(3)}_{3q})\le7q$ and proposed the limit $3$ in
+Conjecture~6.1. Our finite bound $3q+206\lfloor\sqrt q\rfloor$
+improves the leading constant, not the bound for all small $q$.
+For $r\ge4$ the theorem gives an asymptotic strengthening of
+\cite[Conjecture 6.2]{Lee}. We explain in Section~\ref{sec:linear}
+why mere linear growth already follows from a much earlier
+embedding theorem.
+
+Conlon, Lee and Sidorenko \cite[Theorem 1.5]{CLS} proved strict
+failure of the Sidorenko inequality for $3$-uniform tight cycles
+and for the cycles of length $2r$ in odd uniformity. Conlon, Lee
+and Versteegen \cite[Theorem 1.5]{CLV} proved it for all odd
+uniformities $r\ge3$. Their approach uses quasirandom
+perturbations that kill the contributions of proper subgraphs;
+see especially \cite[Section 3]{CLV}. Our proof also arranges
+such cancellation. Here the surviving term is controlled by a
+map between two cycles of windows, and the sign is negative
+regardless of the parity of $r$.
+
+For even $r\ge4$, the end of \cite[Section 3, p.~11]{CLV}
+already gives a route via the positive graph conjecture. A proof
+of that conjecture was announced by Conlon and Joonkyung Lee
+\cite{CL}. Accordingly we present the strict lower bound as
+a direct finite alternative, without a priority claim for either
+parity. Neither the upper estimate nor our proof of strictness
+uses the announced result.
+
+\paragraph{The ordered problem.}
+Fix a nonempty finite alphabet $\Omega$ of size $N$ and an
+arbitrary relation $E\subseteq\Omega^r$ of density $p$.
+A word of length $rq$ is written in $q$ blocks of $r$ letters.
+Register $i$, $0\le i<r$, contains the letter at a position
+congruent to $i$ modulo $r$. For any cyclic window of $r$ letters
+read its letters in \emph{register order}, not necessarily in
+the order in which they appear in the window. Let $t_n(E)$ be
+the fraction of words for which every such tuple belongs to $E$.
+The relation need not be symmetric and may allow equal coordinates.
+
+\begin{theorem}\label{thm:ordered}
+Let $r\ge2$, $M\ge1$, $q\ge2M+2$ be integers and $b=2^r$. Then
+\begin{equation}\label{eq:ordered}
+ t_{rq}(E)\ \ge\
+ p^{\,r(q+2)(1+b/M)+b+2Mrb}.
+\end{equation}
+\end{theorem}
+
+Taking $E$ to consist of all orderings of the edges of $H$,
+the left side is exactly $t(C^{(r)}_{rq},H)$. For
+$M=\lfloor\sqrt q\rfloor$ and $q\ge16$ one has
+$2M+2\le q$ and $q+2\le6M^2$. Thus the exponent in
+\eqref{eq:ordered} is at most
+$rq+(8rb+2r+b)M$, as claimed.
+
+\paragraph{Idea of the upper bound.}
+A path can be grown one letter at a time after sparse lines are
+pruned. The problem is that its far endpoint need not return to the
+start in the prescribed number of steps. We build a region of the
+state space with two properties. Inside the region, each register
+has many possible updates. In addition, every state in the region
+is accessible in both directions from one hub. A hub chosen
+before the length of these access paths is known makes almost all
+endpoint pairs easy to join. Only the short joining part pays the
+full cost of the initial construction.
+
+\section{Two-way access}\label{sec:access}
+
+All sets of tuples below have ambient space $X=\Omega^r$.
+We use $\vol$ for uniform probability on any finite product under
+consideration. Integrals, including integrals over a subset, use this
+probability measure and are not renormalized on the subset.
+
+A line in direction $i$ is obtained by fixing every coordinate except
+$i$. Its degree in $A\subseteq X$ is the fraction of its $N$ points
+that lie in $A$. Say that $A$ is $d$-thick if each line meeting $A$
+has degree at least $d$ in $A$. For any permutation of the registers,
+a \emph{sweep} from $x$ to $y$ replaces the coordinates of $x$ one
+at a time by the corresponding coordinates of $y$ in this order.
+A replacement may leave the value unchanged. A sweep is legal in
+$A$ if the start and all subsequent tuples belong to $A$.
+
+\begin{lemma}\label{lem:tools}
+For $0\le d\le1$, the following three facts hold.
+\begin{enumerate}
+\item If the lines meeting $A$ in direction $i$ cover a fraction
+$\alpha_i$ of $X$, there is a $d$-thick subset of $A$ of
+measure at least $\vol(A)-d\sum_i\alpha_i$.
+\item From any point in a $d$-thick set, for any prescribed order,
+the endpoints of legal sweeps have ambient measure at least $d^r$.
+\item The probability that all the coordinatewise mixtures of two
+independent uniform tuples belong to $A$ is at least $\vol(A)^{2^r}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion, repeatedly delete the points on any line
+of positive degree less than $d$ in the current set. In direction
+$i$ at most $\alpha_i N^{r-1}$ lines are ever deleted, each costing
+at most $dN$ points. For the second, there are at least $dN$
+choices at each replacement, and the list of choices is recoverable
+from the final tuple. For the third, start with one random letter
+per coordinate and duplicate the coordinates successively. At each
+stage ask that all available mixtures be in $A$. Conditional on
+all letters outside the coordinate being duplicated, the success
+probability is squared. Jensen's inequality therefore gives at least
+the square of the previous unconditional probability. Iterate.
+\end{proof}
+
+For $x,y\in X$, let $T(x,y)$ be the indicator of a sweep in
+the order $0,1,\ldots,r-1$ legal in $E$. Use the averaged product
+\[
+ (AB)(x,y)=\int_X A(x,z)B(z,y)\dd\vol(z),
+ \qquad T^0(x,y)=|X|\nd_{\{x=y\}}.
+\]
+A legal sweep in reverse order from $x$ to $y$ is precisely a
+legal sweep in natural order from $y$ to $x$. Also,
+\begin{equation}\label{eq:trace}
+ t_{rq}(E)=\int_X T^q(x,x)\dd\vol(x).
+\end{equation}
+In fact the intermediate states in a sweep from one block to the next
+are the windows at the boundary between them. Each block occurs as
+an endpoint twice, which is harmless for indicators.
+
+Fix $M$ as in Theorem~\ref{thm:ordered}. The case $p=0$ is immediate;
+otherwise set
+\begin{equation}\label{eq:rates}
+ b=2^r,\quad
+ \delta=\frac{p}{4r},\quad
+ a=\delta^b,\quad
+ \rho=\frac{a}{16r},\quad
+ \eta=\frac{\delta^{1+b/M}}{32r},\quad
+ \beta=\rho^r.
+\end{equation}
+
+\begin{lemma}[Two-way access]\label{lem:hub}
+There is a set $U\subseteq X$ of measure at least $a$ with the
+following property. For every $u\in U$ there exist an integer
+$1\le k\le M$ and a nonempty $\eta$-thick set $B\subseteq E$
+such that
+\begin{equation}\label{eq:close}
+ T^k(u,y)\ge\beta^k,\qquad T^k(y,u)\ge\beta^k
+       \qquad(y\in B).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:tools}(1) to find a $\delta$-thick $F\subseteq E$
+with $\vol(F)\ge p/2$. Let $A_1(u)$ consist of the $y$ such that
+all coordinatewise mixtures of $u$ and $y$ are in $F$. By part~(3),
+\[
+ \int_X\vol(A_1(u))\dd\vol(u)\ge\vol(F)^b\ge2a.
+\]
+Hence $U=\{u:\vol(A_1(u))\ge a\}$ has measure at least $a$.
+Every $y\in A_1(u)$ satisfies $T(u,y)=T(y,u)=1$.
+
+Fix $u\in U$. At step $k$ maintain a set $A\subseteq F$ of
+measure at least $a$ satisfying \eqref{eq:close} throughout $A$;
+we have just initialized it at $k=1$. For each of two orders
+$\sigma$, natural and reverse, form sets
+$G_0^\sigma,\ldots,G_r^\sigma$ with $G_0^\sigma=A$.
+If the $j$-th register in order $\sigma$ is $i$, put
+\[
+ G_j^\sigma=\{y\in F:\text{the $i$-line through $y$ has
+ degree at least $\rho$ in $G_{j-1}^\sigma$}\}.
+\]
+Each step discards at most $\rho$ of the ambient measure, because
+all discarded old points are on lines of degree less than $\rho$.
+These sets need not be nested. Define
+\[
+ D=\bigcup_{\sigma,j}\left(G_{j-1}^\sigma\setminus G_j^\sigma\right),
+ \qquad A'=A\setminus D .
+\]
+Then $\vol(D)\le2r\rho=a/8$ and $\vol(A')\ge7\vol(A)/8$.
+The use of both orders in $D$ is essential: a point outside $D$
+that appears at any stage of either chain remains in that chain
+through its last stage. In particular $A'$ is in every stage of both
+chains.
+
+Let $H_i$ be the union of the complete ambient $i$-lines of
+degree at least $\rho$ in $A'$. There are two possibilities.
+
+\smallskip\noindent
+\emph{Stop.} Suppose $8r\eta\vol(H_i)\le\vol(A')$ for every $i$.
+Intersect $A'$ with all the $H_i$, losing at most $r\rho=a/16$.
+Every line occupied by the remainder in direction $i$ lies in $H_i$.
+Apply Lemma~\ref{lem:tools}(1) to obtain an $\eta$-thick subset $B$,
+losing at most $\eta\sum_i\vol(H_i)\le\vol(A')/8$ more.
+This leaves a nonempty set, as required.
+
+\smallskip\noindent
+\emph{Grow.} Otherwise choose $i$ with
+$8r\eta\vol(H_i)>\vol(A')$. Put
+$A_{\rm new}=(F\cap H_i)\setminus D$.
+Every $i$-line in $H_i$ meets $F$, and so has $F$-degree at
+least $\delta$. Hence
+\begin{align*}
+ \vol(A_{\rm new})&\ge\delta\vol(H_i)-a/8\\
+ &>\frac{\delta}{16r\eta}\vol(A)
+   =2\delta^{-b/M}\vol(A).
+\end{align*}
+Here we used $\vol(A')\ge7\vol(A)/8$, $\vol(A)\ge a$ and
+$\delta/(16r\eta)\ge2$. When either chain reaches direction $i$,
+the inclusion of $A'$ in the preceding stage forces all of
+$F\cap H_i$ into the next stage. By removal of $D$, every
+$y\in A_{\rm new}$ therefore belongs to both final stages.
+
+Undo a chain from such a $y$. At each step at least $\rho N$
+choices restore a coordinate and put the tuple in the preceding
+stage. Each coordinate is restored exactly once, so the initial
+tuple $z\in A$ determines the choices uniquely. The two chains give
+\[
+ \int_A T(z,y)\dd\vol(z)\ge\beta,\qquad
+ \int_A T(y,z)\dd\vol(z)\ge\beta .
+\]
+The product formulas for $T^kT$ and $TT^k$ now give
+\eqref{eq:close} with $A_{\rm new}$ and $k+1$.
+
+After $M$ successive growth steps the measure would exceed
+$a(2\delta^{-b/M})^M=2^M$, a contradiction.
+\end{proof}
+
+\section{Closing the word}
+
+We must choose a useful hub $u$ without yet knowing $k$ or $B$.
+Put $\tau=a\eta^{2r}/(4M)$. For $1\le j\le M$, let $D_j(u)$ be
+the ambient measure of ordered pairs $(x,y)\in X^2$ such that
+\[
+ T^j(u,x)\ge\beta^j,\qquad T^j(y,u)\ge\beta^j,\qquad
+ T^{2j}(y,x)<\tau\beta^{2j}.
+\]
+For a fixed pair satisfying the third condition, the measure of hubs
+giving the first two is at most $\tau$: otherwise the product
+$T^jT^j$ would contradict the third. Consequently
+\[
+ \int_X \sum_{j=1}^M D_j(u)\dd\vol(u)\le M\tau=a\eta^{2r}/4.
+\]
+Since $\vol(U)\ge a$, there is a $u\in U$ with the sum at most
+$\eta^{2r}/2$. Fix $k,B$ from Lemma~\ref{lem:hub} for this $u$.
+By \eqref{eq:close}, the ambient measure of pairs $(x,y)\in B^2$
+with $T^{2k}(y,x)<\tau\beta^{2k}$ is at most $\eta^{2r}/2$.
+
+Now let $z,w$ be any two points of $B$. Sweeps in $B$ from $z$
+and backwards from $w$ give at least $\eta^{2r}$ ambient measure
+of pairs $(x,y)\in B^2$ with $T(z,y)=T(x,w)=1$, by
+Lemma~\ref{lem:tools}(2). Discarding the exceptional pairs gives
+\begin{equation}\label{eq:bridge}
+ T^{2k+2}(z,w)\ \ge\ \tau\beta^{2k}\eta^{2r}/2
+                  \qquad(z,w\in B).
+\end{equation}
+In particular this lower bound holds for \emph{every} pair in $B^2$,
+not just an average over independently sampled endpoints.
+
+Set $l=q-2k-2\ge0$. Repeated natural sweeps inside $B$ show that
+$\int_B T^l(w,z)\dd\vol(z)\ge\eta^{rl}$ for every $w\in B$,
+including $l=0$ by the normalization of $T^0$.
+Also $\vol(B)\ge\eta^r$, by one sweep from any point of $B$.
+Using \eqref{eq:trace} and \eqref{eq:bridge},
+\begin{align}
+ t_{rq}(E)&\ge \int_{B^2}T^l(w,z)T^{2k+2}(z,w)\dd\vol(w)\dd\vol(z)
+ \notag\\
+ &\ge \tfrac12\tau\beta^{2k}\eta^{r(l+3)}
+ \ \ge\ \tfrac12\tau\beta^{2M}\eta^{rq},\label{eq:raw}
+\end{align}
+since $l+3=q-2k+1\le q$ and all the bases lie in $(0,1]$.
+
+By \eqref{eq:rates}, the right side of \eqref{eq:raw} is a
+positive constant depending only on $r,q,M$ times the right side
+of \eqref{eq:ordered}. Apply this estimate to the coordinatewise
+tensor power $E^{\otimes h}$ on the alphabet $\Omega^h$, where
+a tuple is legal precisely when its projection onto each of the
+$h$ coordinates is legal in $E$. The density is $p^h$ and the
+valid-word fraction is $t_{rq}(E)^h$. Taking $h$-th roots and
+letting $h\to\infty$ removes the constant. This proves
+Theorem~\ref{thm:ordered}.
+
+For completeness $t_{rq}(E)\ge p^{q^r}$ for every $q\ge1$.
+Indeed sample $q$ letters for each register and require that every
+choice of one letter per register be legal. The proof of
+Lemma~\ref{lem:tools}(3), with $q$ copies instead of two at each
+step, gives this bound. In particular the supremum in the
+definition of $s(\cycle)$ is finite even at the small lengths not
+covered by Theorem~\ref{thm:ordered}.
+
+\section{A signed obstruction at every partite length}
+\label{sec:tag}
+
+We next prove the strict inequality in Theorem~\ref{thm:main}.
+In contrast to the upper bound, the witness must be an
+\emph{unordered simple} hypergraph. Fix $r\ge3$, $q\ge2$ and
+$n=rq$. Write $V=\ZZ/n\ZZ$. Put
+\[
+ L_i=e_i\setminus\{i+r-1\},\qquad R_i=e_i\setminus\{i\}.
+\]
+Then $R_i=L_{i+1}$. Since $n\ge2r$, two distinct windows share
+an $(r-1)$-set exactly when they are neighbours. Indeed at cyclic
+displacement $1\le d<n$ the overlap is
+$\max(0,r-d)+\max(0,r-(n-d))$. Thus each of $L_i$ and $R_i$ occurs
+in just two windows. Notice also that $i+1$ belongs to
+$L_i\cap R_i$, a point where $r\ge3$ matters.
+
+\subsection{The host and its moments}
+
+Take the host vertex set $\Omega=V\times\{1,\ldots,N\}$ with
+$m=nN$ vertices. Give a vertex its first coordinate as tag,
+denoted by $\pi$. For every subset $D$ of $\Omega$ of size
+$r-1$ or $r$, take an independent fair random sign $\xi_D$.
+Set $d_0=-1$ and $d_i=1$ for $i\ne0$.
+For an unordered $r$-set $S\subseteq\Omega$ put
+\[
+ \sigma(S)=
+ \begin{cases}
+ d_i\,\xi_{S\cap\pi^{-1}(L_i)}\,\xi_{S\cap\pi^{-1}(R_i)}
+       &\text{if }\pi(S)=e_i,\\
+ \xi_S &\text{if there is no such }i.
+ \end{cases}
+\]
+The first case is unambiguous: the windows are distinct and
+$\pi$ maps $S$ bijectively to the specified window. Include $S$
+in $H$ if $\sigma(S)=1$. In either case the probability of doing
+so is $1/2$.
+
+\begin{lemma}\label{lem:moment}
+Fix an injection $f:V\to\Omega$ and write $S_j=f(e_j)$. Then
+\[
+ \EE\prod_{j\in J}\sigma(S_j)=0
+       \qquad(\varnothing\ne J\subsetneq V).
+\]
+For $J=V$ the expectation is either $0$ or $-1$, and it is $-1$
+if $\pi\circ f$ is the identity.
+\end{lemma}
+\begin{proof}
+A sign occurring just once kills the expectation, by flipping it.
+Consider a nonempty product with no such sign.
+Every selected $S_j$ must be in the first case, since $\xi_{S_j}$
+is otherwise private. The two distinct faces whose signs it uses
+must be the two faces shared with its neighbours. Both neighbours
+must be selected. This forces $J=V$.
+
+Write $\pi(S_j)=e_{\varphi(j)}$.
+The two shared faces $f(L_j),f(R_j)$ map under $\pi$ to the two
+faces $L_{\varphi(j)},R_{\varphi(j)}$ in some order.
+We claim $\varphi(j+1)\ne\varphi(j)$. Otherwise
+$\pi(f(j+1))$, which lies in both designated faces for window $j$,
+would lie in both designated faces for window $j+1$. But $j+1$
+is excluded from $R_{j+1}$ and $\pi$ is injective on $S_{j+1}$.
+This proves the claim.
+
+Adjacent image windows are therefore distinct and share an
+$(r-1)$-face, so they are neighbours. Moreover
+$\varphi(j-1)\ne\varphi(j+1)$ since the two shared faces of
+$S_j$ have distinct images. The nonempty image of $\varphi$
+contains both neighbours of each of its elements, and so is all
+of $V$. Hence $\varphi$ is a bijection. Every random sign in the
+product occurs twice, whereas the deterministic factor $d_0$
+occurs once. The product is $-1$. For $\pi\circ f$ the identity
+the shared faces are indeed all paired, as required.
+\end{proof}
+
+\subsection{Passing to a finite witness}
+
+On an injective placement, the probability that every edge is
+present is
+\[
+ 2^{-n}\EE\prod_{j\in V}\big(1+\sigma(S_j)\big).
+\]
+By Lemma~\ref{lem:moment} it is at most $2^{-n}$, and is zero
+for $\pi\circ f$ the identity. There are $N^n$ such special
+placements, a fraction $n^{-n}$ of \emph{all} maps.
+By a union bound on collisions,
+\begin{equation}\label{eq:av}
+ \EE p(H)\ge\tfrac12(1-r^2/m),\qquad
+ \EE t(\cycle,H)\le 2^{-n}(1-n^{-n})+n^2/m .
+\end{equation}
+For $m$ sufficiently large the upper bound on the right is
+strictly smaller than the $n$-th power of the lower bound on
+the left. Thus Jensen's inequality gives
+\[
+ \EE t(\cycle,H)<(\EE p(H))^n\le\EE p(H)^n.
+\]
+For at least one ordinary host $H$ we have
+$t(\cycle,H)<p(H)^n$. In particular $p(H)>0$, and repeating an
+ordered edge $q$ times gives $t(\cycle,H)>0$. Since $0<p(H)<1$, the corresponding exponent
+$\log t(\cycle,H)/\log p(H)$ exceeds $n$. This proves the
+strict inequality of Theorem~\ref{thm:main}.
+
+\section{Why the leading coefficient matters}\label{sec:linear}
+A linear bound alone already follows by sampling and tensor powers from
+the embedding theorem of Conlon, Fox and Sudakov
+\cite[Theorem 3]{CFS}. We spell out the distinction since it
+concerns \cite[Conjecture 6.2]{Lee} and the partite case of
+\cite[Problem 6.3]{Lee}.
+
+Let $F$ be an $r$-partite $r$-graph, $r\ge3$, with $v$ vertices
+and maximum degree $\Delta\ge1$. Put $A=(2r\Delta)^{r-1}$.
+For a host $H$ of positive density $p$, independently label $L$
+vertices in each of $r$ parts by uniform vertices of $H$, with
+$L=\lceil v(4/p)^A\rceil$. Declare a transversal an edge when
+its labels form an edge of $H$. Its expected edge density among
+transversals is $p$. With probability at least $p/2$ the density
+is at least $p/2$, so the cited theorem supplies an embedding
+of $F$. There are at most $(rL)^v$ candidate injections, each of
+success probability at most $t(F,H)$, since success requires every
+edge to be transversal. Thus
+$t(F,H)\ge p/(2(rL)^v)$. Since $L\le2v(4/p)^A$, tensor powers remove
+the fixed factor to give $s(F)\le Av+1$. This is linear for bounded
+$\Delta$, also in the edge count after removing isolated vertices.
+For tight cycles it does not give the asymptotic leading
+coefficient one in terms of the number of edges.
+
+\section{Formalization and disclosure}\label{sec:formal}
+
+The accompanying file \code{TightCycles.lean} formalizes the
+main results over finite types. The names below belong to the
+namespace \code{Tight}. In \code{valid}, the $q$ blocks are indexed
+by \code{Fin q} and the $r$ registers by \code{Fin r}; the cuts
+of consecutive blocks include both trivial endpoint cuts. The
+integer-power version \code{tight_cycle_pow} has exponent
+\[
+ bM+(M+b)r(q+2)+2brM^2
+\]
+on the density and power $M$ on the valid-word fraction.
+The theorem \code{tight_cycle} gives \eqref{eq:ordered}.
+The pruning argument maximizes set measure minus twice the
+threshold times the sum of the measures of the occupied line
+families. Deleting a deficient line would increase this score.
+The slack in the proof of Lemma~\ref{lem:hub} allows this
+equivalent implementation.
+
+For a host predicate on finite subsets, \code{edge} explicitly
+requires injectivity on each edge, \code{IsHom} checks all cyclic
+windows and \code{homDensity} averages over all block words. The
+definition \code{sidExp} uses the supremum over the attained
+nonnegative exponents, quantifying over all nonempty finite vertex
+types. It is not defined by the bounds proved here. The theorems
+\code{strict_host}, \code{strict_sidExp}, \code{sidExp_upper} and
+\code{tight_limit} give Theorem~\ref{thm:main}; the specialization
+\code{lee_conjecture_6_1} states the limit for $r=3$.
+The comparison with earlier embedding bounds in
+Section~\ref{sec:linear} is a paper argument, not a Lean claim.
+
+\paragraph{AI use.}
+An OpenAI assistant developed the arguments, wrote this draft,
+searched the literature and generated the Lean source.
+Additional AI-assisted checks were used during drafting.
+This is a research manuscript for independent human review,
+not a report of peer review. Verification checks the formal
+statements against the stated dependencies; it cannot settle
+historical priority. The associated search record specifies
+the prior results used and the limits of the search.
+
+\begin{thebibliography}{9}
+\bibitem{CFS}
+D.~Conlon, J.~Fox and B.~Sudakov,
+\emph{Ramsey numbers of sparse hypergraphs},
+Random Structures Algorithms \textbf{35} (2009), 1--14.
+\href{https://arxiv.org/abs/0710.0027v2}{arXiv:0710.0027v2}.
+
+\bibitem{CL}
+D.~Conlon and J.~Lee, \emph{The positive graph theorem}.
+Joint work announced in J.~Lee's
+\href{https://dimag.ibs.re.kr/event/2026-11-17/}{IBS Discrete
+Math Seminar}, 17 November 2026.
+See also the
+\href{https://dimag.ibs.re.kr/2026/joonkyung-lee-2026-seminar/}{seminar report}.
+
+\bibitem{CLS}
+D.~Conlon, J.~Lee and A.~Sidorenko,
+\emph{Extremal numbers and Sidorenko's conjecture},
+Int. Math. Res. Not. \textbf{2024} (2024), 10285--10297.
+\href{https://arxiv.org/abs/2307.04588v2}{arXiv:2307.04588v2}.
+
+\bibitem{CLV}
+D.~Conlon, J.~Lee and L.~Versteegen,
+\emph{Around the positive graph conjecture},
+to appear in Combin.\ Probab.\ Comput.
+\href{https://arxiv.org/abs/2404.17467v1}{arXiv:2404.17467v1} (2024).
+
+\bibitem{Lee}
+H.~Lee, \emph{On Sidorenko exponents of hypergraphs}.
+\href{https://arxiv.org/abs/2509.08680v2}{arXiv:2509.08680v2} (2025).
+\end{thebibliography}
+\end{document}

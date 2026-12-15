@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={允许一点误差，最少要测多少点}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{10pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{plain}
+\begin{document}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 允许一点误差，最少要测多少点？}
+
+\large
+想象一张地图上有许多幅亮度图，全部用最高 \(n\) 次的多项式画出来。
+你摆一批传感器，每个传感器有一个正权重。你想用传感器读数的平方加权相加，
+来估算整张图的亮度平方积分。最麻烦的是：你得\textbf{用同一批点和权重，
+对所有可能的图都有效}。
+
+假设可以把所有权重统一调一下，做到每张图都不高估，最差也只低估到真值的
+一半。数学上就说\(\kappa=2\)。\(\kappa\) 越接近 \(1\)，要求越严格。
+这篇问的是：多项式次数越高，给定这个容忍度，最少要放多少传感器？
+
+\section*{答案：每个地方算自己的帐，再加起来}
+先在地图上的每个点放大，看那块区域允许什么样的波形。不同位置看到的频率图
+可以不一样。对每种图，Huang 的 12 月 14 日论文已经定义并刻画了
+达到指定稳定度至少要放多少采样点。我们把这套\textbf{局部最优价目表}
+接到了整张多项式地图上：每个位置的最低成本按它所占的份额加总，
+就是全图不可突破、又确实能达到的成本。
+
+「加总」不是一句口号。交界处会有波形穿过一小块区域，直接把各小块的方案
+拼一起可能漏测。证明用平滑窗把局部读数接起来，再用少量正权重点补回边界上
+遗漏的能量。反方向则把任何全图方案拿到显微镜底下看：它不能在某处少过那个
+地方的最低要求。两头对上，就得到整条最优曲线。
+
+\newpage
+{\color{ink}\LARGE\bfseries 圆盘的例子：近似测准不等于每次都测准}
+
+\section*{圆盘上恰好能算出一个数}
+在单位圆盘里，若要求次数升高时误差消失，把节点数除以未知系数的数量，
+最优比值是 \(2\sqrt3/\pi\)，约 \(1.10266\)。也就是说，如果多项式空间大小
+约相当于一万项，最优数量的主项在一万一千零二十七个点附近。
+这不是说给定一万个系数、在某个有限次数就只需那么多点。
+
+圆盘数字来自两份\textbf{既有结果的合用}：Huang 2026 年 12 月 6 日论文的
+上下界，以及 OpenAI 2026 年 9 月公布的平面圆堆积傅里叶证书。本篇新增的
+是整张地图的公式：频率图在各处可以不同，稳定度也不只限于逼近 \(1\)。
+圆盘只是一道可代入的例题。更高维也能从已知的局部下界推出：
+只要允许的稳定度仍是有限的，球形区域就不能把多余点完全省掉；
+目前没有算出一般维数、任意稳定度下的具体数值。
+
+\section*{知道了什么，还没有知道什么？}
+在凸区域内可以用这条公式；一些有洞或断成数块的非凸区域也可以，
+但文中要求特定正则性和边界的平衡质量为零。频率图来自区域本身，所以在这些
+条件下换一种合格的积分权重，并不会改变最优渐近点数。
+
+每个有限次数都要求\textbf{完全}精确地积分，叫精确求积，是另外一道题。
+这篇允许小误差随着次数升高消失；它不保证固定次数的绝对点数，
+也不替代精确求积证明。
+
+\small
+原始问题：\href{https://arxiv.org/html/2611.25844v4\#S21.SS0.SSS0.Px3}{Huang 的开放问题 3}。
+局部定理：\href{https://arxiv.org/html/2612.22017v1\#S2.SS2}{Huang 12 月 14 日论文的命题 2.2}。
+核验：AI 协助，两次独立纸笔检查；尚未外部同行评审，非 Lean 全文证明。
+\end{document}
+

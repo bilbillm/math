@@ -1,8 +1,8 @@
 # 数学前沿研究稿 · Frontier manuscripts
 
-这里按编号汇集 34 份英文稿：3 份已在本仓库的公开稿，31 份论文与补充稿。不是 34 道互相独立的题：若干编号是同一问题的加强、另一种证明或不同阶的完整分类。每份都链接 PDF 和 TeX，可从论文内找到原问题和前人的结果。
+这里按编号汇集 35 份英文稿：3 份已在本仓库的公开稿，32 份论文与补充稿。不是 35 道互相独立的题：若干编号是同一问题的加强、另一种证明或不同阶的完整分类。每份都链接 PDF 和 TeX，可从论文内找到原问题和前人的结果。
 
-This collection contains 34 manuscripts and supplements: three existing repository papers and thirty-one papers supplied in this directory. The count is by manuscript, not independent solved problems. The research, drafting, and internal mathematical checks were AI-assisted with OpenAI systems. None of these internal checks is journal peer review. The table labels what Lean or each exact checker actually covers. No new blanket reuse license is added by this archive; see the original terms for third-party software and cited material.
+This collection contains 35 manuscripts and supplements: three existing repository papers and thirty-two papers supplied in this directory. The count is by manuscript, not independent solved problems. The research, drafting, and internal mathematical checks were AI-assisted with OpenAI systems. None of these internal checks is journal peer review. The table labels what Lean or each exact checker actually covers. No new blanket reuse license is added by this archive; see the original terms for third-party software and cited material.
 
 **Read first.** No. 09 preserves the reviewed manuscript and must be read with its [correction to §5](09-bk-corner-limits/EvenAxisCorrection.pdf). No. 10 already includes that correction. The correction is not counted as a separate manuscript.
 
@@ -42,6 +42,9 @@ This collection contains 34 manuscripts and supplements: three existing reposito
 | 32 | [Equivariant Paley–Wiener limits](32-equivariant-polynomial-bands/) · [PDF](32-equivariant-polynomial-bands/EquivariantBands.pdf) · [TeX](32-equivariant-polynomial-bands/EquivariantBands.tex) | Normal affine frequency slices with orbit codimension, including growing character charges and the stated symmetric abelian cutoff. | Paper proof; two internal checks. |
 | 33 | [Local Paley–Wiener limits beyond convexity](33-regular-nonconvex-bulk/) · [PDF](33-regular-nonconvex-bulk/RegularNonconvexBulk.pdf) · [TeX](33-regular-nonconvex-bulk/RegularNonconvexBulk.tex) | Full interior kernel and exact norm recovery on all real L-regular compacts under the stated measure and degree-body conditions; local part of Huang Further Problem 2. | Paper proof; two internal checks. |
 | 34 | [Uniform-norm limits and the Bernstein gradient body](34-nonconvex-bernstein-body/) · [PDF](34-nonconvex-bernstein-body/BernsteinBody.pdf) · [TeX](34-nonconvex-bernstein-body/BernsteinBody.tex) | Sup-norm local model and actual gradient reachability on real L-regular compacts. Supplement to No. 33, distinguishing the known convex and univariate implications. | Paper proof; two internal checks. |
+| 35 | [Global density–stability curve for polynomial sampling](35-global-sampling-curve/) · [PDF](35-global-sampling-curve/GlobalSamplingCurve.pdf) · [TeX](35-global-sampling-curve/GlobalSamplingCurve.tex) | Exact optimal asymptotic node ratio at each finite limiting conditioning cap, with the attaining distribution, using Huang's prior local optimum. | Paper proof; two internal checks; no Lean theorem. |
+
+**Unnumbered verification supplement:** [No. 33 binomial mask in Lean](extras/33-polynomial-mask-lean/). Six finite algebraic inequalities and identities only; the analytical theorems in Nos. 33–35 are not formalized by this bundle.
 
 ## Reading paths
 

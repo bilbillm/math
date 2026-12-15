@@ -1,0 +1,484 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.07in,vmargin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{The global density--stability curve\\for polynomial sampling}
+\author{AI-assisted research manuscript}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed lower convex degree body, we identify the exact asymptotic
+weighted polynomial sampling cost at any finite limiting condition-number
+cap. It is the equilibrium average of the relative Paley--Wiener sampling
+density of the local spectral body. The bound is attained, and all
+attaining arrays have the same limiting node distribution. The input
+\emph{local} optimization, including its stationary and window
+characterizations, is entirely due to Huang
+(\href{https://arxiv.org/html/2612.22017v1\#S2.SS2}{arXiv:2612.22017v1},
+Proposition 2.2). The present step is the matching global polynomial
+assembly and converse, also on \(L\)-regular nonconvex supports with
+zero boundary equilibrium mass. At condition one the result gives the
+local-to-global equality asked in Huang's earlier paper
+(\href{https://arxiv.org/html/2611.25844v4\#S21.SS0.SSS0.Px3}{arXiv:2611.25844v4,
+Further Problem 3}). We distinguish asymptotic conditioning from a
+fixed exact cap and from moment-exact cubature.
+\end{abstract}
+\section{Theorem and its normalization}
+
+Let \(E\subset\mathbb R^d\) be a compact real \(L\)-regular set
+with nonempty interior \(U\). Let \(P\subset\mathbb R_+^d\) be a
+fixed compact convex coordinatewise lower degree body with
+\(c\Sigma_d\subset P\subset C\Sigma_d\), \(0<c\le C<\infty\),
+where \(\Sigma_d\) is the unit simplex. Write \(\Pi_n(P)\) for
+the polynomial span of indices in \(nP\cap\mathbb Z_+^d\) and
+\(N_n=\dim\Pi_n(P)\sim |P|n^d\). The finite positive measure
+\(\mu\) on \(E\) is Bernstein–Markov for these spaces and has
+\(\mu|_U=w\,dx\), \(w>0\) continuous on \(U\). Boundary mass of
+\(\mu\) is permitted. Assume \(\nu_{P,E}(\partial E)=0\) for
+the normalized \(P\)-equilibrium measure. Huang's convex theorem
+automatically supplies that assumption for convex \(E\).
+
+Write \(A_x\) for the angular-frequency dual Baran body obtained from
+the whole support \(E\). Normalize \(S_x=A_x/(2\pi)\) for Huang's
+cycles-frequency density, \(q_x=|S_x|=|A_x|/(2\pi)^d\).
+Let \(\mathcal D_S(\kappa)\) be exactly Huang's already-defined least
+lower Beurling density of a weighted exponential frame on
+\(L^2(S)\) with squared-norm-bound ratio at most \(\kappa\).
+After normalizing the common weight scale, the local bounds are
+\(a=1/\kappa\) and \(1\). Equivalently, its value is the normalized
+window count obtained from positive Radon measures (Section 2).
+
+A degree-\(n\) rule uses distinct nodes \(\Lambda_n\subset E\)
+with positive weights and operator
+\(\langle S_np,p\rangle_\mu=\sum_{\lambda\in\Lambda_n}
+\omega_{n,\lambda}|p(\lambda)|^2\) on \(\Pi_n(P)\).
+Here \(S_n\) is an operator, distinguished from the spectrum \(S_x\).
+The condition number \(\operatorname{cond}(S_n)\) is the ratio of
+largest to smallest eigenvalue, \(\infty\) if singular; it is the
+squared-norm ratio, not its square root. For \(1\le\kappa<\infty\)
+define \(\rho_\kappa^P(E,\mu)\) as the infimum of the limsup
+node ratios \(\#\Lambda_n/N_n\) over arrays with
+\(\limsup_n\operatorname{cond}(S_n)\le\kappa\).
+
+\textbf{Global theorem.} The exact value is
+\begin{equation}
+\rho_\kappa^P(E,\mu)
+       =\frac1{|P|}\int_U \mathcal D_{S_x}(\kappa)\,dx
+       =\int_U \frac{\mathcal D_{S_x}(\kappa)}{|S_x|}
+                            \,d\nu_{P,E}(x).
+\tag{3}
+\end{equation}
+Every admissible array, including one indexed by any increasing degree
+subsequence, satisfies for each nonnegative \(\phi\in C(E)\)
+\begin{equation}
+\liminf_n\frac1{N_n}\sum_{\lambda\in\Lambda_n}\phi(\lambda)
+        \ \ge\ \frac1{|P|}\int_U\phi(x)\mathcal D_{S_x}(\kappa)\,dx .
+\tag{4}
+\end{equation}
+There is an array at every degree achieving (3); every array
+attaining that node count limit converges in normalized node
+distribution to \(|P|^{-1}1_U\mathcal D_{S_x}(\kappa)\,dx\).
+In particular \(\kappa=1\) is the asymptotically isometric case:
+normalizing the top eigenvalue to one is allowed, after which
+condition tending to one means \(S_n\to I\) in norm. We make no
+claim when the exact cap must hold at each finite \(n\).
+
+\section{Known local input and its geometric consequences here}
+
+For \(Q_R=(-R/2,R/2)^d\), write \(m_R(A,\kappa)\) for the
+infimum of \(\#(\operatorname{supp}\sigma\cap Q_R)\) over all
+positive Radon measures on \(\mathbb R^d\) satisfying
+\begin{equation}
+\kappa^{-1}\|F\|_{L^2(du)}^2
+ \ \le\ \int|F|^2\,d\sigma\ \le\ \|F\|_{L^2(du)}^2
+                      \qquad(F\in\operatorname{PW}(A)).
+\tag{1}
+\end{equation}
+PW here uses angular frequencies. It is exactly Huang's cycles
+class for \(S=A/(2\pi)\): inverse/forward sign makes no difference
+for norm inequalities (conjugate the spectral coefficients), and
+the Fourier norm convention identifies the spaces isometrically
+after scaling the spectral density. Translation invariance of
+(1) removes the infimum over centers in Huang Prop.2.2.
+A Cartesian lattice for an enclosing frequency box supplies finite
+counts. The admissible integer counts have a minimum. Huang Prop.2.2,
+equation (2.2), gives
+\begin{equation}
+\lim_{R\to\infty} m_R(A,\kappa)/R^d
+                                  =\mathcal D_{A/(2\pi)}(\kappa).
+\tag{2}
+\end{equation}
+This proposition allows arbitrary positive measures outside the
+chosen window, and already proves equivalence with an attained
+stationary optimization and a globally discrete deterministic
+optimum for lower Beurling density. Its proof also establishes
+the same uniform translated-window asymptotic lower bound. No
+new stationary or fixed-spectrum claim is made.
+
+The upper half of (1) and a translated strict-band Schwartz
+test nonzero at the origin bound the weight mass of all unit
+cubes by a common \(C_A\). This is Huang's §2.1 estimate. His
+Lemma 2.1 proves the uniform weighted Sobolev estimate: for
+\(s>d/2\) integer,
+\begin{equation}
+\int |e|^2\,d\sigma\le C_{A,s}\|e\|_{H^s}^2
+                        \qquad(e\in H^s(\mathbb R^d)).
+\tag{5}
+\end{equation}
+Indeed use local Sobolev embedding on enlarged cubes and finite
+overlap, times the common weight bound. This constant permits
+varying \(\sigma_{j,n}\), even without separated atoms. A translation-bounded local
+limit with the two bounds on the strict-band Schwartz dense class
+inherits them on all \(\operatorname{PW}(A)\) by (5), since on
+a fixed bandwidth the \(H^s\) norm is controlled by \(L^2\).
+
+Huang Cor.2.3 gives monotonicity under frequency inclusion, affine
+covariance of absolute density, and right-continuity in \(\kappa\).
+At fixed finite \(\kappa\), if centered convex bodies \(A'\) and
+\(A\) are close in Hausdorff distance with \(A\) having positive
+inradius, then \((1-\epsilon)A\subset A'\subset(1+\epsilon)A\)
+for \(\epsilon\to0\). These inclusions and Huang's covariance
+give two multiplicative bounds on \(D_\kappa(A')=
+\mathcal D_{A'/(2\pi)}(\kappa)\) relative to \(D_\kappa(A)\).
+This is the compact-patch Riemann control used below. In particular
+\(D_\kappa(A_x)\) is continuous on \(U\).
+A centered John ellipsoid and a surrounding affine box give
+\(D_\kappa(A)\le D_1(A)\le C_d|A|/(2\pi)^d\), by monotonicity
+and the rectangular reciprocal lattice rule. Also
+\(D_\kappa(A)\ge |A|/(2\pi)^d\) by Huang Theorem 1.1.
+Thus the integrand in (3) is integrable by the equilibrium trace
+\(\int_U q_xdx=|P|\).
+
+For purposes of (4), the fixed-window function \(x\mapsto
+m_R(A_x,\kappa)\) is lower semicontinuous. Indeed, if \(x_j\to x\),
+the varying spectra contain a common interior ball; choose
+window minimizers on a finite-liminf subsequence. The uniform mass
+bound gives vague compactness, and the norms of strict-band
+Schwartz tests converge because the spectral support then lies
+in all \(A_{x_j}\) for large \(j\) and their tails are uniformly
+small by unit-cube summation. The limit satisfies (1), using (5).
+The support count on any open window is lower semicontinuous:
+detect any finite list of support points by disjoint relatively
+compact balls of positive mass. This avoids assuming an unweighted
+count bound for arbitrary minimized measures outside the window.
+
+\section{Lower bound on polynomial sampling}
+
+We quote only the interior kernel and exact \(L^2\) recovery from
+Huang v4 Theorem 19.2 for convex bodies or No.33 for our \(L\)-regular
+class. On compact interior sets the full kernel limit is
+\begin{equation}
+n^{-d}K_n^\mu(x+u/n,x+v/n)\longrightarrow
+              w(x)^{-1}(2\pi)^{-d}
+                 \int_{A_x}e^{i(u-\overline v)\cdot\xi}\,d\xi .
+\tag{8}
+\end{equation}
+In particular the normalized trace measures \(\beta_n=
+N_n^{-1}K_n^\mu(x,x)d\mu(x)\) have the weak limit
+\(\nu_{P,E}\) by Bayraktar–Bloom–Levenberg Corollary 6.3, and
+the interior restriction is \(q_x dx/|P|\). Their normalization
+is probability on all of \(E\).
+
+For an admissible array, divide each operator (equivalently all its
+weights) by its largest eigenvalue, ignoring finitely many singular
+initial terms. Now \(S_n\le I\) and \(S_n\ge(a-o(1))I\),
+\(a=1/\kappa\). For a fixed \(x\in U\), rescale
+the positive weights to
+\begin{equation}
+\sigma_{n,x}= \frac{n^d}{w(x)}
+                   \sum_{\lambda\in\Lambda_n}\omega_{n,\lambda}
+                                   \delta_{n(\lambda-x)} .
+\tag{9}
+\end{equation}
+There is local vague precompactness along every degree subsequence:
+a kernel column at \(x+u/n\) bounds the mass in a fixed small
+rescaled ball about \(u\), uniformly for \(u\) in any fixed compact
+set by (8) and its near-diagonal nonzero limit. Explicitly the
+global upper norm bound on the column yields
+\(\sum \omega_{n,\lambda}|K_n^\mu(\lambda,y)|^2
+ \le K_n^\mu(y,y)\);
+on such a ball the kernel modulus is \(\gtrsim n^d\), and its
+diagonal \(\lesssim n^d\). The constants for a fixed \(x\) may be
+chosen independent of the compact radius (the degree threshold
+may depend on that radius), so every limit is globally
+translation bounded. Covering compacts and diagonal extraction
+prove precompactness.
+
+Every vague limit \(\sigma_x\) satisfies (1) for \(A_x,\kappa\).
+This repeats Huang v4's proof of Theorem 20.1, using (8) rather than
+convexity; here are the quantitative hypotheses and directions.
+For \(f\) with smooth compactly supported interior spectrum, the
+exact \(L^2\) recovery, compact sample convergence, and exhaustion
+give \(\int |f|^2d\sigma_x\le\|f\|_2^2\).
+Take \(s=1-\eta\) with \(\operatorname{supp}\widehat f\subset sA_x\),
+recover \(f(\cdot/s)\) at degree \(\lfloor sn\rfloor\), and write
+\(p_n\) for this lower-degree sequence seen at scale \(1/n\).
+It satisfies \(p_n(x+\cdot/n)\to f\) and
+\(n^d w(x)^{-1}\|p_n\|_\mu^2\to\|f\|_2^2\).
+Let \(L>\operatorname{diam}E\), \(k=\lfloor c\eta n/4\rfloor\)
+for positive \(c\) as above, and use Huang's Fejér polynomial
+\[
+       W_{k,x}(y)=\frac{1-T_k(1-2|y-x|^2/L^2)}
+                        {k^2(2|y-x|^2/L^2)},\qquad W_{k,x}(x)=1
+\]
+on real \(E\). Its total degree is at most \(2(k-1)\); the squared
+distance is interpreted as the ordinary polynomial for complex
+variables if needed. Thus \(p_nW_{k,x}\in\Pi_n(P)\). On real \(E\),
+\(0\le W\le\min(1,L^2/(k^2|y-x|^2))\), and its microscopic
+limit \(W_\eta\) has \(0\le W_\eta\le1\) and \(W_\eta(u)\to1\)
+for fixed real \(u\) as \(\eta\downarrow0\), by the
+Chebyshev sine quotient. The rescaled sampled energy of the
+product outside radius \(R\) is \(O_\eta(R^{-4})\), using the upper
+sample norm bound on \(p_n\). On compact sets vague convergence
+identifies the sample integral. The lower norm bound \(a-o(1)\) and compact exhaustion of Lebesgue energies then give
+\(a\|fW_\eta\|_2^2\le\int |fW_\eta|^2d\sigma_x
+\le\int |f|^2d\sigma_x\). Let \(\eta\downarrow0\), then use
+density and (5). This proves (1), including for limits with
+collisions, tiny weights, or diffuse pieces.
+
+For every \(R>0\) and \(x\in U\),
+\begin{equation}
+\liminf_n\#\bigl(\Lambda_n\cap (x+n^{-1}Q_R)\bigr)\ge m_R(A_x,\kappa).
+\tag{10}
+\end{equation}
+If the liminf is infinite, there is nothing to prove. Otherwise
+pass to a subsequence realizing a finite liminf; a further
+tangent limit by (9) satisfies (1), and support-count lower
+semicontinuity on the open cube proves (10). Nodes exactly on
+its boundary are not needed; collisions can only reduce the support
+count of a limit.
+
+To integrate (10), first take \(\phi\) nonnegative continuous with
+compact support in \(U\), extended by zero. Fatou and Fubini show
+\[
+ \int_U\phi(x)m_R(A_x,\kappa)\,dx \le
+ \liminf_n\sum_{\lambda\in\Lambda_n}
+             \int_{\lambda+n^{-1}Q_R}\phi(x)\,dx .
+\]
+To avoid a count error even for arrays with unbounded total count,
+apply Fubini first to
+\(\phi_\epsilon=(\phi-\epsilon)_+\) restricted to the compact
+interior test support: for large \(n\), its average at every
+\(\lambda+n^{-1}Q_R\) is at most \(\phi(\lambda)\) by uniform
+continuity, and no count error is needed. Fatou, then
+\(\epsilon\downarrow0\), gives the inequality with the original
+\(\phi\), also when some counts blow up. Dividing by \(R^d\),
+letting \(R\to\infty\), and using (2) and Fatou proves (4) for
+interior tests. For a nonnegative continuous test on \(E\) take
+compact interior cutoffs increasing to one; use uniform continuity
+(or an extension) for each interior test and then monotone
+convergence. This proves (4) along any given subsequence as asserted.
+
+
+\section{Upper bound, with genuine weights and the full norm}
+
+Fix \(\eta>0\) small before taking \(n\to\infty\). Take a compact
+interior set of \(\nu_{P,E}\)-mass at least \(1-\eta^4\) and choose
+\(0\le\chi_0\le1\) smooth of compact interior support, equal to one
+on this set. Use Huang v4 Lemma 12.3's mesh construction: finitely
+many base cubes \(Q_j\) with disjoint interiors and slightly expanded,
+concentric open cubes \(Q_j^+\) with compact interior closures,
+\(\operatorname{supp}\chi_j\Subset Q_j^+\), and smooth real
+\(\sum_j\chi_j^2=\chi_0^2\). Choose the central points \(x_j\).
+Take expansion factor \(1+O_d(\eta)\), inflate
+\(\Omega_j=(1+\delta)A_{x_j}\) with \(0<\delta\lesssim_d\eta\),
+and then choose the grid so fine that \(w_j=w(x_j)\) changes only by
+relative \(\eta\) on \(Q_j^+\) and a convex envelope of spectra on
+\(\operatorname{supp}\chi_j\) is compactly contained in \(\Omega_j\).
+The same multiplicative closeness, monotonicity, and homogeneity give
+\(D_\kappa(A_{x_j})\le(1+O_d(\eta))D_\kappa(A_x)\) on \(Q_j\). Supports and envelopes
+are fixed during this stage. It follows using disjoint interiors
+that
+\begin{equation}
+\sum_j D_\kappa(\Omega_j)|Q_j^+|
+                   \le(1+O_d(\eta))\int_U D_\kappa(A_x)\,dx .
+\tag{11}
+\end{equation}
+
+Let \(\ell_j\) be the side of \(Q_j^+\). In the scaled coordinate
+\(u=n(t-x_j)\), choose \(\sigma_{j,n}\) satisfying (1) on \(\Omega_j\)
+with exactly \(m_{n\ell_j}(\Omega_j,\kappa)\) support points in
+\(Q_{n\ell_j}=n(Q_j^+-x_j)\). The weights and nodes may depend on
+\(n,j\), and exterior support need not be atomic. Put
+\[
+       U_{j,n}p(u)=n^{-d/2}\sqrt{w_j}\,(\chi_j p)(x_j+u/n).
+\]
+We use Huang's Fourier leakage estimate, Lemma 11.2, with a fixed
+smooth frequency multiplier equal to one near the compact spectral
+envelope and supported in the interior of \(\Omega_j\).
+This lemma needs just a uniform interior complex directional upper
+slope and a polynomial-growth prefactor for the \(L^2(\mu)\) norm,
+not convexity of the physical \(E\) once those hold (Huang §20
+explains the same transfer for general lower \(P\)). Here the slope
+comes from No.33, uniformly on compact interior sets. For the
+prefactor, its kernel bound gives
+\(\sup_{|t-x|\le r}|p(t)|\lesssim n^{d/2}\|p\|_\mu\) uniformly
+on a fixed smaller interior neighborhood. Multiply by the
+polynomial \((1-a\sum(z_i-x_i)^2)^{k_n}\) with \(k_n=o(n)\),
+\(a>0\) small fixed, to suppress the global subexponential BM cost
+outside the real radius \(r\); it is at least one at its own
+pure-imaginary center and costs \(o(n)\) in \(P\)-order.
+Bernstein–Walsh gives exactly the needed bound
+\(C n^{d/2}e^{(n+o(n))V_{P,E}(x+iy)}\|p\|_\mu\) for real
+\(x\) in a compact interior patch. The proof of Lemma 11.2
+then uses only that bound, a finite smooth cutoff Taylor expansion
+and local contour displacement. Thus \(U_{j,n}p=g+e\) with
+\(g\in\operatorname{PW}(\Omega_j)\) and
+\(\|e\|_{H^s}\le C_{j,s,M}n^{-M}\|p\|_\mu\) for
+every fixed \(s,M\), by the unitary dilation for the scaled
+Sobolev norm.
+
+Replace the separated-set estimate in Huang Lemma 11.4 by (5).
+The uniformity in \(\sigma_{j,n}\) is essential. It yields
+\(\|e\|_{L^2(\sigma_{j,n})}\le C_{j,s,M}n^{-M}\|p\|_\mu\).
+Also \(a\|g\|_{L^2(du)}^2\le \|g\|_{L^2(\sigma_{j,n})}^2\le\|g\|_{L^2(du)}^2\), and
+\(\|U_{j,n}p\|_{L^2(du)}\lesssim_j\|p\|_\mu\).
+The difference of squared norms therefore gives
+\begin{equation}
+a w_j\int\chi_j^2|p|^2\,dt-E_{j,n}\|p\|_\mu^2
+ \ \le\ \int|U_{j,n}p|^2\,d\sigma_{j,n}
+ \ \le\ w_j\int\chi_j^2|p|^2\,dt+E_{j,n}\|p\|_\mu^2 ,
+ \quad E_{j,n}=O_{j,M}(n^{-M}).
+\tag{12}
+\end{equation}
+The integral against \(\sigma_{j,n}\) is a finite positive evaluation rule because
+\(U_{j,n}p\) is supported \textbf{strictly inside} \(Q_{n\ell_j}\).
+The real node corresponding to an atom of weight \(\eta_\gamma\)
+is \(x_j+\gamma/n\) and its weight is
+\(n^{-d}w_j\eta_\gamma\chi_j(x_j+\gamma/n)^2\).
+Remove zero weights. No exterior contribution is discarded from
+the target norm: outside the box \(U_{j,n}p=0\), and the
+potential Fourier-cutoff term there is included in the global
+error controlled by (5). There is no assumption of finite
+uniform point density or positive lower bound on the atom weights.
+
+Summing (12) and comparing \(w_j\) to \(w\), set \(F_n=I-C_{\rho,n}\) for \(\rho=1-\chi_0^2\), where \(C_{\rho,n}\) is the corresponding concentration operator. There is an \(e_n=O(\eta)+o_\eta(1)\) such that \(aF_n-e_n I\le S_{\rm bulk,n}\le F_n+e_n I\). The number of nodes before merging is
+at most \(\sum_j m_{n\ell_j}(\Omega_j,\kappa)\); after dividing by \(n^d\),
+its limsup is at most (11), by (2). The concentration operator satisfies \(0\le C_{\rho,n}\le I\) and
+\(\operatorname{tr}C_{\rho,n}/N_n=\int\rho\,d\beta_n\to
+\int\rho\,d\nu_{P,E}\le\eta^4\).
+By Huang Lemma 12.2 (the additive row-sparsification, not a
+multiplicative replacement of the low-trace form) it has a positive
+point-evaluation approximation of error at most \(\eta\) and
+at most \(C_{\rm sp}\eta^{-2}(1+\operatorname{tr}C_{\rho,n})\)
+nodes, all on \(E\). The relative correction count is
+\(O(\eta^2)+o_\eta(1)\). Use the boundary rule with its positive weights multiplied by
+\(a\). The combined true upper main term is
+\(F_n+aC_{\rho,n}=I-(1-a)C_{\rho,n}\le I\); the lower main term
+is \(aF_n+aC_{\rho,n}=aI\). Thus after merging coincident points
+the operator has bounds \(aI-(e_n+a\eta)I\) and
+\(I+(e_n+a\eta)I\). This is an additive estimate in the full
+norm, including possible physical boundary mass of \(\mu\),
+not a multiplicative sparsification of the trace correction.
+Choose stages with \(\eta\downarrow0\) after fixing the associated
+finite patches and increasing the integer degree thresholds so that
+each preceding error is small for every larger degree. This gives an
+all-degree array with limsup condition at most \(\kappa\) and with
+the limsup count in (3). The lower bound (4) for \(\phi=1\) proves equality. For any attaining
+array, apply (4) to both \(\phi\ge0\) and
+\(\|\phi\|_\infty-\phi\) and subtract using the convergent total
+count; this proves the claimed distribution for every continuous
+test. Dividing by the total number instead normalizes that measure
+to a probability.
+
+
+
+\section{Decision-useful consequences and comparison}
+
+\begin{itemize}
+\item The curve is right-continuous in \(\kappa\). Apply Huang's
+  right-continuity (Cor.2.3) under the integral, dominated by
+  \(C_d q_x\). No left-continuity is used or claimed; this is why
+  the hypothesis bounds the limiting condition, not the exact
+  finite-\(n\) ratio.
+\item If \(A_x\) are all affine images of one fixed \(A_*\), the
+  absolute local affine factor cancels against \(|S_x|\). The
+  global curve is exactly
+  \(\mathcal D_{A_* /(2\pi)}(\kappa)/|A_* /(2\pi)|\),
+  for any admissible chosen weight. This applies, for example, to
+  the solid ball in total degree, and to the box in Euclidean
+  degree (Huang arXiv:2611.25844v4, §16 and §21 respectively).
+  Huang arXiv:2612.22017v1, Theorem 1.3, thus gives
+  \(\rho_\kappa-1\ge\exp(-75d^2\sqrt{\kappa})\) for \(d\ge2\)
+  on both these families. This numerical bound is borrowed from
+  his fixed-frequency model; the exact polynomial transfer is (3). No numerical value of the full ball curve is
+  asserted.
+\item The prior characterization \(\mathcal D_S(\kappa)=|S|\) in Huang
+  arXiv:2612.22017v1, Theorem 1.1 is that a weighted exponential Riesz
+  basis exists with ratio at most \(\kappa\). The curve identity and
+  continuity in \(x\) give the exact global condition at critical
+  density by requiring that property at every interior \(x\).
+  The weighting matters: the older unweighted normalization
+  from global frame bounds in arXiv:2611.25844v4, Thm.8.2,
+  can worsen the ratio and explicitly does not assert equality
+  of the optimal condition numbers.
+
+\end{itemize}
+
+The December \textbf{14} exponential-frame paper proves all of the
+fixed-spectrum window characterization (including allowing diffuse
+tails), autonomous stationary realization, affine covariance,
+right-continuity and sharp-spectrum comparisons. It does not assemble
+them over a physical polynomial support or state the integral (3).
+The December \textbf{6} v4 polynomial paper gives the tangent tools,
+fixed-patch Fourier estimates, boundary sparsification and
+finite-stage method used here; its Theorem 20.1 is the *critical
+node ratio* criterion, and its §15 Theorem 15.1 / equation (176)
+use different LP and lattice lower and upper integrands. It
+expressly leaves the complete integral identity for condition
+one as Further Problem 3. The global difference here is replacing
+lattice or critical-basis choices by arbitrary optimal windows
+whose positive mass, but not point separation, is uniformly controlled,
+and matching the resulting full weighted sampling cost to (2)
+for every finite asymptotic condition. A targeted search for
+these exact statements through December 15, including both latest
+papers, linked related arXiv work, GitHub and public preprint indexes,
+found no matching global result. Bartel arXiv:2608.25886v1
+proves worst-case finite-dimensional MZ orders, not a spatial
+polynomial local-spectrum description. No general priority guarantee
+or external refereeing is claimed.
+
+An independent \textbf{prior-art corollary}, not a priority claim or
+necessary input above: the \(\kappa=1\) planar disk question of
+the December 6 paper follows by combining its own §15–16
+LP/lattice bound with \href{https://github.com/openai/math/tree/main/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026}{OpenAI's September 23, 2026 planar Fourier certificate, Theorem 1.1}.
+Both densities are \(\pi/(2\sqrt3)\) in this case; hence the
+global approximate isometric ratio is exactly \(2\sqrt3/\pi\)
+for every admissible weighting. No arbitrary irregular positive
+nodes can improve that ratio. This does not settle finite moment-exact
+cubature. Dimensions 8 and 24 were already stated in Huang v4.
+
+This manuscript concerns asymptotically stable weighted point
+rules, not unweighted rules, exact cubature, rates in the degree,
+uniformly separated optimal local configurations, or domains whose
+equilibrium measure has positive boundary mass.
+
+\section*{Verification}
+The proof and drafting were AI-assisted and independently checked twice
+internally. This is a paper proof, not a Lean formalization or external
+peer review.
+
+\begin{thebibliography}{9}
+\bibitem{loc} X. Huang, \emph{A Linear Programming Characterization of
+the Density--Stability Trade-off for Exponential Frames},
+\href{https://arxiv.org/html/2612.22017v1}{arXiv:2612.22017v1},
+December 14, 2026.
+\bibitem{pol} X. Huang, \emph{Polynomial spaces are locally Paley--Wiener:
+spectral geometry and sampling redundancy},
+\href{https://arxiv.org/html/2611.25844v4}{arXiv:2611.25844v4},
+December 6, 2026.
+\bibitem{bbl} T. Bayraktar, T. Bloom, and N. Levenberg,
+\emph{Pluripotential theory and convex bodies},
+\href{https://arxiv.org/abs/1612.04677v1}{arXiv:1612.04677v1},
+Corollary 6.3.
+\bibitem{noncvx} \emph{Local Paley--Wiener limits beyond convexity},
+Frontier Archive No.\,33, December 2026,
+\href{https://github.com/bilbillm/math/tree/347a57c51f6b44490f617bbba9e52248e87d4a35/frontier-archive/33-regular-nonconvex-bulk}{frozen manuscript}.
+\bibitem{bartel} F. Bartel, \emph{Required Number of Points in \(L_2\)
+Marcinkiewicz--Zygmund Inequalities},
+\href{https://arxiv.org/abs/2608.25886v1}{arXiv:2608.25886v1}, 2026.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,396 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=blue!48!black,urlcolor=blue!48!black,pdftitle={Hard-edge universality at simple corners}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Hard-edge universality at simple corners}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\definecolor{ink}{HTML}{102D3D}
+\definecolor{accent}{HTML}{346473}
+\setlength{\parskip}{4pt}\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{accent}\textbf{Multivariate orthogonal polynomials}\hfill Research manuscript \enspace$\cdot$\enspace December 2026}
+
+\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink} Hard-edge universality at simple corners}
+
+\smallskip
+\noindent\textbf{Abstract.}
+We determine the full microscopic kernel of total-degree polynomials at a simple vertex of a convex polytope, and more generally at a convex orthant corner containing a relative box. The local density may have arbitrary real Jacobi powers greater than $-1$. The limit is an explicit coupled Bessel integral; its domain is the polar of the square-root lift, or equivalently is described by the coordinatewise downward closure of the original convex body. The proof transfers exact recovery from a convex hull to a potentially nonconvex star body. It establishes sharp Fourier support from individual real radial chords and then transfers that whole, generally nonproduct support to a tensor Hankel band. Both the full two-point kernel and its diagonal are determined at the hard-edge scale $n^{-2}$.
+\section{Statement and normalizations}
+
+Let \(E\subset[0,\infty)^d\) be a compact convex body containing
+\([0,\eta]^d\) for some \(\eta>0\). This covers every simple
+polyhedral vertex in its incident facet coordinates. Let \(\mu\)
+be a finite positive measure supported there, Bernstein--Markov
+for ordinary total degree, and let
+\(d\mu(x)=w(x)\prod_i x_i^{\alpha_i}dx\) in a neighbourhood
+of 0 relative to \(E\), with \(w\) continuous there and
+\(w(0)>0\). Here each \(\alpha_i>-1\) is an arbitrary real number.
+Set
+\[
+ \begin{gathered}
+  \beta_i=2\alpha_i+1,\quad M=\sum_i(\beta_i+1),\quad
+  \Omega=\{\rho\ge0:\ \sup_{x\in E}\sum_i\rho_i\sqrt{x_i}\le1\},\\
+  \mathfrak J_\alpha(t)=2^\alpha\Gamma(\alpha+1)t^{-\alpha} J_\alpha(t).
+ \end{gathered}
+\]
+The last is normalized to value $1$ at the origin and has its even entire interpretation. Write \(K_n^\mu\) for the reproducing kernel of polynomials of total degree at most \(n\) in \(L^2(\mu)\). The Bernstein--Markov condition is \(\|p\|_E\le B_n\|p\|_{L^2(\mu)}\) when \(\deg p\le n\), with \(\log\max(1,B_n)=o(n)\).
+\begin{theorem}\label{main}
+Uniformly for \(u,v\) in compact subsets of \([0,\infty)^d\), and after entire bilinear extension on complex compact subsets, one has
+\[
+ \begin{split}
+ n^{-M}K_n^\mu(u/n^2,v/n^2)\ \longrightarrow\
+ &\frac{2^d}{w(0)\prod_i\Gamma(\alpha_i+1)^2}\\
+ &\ \times\int_\Omega \prod_i
+ \rho_i^{2\alpha_i+1}
+ \mathfrak J_{\alpha_i}(2\sqrt{u_i}\rho_i)
+ \mathfrak J_{\alpha_i}(2\sqrt{v_i}\rho_i)\,d\rho .
+ \end{split}                                                    \tag{1}
+\]
+\end{theorem}
+For the complex extension use a real orthonormal basis of polynomials and no conjugation in the second argument.
+In particular the integer-dimensional result is recovered
+when \(2(\alpha_i+1)\) are integers, but here negative and
+non-half-integer powers are covered, including \(-1<\alpha_i<-1/2\).
+The shape \(\Omega\) is coupled across axes in general.
+No statement for all boundary strata or nonsimple vertices.
+
+\section{Sign lift and local weighted estimates}
+
+Use the sign-symmetric \(D=\{t\in\mathbb R^d:t^2\in E\}\).
+Here and below \(t^2\) denotes coordinatewise squares. It has
+\(sD\subset\operatorname{int}D\) for \(0\le s<1\). Indeed
+every relative orthant neighbourhood sufficiently close to \(s^2x\)
+for \(x\in E\) belongs to \(E\): express \(x'=ax+(1-a)y\)
+with \(a<s^2\) sufficiently close to \(s^2\), then for such
+nearby \(x'\) we have \(y\in[0,\eta]^d\) (the strictly positive
+coordinates at \(x'=s^2x\) are made smaller than \(\eta\),
+and the zero coordinates remain nonnegative). The case \(s=0\)
+uses the box contained in \(E\). The convex hull \(C\)
+of \(D\) has polar \(A=\{\xi:(|\xi_i|)\in\Omega\}\);
+\(A\) is unconditional, and \(\Omega\) is coordinatewise lower.
+Lift \(\mu\) to \(\nu\) by averaging the \(2^d\) sign choices
+of \(\sqrt{x}\). Its local density is 
+\(w(t^2)\prod |t_i|^{\beta_i}\,dt\), with no factor of 2,
+by the Jacobian and sign probability. It is globally
+Bernstein--Markov for unrestricted ambient polynomials:
+for \(\deg p\le n\), the sign average \(R(x)\) of \(|p|^2\)
+is a nonnegative polynomial in \(x\) of degree at most \(n\);
+\(\|p\|_D^2\le2^d\|R\|_E\) and
+\(\|R\|_E^2\le B_n^2\int R^2d\mu
+\le B_n^2\|R\|_E\int R\,d\mu\).
+Divide if nonzero; \(\int R\,d\mu=\|p\|_\nu^2\).
+
+We use the one-dimensional estimate of Mastroianni--Totik \cite{MT}: on a fixed inner subinterval,
+the Christoffel function at degree \(n\) of a doubling measure
+is comparable to the measure of a centred interval of radius
+\(1/(n+1)\), with fixed-radius rescaling allowed. The measure
+\(|t|^{\beta_i}dt\) on a fixed interval about zero is doubling
+for \(\beta_i>-1\); the integral on that small interval is
+comparable to \((n+1)^{-1}(|t|+1/(n+1))^{\beta_i}\).
+For the latter estimate, separate \(|t|\) larger than twice
+the interval radius and \(|t|\) at most twice the radius,
+then rescale by the radius in the second case.
+On a fixed small product cube, the local density of \(\nu\)
+is bounded below by a positive multiple of the product measure.
+The tensor-product polynomial kernel for coordinate degrees at most
+\(n\) bounds evaluation of the total degree subspace. Thus
+if \(n^M\|p_n\|_\nu^2\le1\), on a fixed smaller cube
+\[
+ |p_n(t)|\le C\prod_i (1+n|t_i|)^{q_i},
+ \qquad q_i=\max(0,-\beta_i/2).
+ \tag{2}
+\]
+In particular every rescaled real limit has this same
+polynomial growth in the zoom coordinates, with a constant
+independent of the zoom point. Constants do not depend on \(n\).
+
+\section{Weighted local compactness and exact spectrum}
+
+For \(n^M\|p_n\|_\nu^2\) bounded we show that \(p_n(z/n)\)
+is normal on \(\mathbb C^d\). Write
+\[
+ W_k(t)=\frac{1-T_k(1-2t^2/R^2)}{k^2(2t^2/R^2)},\qquad
+ W_k(0)=1 .
+\]
+This is an even polynomial of degree at most \(2(k-1)\).
+For real \(|t|\le R\) it lies between 0 and
+\(\min(1,R^2/(k^2t^2))\), using the sine quotient
+\((\sin(k\theta/2)/(k\sin(\theta/2)))^2\).
+At \(t=z/n\), \(k=\lfloor\delta n\rfloor\), it converges
+uniformly on complex compact sets to
+\(\operatorname{sinc}^2(\delta z/R)\), since locally
+\(1-2t^2/R^2=\cos(2\arcsin(t/R))\), with the removable
+value at zero. Take \(R>\sup_{t\in D}\max_i|t_i|\), and let
+\(L\) be an integer with \(2L>\max_i q_i+2\).
+Multiplying by \(\prod_i W_k(t_i)^L\) bounds \(p_n\) uniformly
+on the smaller real cube in (2) by a constant depending on
+\(\delta>0\), since \((1+n|t_i|)^{q_i}W_k(t_i)^L\)
+is then bounded there. Its total degree is \(\le (1+2d L\delta)n\).
+Use the univariate Bernstein--Walsh inequality on a fixed
+small real segment through \((\Re z)/n\) in direction
+\(\Im z\), contained in the cube, exactly as for the
+unweighted centre. This gives uniform bounds for the damped
+polynomials on each fixed rescaled complex compact. On any
+given compact choose fixed \(\delta\) so small that the product
+of the limiting sinc powers is nonzero there. Divide by the
+prelimit windows, bounded away from zero for all large \(n\).
+This proves normality and bounds all complex evaluations
+at bounded rescaled norm on each compact.
+
+Let \(f\) be a subsequential entire limit. Changing variables
+in fixed real zoom boxes and exhausting gives
+\[
+ w(0)\int_{\mathbb R^d}|f(u)|^2\prod_i|u_i|^{\beta_i}du
+          \le \liminf n^M\|p_n\|_\nu^2 .
+ \tag{3}
+\]
+Need the exact support, not a box frequency bound. As in
+the unweighted centre transfer multiply \(p_n\) by
+\((1-a\sum_i t_i^2)^{m_n}\), where \(m_n=o(n)\) dominates
+the Bernstein--Markov logarithms and \(\log(n+1)\).
+Choose \(a\) small so the bracket is positive on \(D\).
+Multiplying also by the \(W_k^L\) above gives a uniformly
+bounded sup norm on all real \(D\) for each fixed \(\delta>0\).
+Indeed (2) gives the inner bound after the windows and the
+quadratic damping suppresses the BM factor outside the
+local cube; here \(0\le W_k\le1\) on all \(D\).
+The degree is \((1+2dL\delta+o(1))n\). The rescaled limit is
+\[
+ f_\delta(u)=f(u)\prod_i\operatorname{sinc}^{2L}(\delta u_i/R).
+\]
+It belongs to ordinary unweighted \(L^2(\mathbb R^d)\) by
+(2) and the choice of \(L\). For every direction \(e\),
+the shifted radial segment inside \(D\), the interval
+Bernstein--Walsh bound, and Fubini with the one-dimensional
+Paley--Wiener theorem apply as in the unweighted proof:
+if \(R_D(e)e\) is the radial endpoint for unit \(e\), take a segment \([-R',R']e\) with \(0<R'<R_D(e)\). It lies in \(\operatorname{int}D\) at positive distance from the complement, so can be translated by any fixed \(a/n\) for sufficiently large \(n\). Restrict the damped polynomial to this translated segment and apply the one-variable complex Bernstein--Walsh bound at parameter \(\tau/n\); the interval extremal function there is \(|\operatorname{Im}\tau|/(nR')+O_\tau(n^{-2})\). Pass to the local limit and then let \(R'\uparrow R_D(e)\). For each real \(a\) the resultant entire restriction \(f_\delta(a+\tau e)\) has type at most \((1+2dL\delta)/R_D(e)\), with a uniform constant. For almost all \(a\in e^\perp\) it is square integrable on the real line by Fubini. Partial Fourier transformation and the one-variable \(L^2\) Paley--Wiener theorem therefore give
+\[
+ \operatorname{supp}\widehat{f_\delta}\subset
+  \{\xi:|\xi\cdot e|\le(1+2dL\delta)/R_D(e)\}.
+\]
+Intersect over \(e\) to get \((1+2dL\delta)C^\circ\).
+By (2) and boundedness of the windows on real inputs,
+\(f_\delta\to f\) in tempered distributions as \(\delta\to0\).
+Thus \(\operatorname{supp}\widehat f\subset A=C^\circ\).
+These arguments keep the precise nonconvex support body;
+they do not presuppose a power weight bounded away from zero.
+
+The reverse, at least for \(f\) with smooth Fourier transform
+compactly supported in the interior of \(A\), follows from
+Huang \cite[Lemma~2.5 and Theorem~2.6]{Huang} applied
+on the symmetric convex hull \(C\) at its centre. His
+constructive recovery sequence of degree at most \(n\) has
+the magnified pointwise limit \(f\) and the estimate
+\(|P_n(t)|\le C_K[(1+n|t|)^{-K}+n^{-K}]\) on \(C\)
+for every \(K\). Restrict to \(D\). Off a fixed local
+neighbourhood the same bound against the finite measure
+makes the rescaled energy \(o(1)\). Inside it, change
+variables at the centre; dominated convergence holds because
+every \(\beta_i>-1\) makes the coordinate power locally
+integrable and \(K\) can be arbitrarily large. The norm
+limit is the left side of (3). For separately even \(f\),
+project the polys onto their separately even part by sign
+averaging. The same estimates and limit hold.
+
+\section{The weighted even Paley--Wiener subspace is a Hankel band}
+
+Let \(\mathcal H_\alpha\) be the normalized Hankel transform on
+\(L^2((0,\infty),r^{2\alpha+1}dr)\) with integral kernel
+\(j_\alpha(sr)=(sr)^{-\alpha}J_\alpha(sr)\).
+It is unitary and involutive for all \(\alpha>-1\):
+see Abreu--Ciaurri--Varona \cite[\S4.4, (34)]{ACV} and the Dunkl Plancherel identity used there. One may also obtain it after logarithmic
+coordinates from the Bessel Mellin multiplier
+\(2^{-i\omega}\Gamma((1+\alpha-i\omega)/2)/
+\Gamma((1+\alpha+i\omega)/2)\), \href{https://dlmf.nist.gov/10.22.E43}{DLMF 10.22.43},
+which has absolute value one; reflection in frequency
+makes it an involution. We use the tensor product on the
+positive orthant with the product power measure. The even
+extension of
+\(\mathcal H_\alpha g\), \(g\in L^2(\Omega,\prod_i
+s_i^{2\alpha_i+1}ds)\), is exactly the subspace of
+separately even entire functions whose Fourier distribution is
+supported in \(A\) and whose product weighted norm is finite.
+
+Here is a support proof that also checks the difficult negative
+range. In one coordinate set \(\gamma=\alpha+1/2\),
+\(G(t)=g(\sqrt t)\) for \(t\ge0\). For real \(\gamma>0\)
+the Bessel cosine integral (Poisson--Sonine) and Fubini give
+\[
+ (\mathcal H_\alpha g)(r)
+  =c_\alpha\int_0^\infty (I_-^\gamma G)(u^2)\cos(ru)\,du,
+ \qquad
+ (I_-^\gamma G)(t)=\Gamma(\gamma)^{-1}
+          \int_t^\infty(s-t)^{\gamma-1}G(s)\,ds ,
+ \tag{4}
+\]
+where \(c_\alpha=2^{-\alpha}/\sqrt\pi\), and \(G\) is smooth with compact upper support. Indeed after
+introducing the cosine variable \(u\in[0,s]\) in the
+Bessel average, the measure \(g(s)s^{2\alpha+1}ds\) becomes
+a constant times \(g(s)s(s^2-u^2)^{\alpha-1/2}ds\), and
+one substitutes \(s^2\). 
+For \(\gamma=0\), the normalized Bessel is a cosine
+and \(I_-^0\) is the identity. For \(-1/2<\gamma<0\)
+use the normalized differentiation identity
+\[
+ \mathfrak J_\alpha(z)=\mathfrak J_{\alpha+1}(z)+
+                         \frac{z}{2(\alpha+1)}
+                                    \mathfrak J'_{\alpha+1}(z).
+\]
+In the normalized transform above, integration by parts
+gives \(\mathcal H_\alpha g=2\mathcal H_{\alpha+1} h\)
+with \(h(s)=-G'(s^2)\). The boundary term at zero vanishes
+by \(s^{2\alpha+2}\to0\), since \(G\) and the normalized Bessel
+are bounded there. This gives (4) with the same \(c_\alpha=2c_{\alpha+1}\) and \(I_-^\gamma=I_-^{1+\gamma}(-\partial_t)\).
+All complex values follow by the entire extension.
+These are the one-sided fractional integrals and derivatives
+on smooth functions on \([0,\infty)\) of compact upper
+support: for general \(\gamma\le 0\) define
+\(I_-^\gamma=I_-^{\gamma+\ell}(-\partial_t)^\ell\) with
+integer \(\ell>-\gamma\). The semigroup for positive
+orders follows from the beta integral and Fubini; differentiation
+commutes (use the difference variable), and
+\(I_-^\ell(-\partial_t)^\ell\) is the identity by integrating
+back from infinity. Consequently \(I_-^{-\gamma}\) inverts
+\(I_-^\gamma\) on these smooth functions. No boundary
+extension across \(t=0\) is used.
+
+Tensor (4). The set \(\widetilde\Omega=\{s^2:s\in\Omega\}\)
+in the positive orthant is downward closed, so applying
+any product of these right fractional operators or their
+inverses preserves support in \(\widetilde\Omega\).
+Indeed the integral and derivatives in each coordinate
+amass data only at weakly larger input in that coordinate,
+where a function supported in a lower set vanishes if the
+initial point is outside the set. A separately even
+smooth Fourier density compactly supported in \(\operatorname{int}A\)
+is smooth in squared positive arguments through the axes:
+the standard even Taylor expansion to every finite order
+at zero proves smoothness of that composition. Apply the
+inverse fractional operators with nonzero constants from
+(4). The result is smooth up to these axes, bounded and
+compactly supported in \(\widetilde\Omega\); hence after
+composing with the squares it is in the required weighted
+\(L^2(\Omega)\). Thus every such smooth-density even test
+function is a Hankel image of a supported input.
+
+Conversely approximate any supported \(g\) in weighted
+\(L^2\) by smooth \(g\)'s supported in the open positive
+interior of \(\Omega\). Its boundary has Lebesgue and
+weighted measure zero. For these approximants (4) gives
+Fourier support in \(A\), and the same holds for the
+limit: Hankel unitarity gives weighted \(L^2\) convergence,
+and the integral kernels with compact spectral input
+give locally uniform entire convergence and convergence
+in tempered distributions. For the latter bound use
+Cauchy--Schwarz on finite spectral weighted measure and
+a fixed polynomial bound in real \(r\) of \(j_\alpha(r s)\)
+uniformly for bounded \(s\); (4)'s underlying Poisson
+cosine formula and the differentiation identity provide
+that bound also in the negative range.
+
+Finally any even weighted \(L^2\) entire \(f\) with Fourier
+distribution supported in \(A\) is a norm and locally
+uniform limit of the even smooth-density compact-interior
+class. First replace \(f(u)\) by \(f(a u)\), \(a<1\), shrinking
+support to \(aA\); dilation is strongly continuous in
+homogeneous weighted \(L^2\). Next multiply by an even
+Schwartz function \(\phi(\epsilon u)\), \(\phi(0)=1\),
+with smooth compact Fourier support and sufficiently
+small \(\epsilon>0\). The new Fourier transform is smooth
+compact in the interior of \(A\) because it is a convolution
+with a smooth compact Fourier kernel. The factors tend
+pointwise to 1 and stay bounded on real space, giving norm
+convergence for fixed \(a\) by dominated convergence, and
+also locally uniform convergence. Choose a diagonal
+sequence then use Hankel unitarity and closed support of
+its input in \(L^2\). This proves the subspace assertion and
+the density of smooth-density tests needed in section 3.
+
+\section{Kernel limit and conversion of the norm}
+
+The inner product of the lifted local, even model is
+\(w(0)\int_{\mathbb R^d}|f|^2\prod |r_i|^{2\alpha_i+1}dr\).
+On the positive orthant this is \(2^d w(0)\) times the
+Hankel-weighted norm. Thus the real reproducing kernel of the
+even model is
+\[
+ k(u,v)=\frac1{2^d w(0)}\int_\Omega
+    \prod_i j_{\alpha_i}(u_i\rho_i)j_{\alpha_i}(v_i\rho_i)
+                   \rho_i^{2\alpha_i+1}\,d\rho .
+ \tag{5}
+\]
+By section 3 the dual norms of each finite combination of
+evaluation functionals for the rescaled even polynomial space
+with norm squared \(n^M\|\cdot\|_\nu^2\) tend to the model
+dual norm: along an upper near-extremizer use compactness,
+spectrum and (3); for the lower use recovered smooth even
+tests and the density in section 4. Polarization gives convergence
+of the near-diagonal reproducing kernels. Bounded real moving
+arguments are allowed, since upper compact limits are
+locally uniform and recovered fixed tests converge locally
+uniformly. Complex uniformity follows by the evaluation bound
+in section 3, Cauchy--Schwarz and the identity theorem.
+
+Now even polynomials of degree \(\le2n\) under the sign lift
+are precisely \(p(t^2)\) for original \(p\) of degree \(\le n\),
+isometrically. The relevant arguments of (5) at the
+\(1/(2n)\) scale are \(2\sqrt u\), \(2\sqrt v\), and changing
+the normalization from \((2n)^{-M}\) to \(n^{-M}\) multiplies
+by \(2^M\). Since \(j_\alpha=2^{-\alpha}\Gamma(\alpha+1)^{-1}
+\mathfrak J_\alpha\), the resulting powers of two are
+\(2^{M-d-2\sum\alpha_i}=2^d\). The change of roots on complex
+arguments is harmless by separate evenness, as in the model
+integrand. This proves Theorem~\ref{main}.
+
+
+\section{Geometric interpretation and an unweighted centre transfer}
+For the sign lift, replacing $E$ by its coordinatewise downward closure does not change the polar $A$. More concretely the convex hull of the lift is the square-root lift of the downward closure. For fixed $x\in E$, the convex hull of the corresponding product of sign orbits is the box $\prod_i[-\sqrt{x_i},\sqrt{x_i}]$. Conversely the square-root lift of the downward closure is convex by the coordinatewise inequality $|\theta t+(1-\theta)s|^2\le\theta |t|^2+(1-\theta)|s|^2$ and convexity and downward closedness. The same argument works for squared Euclidean block norms instead of the coordinate squares.
+
+Here is the nonconvex centre consequence, an independent special case of the argument. If $D'\subset\mathbb R^m$ is compact, origin-symmetric and $sD'\subset\operatorname{int}D'$ for $0\le s<1$, and $\nu'$ is Bernstein--Markov with positive continuous Lebesgue density $\rho$ near $0$, then with $C'=\operatorname{conv}D'$
+\[
+ n^{-m}K_n^{\nu'}(u/n,v/n)
+ \longrightarrow \frac{1}{(2\pi)^m\rho(0)}
+          \int_{(C')^\circ}e^{i(u-v)\cdot\xi}\,d\xi .
+\]
+The proof is the radial interval argument in \S3 with no weight and no sign restriction. The local polynomial sup bound has all growth exponents zero, so no fixed-fraction windows are needed; sublinear quadratic damping suffices. The unchanged convex-hull recovery works for smooth compact-frequency tests by \cite{Huang}, which are dense in the unweighted Paley--Wiener space. Partial Fourier transforms and the exact norm limit then give the two-point kernel. This covers one nonconvex class at its symmetry centre, not general nonconvex interior points or boundary strata.
+
+A useful calibration is the special case $m_i=2(\alpha_i+1)$ all integers. Lift $x_i$ to a squared Euclidean norm in $\mathbb R^{m_i}$, averaging over the orthogonal group of each block. The pushforward of Lebesgue under this substitution has factor $c_m=\prod_i\pi^{m_i/2}/\Gamma(m_i/2)$ against the powers $x_i^{m_i/2-1}$. It follows from polar coordinates, since $r^{m_i-1}\,dr=\frac12 x^{m_i/2-1}\,dx$. If $p$ has degree at most $k$, the angular average $R$ of $|p|^2$ is a polynomial in the squared radii of degree at most $k$. The sup of each polynomial restriction to the angular product is at most the square root of its Hilbert-space dimension times its angular $L^2$ norm, by rotation invariance and the diagonal trace. This gives a polynomial loss for ambient Bernstein--Markov from that for the original measure by $\int R^2\le\|R\|_\infty\int R$. The just-proved unweighted centre formula applies to this larger symmetric star body. Haar projection onto the angular invariants gives exactly the displayed Bessel factors and the same normalization in (1). This is an alternative proof only for these exponents.
+
+At $u=v=0$ the integral reduces to beta integrals for the unit simplex and cube, respectively:
+\[
+ \frac{1}{w(0)\Gamma(1+\sum_i(\alpha_i+1))\prod_i\Gamma(\alpha_i+1)},
+ \qquad
+ \frac{2^d\prod_i\Gamma(2\alpha_i+2)}
+ {w(0)\Gamma(1+2\sum_i(\alpha_i+1))\prod_i\Gamma(\alpha_i+1)^2}.
+\]
+Here $\Omega$ is the positive Euclidean ball for the simplex, and the standard simplex in the radial variables for the cube. These are calibrations with prior exact special cases, rather than new cube or simplex vertex formulas. There are also genuinely non-downward-closed domains, e.g. $E=\{0\le x\le1,\ 0\le y\le1+a x\}$ for $a>0$. Its square-root lift is nonconvex (take opposite first signs at the same top second coordinate, then average). Its downward closure is the enclosing rectangle. Consequently the kernels at the origin of these two domains have the same limit for the same local coefficient $w(0)$, even though the domains and their total volumes differ.
+
+\section{Prior results and scope}
+The one-dimensional square-map mechanism for power weights predates this work; see Danka--Totik \cite[Prop.~3.2]{DT}, Danka \cite{Danka}, and Lubinsky \cite{Lub}. Classical squared-coordinate sphere lifts and simplex Jacobi kernels are in Xu \cite[Thm.~3.2]{Xu1} and \cite{Xu2}; Delgado et al.\ \cite[Prop.~3.1]{Delgado} give exact simplex-vertex specializations. Ganzburg \cite[Thms.~1.3--1.4]{Ganz} gives sharp weighted diagonal constants on fixed cube and ball examples. Kro\'o--Lubinsky \cite{KL} give hard-edge results on the unit ball; Prymak and Prymak--Usoltseva \cite{Prym,PU} give size comparisons on general planar domains or piecewise-smooth boundaries. None of those size estimates are used as a full two-point limit.
+
+Huang \cite{Huang} obtains exact convex-body interior recovery and poses a broader nonconvex problem in Further Problem 2. We use his latest convex centre construction on the \emph{convex hull}, not on an assumed convex lift. Crystallographic Dunkl theory already gives the geometric Paley--Wiener correspondence for nonnegative multiplicities, which includes $\alpha_i\ge-1/2$ here via the rank-one product root system; see Amri--Anker--Sifi \cite[Cor.~3.2]{AAS}. The right-sided Abel argument in \S4 is included to justify the coupled supports also for $-1<\alpha_i<-1/2$. The novelty is the hard-edge two-point convergence across the stated corner domains and weight powers, not the one-variable transform or the exact norm theory on convex bulk domains. The theorem imposes no claim at nonsimple vertices.
+
+\paragraph{Verification and AI disclosure.}
+OpenAI AI systems contributed to the research, drafting and independent internal proof checks. These checks covered both the nonconvex centre lift and the arbitrary-real-power proof. This is a mathematical proof, not a Lean formalization or external peer review. The optional arithmetic examples only check normalizations.
+
+\begin{thebibliography}{99}
+\bibitem{Huang} X.~Huang, \emph{Polynomial spaces are locally Paley--Wiener: spectral geometry and sampling redundancy}, \href{https://arxiv.org/html/2611.25844v4}{arXiv:2611.25844v4}, 2026.
+\bibitem{MT} G.~Mastroianni and V.~Totik, \emph{Weighted polynomial inequalities with doubling and $A_\infty$ weights}, Constr. Approx. 16 (2000), 37--71. \href{https://doi.org/10.1007/s003659910002}{Article}.
+\bibitem{ACV} L.~D.~Abreu, \'O.~Ciaurri and J.~L.~Varona, \emph{Bilinear biorthogonal expansions and the Dunkl kernel on the real line}, Expo. Math. 30 (2012), 32--48. \href{https://arxiv.org/abs/0909.0067}{Preprint}.
+\bibitem{AAS} B.~Amri, J.-P.~Anker and M.~Sifi, \emph{Three results in Dunkl theory}, Colloq. Math. (2010). \href{https://arxiv.org/abs/0904.3608v2}{Preprint}.
+\bibitem{DT} T.~Danka and V.~Totik, \emph{Christoffel functions with power type weights}, J. Eur. Math. Soc. 20 (2018), 747--796. \href{https://ems.press/journals/jems/articles/15327}{Article}.
+\bibitem{Danka} T.~Danka, \emph{Universality limits for generalized Jacobi measures}, Adv. Math. (2017). \href{https://arxiv.org/abs/1605.04275}{Preprint}.
+\bibitem{Lub} D.~S.~Lubinsky, \emph{Pointwise asymptotics for orthonormal polynomials at the endpoints of the interval via universality}, Int. Math. Res. Not. (2020), 961--982. \href{https://academic.oup.com/imrn/article/2020/4/961/4952086}{Article}.
+\bibitem{Xu1} Y.~Xu, \emph{Summability of Fourier orthogonal series for Jacobi weight functions on the simplex in $\mathbb R^d$}, Proc. Amer. Math. Soc. 126 (1998), 3027--3036. \href{https://pages.uoregon.edu/yuan/paper/Simplex.pdf}{Article}.
+\bibitem{Xu2} Y.~Xu, \emph{Asymptotics of the Christoffel functions on a simplex in $\mathbb R^d$}, J. Approx. Theory 99 (1999), 122--133. \href{https://doi.org/10.1006/jath.1998.3312}{Article}.
+\bibitem{Delgado} A.~M.~Delgado et al., \emph{Orthogonal polynomials in several variables for measures with mass points}, \href{https://arxiv.org/abs/0911.2818}{arXiv:0911.2818}.
+\bibitem{Ganz} M.~I.~Ganzburg, \emph{Sharp constants of approximation theory VI: weighted polynomial inequalities of different metrics on the multidimensional cube and ball}, Constr. Approx. 56 (2022), 649--685. \href{https://arxiv.org/abs/2103.09368v2}{Preprint}.
+\bibitem{KL} A.~Kro\'o and D.~S.~Lubinsky, \emph{Christoffel functions and universality on the boundary of the ball}, Acta Math. Hungar. 140 (2013), 117--133. \href{https://doi.org/10.1007/s10474-012-0283-7}{Article}.
+\bibitem{Prym} A.~Prymak, \emph{Geometric computation of Christoffel functions on planar convex domains}, \href{https://arxiv.org/abs/2003.12833}{arXiv:2003.12833}.
+\bibitem{PU} A.~Prymak and O.~Usoltseva, \emph{Christoffel function on planar domains with piecewise smooth boundary}, \href{https://arxiv.org/abs/1809.09205}{arXiv:1809.09205}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={贴着角落放大，留下了什么}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{9pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{3em}
+\begin{document}\thispagestyle{empty}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 贴着角落放大，留下了什么}
+
+\large
+在一张多边形纸上，只准用次数不超过 $n$ 的多项式来画图。
+次数越高，能分辨的细节越小。但靠近角落，分辨率跟纸的中央不一样：
+这篇研究的角落，要把距离放大到原来的 $n^2$ 倍，
+才会看清多项式能把两个贴得很近的点区分到什么程度。
+
+\section*{什么是「核」？}
+可以把它想成一支\textbf{数学探针}：先让探针在第一个点尽量响，
+同时限制它在整张纸上的平均强度；再看它顺带对第二个点有多大反应。
+只看两个点重合时，得到的是探针能集中得多厉害。
+看不同的两个点，才知道往哪个方向移动会更容易被分出来。
+
+这篇给出的不是一个粗略的大小范围，而是这张「两个点的反应表」的整个极限。
+它适用于任意维数的简单多面体顶点。
+二维里，一个普通多边形顶点就是这里的简单顶点；
+三维里要求恰有三张独立的面在这个角汇合。方锥顶部那种四张侧面相交的角，
+本稿不覆盖。也允许给角附近不同位置加权，权重可以按任意可积的实数次幂变大或变小。
+
+\newpage\thispagestyle{empty}
+{\color{ink}\LARGE\bfseries 有些削掉的地方，角落的探针分不出来}
+
+\large
+想象一个直角梯形，左下角和一个包住它的矩形重合，
+顶边是斜的，所以两张纸面积不等。对本文中的角点极限，
+如果它们的右上极值恰好在同一点，且左下角附近的权重一样，
+\textbf{这两个形状的整张探针表最终一样}。
+
+这里的规则不是「只看角本身」。先把坐标选成从这个角出发的几种非负方向，
+再问：对图形中的每个点，把各个坐标分别往零缩，有哪些新点可以补进来？
+这些能补进去的点合起来，决定我们的极限。
+这就说明有些远处的切割看得见，有些切割看不见。
+
+\section*{怎么证明的}
+先把每个坐标开平方，并允许正负两边，于是原本的角变成新图形的中心。
+这个新图形可能凹进去。证明沿每条穿过中心的直线限制多项式，
+确定哪些频率一定进不来；再借已有的凸图形近似方法，证明留下的频率确实能做到。
+最后把正负两边合回原来的角，得到论文里的贝塞尔积分。
+
+\noindent\color{accent}\rule{\textwidth}{.5pt}\par\smallskip\color{black}
+\normalsize
+这是 AI 协作数学稿。非凸中心证明和任意实数权重证明分别过了两轮独立内部纸笔复核。
+结论是精确极限，不是逐次数的闭式答案；没有 Lean 形式化或期刊同行评审。
+\end{document}
+

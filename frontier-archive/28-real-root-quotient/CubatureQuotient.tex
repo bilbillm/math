@@ -1,0 +1,337 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=blue!48!black,urlcolor=blue!48!black,pdftitle={Local kernels on the real-root coefficient body}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Local kernels on the real-root coefficient body}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\definecolor{ink}{HTML}{102D3D}
+\definecolor{accent}{HTML}{346473}
+\setlength{\parskip}{4pt}\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{accent}\textbf{Multivariate orthogonal polynomials}\hfill Research manuscript \enspace$\cdot$\enspace December 2026}
+\vspace{8pt}
+
+\noindent{\LARGE\bfseries\color{ink} Local kernels on the\\[2pt] real-root coefficient body}
+
+\smallskip
+\noindent\textbf{Abstract.}
+We prove microscopic kernel limits for total-degree polynomials in the coefficient body of monic polynomials with all roots in a fixed interval. Its cubic member is the nonconvex Berens--Schmid--Xu Gaussian cubature domain singled out by Huang. For distinct interior roots the local spectral body is a parallelepiped in coefficient coordinates. At repeated roots or interval endpoints, the limit instead averages tensor products of one-dimensional sine and Bessel kernels over the stabilizer of the root tuple. The proof covers permutation-invariant Bernstein--Markov lift measures with locally positive continuous density, without requiring them to be product measures. The characteristic root-factor coordinates resolve the different local scales at collisions. The physical geometry is nonconvex; the finite polynomial quotient and constituent one-dimensional limits are classical.
+\section{The quotient kernel}
+
+Put \(Q=[-1,1]^d\), and let \(\Phi:Q\to\Gamma\) send the
+coordinates to their elementary symmetric functions. Its image
+is the coefficient body of monic polynomials of degree \(d\)
+with all roots in \([-1,1]\), up to the usual alternating coefficient
+signs. For \(d=3\) it is exactly the Berens--Schmid--Xu cubature body \cite{BSX} singled out in Huang \cite[\S17.6 and Further Problem~2]{Huang}. A symmetric lift \(\nu\) is a finite positive
+permutation-invariant measure on \(Q\), with \(L^2\) Bernstein--Markov
+control for the tensor-degree spaces
+\[
+ {\cal T}_n=\{p:\deg_{x_i}p\le n\ \text{for all }i\}.
+\]
+Let \(\mu=\Phi_*\nu\). The quotient kernel \(K_n^\mu\) is for
+ordinary total degree \(\le n\); the lift kernel \(T_n^\nu\)
+is for \({\cal T}_n\).
+
+Fix an ordered representative \(a\in Q\). In a neighbourhood
+relative to \(Q\) of every point in its finite orbit, assume
+\(\nu\) has a positive continuous Lebesgue density \(w\).
+Permutation invariance ensures the same \(w(a)\) at all lifts.
+Allow repeated values and endpoints among the coordinates.
+Define
+\[
+ \epsilon_i=\begin{cases}1,&|a_i|<1,\\2,&a_i=\pm1,\end{cases}
+ \quad M=\sum_i\epsilon_i,\qquad
+ x_{n,i}(u)=
+ \begin{cases}
+   a_i+u_i/n,& |a_i|<1,\\
+   1-u_i/n^2,& a_i=1,\\
+   -1+u_i/n^2,& a_i=-1.
+ \end{cases}
+\]
+For real parameters the endpoint coordinates have \(u_i\ge0\);
+interior displacement coordinates are arbitrary real.
+For each component put
+\[
+ L_i(s,t)=\begin{cases}
+ \displaystyle\frac{\sin((s-t)/\sqrt{1-a_i^2})}{\pi(s-t)},
+                               & |a_i|<1,\\[5pt]
+ \displaystyle\int_0^1 r\,J_0(r\sqrt{2s})J_0(r\sqrt{2t})\,dr,
+                               & a_i\in\{-1,1\}.
+ \end{cases}                                                     \tag{1}
+\]
+Use the removable/squared-root even extensions. Let \(G_a\)
+be the permutations fixing \(a\).
+
+\begin{theorem}\label{thm}For fixed \(a\),
+\[
+ n^{-M}K_n^\mu(\Phi(x_n(u)),\Phi(x_n(v)))
+ \ \longrightarrow\ \frac{1}{d!\,w(a)}
+            \sum_{\sigma\in G_a}\prod_{i=1}^d L_i(u_i,v_{\sigma^{-1} i}).
+ \tag{2}
+\]
+This is uniform on compact real displacement sets as constrained above and on compact bilinear complex displacement sets.
+\end{theorem} In
+particular, if the roots are distinct interior points, the
+stabilizer is trivial, \(M=d\), and this is a bulk limit in
+ordinary affine coefficient coordinates. It gives a parallelepiped
+frequency body explicitly (section 5). At collisions the
+anisotropic coefficient coordinates and surviving permutation
+sum give a different local model. For pushforward of the product
+Lebesgue measure, all the required hypotheses hold, also at
+collisions or endpoints. This gives the local kernel and bulk spectrum for the concrete nonconvex test case in \cite[Further Problem~2]{Huang}, not a theorem for general nonconvex domains.
+
+\section{Exact quotient-degree correspondence}
+
+Every component of \(\Phi\) is affine separately in each root
+coordinate, so pullback of total degree \(\le n\) belongs to
+\({\cal T}_n\) and is invariant. The map is injective because
+\(\Gamma\) has real interior: the Vandermonde determinant of
+\(D\Phi\) is nonzero for distinct coordinates. It is onto the
+invariant subspace by dimension: symmetrized monomials come from disjoint exponent orbits, giving
+one independent basis
+element for each unordered multiset of \(d\) numbers from
+\(\{0,\dots,n\}\), hence there are \(\binom{n+d}{d}\) of them.
+That equals the dimension of the coefficient polynomial space.
+Pullback is isometric by definition of \(\mu\). Its kernel
+therefore equals the Haar projection onto invariant tensors:
+\[
+ K_n^\mu(\Phi(x),\Phi(y))=\frac{1}{d!}
+                   \sum_{\sigma\in S_d}T_n^\nu(x,\sigma y).
+ \tag{3}
+\]
+The degree correspondence is the Berens--Schmid--Xu quotient \cite{BSX,XuSurvey}; for the explicit finite product-weight kernel in dimension two see \cite[Thm.~3.1, eq.~(3.14)]{XuD2}. The identity is included to specify exact degree and probability
+normalizations, not claimed as a new quotient construction.
+
+For an optional bulk formulation, suppose instead given a
+finite positive \(\mu\) on \(\Gamma\) Bernstein--Markov for
+total degree. The permutation-uniform lift \(\nu\) chooses
+the sorted roots continuously and averages their permutations.
+It satisfies tensor-degree BM: for \(p\in{\cal T}_n\),
+\(\frac1{d!}\sum_\sigma |p(\sigma x)|^2=R(\Phi(x))\)
+with \(\deg R\le2n\), by the same correspondence. Also
+\(\|p\|_Q^2\le d!\|R\|_\Gamma\) and
+\(\|R\|_\Gamma^2\le B_{2n}^2\int R^2d\mu
+ \le B_{2n}^2\|R\|_\Gamma\|p\|_\nu^2\).
+Divide unless \(R=0\). At a distinct interior root tuple the
+lift of a positive continuous coefficient density \(h\) has
+density \(h(\Phi(x))|\det D\Phi_x|/d!\). Thus (2) also applies
+to every such coefficient measure in the bulk, not only the
+fixed special cubature weight. At colliding roots the positive
+smooth-lift hypothesis is different; we do not assert it for
+arbitrary positive coefficient densities on the discriminant.
+
+\section{Tensor reference limits and their transfer to local weights}
+
+Reference measure is Lebesgue on \(Q\) with no mass
+normalization. Tensor kernels factor, so at \(a\) the
+\(n^{-M}\) local limit is \(\prod_iL_i(u_i,v_i)\).
+For interior coordinates this is the classical univariate bulk sine kernel for Lebesgue measure \cite{Lub}; for endpoints it can be checked
+directly with Mehler--Heine. For \(a_i=1\), \(P_j\) is the
+usual Legendre polynomial, normalized by \(P_j(1)=1\).
+The kernel is the sum of \((j+1/2)P_j(x)P_j(y)\), \(0\le j\le n\).
+For \(j/n\) bounded below by any fixed positive number,
+\(P_j(1-u/n^2)\to J_0((j/n)\sqrt{2u})\) uniformly in compact
+\(u\), by Mehler--Heine uniformly as \(j\to\infty\) for
+bounded \(j^2u/n^2\). The \(j/n\) small contribution is
+\(O(\delta^2)\) after \(n^{-2}\) normalization on bounded
+real \(u\ge0\), by \(|P_j|\le1\) on \([-1,1]\).
+Then Riemann sums give (1). Reflection gives the same
+at \(-1\). See \href{https://dlmf.nist.gov/18.11.E5}{DLMF 18.11.5} for Mehler--Heine.
+Both \(L_i\) are projection kernels for physical Lebesgue
+measure in their own coordinate models: on \(\mathbb R\)
+this is Fourier projection to the indicated interval; on
+\(\mathbb R_+\), make the change \(R=\sqrt{2s}\),
+\(ds=R\,dR\) and use the order-zero Hankel projection to
+frequencies \(r\in[0,1]\). In particular
+\[
+ \int |\prod_i L_i(s_i,u_i)|^2 ds=\prod_i L_i(u_i,u_i)       \tag{4}
+\]
+on the mixed product model, with no scaling or additional density.
+All diagonal values on compact real sets are bounded and
+positive, including for the hard-edge phase because its
+diagonal integral is an integral of a continuous square with
+nonzero value at the low frequency endpoint.
+
+We record a local change-of-measure proof valid even at this
+mixed boundary. For \(\nu\) as in section 1 fix a small
+relative cube neighbourhood \(U\) of \(a\) with
+\(w(a)-\zeta\le w(t)\le w(a)+\zeta\), for fixed small
+\(\zeta>0\). Uniformly for \(x=x_n(u)\) in bounded real
+displacement, the outer region \(Q\setminus U\) is a
+fixed distance from \(x\). Take
+\(r_{n,x}(t)=(1-c|t-x|^2)^{k_n}\), positive and \(\le1\)
+on \(Q\), and \(k_n=o(n)\) dominating the BM logarithms
+and \(\log(n+1)\) for \(\nu\) and Lebesgue. The multiplier
+has each coordinate degree at most \(2k_n\).
+Testing Christoffel extremizers at orders \(n-2k_n\)
+and \(n\) in the two directions gives
+\[
+ \lambda_n^\nu(x)\le(w(a)+\zeta)\lambda_{n-2k_n}^{dx}(x)+o(n^{-M}),
+ \quad
+ \lambda_{n+2k_n}^{dx}(x)\le\lambda_n^\nu(x)/(w(a)-\zeta)+o(n^{-M}).
+\]
+Indeed on \(U\) use the density comparison, and off \(U\)
+exponential decay of \(r_{n,x}\) dominates sup growth by
+Bernstein--Markov (the minimizing norms are bounded by the
+constant competitor). The Lebesgue measure is BM for tensor
+degree by the elementary full cube Legendre kernel estimate
+of polynomial growth. The shifted-degree inputs are the
+same asymptotics because \(k_n=o(n)\) (the local displacement
+at order \(j=n\pm2k_n\) becomes \((j/n)^{\epsilon_i}u_i\)).
+Sending \(\zeta\downarrow0\) yields the precise uniform diagonal
+limit \(w(a)^{-1}\prod_i L_i(u_i,u_i)\) for \(\nu\).
+
+For off-diagonal comparison use an intermediary measure \(\tau\)
+which dominates both \(\nu\) and \(w(a)\,dx\) and near \(a\)
+has density \(\max\{w(t),w(a)\}\). It can be defined by
+the sum of the measures off the fixed neighbourhood. It has
+BM and the same sharp diagonal at \(a\). Lubinsky's comparison inequality \cite{Lub} applies to the same finite tensor
+polynomial spaces: if \(\sigma\le\tau\), then
+\[
+ \int_Q |T_n^\sigma(x,t)-T_n^\tau(x,t)|^2\,d\sigma(t)
+                 \le T_n^\sigma(x,x)-T_n^\tau(x,x).
+\]
+Indeed expand the square, reproduce the mixed term under
+\(\sigma\), and majorize the last term by its integral
+under \(\tau\). Evaluate at \(y\) by Cauchy--Schwarz against
+\(T_n^\sigma(y,\cdot)\); using the diagonal asymptotics
+makes the off-diagonal difference \(o(n^M)\) for real
+arguments in compact displacement sets. Use this for
+\(\sigma=\nu\) and \(\sigma=w(a)\,dx\). Consequently
+\[
+ n^{-M}T_n^\nu(x_n(u),x_n(v))
+      \longrightarrow w(a)^{-1}\prod_iL_i(u_i,v_i).
+ \tag{5}
+\]
+This transfer uses only the relative local density and does not
+assume global product structure.
+
+\section{Separated lifts and group averaging}
+
+For fixed real bounded \(u_n\to u\), the kernel column
+\(T_n^\nu(\cdot,x_n(u_n))\), normalized in squared norm by
+\(n^{-M}\), has all its limiting mass near its macrocentre.
+Indeed its total normalized squared norm equals the
+diagonal by reproduction; by (5), in the mixed zoom box
+of size \(R\) the scaled squared norm tends to
+\(w(a)^{-1}\int_{\text{box}(R)}|\prod L_i(s_i,u_i)|^2 ds\).
+The scaled Jacobian is \(n^{-M}\), the local density tends
+to \(w(a)\), and the convergence is uniform there. Now
+let \(R\to\infty\) and use (4). The mass outside any fixed
+ordinary neighbourhood of \(a\) is \(o(1)\) after the
+\(n^{-M}\) normalization. The same is true uniformly for
+compact real \(u\) by the subsequence argument just given.
+
+Let \(b=\sigma a\ne a\) be another orbit point, so its
+endpoint/interior count gives the same \(M\). On a small
+product rectangle around \(b\) within the cube, disjoint
+from \(a\), the density is bounded below. Tensor kernels
+on that local rectangle bound the value of a tensor
+polynomial with respect to its local \(L^2\) norm by
+\(C n^{M/2}\) at real or complex points bounded in the
+mixed zoom coordinates of \(b\). To see this, for each
+interior coordinate take an interval with \(b_i\) interior
+and use the standard \(O(n^{1/2})\) norm-to-sup bound on
+its central part (e.g. Laplace's integral for Legendre
+and Cauchy--Schwarz). An additional complex displacement
+\(O(1/n)\) inside that chart costs a bounded factor by
+interval Bernstein--Walsh. In each endpoint coordinate
+take a one-sided interval with endpoint \(b_i\): the
+Legendre sup bound gives \(O(n)\) norm-to-sup on its whole
+real interval, and the complex \(O(1/n^2)\) excursion
+costs a bounded factor by the square-root edge behaviour of
+the interval extremal function. Tensor Cauchy--Schwarz
+multiples the factors. Thus for the kernel column with
+real source in the zoom of \(a\), separated lift evaluation
+is \(o(n^M)\) at the zoom of \(b\), using the local \(o(n^M)\)
+squared norm. Real compact uniformity follows from the
+same argument. Real bilinear two-point kernel polynomials
+have locally uniform complex bounds \(O(n^M)\), by
+Cauchy--Schwarz with the complex local evaluation bounds
+at the respective lift points. Normal-family convergence
+and uniqueness on the real permitted displacement pairs
+(they contain a nonempty real open set) extend both (5)
+and the separated-lift vanishing to complex compact pairs.
+
+Now insert (5) and the zero limits at \(b=\sigma a\ne a\)
+in (3). The surviving \(\sigma\) fix the base values and
+their endpoint types, i.e. \(\sigma x_n(v)=x_n(\sigma v)\).
+The factor \(1/d!\) persists even at collisions; the
+stabilizer produces a sum, not an additional normalization
+of its size. This proves (2).
+
+\section{Geometry in coefficient coordinates}
+
+At a distinct interior root tuple let \(J=D\Phi_a\),
+\(D_0=\mathrm{diag}((1-a_i^2)^{-1/2})\), and \(y=\Phi(a)\).
+The root map locally inverts \(\Phi\), so an ordinary
+coefficient perturbation \(y+h/n\) has roots
+\(a+J^{-1}h/n+O(n^{-2})\), uniformly on compact
+displacement sets. The spectral body in those coordinates
+is the parallelepiped
+\[
+ A_y=J^{-\mathsf T}D_0[-1,1]^d.
+\]
+Writing the limit in Fourier integral form its normalizing
+density is that of \(\mu\) at \(y\),
+\(h_\mu(y)=d!w(a)/|\det J|\): the change of Fourier
+variables sends \(\prod_i L_i\) to the integral over \(A_y\)
+with Jacobian \(|\det J|\). Thus the body tiles by
+translations. This explains, locally, why the cubature
+support need not have the cross-polytope obstruction of
+the three-dimensional total-degree cube, without
+reproving or claiming new Gaussian cubature rules.
+
+At a general collision, let \(a^{(c)}\) be the distinct
+centres of the root clusters with multiplicities \(m_c\).
+Near \(y\) the monic cluster factors have analytic
+coefficients even at collisions within each cluster:
+the derivative of their multiplication is invertible
+because the distinct base factors are pairwise coprime.
+Indeed reduce its zero linear combination modulo each
+factor successively, so the variation of that factor
+is zero (its degree is smaller than the factor). The
+inverse function theorem now gives legitimate local
+coefficient coordinates. Write the coordinates of each
+factor in elementary symmetric functions of the
+deviations of its roots from \(a^{(c)}\). Formula (2)
+uses scales \(n^{-\epsilon_c k}\) for the \(k\)-th such
+coordinate, where \(\epsilon_c=1\) for an interior
+cluster and \(2\) for an endpoint cluster (with the
+obvious inward sign at endpoints). Thus (2) has a
+literal interpretation in a nonsingular local
+coefficient chart, even on collision strata. The
+permutation sum is not a translation-invariant bulk
+kernel on the collision chart; no such assertion is
+made. Complex pairs can also be represented by roots
+of the scaled local cluster polynomials; compact
+coefficient boxes have bounded roots and the formula
+is symmetric in each cluster.
+
+
+\section{An extremal formula for the coefficient domain}
+For completeness we verify directly the identification of the bulk spectral body with the Baran dual unit ball. Write $g_I$ for the logarithmic interval extremal function, $I=[-1,1]$, and $V_\Gamma$ for the ordinary total-degree Siciak extremal function. The tensor-degree product extremal function is classical; see Bos--Levenberg \cite[Prop.~2.4]{BL}. The finite symmetric quotient lets us verify it directly on the coefficient body. For every complex root tuple $z$,
+\begin{equation}\label{v}
+ V_\Gamma(\Phi(z))=\sum_j g_I(z_j).
+\end{equation}
+The upper bound follows by sequential one-variable Bernstein--Walsh estimates on $p\circ\Phi$, degree at most $n$ in each coordinate. For the lower bound use $\prod_j T_n(z_j)$: it has unit sup bound on $I^d$, is symmetric, and belongs to the correct degree space by the exact correspondence. For each $z_j$ outside $I$, $\log|T_n(z_j)|/n\to g_I(z_j)$ by the Joukowski formula. For all $z_j\in I$, simultaneous recurrence of the finitely many angles $\theta_j$ (by Dirichlet's elementary pigeonhole argument) gives an unbounded common subsequence with $T_n(z_j)=\cos(n\theta_j)\to1$; if there is a bounded exact return time, take its multiples. Hence the claimed formula holds everywhere and is continuous since root multisets vary continuously.
+
+At a distinct interior tuple $a$, apply the analytic inverse of $\Phi$ and the interval formula $g_I(a+h)=|\Im h|/\sqrt{1-a^2}+O(|h|^2)$ to \eqref{v}. Its normal derivative at $y=\Phi(a)$ is $\sum_i|(J^{-1}v)_i|/\sqrt{1-a_i^2}$, exactly the support function of the parallelepiped in the preceding section. In the root-cluster chart, the same formula shows $nV_\Gamma(y_n)$ tends to a sum of the interior terms $|\Im\lambda_{c,i}|/\sqrt{1-(a^{(c)})^2}$ and the endpoint terms $|\Im\sqrt{2\lambda_{c,i}}|$, where the $\lambda_{c,i}$ are the scaled root displacements with inward positive signs at endpoints. At $1$ this follows by the substitution $1-\lambda/n^2=\cos(2\arcsin(\sqrt{\lambda/2}/n))$, and $-1$ follows by reflection. The expansions are uniform for bounded root displacements; roots of compact sets of scaled monic cluster polynomials are bounded. This is not a linear boundary norm, but the complex extremal scaling at the same cluster coordinates. We make no priority claim for \eqref{v} as a pluripotential identity.
+
+\section{Relation to earlier results and verification}
+The exact dimension-bound Gaussian cubature for the product pushforward, and the symmetric-product quotient on which it rests, are earlier results of Berens--Schmid--Xu \cite{BSX} (see also \cite{XuSurvey,XuD2}); Bracciali--Pi\~nar \cite[\S3]{BP} analyze the same cubic domain and its discriminant. The fixed product-weight case of the kernel can be obtained directly from the finite tensor kernel and one-variable limits. The proof here treats arbitrary symmetric local lift densities under the stated BM hypothesis, proves the separated-lift comparison even at mixed endpoint and collision scales, and identifies the all-strata kernel. Huang's latest bulk theorem for tensor degree on the convex box \cite[Thm.~19.2]{Huang} agrees with the bulk reference step; it does not cover the nonconvex quotient and its collision scales directly. Nothing here claims a new finite Gaussian cubature rule or convergence on all nonconvex domains.
+
+\paragraph{AI assistance.} OpenAI AI systems contributed to the mathematics, drafting and two independent internal mathematical checks. This is a paper proof, not Lean verification or journal peer review. An optional example script only checks small finite orbit identities and model normalizations.
+
+\begin{thebibliography}{9}
+\bibitem{BSX} H.~Berens, H.~J.~Schmid and Y.~Xu, \emph{Multivariate Gaussian cubature formulae}, Arch. Math. 64 (1995), 26--32. \href{https://doi.org/10.1007/BF01193547}{Article}.
+\bibitem{XuSurvey} Y.~Xu, \emph{On orthogonal polynomials in several variables}, Fields Institute Communications 14 (1997), 247--270. \href{https://pages.uoregon.edu/yuan/paper/fields.pdf}{Author's copy}.
+\bibitem{XuD2} Y.~Xu, \emph{Orthogonal polynomials and expansions for a family of weight functions in two variables}, \href{https://arxiv.org/abs/1012.5268v2}{arXiv:1012.5268v2}.
+\bibitem{Lub} D.~S.~Lubinsky, \emph{A new approach to universality limits involving orthogonal polynomials}, Ann. of Math. 170 (2009), 915--939. \href{https://doi.org/10.4007/annals.2009.170.915}{Article}.
+\bibitem{Huang} X.~Huang, \emph{Polynomial spaces are locally Paley--Wiener: spectral geometry and sampling redundancy}, \href{https://arxiv.org/html/2611.25844v4}{arXiv:2611.25844v4}, 2026.
+\bibitem{BP} C.~F.~Bracciali and M.~A.~Pi\~nar, \emph{On multivariate orthogonal polynomials and elementary symmetric functions}, Numer. Algorithms 92 (2023), 183--206. \href{https://doi.org/10.1007/s11075-022-01434-4}{Article}.
+\bibitem{BL} L.~Bos and N.~Levenberg, \emph{Bernstein--Walsh theory associated to convex bodies and applications to multivariate approximation theory}, \href{https://arxiv.org/abs/1701.05613}{arXiv:1701.05613}; Constructive Approximation (2018).
+\end{thebibliography}
+\end{document}

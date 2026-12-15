@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={把根挤到一起，坐标会怎么变}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{9pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\thispagestyle{empty}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 把根挤到一起，坐标会怎么变}
+
+\large
+拿三个介于 $-1$ 和 $1$ 的数当作一个三次式的三个根。
+你可以看这三个数本身，也可以只看三次式的三个系数：
+比如第一个系数记总和，第二个记两两相乘的和，第三个记三个数的乘积。
+
+用三个根画图，所有可能组成一个方盒。用三个系数画图，
+却得到一块\textbf{有凹陷}的形状：两个都能写成三个实根的多项式，
+把它们的系数取平均，结果可能冒出非实根。这块区域早就有人用来构造特别省点的积分方法。
+Huang 最近的文章具体问过：如果把它放大，里面多项式的局部规律究竟是什么？
+
+\section*{根全都分开时}
+换回三个根来看，三个方向各有一条熟悉的「正弦探针」曲线。
+换回系数，坐标都歪了，但可以算清怎么歪：局部能辨认的频率合起来，
+是一个斜着放的方盒，不是普通三维方盒里总次数多项式常见的尖角频率形状。
+
+这不是在重新发现那套省点积分公式。这里算的是放大后，
+两点之间的整个探针反应，而不是积分选了多少个点。
+
+\newpage\thispagestyle{empty}
+{\color{ink}\LARGE\bfseries 根重合时，要用不同档位的显微镜}
+
+用两个根最容易看出这件事。$a+t$ 和 $a-t$ 的和一直是 $2a$，
+而乘积是 $a^2-t^2$。所以，根只动了一小截，乘积只动了那一截的平方。
+三个根一起挤时，还会出现三次方的尺度。
+
+论文把每一团接近的根单独拆开。团内第一个系数看一次方的变化，
+第二个看二次方，第三个看三次方。若这团根已经贴到允许区间的端点，
+连根本身要放大的倍数也不一样，探针就从正弦换为贝塞尔曲线。
+根恰好重合时，交换它们的影响不能简单抹掉，最后的答案要把这些可能性加起来。
+
+\section*{哪些地方真正推广了}
+经典的独立、乘积型情形可以直接从一维公式切入。本稿也允许根之间有不独立的权重，
+只要满足论文里的局部密度和全局控制条件；还给出了根重合和贴着端点时的完整极限。
+这从具体例子回答了那个开放方向的一部分，不是任意非凸形状的通用答案。
+
+\noindent\color{accent}\rule{\textwidth}{.5pt}\par\smallskip\color{black}
+\normalsize
+本稿是 AI 协作研究，证明经过独立内部数学复核。
+这里没有整篇 Lean 形式化，也不等于期刊同行评审。
+\end{document}

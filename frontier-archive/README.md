@@ -1,8 +1,8 @@
 # 数学前沿研究稿 · Frontier manuscripts
 
-这里按编号汇集 27 份英文稿：3 份已在本仓库的公开稿，24 份论文与补充稿。不是 27 道互相独立的题：若干编号是同一问题的加强、另一种证明或不同阶的完整分类。每份都链接 PDF 和 TeX，可从论文内找到原问题和前人的结果。
+这里按编号汇集 28 份英文稿：3 份已在本仓库的公开稿，25 份论文与补充稿。不是 28 道互相独立的题：若干编号是同一问题的加强、另一种证明或不同阶的完整分类。每份都链接 PDF 和 TeX，可从论文内找到原问题和前人的结果。
 
-This collection contains 27 manuscripts and supplements: three existing repository papers and twenty-four papers supplied in this directory. The count is by manuscript, not independent solved problems. The research, drafting, and internal mathematical checks were AI-assisted with OpenAI systems. None of these internal checks is journal peer review. The table labels what Lean or each exact checker actually covers. No new blanket reuse license is added by this archive; see the original terms for third-party software and cited material.
+This collection contains 28 manuscripts and supplements: three existing repository papers and twenty-five papers supplied in this directory. The count is by manuscript, not independent solved problems. The research, drafting, and internal mathematical checks were AI-assisted with OpenAI systems. None of these internal checks is journal peer review. The table labels what Lean or each exact checker actually covers. No new blanket reuse license is added by this archive; see the original terms for third-party software and cited material.
 
 **Read first.** No. 09 preserves the reviewed manuscript and must be read with its [correction to §5](09-bk-corner-limits/EvenAxisCorrection.pdf). No. 10 already includes that correction. The correction is not counted as a separate manuscript.
 
@@ -35,6 +35,7 @@ This collection contains 27 manuscripts and supplements: three existing reposito
 | 25 | [Sharp weighted product shifts on simplices](25-weighted-simplex-products/) · [PDF](25-weighted-simplex-products/WeightedSimplexProducts.pdf) · [TeX](25-weighted-simplex-products/WeightedSimplexProducts.tex) | Explicit weighted leading constants on simplex faces; eventual radial cutoff for a terminal zero of multiplicity at least two. Simple-terminal-zero method obstruction, not a universal true cutoff. | Paper proof; exact rational examples. |
 | 26 | [Quartic limits on products of simplices](26-product-simplex-limits/) · [PDF](26-product-simplex-limits/ProductSimplexLimits.pdf) · [TeX](26-product-simplex-limits/ProductSimplexLimits.tex) | Exact quartic limit and zero/positive dichotomy on fixed simplex products, with the individual generators and one total-degree cap. | Paper proof; optional arithmetic examples. |
 | 27 | [Hard-edge universality at simple corners](27-hard-edge-corners/) · [PDF](27-hard-edge-corners/HardEdgeCorners.pdf) · [TeX](27-hard-edge-corners/HardEdgeCorners.tex) | Full n⁻² scale polynomial kernel at simple polyhedral vertices and convex orthant corners, arbitrary integrable Jacobi powers, and a nonconvex centre transfer. | Paper proof; optional arithmetic examples. |
+| 28 | [Local kernels on the real-root coefficient body](28-real-root-quotient/) · [PDF](28-real-root-quotient/CubatureQuotient.pdf) · [TeX](28-real-root-quotient/CubatureQuotient.tex) | Nonconvex cubature-domain bulk spectrum and full microscopic kernels at collisions and endpoints under the stated lift densities. | Paper proof; optional exact arithmetic examples. |
 
 ## Reading paths
 

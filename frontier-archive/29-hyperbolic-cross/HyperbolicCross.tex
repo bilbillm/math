@@ -1,0 +1,302 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.075in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1.4em}
+\title{Two microscopic scales for the polynomial hyperbolic cross}
+\author{AI-assisted research manuscript}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For polynomial hyperbolic-cross spaces on a box, the interior kernel has two different scaling limits. After the natural dimension normalization, moving points at coordinatewise logarithmic scales retain a fraction of the kernel given by the volume of a cut of a probability simplex. This is stable under bounded comparable nonproduct changes of density. At the critical exponents, the volume fraction generically vanishes; for product reference measures a smaller normalization retains an oscillatory integral over a true continuous hyperbolic cross. One-dimensional Christoffel--Darboux cancellation proves uniform summability of its dyadic cell integrals, without absolute integrability of the integrand.
+\end{abstract}
+\section{Statements}
+
+Fix \(d\ge2\), \(Q=[-1,1]^d\) and
+\[
+ H_T=\{k\in\mathbb N^d:\ \prod_{j=1}^d k_j\le T\},\qquad N_T=|H_T|.
+\]
+Here \(\mathbb N=\{1,2,\ldots\}\), so the corresponding monomials
+have exponents \(k_j-1\). Let \(V_T\) be that polynomial space.
+Take \(\mu_0=\bigotimes_j \mu_j\), each a Jacobi measure
+with real exponents \(>-1\) and arbitrary fixed positive
+multiplicative normalization. We allow more generally any
+regular one-dimensional measure \(\mu_j\) on \([-1,1]\) with
+positive continuous local density \(w_j\) and uniformly
+bounded orthonormal polynomials on a fixed neighbourhood
+of the reference interior coordinate \(x_j\), for which the
+standard one-dimensional bulk limit with that local density holds.
+Use \(K_T^0\) for the kernel on \(V_T\) for \(\mu_0\).
+Let \(\theta_j=\arccos x_j\), and \(c_j=1/(\pi w_j(x_j)\sin\theta_j)\).
+
+\begin{theorem}[Logarithmic scale law] With \(\mu=h\,\mu_0\),
+\(0<c\le h\le C\) on the whole box and \(h\) continuous at
+this interior point \(x\), let \(x_T,y_T\to x\) and
+\[
+ \delta_j(T)=\arccos (x_{T,j})-\arccos(y_{T,j}),\qquad
+ a_j=\lim_{T\to\infty}\frac{-\log|\delta_j(T)|}{\log T}
+                       \in[0,\infty],
+\]
+where the logarithmic exponent is \(+\infty\) when the
+displacement vanishes. Let \(U\) be uniform probability
+on the \((d-1)\)-simplex \(u_i\ge0,\ \sum u_i=1\).
+Then
+\begin{equation}
+ \frac{K_T^\mu(x_T,y_T)}{N_T}\longrightarrow
+       \frac{\prod_j c_j}{h(x)}
+                       \Pr(U_i\le a_i\text{ for all }i).
+\end{equation}
+The normalized correlation (division by the geometric mean
+of the two diagonals) tends to just the probability. In
+particular this limit usually cannot be a continuous
+translation-invariant scaling kernel in the rescaled displacements:
+at equal scaling \(T^{-a}\), for \(1/d\le a<1\), the limit at a
+fixed fully nonzero vector is the strict fraction \(\Pr(\max_i U_i\le a)<1\)
+and at the zero vector is \(1\). For equal scaling \(a<1/d\)
+the generic off-diagonal limit is zero; \(a\ge1\) collapses
+the normalized profile to one. The exact probability equals
+\(\sum_{J\subseteq[d]}(-1)^{|J|}(1-\sum_{j\in J}a_j)_+^{d-1}\).
+
+\end{theorem}
+
+\begin{theorem}[Critical two-point law] For the product measure \(\mu_0\),
+take every \(a_i>0\), \(\sum_i a_i=1\), and suppose
+\(T^{a_i}\delta_i(T)\to\tau_i\ne0\), with \(x_T,y_T\to x\).
+Then the first nontrivial exact scale (not asserted to have a
+nonzero value for every \(\tau\)) is
+\begin{equation}
+ T^{-1}K_T^0(x_T,y_T)\longrightarrow
+   \left(\prod_j c_j\right)
+   \int_{\substack{s_i>0\\\prod_i s_i\le1}}^{\rm osc}
+                     \prod_i\cos(\tau_i s_i)\,ds. 
+\end{equation}
+The integral is the sum of integrals on all dyadic rectangles
+intersected with \(\{\prod s_i\le1\}\); that sum of signed
+rectangle integrals converges absolutely, and the same limit
+can be obtained by restricting all \(s_i\) to \([\eta,1/\eta]\)
+and taking \(\eta\downarrow0\). The integrand need not be
+absolutely integrable on the full region. The product reference
+hypothesis in (2) is important; (1)'s transfer of a general
+multiplier \(h\) does not control the smaller order \(T\).
+
+\end{theorem}
+
+\section{Elementary log-counting lemma}
+
+One has \(N_T\sim T(\log T)^{d-1}/(d-1)!\), and under uniform
+choice of \(k\in H_T\), \(s_j=(\log k_j)/\log T\) converges
+in law to \(U\). More generally, if nonnegative bounded
+weights \(b_{j,k}(T)\) have uniform approximate Cesàro limits
+\(R^{-1}\sum_{1\le k\le R}b_{j,k}(T)\to c_j\) whenever
+both \(R,T\to\infty\), then the weighted empirical law with
+mass divided by \(N_T\) converges to
+\((\prod c_j)\operatorname{Law}(U)\).
+
+Here are details. The count of \(j\)-tuples of product at most
+\(T\) is \(O_j(T(1+\log T)^{j-1})\) by induction using the
+harmonic sum. Fix \(k_1,\ldots,k_{d-1}\) with product \(P\)
+and sum \(k_d\le R=T/P\). For continuous log-test functions,
+discard the ones with \(k_d<R T^{-\zeta}\): boundedness gives
+total \(O(T^{1-\zeta}(1+\log T)^{d-1})\).
+Replace \(s_d\) on the rest by \(1-\sum_{i<d}s_i\) at
+a uniform test-function continuity cost on letting \(\zeta\to0\).
+Now \(\sum_{k_d\le R}b_{d,k_d}(T)=c_d R+o(R)\) uniformly
+for \(R\ge T^{\zeta}\). The strip \(R<T^\zeta\) can be
+handled just by boundedness and has \(O(\zeta)\) limiting
+fraction, by the harmonic measure calculation below.
+In the unweighted case the rounding \(R\to\lfloor R\rfloor\)
+costs only the \((d-1)\)-tuple count \(O(T(1+\log T)^{d-2})\).
+
+For the remaining coordinates their product weights times
+\(1/P\), after division by \((\log T)^{d-1}\), are product
+measures of the one-dimensional factors
+\[
+ (\log T)^{-1}\sum_{k\le T}\frac{b_{j,k}(T)}{k}
+                                             \delta_{\log k/\log T}.
+\]
+Summation by parts and the Cesàro hypothesis give weak
+convergence to \(c_j\,ds\) on \([0,1]\): the portion of indices
+below any fixed large cutoff has vanishing mass, and above
+it the relative error of all cumulative sums is uniformly
+small when \(T\) is large. Integration of the product over
+\(\sum_{j<d}s_j\le1\) uses its measure-zero boundary.
+The additional strip \(1-\zeta<\sum s_j\le1\) indeed has
+measure \(O(\zeta)\) there. The limiting volume is \(1/(d-1)!\)
+and the last coordinate is fixed by the sum condition.
+This proves the weighted and unweighted assertions of the lemma,
+including rectangular restrictions whose boundaries have zero
+limiting simplex measure.
+
+\section{The log-scale kernel for a product measure}
+
+Write the orthonormal basis in each coordinate as \(p_{j,m}\),
+indexed by degree \(m=k-1\). The product basis is exact, so the
+kernel is a sum of products \(p_{j,k-1}(x_{T,j})p_{j,k-1}(y_{T,j})\).
+Take
+\(b_{j,k}(T)=p_{j,k-1}(x_{T,j})^2\).
+One-variable sine-kernel asymptotics on the diagonal give
+the weighted counting hypotheses of Section~2, with limit
+\(c_j\) uniform along these moving centres (the usual bulk
+uniformity in a small neighbourhood when using the abstract
+one-coordinate hypotheses). Uniform boundedness on slightly
+larger fixed intervals is standard for the Jacobi case.
+
+For any finite positive threshold \(a_i\) and small fixed
+\(\zeta>0\), the low sector \(s_i<a_i-\zeta\) satisfies
+\(k_i|\delta_i(T)|=o(1)\), uniformly there. The same holds for
+every \(k_i\le T\) if \(a_i=+\infty\).
+The elementary interior Bernstein bound on the smaller of
+two real intervals around \(x_i\), with the uniformly bounded
+orthonormal polys on the larger interval, is
+\(|p_{i,k-1}'|\le Ck\). Since angle and physical displacements
+are comparable on these interior intervals, replacing each
+low product by \(b_{i,k}(T)\) has a uniform \(o(1)\) error.
+When \(a_i=0\) the low region for that coordinate is empty.
+Discard all strips \(a_i-\zeta\le s_i\le a_i+\zeta\) for finite
+\(a_i\); their total relative count is \(O_d(\zeta)\) by
+the log law. All kernel summands are uniformly bounded.
+
+Partition the remaining non-low tuples by their first
+coordinate \(i\) with \(s_i>a_i+\zeta\), so this coordinate is
+not one with \(a_i=+\infty\). For fixed other indices the
+allowed \(k_i\) form an interval, due to the cross restriction
+and the single-coordinate threshold. The Christoffel--Darboux
+formula for the one-variable orthogonal polys bounds this
+sum by \(C/|x_{T,i}-y_{T,i}|\), by taking a difference
+of two partial kernels: the two endpoint orthonormal polys
+are uniformly bounded locally and the recurrence coefficients
+are bounded on \([-1,1]\). Thus for large \(T\) the
+interval sum is \(O(T^{a_i+\zeta/2})\). Existence of a high
+\(k_i\) forces \(\prod_{j\ne i}k_j\le T^{1-a_i-\zeta}\).
+The corresponding \((d-1)\)-tuple count is
+\(O(T^{1-a_i-\zeta}(1+\log T)^{d-2})\) when this
+is a nonempty sector. Other summands factors stay bounded.
+The high-sector contribution is consequently \(o(N_T)\).
+Now use the weighted log counting on the all-low sector,
+and let \(\zeta\to0\). This proves (1) for \(h=1\), including
+\(a_i=0,+\infty\). The probability formula is simple
+inclusion-exclusion over \(U_i>a_i\): shifting those
+coordinates by \(a_i\) leaves a simplex with linear size
+\((1-\sum_{i\in J}a_i)_+\). On the diagonal \(a_i=+\infty\)
+all \(i\), so the normalization is \((\prod c_j) N_T\).
+
+\section{Change of weight at the larger scale}
+
+Base kernel energy concentrates near its observation point.
+Indeed, for the region \(y\) with \(|y_i-x_{T,i}|\ge\varepsilon\)
+in a selected coordinate, orthogonally expand in all other
+coordinates in the integrated squared column against \(\mu_0\).
+For each of those index tuples the residual \(i\)-polynomial
+is the one-variable kernel of consecutive orders
+\(0,\ldots,\lfloor T/P\rfloor-1\). On the stated outside region
+its squared integral is bounded uniformly: use the CD
+formula with denominator at least \(\varepsilon\), the
+two orthonormal polynomial values at the interior \(x_{T,i}\)
+are bounded, and their squared integrals at \(y_i\) are one.
+The case of a singleton order is bounded directly.
+The fixed other factors at \(x_T\) are bounded, and there
+are \(O(T(1+\log T)^{d-2})=o(N_T)\) other tuples.
+Sum over \(i\). Hence the rescaled squared column has energy
+\(o(N_T)\) outside any fixed rectangular neighbourhood of \(x\).
+
+Use \(k^0(\cdot)=K_T^0(\cdot,x_T)\),
+\(k^\mu(\cdot)=K_T^\mu(\cdot,x_T)\), and \(h_0=h(x)\).
+For any \(p\in V_T\), reproducing shows that pairing
+\(k^\mu-h_0^{-1}k^0\) with \(p\) in \(L^2(h\mu_0)\) is
+pairing \(k^0(1-h/h_0)\) with \(p\) in \(L^2(\mu_0)\).
+The global lower bound of \(h\) lets us bound the norm
+of this dual functional by a constant times
+\(\|(1-h/h_0)k^0\|_{\mu_0}=o(\sqrt{N_T})\):
+on every sufficiently small neighbourhood the multiplier
+is arbitrarily small by continuity at \(x\), and its
+bounded exterior contributes \(o(\sqrt{N_T})\) by
+the concentration just proved. Thus the two columns
+differ by \(o(\sqrt{N_T})\) in weighted norm. Evaluating
+at \(y_T\) costs \(O(\sqrt{N_T})\), since the lower
+constant of \(h\) compares the evaluation norm to the
+base diagonal, bounded by the product-polynomial
+pointwise estimates on the compact interior.
+This proves (1). No \(o(T)\) error for the same transfer is
+claimed.
+
+\section{Critical scale, finite windows, and spectral tails}
+
+Now assume \(\sum a_i=1\), \(a_i>0\), and \(\tau_i\ne0\).
+Use physical angular displacements as above. For each coordinate
+view
+\[
+ \eta_{i,T}=\frac1{T^{a_i}}\sum_{k\ge1}
+ p_{i,k-1}(x_{T,i})p_{i,k-1}(y_{T,i})\,\delta_{k/T^{a_i}}
+\]
+as a locally finite signed measure. Its mass on \([0,R]\)
+tends to \(c_i\int_0^R\cos(\tau_i s)\,ds\), by the
+one-dimensional sine-kernel asymptotic at order
+\(\lfloor R T^{a_i}\rfloor-1\). Indeed the angular difference
+multiplied by that order tends to \(R\tau_i\), and the
+degree-normalized sine kernel is \(c_i\operatorname{sinc}(R\tau_i)\).
+One can apply the usual compact-centre version with centre
+\(x_{T,i}\), so no stronger convergence of \(x_{T,i}\) to
+\(x_i\) is needed. Uniform boundedness of each summand gives
+\(|\eta_{i,T}|(I)\le C(|I|+T^{-a_i})\) for any interval
+inside a fixed compact. Products of these signed measures
+converge against rectangles to the product of the limiting
+densities. On a fixed compact box they also converge across
+the product boundary \(\prod s_i=1\), by approximation with
+unions of grid rectangles: the number of rectangles is
+finite for a fixed grid and the variation upper bound
+controls the grid region near the surface, whose Lebesgue
+measure can be made arbitrarily small. The same applies
+to the outer box faces. Thus (2) is proved on all fixed
+compact positive frequency boxes.
+
+It remains to handle the infinite horns; a plain dominated
+integral at infinity would be false. Partition the positive
+orthant into rectangles \(2^{m_i}\le s_i<2^{m_i+1}\),
+\(m_i\in\mathbb Z\). A nonempty intersection with
+\(\prod s_i\le1\) requires \(S=\sum_i m_i\le0\). Write
+\(H=\max_i m_i\). Fix a coordinate \(j\) attaining \(H\).
+For fixed other scaled indices in this cell and in the
+cross the admissible \(k_j\) form an interval. By (local)
+CD and the nonzero angular limit its sum of products is
+\(O(T^{a_j})\), or by termwise size it is bounded by
+\(C T^{a_j} 2^{H}\): a nonempty cell implies
+\(T^{a_j}2^H>1/2\) and rounding costs only a constant factor.
+Similarly each other nonempty coordinate cell has at most
+\(C T^{a_i}2^{m_i}\) indices. Therefore the cell contribution
+divided by \(T\) has absolute value at most
+\begin{equation}
+ C 2^{S-\max(H,0)} .                                          
+\end{equation}
+Here crucially \(\sum a_i=1\). The identical bound for the
+continuous oscillatory cell integral follows by fixing the
+other variables, and using the bounded primitive of
+\(\cos(\tau_j s_j)\), or the interval length in \(j\).
+The constants can be common if the nonzero \(\tau_i\)
+stay in compact sets away from zero.
+
+The right side of (3) is summable over all dyadic cells
+with \(S\le0\). For \(H\ge0\) the number at fixed \(H,S\)
+is \(\le C_d(1+dH-S)^{d-2}\), by writing the \(d\)
+nonnegative integers \(H-m_i\) of given sum, one of which
+is zero. Sum \(2^{S-H}\) against this polynomial.
+For \(H<0\) use \(S\le dH\) and write \(dH-S\ge0\) in
+the same count, yielding an outer geometric series in
+\(H<0\). This proves uniform summable domination of cell
+contributions, independent of \(T\). Applying the compact
+window convergence of each fixed cell then summing gives (2).
+If truncated boxes do not align with dyadic cells the
+same bound applies on partial cells because the one-coordinate
+interval property is unchanged; so all the stated truncation
+conventions agree.
+
+\section{Prior work and verification boundaries}
+Huang explicitly asks for microscopic scales and spectral objects on a box for hyperbolic-cross index sets, which are outside the homothetic models of his Theorem~19.2; see Further Problem~1 of \href{https://arxiv.org/html/2611.25844v4}{arXiv:2611.25844v4}. The hyperbolic-cross count and norm estimates for hyperbolic-cross Dirichlet kernels are classical; see D\~ung, Temlyakov and Ullrich, \emph{Hyperbolic Cross Approximation}, Springer 2018, \href{https://doi.org/10.1007/978-3-319-92240-9}{doi:10.1007/978-3-319-92240-9}. Our one-variable inputs are the Christoffel--Darboux identity, the classical interior Jacobi polynomial bounds (Szeg\H{o}, \emph{Orthogonal Polynomials}, \S8.21), and the one-dimensional sine-kernel theorem (Lubinsky, \emph{Ann.\ of Math.} \textbf{170} (2009), 915--939, \href{https://doi.org/10.4007/annals.2009.170.915}{doi:10.4007/annals.2009.170.915}).
+Liflyand and Podkorytov \href{https://doi.org/10.1007/s11856-026-2928-1}{(2026, \S\S2--3)} use a dyadic decomposition of the true hyperbolic cross and Fourier analysis of a related union of cubes to control a global \(L^1\) norm; Nursultanov, Tikhonov and Weisz \href{https://doi.org/10.1007/s00041-026-10263-1}{(Theorem~4.2)} prove \(L^p\)/Pitt bounds for cross multipliers. Neither of these estimates gives the pointwise two-normalization limits proved above. In particular, no transfer to \(h\,\mu_0\) at the smaller scale is claimed, nor any result for every nonhomothetic index family or for sampling.
+
+\paragraph{Verification.}
+OpenAI AI systems assisted with conjecture selection, proof development, exposition and two separate mathematical checks of the proof. This is a paper proof, not a full Lean formalization or external peer review. The optional exact-arithmetic examples verify the stated probability formula in simple regimes, not the kernel limits.
+\end{document}
+

@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\guideLatin{Latin Modern Sans}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.65em}
+\definecolor{ink}{HTML}{173853}
+\definecolor{teal}{HTML}{196F69}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={小图案重复铺，能比体心立方更隐蔽吗},pdfauthor={}}
+\newcommand{\head}[1]{\vspace{.6em}{\sffamily\bfseries\large\color{ink} #1}\par}
+\begin{document}
+{\small\sffamily\bfseries\color{teal} 数学研究导读 \hfill 2026 年 12 月}
+\par{\sffamily\bfseries\huge\color{ink} 每格最多三个点，\\能比体心立方更「隐蔽」吗？}
+\vspace{.25em}
+
+拿许多个相同的小盒子填满空间，在每个盒子里放同样的点。用波照上去，有些方向和频率会产生回波，有些回波恰好互相抵消。低频得多高才第一次「看到」这组点？这个空档越大，数学上就越「隐蔽」。这里比的是点数相同、平均铺得一样密的方案。
+
+\head{盒子可以是斜的，点也可以随便加正权重}
+
+三维里，只要每个盒子最多三个点，仍不能胜过体心立方点阵。你可以把体心立方想成把相同的正方体搭起来，每个小盒子的角和正中心都有一个点；一个角被几个盒子共享。达到最好值的方案，就算换了盒子划分，所有点合在一起仍是这一个点阵，权重也一样。
+
+\head{三个点为什么耍不了花招？}
+
+把每个点的回波想成一根小箭头，箭头长短是权重。两根要互相抵消，只能等长、反向。三根要互相抵消，必须首尾围成一个闭合三角形；长度已定，便只剩顺时针和逆时针两种排法。论文利用这点，把所有可能抵消的低频位置归入一张规则格网。无论小盒子怎么拉斜，都能找到一张不比原方案更费点的单一点阵来对照。而三维里最好的那张单一点阵，就是体心立方。
+
+\head{这和原来那道大问题还差什么？}
+
+前人早就算出体心立方是单一点阵里最好的，也提出了任意点阵组合甚至不规则排布能不能超过它。老证明中一个容易踩的坑，是看到盒子允许某种波长，就以为一定有回波，其实盒子里几个点的波可能抵消。这篇专门堵住最多三个点的漏洞，不说四个点或任意复杂方案也已算完。论文是纸笔证明，两轮独立内部复核通过；没有整篇 Lean，也未经过外部同行评议。
+
+\medskip
+{\small\sffamily\color{teal}\href{https://arxiv.org/html/math-ph/0508004v2}{{\guideLatin Sütő}：早期晶格结果}\quad
+\href{https://arxiv.org/html/2609.03121v1#S1}{Cohen--Cohn--Viazovska：哪些维度已知，哪些还开着}}
+\end{document}

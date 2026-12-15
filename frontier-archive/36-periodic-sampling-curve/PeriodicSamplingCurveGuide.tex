@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={最省的采样点，能不能只印一块}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{10pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 最省的采样点，能不能只印一块？}
+
+\large
+想象你要画一张没有边际的传感器地图。每个传感器给一个正权重，
+你想用读数估计各种波形的总能量。理论上可以让点长得完全不规则，
+但那样你就得把整张无限长的地图记下来。
+
+这篇问：\textbf{能不能只画一块方形模板，然后在四面八方一直复制，
+而几乎不多用传感器，也几乎不降低测量的稳定度？}
+
+\section*{能。剪下一块最省的方案，接缝补一圈}
+Huang 之前已经刻画了固定频率范围下，不限规则的方案最少得用多少点。
+我们从接近最省的方案里取一块大方格。直接剪过去会出问题：
+某些波形正好在两块之间活动，拼接时可能漏掉它们。
+
+做法是让中间沿用原方案，在接缝附近加一圈规整的传感器。
+中间的点负责中间，接缝的点负责接缝。方格越长，周围这圈所占比例
+就越小。用同一块大模板重复，仍然可以越来越接近不限规则的最优成本。
+
+\section*{「接近」是两个量一起接近}
+每平方米用多少点要接近最省的值；对所有允许的波形，测量精度也要
+达到指定要求，差距随模板增大消失。没有说某一块有限大小的模板
+一定能在不放宽任何精度要求时恰好最省，也没有算出需要多大的模板。
+研究假设是频率范围凸，即图上任意两点连线都还在图里。
+
+\newpage
+{\color{ink}\LARGE\bfseries 为什么要看很多种「相位」？}
+
+考虑一个简单的余弦波。把模板向右挪半个波长，原来碰到高点的传感器
+可能碰到低点。真正的波形是很多种频率叠起来的，我们不能只挑一个
+看起来刚好对齐的相位就宣布成功。
+
+证明把这些不同的对齐方式拆成一系列检查。两块之间用规则网格补测，
+网格间距足够密时，不会把需要辨认的不同频率误认成一种。特别重要的
+是：同一个误差上界适用于所有相位，而不是每种相位都另配一套模板。
+
+\section*{它给计算多了一条路}
+原题允许在无限平面上随意摆点。现在可以先在一块有限模板里做优化，
+让模板越来越大，再把允许的精度差缩到零。对于文中指定的一类频率图，
+每个固定大小的问题都可以写成有限个代数条件检查。
+
+这不等于我们已经知道怎么高效求解，也不等于已经知道一般频率图的
+最优数字。它告诉我们，想逼近答案时，不必一开始就表示整个无限平面。
+
+\section*{前人的工作做到哪里？}
+\href{https://arxiv.org/html/2612.22017v1\#S2.SS2}{Huang 的局部定理}
+已经刻画了不限规则的最优成本。周期采样、多相位拆分、把某些采样方案
+周期化也都有先例。本篇新增的是：同一批周期模板可以同时逼近
+\textbf{任意指定稳定度下的最优成本}，再把这件事连到有限问题。
+上一篇的全图积分和这篇的一块模板，是两个不同的结论。
+
+\small
+核验：AI 协助，两次独立纸笔检查；未外部同行评审，不是 Lean 形式化证明。
+\end{document}
+

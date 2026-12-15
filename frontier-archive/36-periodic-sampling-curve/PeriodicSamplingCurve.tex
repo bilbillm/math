@@ -1,0 +1,317 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.07in,vmargin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Approximating optimal weighted sampling\\by periodic patterns}
+\author{AI-assisted research manuscript}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each compact convex frequency body, positive weighted sampling
+rules obtained by repeating one finite cell approach the unrestricted
+optimal density at any prescribed finite limiting squared-norm
+condition. We start from Huang's known exact window optimization
+and repair the seam with a thin collar, with estimates uniform over
+all frequency fibers. We also characterize the same optimal density
+as a two-scale limit of finite trigonometric matrix problems.
+This is approximation of the optimal curve, not a claim of exact
+periodic attainment at the cap or an effective convergence rate.
+\end{abstract}
+\section{Statement, including a finite torus characterization}
+
+Use cycles frequencies \(e^{2\pi i u\cdot\xi}\). Let \(S\subset
+\mathbb R^d\) be a compact convex body with nonempty interior, let
+\(1\le\kappa<\infty\), and let \(\mathcal D_S(\kappa)\) be Huang's
+least lower Beurling density of a positive weighted exponential
+frame on \(L^2(S)\) with squared-norm condition at most \(\kappa\).
+In the corresponding space \(\operatorname{PW}(S)\) the normalized
+bounds mean \(1/\kappa\le\int|F|^2d\sigma/\|F\|_2^2\le1\).
+
+For \(\epsilon>0\) let \(d_{\rm per}(S,\kappa+\epsilon)\) be the
+infimum of the density \(M/L^d\) of a discrete sampling measure
+with positive weights and period lattice \(L\mathbb Z^d\), \(L\)
+a positive integer, with \(M\) distinct sites in one cell and
+squared-norm condition at most \(\kappa+\epsilon\).
+Then
+\begin{equation}
+\lim_{\epsilon\downarrow0}d_{\rm per}(S,\kappa+\epsilon)
+                          =\mathcal D_S(\kappa).
+\tag{1}
+\end{equation}
+More strongly there exist rules for every sufficiently large
+integer period, after diagonalization, with
+\(\limsup_L\operatorname{cond}\le\kappa\) and density tending to
+\(\mathcal D_S(\kappa)\). The local optimum may be periodic or not
+at exact condition \(\kappa\); this theorem only asserts
+approximation. Separation constants for the periodic rules
+can depend on \(L\). This is not ordinary exact algebraic cubature.
+
+After translating \(S\) so \(0\in\operatorname{int}S\), put
+\(I_L=LS\cap\mathbb Z^d\), and let \(T_L(S,\kappa')\) be the least
+number of distinct sites in \([-\tfrac L2,\tfrac L2)^d\) needed
+for a positive weighted sampling rule on
+\[
+              \operatorname{span}\{e^{2\pi i k\cdot u/L}:k\in I_L\},
+\]
+with condition at most \(\kappa'\), measured against unnormalized
+Lebesgue \(L^2\) of the cell. Both \(\liminf\) and \(\limsup\) versions
+of the following finite-matrix limit give the same number:
+\begin{equation}
+\mathcal D_S(\kappa)
+   =\lim_{\epsilon\downarrow0}
+       \liminf_{L\to\infty}\frac{T_L(S,\kappa+\epsilon)}{L^d}
+   =\lim_{\epsilon\downarrow0}
+       \limsup_{L\to\infty}\frac{T_L(S,\kappa+\epsilon)}{L^d}.
+\tag{2}
+\end{equation}
+For rational \(S\) given by a semialgebraic formula and rational
+\(\kappa'\), each finite \(T_L(S,\kappa')\) is decidable by real
+quantifier elimination. This is a two-scale characterization,
+not an effective bound for its convergence nor an algorithm for
+arbitrary precision at \(\epsilon=0\).
+
+\section{The known finite-window input and the periodic fiber criterion}
+
+Fix \(a=\kappa^{-1}>0\). Prop.2.2 of Huang says that the minimum
+number of support points on an open cube \(Q_L=(-L/2,L/2)^d\)
+among all positive Radon measures satisfying \(a,1\) bounds on
+\(\operatorname{PW}(\Omega)\), when divided by \(L^d\), tends to
+\(\mathcal D_\Omega(\kappa)\). The measure need not be discrete
+outside \(Q_L\); the minimum there is a finite integer and is
+attained because the admissible set of finite counts is nonempty.
+Cor.2.3 gives right-continuity in \(\kappa\), spectral translation
+invariance and homogeneity \(\mathcal D_{tS}(\kappa)=t^d\mathcal
+D_S(\kappa)\) for \(t>0\). We will also use the bound
+\begin{equation}
+\int |e|^2d\sigma\le C_{\Omega,s}\|e\|_{H^s}^2,
+                            \qquad s\in\mathbb N,\quad s>d/2,
+\tag{3}
+\end{equation}
+for all the window competitors, with no separation of sites or
+lower atom-size assumption. Testing the upper PW bound on each
+translate of a Schwartz function nonzero at the origin bounds
+unit-cube mass uniformly. Local Sobolev embedding on enlarged
+cubes and finite overlap give (3), as in Huang Lemma 2.1.
+
+For a periodic pattern with sites \(u_j\) in one fundamental cube
+and positive masses \(\alpha_j\), the PW condition is equivalent
+to the following fiber inequalities for almost every
+\(v\in[0,1/L)^d\). Let \(K_v=\{k\in\mathbb Z^d:v+k/L\in S\}\),
+let \(p(u)=\sum_{k\in K_v}c_k e^{2\pi i(v+k/L)\cdot u}\), and
+require the same bounds on \(\sum_j\alpha_j|p(u_j)|^2\) relative to
+\begin{equation}
+\|p\|_{L^2(Q_L)}^2
+                              =L^d\sum_{k\in K_v}|c_k|^2.
+\tag{4}
+\end{equation}
+Indeed for a function \(F\) with smooth frequency density \(g\),
+split its inverse Fourier integral over translates of
+\([0,1/L)^d\). The values \(F(u_j+Lm)\), \(m\in\mathbb Z^d\),
+are the non-normalized Fourier coefficients of the corresponding
+fiber expression in \(v\). Parseval in \(v\) gives precisely
+\(L^{-d}\int\sum_j\alpha_j|p_v(u_j)|^2dv\) for the full sample energy,
+and \(\int\sum_k|g(v+k/L)|^2dv\) for the continuous norm. This
+yields the criterion by measurable test vectors on a finite number
+of masks \(K_v\). For sufficiency the initial smooth tests are
+dense and point evaluations are continuous. Coincident projected
+nodes are merged by adding weights.
+
+\section{Periodize with a thin collar and uniform error}
+
+Translate \(S\) so it contains a ball around zero. Fix
+\(\delta,\eta\in(0,1/20)\) before \(L\to\infty\).
+Let \(\Omega=(1+\delta)S\), so \(S\Subset\operatorname{int}\Omega\).
+Fix a dimension-dependent choice \(0\le\chi\le1\) in
+\(C_c^\infty(Q_1)\) equal to one on
+\([-\tfrac12+\eta,\tfrac12-\eta]^d\).
+Take \(\sigma_L\) with normalized \(a,1\) bounds on
+\(\operatorname{PW}(\Omega)\) and minimal \(Q_L\) support count.
+The fiber polynomial \(p\) in (4) is not in \(L^2(\mathbb R^d)\),
+but \(U(u)=\chi(u/L)p(u)\) is compactly supported inside \(Q_L\).
+Let \(g=\theta(D)U\) for smooth \(\theta\) equal to one near \(S\)
+and compactly supported in \(\operatorname{int}\Omega\).
+Then, for any fixed integer \(s\ge0\) and \(J>0\),
+\begin{equation}
+\|U-g\|_{H^s}\le C_{\delta,\eta,s,J}L^{-J}
+                                       \|p\|_{L^2(Q_L)} .
+\tag{5}
+\end{equation}
+For each frequency \(\xi_0=v+k/L\in S\), its cutoff transform
+is \(L^d\widehat\chi(L(\xi-\xi_0))\). On the support of
+\(1-\theta\) there is a fixed gap \(|\xi-\xi_0|\ge b_\delta>0\).
+Changing variable to \(z=L(\xi-\xi_0)\), Schwartz decay, the
+polynomial \(H^s\) weight, and boundedness of \(\xi_0\) give
+\(O_{\delta,\eta,s,J}(L^{-J})\) for each such transform in
+weighted \(L^2\), for arbitrary \(J\) (take enough powers to
+absorb the initial \(L^{d/2}\)). Sum these estimates with
+\(\sum|c_k|\le |K_v|^{1/2}(\sum|c_k|^2)^{1/2}\le
+C_S\|p\|_{L^2(Q_L)}\) since \(|K_v|=O_S(L^d)\), uniformly in \(v\).
+This proves (5), with the same uniformity even when the mask varies.
+
+Apply (3) to \(U-g\); \(g\) has frame bounds \(a,1\) against
+\(\sigma_L\). Since \(\|U\|_2\le\|p\|_{L^2(Q_L)}\), the
+difference-of-squared-norm estimate shows that, uniformly on all
+fibers, the bulk weighted point sum
+\[
+       B_L(p)=\int |U|^2d\sigma_L
+\]
+lies between \(a\int_{Q_L}\chi(u/L)^2|p(u)|^2 du\) and the same
+integral with coefficient one, up to
+\(O_{\delta,\eta,J}(L^{-J})\|p\|_{L^2(Q_L)}^2\) on either side.
+It has at most the minimum \(Q_L\) support count associated to
+\(\Omega,\kappa\), since no exterior term enters \(U\) and its
+support is strictly inside the cell. Use its atom weights times
+\(\chi(u_j/L)^2\) as the bulk prototype. Zero weights are omitted.
+
+The complementary real function
+\(\rho(t)=1-\chi(t)^2\) on \(Q_1\) extends to a smooth
+period-one function, identical to one near the seam and zero on the
+central subcube. Write \(S\subset [-B,B]^d\) and choose an integer
+\(H>8B+4\). Use the grid on the half-open cell with \(M=HL\)
+points per axis, spacing \(h=H^{-1}\), positions
+\(u_j=L(-\tfrac12{\bf 1}+j/M)\), \(j\in\{0,\ldots,M-1\}^d\).
+Its collar weights are \(h^d\rho(u_j/L)\).
+Indeed \(|p|^2\) is periodic, and all its torus indices satisfy
+\(\left|k_i-k_i'\right|\le2BL<M/4\).
+Approximate \(\rho\) by its Fourier sum over
+\(\|r\|_\infty\le M/4\), with uniform error \(O_{\eta,J}(L^{-J})\)
+for every fixed \(J\), since \(\rho\) is smooth. The product of
+the Fourier sum and \(|p|^2\) has each coordinate frequency
+strictly less than \(M\); the uniform grid integrates it exactly
+by finite Fourier orthogonality. The same is true of \(|p|^2\)
+alone. Replacing the Fourier sum by \(\rho\) in both quadratures
+thus introduces at most \(O_{\eta,J}(L^{-J})\|p\|^2_{L^2(Q_L)}\),
+uniformly over fibers. The number of retained grid sites is
+at most \(C_dH^d\eta L^d+O_{H,d}(L^{d-1})\): the grid sites
+inside the central box have zero weight. The weights are exact
+nonnegative values of \(\rho\), not values of its truncated
+Fourier sum, so no sign property is required of that sum.
+
+Add the collar rule with its weights multiplied by \(a\). The lower
+main term is \(a\int (\chi^2+\rho)|p|^2=a\|p\|^2\); the upper
+main term is \(\int(\chi^2+a\rho)|p|^2\le\|p\|^2\). The two
+errors tend to zero at fixed \(\delta,\eta\), and merging sites
+cannot increase the count. The finite prototype, periodized, has
+the bounds \(a-o(1),1+o(1)\) by the fiber criterion. Its limsup
+density at fixed \(\delta,\eta\) is at most
+\((1+\delta)^d\mathcal D_S(\kappa)+C_{d,H}\eta\).
+Then take \(\delta,\eta\downarrow0\) in stages with sufficiently
+large integer thresholds. This proves the upper bound in (1)
+and the claimed stronger all-large-period sequence. For the
+reverse bound every periodic measure with condition
+\(\kappa+\epsilon\) is an admissible unrestricted competitor,
+with lower Beurling density \(M_{\rm total}/L^d\)
+(\(M_{\rm total}\) counts prototype sites, not grid points per axis).
+Apply Huang's right-continuity. This also proves that the
+constructed densities tend to \(\mathcal D_S(\kappa)\).
+
+\section{Finite torus converse and decidability}
+
+Take any optimal finite torus rule for \(I_L\) with exact
+condition bound \(\kappa'\). Choose \(r>0\) such that the ball
+of radius \(r\) about zero lies in \(S\). For \(L>\sqrt d/r\),
+set \(s_L=1-\sqrt d/(rL)>0\). Whenever
+\(\xi=v+k/L\in s_L S\), \(v\in[0,1/L)^d\), we have
+\[
+           k/L=\xi-v\in s_L S+\frac{\sqrt d}{L}B_{\rm Eucl}
+                          \subset s_L S+(1-s_L)S=S.
+\]
+Here \(B_{\rm Eucl}\) is the unit Euclidean ball and the last
+equality uses convexity. Thus every fiber over \(s_L S\)
+uses only indices of \(I_L\). The factor \(e^{2\pi i v\cdot u}\)
+has unit modulus and leaves the sampled and continuous energies
+unchanged. The periodization is consequently admissible for
+\(\operatorname{PW}(s_L S)\) with the same exact cap \(\kappa'\).
+This gives the finite bound
+\begin{equation}
+T_L(S,\kappa')/L^d\ge
+               \mathcal D_{s_LS}(\kappa')=s_L^d\mathcal D_S(\kappa').
+\tag{6}
+\end{equation}
+In the opposite direction, the proof of Section 3 controls \textbf{all}
+fibers and specifically \(v=0\), even at the exceptional fibers
+of the a.e. criterion. Therefore for every \(\epsilon>0\) its
+all-degree sequence eventually has condition at most
+\(\kappa+\epsilon\) on the finite modes \(I_L\), and gives
+\(\limsup_L T_L(S,\kappa+\epsilon)/L^d\le
+\mathcal D_S(\kappa)\). Combine with (6) and right-continuity.
+
+For fixed \(L\), compute \(I_L\) by enumerating the lattice points
+in a finite bounding box and testing the rational polynomial
+description of \(S\) on rational points. An enclosing uniform
+grid gives a finite upper count. For each candidate number of nodes,
+represent their torus phases by real pairs \(x_{j,l},y_{j,l}\)
+with \(x_{j,l}^2+y_{j,l}^2=1\) and use positive scalar weights.
+Characters of positive and negative integer indices are products of
+those phases and their conjugates. Their Gram entries are polynomial
+in the real variables. Normalize weights so
+\((\kappa')^{-1}I\le H\le I\) for this finite Gram matrix normalized
+by \(L^{-d}\); equality in the upper bound is not necessary.
+This pair of Hermitian semidefinite requirements is semialgebraic,
+for example by realification/principal minors. One may omit
+distinctness (coincidences can only reduce the true stored count)
+or impose distinct phase tuples. Real quantifier elimination tests
+feasibility, and the minimum is the first feasible count.
+No effectiveness in the outer \(\epsilon\downarrow0\) is implied.
+
+
+\section{Nearby work and scope}
+
+Huang already proves the exact local window and stationary density
+characterization, the uniform weighted Sobolev bound, affine covariance
+and right continuity \cite[Prop.\ 2.2, Cor.\ 2.3 and Lem.\ 2.1]{huang}.
+His \S5.4 uses a two-coset basis for two intervals.
+His Proposition 4.3 constructs periodic weighted cosets on finite
+grid unions at \(\kappa>1\), with the universal BSS density factor.
+His \S7.3 already defines the same type of torus optimizer
+\(m_J(\epsilon)\) in dimension one and lifts such a rule to a
+periodic frame on an associated grid spectrum, yielding a lower
+bound on the finite optimizer. This is not a first finite formulation.
+Bownik and Van Velthoven \cite[Theorems 3.1 and 4.5, v3]{bv} give
+periodic near-critical constructions (already in general dimension
+for dyadic unions), with the guaranteed cap determined by the
+chosen excess. The present direction is the upper approximation
+of the unrestricted optimum at its own limiting condition. Poltoratski
+and Zhang \cite[Lemma 4.3 and Theorem 4.4]{pz} already use
+periodization of one-dimensional Paley--Wiener measures for canonical
+systems and obtain norm equivalence, not retention of the optimized
+density and condition curve.
+
+The fiber representation in \S2 is classical multi-coset Fourier
+analysis, going back to Kohlenberg and Lyubarskii--Seip for multiband
+signals \cite{kohl,ls}. In \S3 the added step is the repair supported
+only in a thin collar, with uniform operator estimates across every
+fiber, even when optimal window measures have no separation bound.
+That gives (1)--(2) with arbitrarily small losses, not exact periodic
+attainment, an effective convergence rate, or the exact-cap limit at
+a discontinuity. Unlike the global polynomial formula in
+Archive No.\,35, this is a statement for one fixed frequency body.
+No claim is made for arbitrary nonconvex spectra.
+
+\section*{Verification}
+AI-assisted manuscript. Its mathematical proof was independently
+checked twice internally; it is not Lean formalized or externally
+peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{huang} X. Huang, \emph{A Linear Programming Characterization of
+the Density--Stability Trade-off for Exponential Frames},
+\href{https://arxiv.org/html/2612.22017v1}{arXiv:2612.22017v1}, 2026.
+\bibitem{bv} M. Bownik and J. T. Van Velthoven,
+\emph{On exponential frames near the critical density},
+Adv. Math. \textbf{467} (2025), 110180; see also
+\href{https://arxiv.org/abs/2411.19562v3}{arXiv:2411.19562v3}.
+\bibitem{pz} A. Poltoratski and A. R. Zhang,
+\emph{Periodic approximations in inverse spectral problems for
+canonical Hamiltonian systems}, J. Funct. Anal. \textbf{284}
+(2023), 109883, \href{https://arxiv.org/abs/2208.00055}{arXiv:2208.00055}.
+\bibitem{kohl} A. Kohlenberg, \emph{Exact interpolation of band-limited
+functions}, J. Appl. Phys. \textbf{24} (1953), 1432--1436.
+\bibitem{ls} Y. Lyubarskii and K. Seip, \emph{Sampling and interpolating
+sequences for multiband-limited functions and exponential bases on
+disconnected sets}, J. Fourier Anal. Appl. \textbf{3} (1997), 597--615.
+\end{thebibliography}
+\end{document}
+

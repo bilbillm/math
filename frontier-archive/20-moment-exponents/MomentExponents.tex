@@ -1,0 +1,893 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Sharp concentration exponents in moment hierarchies},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}Sharp concentration exponents in moment hierarchies\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\DeclareMathSizes{8}{8}{6}{5}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tail}{\operatorname{tail}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rc}{\operatorname{rec}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\alg}{\mathcal B}
+\newcommand{\Nil}{\mathfrak n}
+\newcommand{\Jid}{\mathcal J}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\suppQ}{\operatorname{supp}}
+\newcommand{\PrZ}{\mathcal P(Z)}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Order}{\mathcal O}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research manuscript\enspace$\cdot$\enspace 15 December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries Sharp concentration exponents in moment hierarchies\par}
+\vspace{5pt}
+\noindent{\large\color{second}Finite local tests, stabilization and the range of possible powers\par}
+\vspace{11pt}
+
+\noindent\textbf{Abstract.}
+For a polynomial with $s$ global minimizers, suppose that one admissible
+moment relaxation has the exact value and that every optimal moment
+matrix has rank at most $s$ after a prescribed truncation. We determine
+the sharp powers of the objective gap controlling two errors: trace-norm
+distance to a mixture on the minimizers, and spectral mass after the
+first $s$ eigenvalues. Except in the case of eventual zero error, the
+powers are rational and stabilize at all sufficiently high orders.
+The upper constants are uniform in order in a fixed scaled basis.
+A single finite algebra determines the powers through two small
+semidefinite tests. We also classify the possible values of each
+exponent separately. They are the positive rationals through $1/2$
+and through $3/4$, respectively, with the additional value $1$ for
+each. All values occur on full-dimensional sets with a unique
+minimizer and data of degree at most three.
+
+\section{Setup and results}
+
+Let $R=\RR[x_1,\ldots,x_n]$, $n\ge1$. Fix nonzero polynomials
+$g_1,\ldots,g_r\in R$, $g_0=1$, and put
+\[
+ S=\{x:g_i(x)\ge0,\ i=1,\ldots,r\},\qquad
+ Q_d=\left\{\sum_{i=0}^r g_i\sigma_i:
+ \sigma_i\text{ sums of squares},\ \deg(g_i\sigma_i)\le d\right\}.
+\]
+Assume $S\ne\varnothing$ and that $Q=\bigcup_d Q_d$ is Archimedean.
+Let $f\ge0$ on $S$ with a finite nonempty set $Z$ of zeros there,
+$s=\# Z$, and $I=I(Z)$. Thus $\min_S f=0$. An order-$N$ feasible
+linear functional $L$ acts on polynomials through degree $2N$,
+has $L(1)=1$, and satisfies $L(Q_{2N})\ge0$. All bounds assume
+exact feasibility. Write $e=L(f)$ for the gap when the relaxation
+is exact in value.
+
+For an additive cone $M$ put $\supp M=M\cap(-M)$. The support of a
+quadratic module is an ideal by multiplication by squares and their
+differences. We use the finite-closure theorem of Baldi and Mourrain
+\cite[Theorem~3.4]{BM}:
+\begin{equation}
+ \Jid=\sqrt[\RR]{\supp Q},\qquad
+ Q^+:=Q+\Jid=\bigcup_N\overline{Q_{2N}},\qquad \supp Q^+=\Jid.
+ \label{closures}
+\end{equation}
+The closures are in the coefficient space at each indicated order.
+Thus $a\in\Jid$ if and only if every normalized feasible functional
+at some common finite order annihilates $a$. Indeed, apply bipolarity
+to both signs. To include zero-mass positive functionals, add a small
+positive multiple of a feasible evaluation and normalize, then pass
+to the limit. Formula \eqref{closures} applies also to a module
+augmented by equations, using both signs of a finite generating list.
+
+\subsection{The two errors}
+
+Fix integers $h\ge1$, $p\ge0$ and a real $A\ge1$ with
+\begin{equation}
+ A^{2h}-|x|^{2h}\in\overline{Q_{2(h+p)}} .
+ \label{radial}
+\end{equation}
+Such data exist by Archimedeanity. Let $K=N-p$ and fix $J_0>A$.
+The moment matrix $M_K(L)$ is the Gram matrix for $L$ in the basis
+of $(x/J_0)^\alpha$, $|\alpha|\le K$, once each. We call it the
+protected matrix. The loss $p$ concerns degree layers, not individual
+entries; for a unit ball generator we can take $h=A=1$, $p=0$.
+The necessity of a loss in general and the role of scaling are
+discussed in \cite{MS}.
+
+Let $\PrZ$ be the probability measures on $Z$, $\norm{\cdot}_*$
+the trace norm and $\tail_s$ the eigenvalue sum after the largest
+$s$. Define
+\begin{equation}
+ a_N(\delta)=\sup_L\ \inf_{\mu\in\PrZ}
+          \norm{M_K(L)-M_K(\mu)}_*,
+ \qquad b_N(\delta)=\sup_L\tail_s(M_K(L)),
+ \label{errors}
+\end{equation}
+where both suprema range over all feasible $L$ with $L(f)\le\delta$.
+The comparison for $a_N$ permits the weights of the minimizing points
+to depend on the table.
+
+\claim{Theorem 1 (stabilization).}
+The following conditions are equivalent.
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item[(F)] At some order with $2N\ge\deg f$ and $K\ge s$, every feasible
+$L$ satisfies $L(f)\ge0$ and every optimal $L$ has $\rank M_K(L)\le s$.
+\item[(A)] $f\in Q^+$ and $I^d\subseteq T:=\supp(Q^++(f))$ for some
+integer $d\ge1$, where $(f)$ is the polynomial ideal.
+\item[(P)] At all sufficiently high orders every feasible $L$ satisfies
+$L(f)\ge0$, and both errors in \eqref{errors} are at most $C\delta^\eta$
+for all sufficiently small $\delta>0$, with $C,\eta>0$ and the cutoff
+independent of order.
+\end{enumerate}
+
+Under these conditions, if $f\in\Jid$, both errors vanish identically
+at all sufficiently high orders. Otherwise there are rational powers
+\[
+ 0<\alpha\le\beta\le\min(1,2\alpha)
+\]
+given by the same finite-dimensional algebra in Section~3.
+For all $N\ge N_0$ and $0<\delta\le\delta_0$,
+\begin{equation}
+ a_N(\delta)\le C\delta^\alpha,\qquad b_N(\delta)\le C\delta^\beta,
+ \label{upper}
+\end{equation}
+with one $C$ independent of $N$. At every fixed $N\ge N_0$, the ratios
+$a_N(\delta)/\delta^\alpha$ and $b_N(\delta)/\delta^\beta$ tend to
+strictly positive finite limits as $\delta\downarrow0$. The powers are
+independent of the radial data and strict scale. The limits, and the
+cutoffs for lower bounds, may depend on $N$.
+
+\claim{Theorem 2 (nilpotency).}
+If $d$ works in (A) and $m=\lceil d/2\rceil$, the powers satisfy
+\begin{equation}
+ \alpha\ge1/(2m),\qquad \beta\ge1/m.
+ \label{nil}
+\end{equation}
+For every $d\ge2$ the two bounds can be attained together with $d$
+minimal, even with a full-dimensional feasible set.
+
+\claim{Theorem 3 (individual spectra).}
+As the input ranges over the nonvacuous cases of Theorem~1, the
+two sets of values taken \emph{separately} are exactly
+\begin{equation}
+ \begin{aligned}
+ \alpha&:\quad \big(\mathbb Q\cap(0,1/2]\big)\cup\{1\},\\
+ \beta &:\quad \big(\mathbb Q\cap(0,3/4]\big)\cup\{1\}.
+ \end{aligned}
+ \label{spectra}
+\end{equation}
+Every value occurs with rational coefficients, a full-dimensional
+feasible set in the unit ball, one minimizer, and objective and
+generators of degree at most three. In these examples one may take
+$K=N$, any fixed $J_0>1$, and every fixed $N\ge2$ already has the
+indicated powers. The dimension may vary. The statement does not
+classify all joint pairs $(\alpha,\beta)$.
+
+\subsection{Relation to existing results}
+
+The qualitative connection between the dimension of the support ideal
+and flat truncation is due to Baldi and Mourrain
+\cite[Theorems~3.4 and 4.4]{BM}. We use their finite-closure algebra.
+The additional issue is the \emph{best} error power at small positive
+gaps. A single fixed semidefinite problem has error estimates such
+as those of Sturm \cite{Sturm}; even the existence of a rational
+power at one order can follow from semialgebraicity. Neither point
+identifies one pair of sharp powers for the entire hierarchy.
+Schlosser \cite[Theorem~5.2]{Sch} controls prescribed entries by
+a minimizer measure with an order-dependent term as well as the
+objective error. Here the growing protected matrix is bounded by the
+gap alone. Our reverse construction repairs an approximately positive
+functional on a \emph{fixed} algebra at any sufficiently high but fixed
+order. This distinction between the two directions of transfer accounts
+for the quantifiers in Theorem~1.
+
+The companion papers \cite{MJ,MT} are used for the exclusions in
+Theorem~3. In particular, the strict three-quarter threshold of
+\cite{MT} is a separate result. We give the transfer estimates for
+Theorem~1 explicitly.
+
+\section{Support and scalar absorption}
+
+Choose Lagrange selectors $P_z$ of degree at most $s-1$ with
+$P_z(y)=\mathbf1_{z=y}$ on $Z$. One affine factor per other point
+suffices. Define
+\[
+ v_0=1-\sum_z P_z,\qquad v_{z,j}=P_z(x)(x_j-z_j),\qquad
+ W=\sum_i v_i^2,
+\]
+where the last sum includes every component. Their degrees before
+squaring are at most $s$, and they generate $I$. For $a\in I$ write
+$a=v_0 a+\sum_z P_z(a-a(z))$ and divide each difference by $x-z$.
+
+Suppose (F) holds. Bipolarity gives $f\in Q^+$. Let $\mu_0$ be uniform
+on $Z$. Its matrix has rank $s$ by interpolation. Mixing it with
+any optimal $L$ still gives rank at most $s$. Since kernels of positive
+semidefinite matrices intersect under positive averaging, every
+vector in $\ker M_K(\mu_0)$ lies in $\ker M_K(L)$. In particular
+$L(v_i^2)=0$ for every $i$.
+
+This conclusion applies to all normalized feasible functionals of
+$Q^++(f)$ at this level, since both signs of $f$ are imposed and all
+original inequalities remain. By \eqref{closures} for that augmented
+module, $v_i^2\in\sqrt[\RR]{T}$. The real and ordinary radicals of
+a quadratic module's support agree: a relation
+$a^{2k}+\sum b_j^2\in T$ implies $-a^{2k}$ belongs to the module,
+and hence $a^{2k}\in T$. Powers of every $v_i$ therefore belong to
+$T$. Finite generation gives (A). The implication (P)$\Rightarrow$(F)
+follows by taking $\delta$ arbitrarily small at gap zero.
+
+\subsection{Constant versus polynomial multipliers}
+
+\claim{Lemma 4.} Suppose $M$ is an Archimedean quadratic module,
+$f\in M$ and $T=\supp(M+(f))$ has finite codimension. Then for every
+$r\in T$ there is a real $c\ge0$ with
+\begin{equation}
+ c f\pm r\in M.
+ \label{absorb}
+\end{equation}
+Moreover $M+(f)=M+\RR f$.
+
+For context, Burgdorf, Scheiderer and Schweighofer
+\cite[Corollary~3.6 and Remark~3.9]{BSS} give the order-unit
+statement for an Archimedean semiring and an example showing why
+one cannot simply transfer it to arbitrary Archimedean quadratic
+modules. We use finite codimension. Finite-dimensional support also
+plays a role in the local--global results of \cite{Scheiderer,Marshall}.
+
+\claim{Proof.}
+Take ideal generators $t_1,\ldots,t_l$ of $T$ and set
+$u=\sum_i t_i^2$. The fact that $u$ dominates $T^2$ is standard;
+see \cite[Proposition~5.3 and Remark~5.5(1)]{BSS}. Indeed write
+$r=\sum h_{ij}t_i t_j\in T^2$ and choose constants $B$ with
+$B\pm h_{ij}\in M$ by Archimedeanity. Multiply by $(t_i\pm t_j)^2$
+and add with matched or exchanged signs to get $C u\pm r\in M$.
+For any fixed degree, all sufficiently small coefficient perturbations
+$r\in T^2$ of that degree satisfy $u/2\pm r\in M$: expand in a fixed
+basis of the finite-dimensional slice and sum the bounds.
+
+Since $-u\in M+(f)$, some polynomial $\psi$ satisfies
+$\psi f-u\in M$. For large $C$ we claim there is a polynomial $b_C$
+of bounded degree with
+\[
+ r_C=C-\psi-b_C^2\in T,\qquad r_C=O(C^{-1})
+ \quad\text{coefficientwise}.
+\]
+Take a linear section $\sigma:R/T\to R$. The binomial series for
+$\sqrt{1-[\psi]/C}$ converges near the unit of the finite algebra
+(use a submultiplicative norm). Set
+\[
+ b_C=\sqrt C-\frac{\psi}{2\sqrt C}+\sqrt C\,\sigma\!
+       \left(\sqrt{1-[\psi]/C}-1+\frac{[\psi]}{2C}\right).
+\]
+The added term has bounded degree and is $O(C^{-3/2})$. Reduction
+modulo $T$ proves the claim. If $T=R$, simply omit the section term.
+Since $f\in T$, we have $r_C f\in T^2$ and hence for large $C$
+\begin{equation}
+ C f-u/2=(\psi f-u)+b_C^2 f+(u/2+r_C f)\in M .
+ \label{dom}
+\end{equation}
+For $r\in T$ write $\pm r=q+h f$, $q\in M$, separately for the two
+signs. For sufficiently large $D$ the class of $D+h$ is a square
+modulo $T$ by the same series, say $D+h=b^2+q'$ with $q'\in T$.
+Then $q' f\in T^2$ is dominated by a multiple of $u$, which in turn
+is dominated by a multiple of $f$ by \eqref{dom}. Add the corresponding
+certificate to $q+b^2 f$ and increase the constants to a common value.
+Since $(f)\subset T$, this also gives the last assertion.\hfill$\square$
+
+Assume (A) henceforth. Since $I^d\subseteq T$, the ideal $T$ has
+finite codimension. Lemma~4 with $M=Q^+$ implies that for each fixed
+$r\in T$ we have, at all sufficiently high orders,
+\begin{equation}
+ |L(r)|\le C_r L(f).
+ \label{fixed}
+\end{equation}
+Indeed both certificates in \eqref{absorb} belong to finite closures
+by \eqref{closures}, and a valid closure certificate stays valid at
+every higher order. Also $L(f)\ge0$ eventually. Every application of
+\eqref{fixed} below uses only finitely many fixed polynomials.
+
+\section{Two tests in a finite algebra}
+
+Choose any ideal $D$ with
+\begin{equation}
+ \Jid+(f)\subseteq D\subseteq T,\qquad I^d\subseteq D
+        \quad\text{for some }d .
+ \label{ideal}
+\end{equation}
+For example take $D=T$, or $D=\Jid+(f)+I^d$ with $d$ as in (A).
+Since $T\subseteq I$ by evaluation on $Z$, the algebra
+$\alg=R/D$ is finite-dimensional and $\Nil=I/D$ is a nilpotent
+ideal with $\alg/\Nil=\RR^s$. Fix a basis of $\alg$ beginning with $1$,
+a Euclidean norm on $\alg$ and a basis $n_j$ of $\Nil$. Write $[a]$
+for the class of a polynomial $a$.
+
+For $0\le\varepsilon\le1$, let $\Phi(\varepsilon)$ consist of the
+linear functionals on $\alg$ satisfying
+\begin{equation}
+ \varphi(1)=1,\qquad
+ \varphi([g_i]a^2)\ge-\varepsilon\norm a^2
+ \quad(a\in\alg,\ 0\le i\le r).
+ \label{slack}
+\end{equation}
+These are fixed-size matrix inequalities. At $\varepsilon=0$ the
+solutions are precisely mixtures of evaluations on $Z$. A positive
+functional on squares kills every nilpotent element, by repeated
+Cauchy--Schwarz starting with a sufficiently high zero power of two.
+It then factors through $\RR^s$, where coordinate idempotents have
+nonnegative masses. Conversely all such mixtures are feasible.
+
+The sets $\Phi(\varepsilon)$ are nonempty and uniformly bounded:
+an unbounded sequence divided by its norm would limit along a
+subsequence to a nonzero functional positive on squares with value
+zero at $1$, which is impossible by Cauchy--Schwarz. The sets are
+therefore compact. Define
+\begin{align}
+ G(\varepsilon)&=\max\left(\varepsilon,\
+       \max_{\varphi\in\Phi(\varepsilon),\,j}|\varphi(n_j)|\right),
+       \label{G}\\
+ F(\varepsilon)&=\max\left(\varepsilon,\
+       \max_{\varphi\in\Phi(\varepsilon)}\varphi([W])\right).
+       \label{F}
+\end{align}
+An empty inner maximum in \eqref{G} contributes zero. Both functions
+tend to zero by compactness and the description at zero. They are
+semialgebraic by real quantifier elimination. The one-variable
+semialgebraic growth theorem, equivalently Puiseux expansion, gives
+positive constants $c_G,c_F$ and positive rational powers with
+\begin{equation}
+ G(\varepsilon)\sim c_G\varepsilon^\alpha,\qquad
+ F(\varepsilon)\sim c_F\varepsilon^\beta .
+ \label{powers}
+\end{equation}
+Both powers are at most one. Since $[W]\in\Nil$, $F\le C G$.
+Conversely use $n_j=\sum_i[v_i]c_{ij}$ and Cauchy--Schwarz for the
+positive semidefinite bilinear form
+$(a,b)\mapsto\varphi(ab)+\varepsilon\langle a,b\rangle$.
+Each $\varphi([v_i]^2)+\varepsilon\norm{[v_i]}^2$ is nonnegative
+and their sum is at most $C F$. The squared norms of the $c_{ij}$
+in this form are bounded by compactness. Thus $G\le C\sqrt F$ and
+$\alpha\le\beta\le2\alpha$.
+
+\subsection{Locality and computation}
+
+The Chinese remainder theorem for $I^d=\bigcap_{z\in Z}\mathfrak m_z^d$,
+with $\mathfrak m_z$ the point ideal, expresses $\alg$ as a product
+of local quotients of the truncated jets $R/\mathfrak m_z^d$. Use a
+product norm; another norm merely rescales the slack by fixed factors.
+Tests \eqref{slack} then separate except for the sum of the masses.
+The global powers are the minima of the corresponding local powers
+in \eqref{G}--\eqref{F}, using the components of $W$ and a basis of
+each local radical.
+
+Indeed, local states extend by zero. Conversely, component masses $w_z$
+are at least $-C\varepsilon$ by the local unit test and bounded above.
+A component of mass $|w_z|\le C'\varepsilon$ has norm $O(\varepsilon)$:
+divide by $\varepsilon$ and use the no-recession argument with bounded
+mass and slack. For larger positive masses normalize by $w_z$, giving
+slack $\varepsilon/w_z\le1$, with $C'\ge1$. For either exponent
+$\gamma\le1$ this gives the bound
+$Cw_z^{1-\gamma}\varepsilon^\gamma$. Sum over the fixed list.
+For $F$ an upper estimate on the signed sum suffices.
+
+Given the finite algebra and the indicated classes over real algebraic
+numbers, \eqref{slack}--\eqref{F} determine the powers by finite real
+algebraic operations and quantifier elimination. For example one can
+enumerate rational powers and test two-sided comparability near zero.
+For algebraic input with $\Jid$ supplied, under the promise (A), one
+can also find $d$ by searching degrees and $d$ simultaneously for
+finite certificates of both signs of generators of $I^d$ in $Q^++(f)$.
+No algorithm for finding arbitrary support ideals or stopping criterion
+outside (A) is assumed.
+
+\section{From large matrices to the local tests}
+
+Choose a linear section $\sigma$ of $\alg$ with $\sigma(1)=1$.
+Given feasible $L$ at high order let $\varphi(a)=L(\sigma(a))$.
+For every fixed polynomial $q$ needed below,
+\begin{equation}
+ L(q)=\varphi([q])+O(e),\qquad e=L(f),
+ \label{lift}
+\end{equation}
+by \eqref{fixed}, since $q-\sigma([q])\in D$. Apply this to products
+of basis lifts with each $g_i$. Positivity of the original localizers
+gives \eqref{slack} with $\varepsilon=C e$, as all the resulting
+matrices have fixed sizes. Thus for $e\le\delta$ and small $\delta$,
+\begin{equation}
+ 0\le L(W)\le C\delta^\beta,\qquad
+ |L(q)|\le C_q\delta^\alpha\quad(q\in I\text{ fixed}).
+ \label{low}
+\end{equation}
+This applies also at gap zero by taking limits. Set $w_z=L(P_z^2)\ge0$.
+Since $1-\sum P_z^2$ and $P_zP_y$ for $y\ne z$ lie in $I$, these
+weights sum to $1+O(\delta^\alpha)$, and cross products have expectation
+$O(\delta^\alpha)$. Let $\omega_z$ be the normalized weights and $\mu$
+the corresponding probability.
+
+\subsection{Summing the higher layers}
+
+Work in the Gram space of polynomials through degree $N$ with
+$\norm{[q]_L}^2=L(q^2)$. Write $y=x/J_0$, $\rho=A/J_0<1$.
+For a word $w$ in $\{1,\ldots,n\}$ let $y_w$ be the product over
+its letters, including $y_\varnothing=1$. Using ordered words counts
+multiplicities and allows the next tensor estimates. Define columns
+\[
+ U_w=[y_w]_L,\qquad V_w=\sum_z y_w(z)[P_z]_L,\qquad E_w=U_w-V_w .
+\]
+We use polynomial representatives in products, without assuming any
+top-level multiplication operator on null classes. Let $d_k$ be the
+Hilbert--Schmidt norm of the error columns at length $k$. For
+$\deg q\le K-h$, multiplying \eqref{radial} by $q^2$ gives
+\begin{equation}
+ \sum_{|a|=h}\norm{[y_a q]_L}^2\le \rho^{2h}\norm{[q]_L}^2 .
+ \label{radstep}
+\end{equation}
+For a fixed number of shifts on a fixed-degree polynomial we also
+have a bound with a fixed constant, by iteration of an ordinary ball
+certificate from Archimedeanity once $N$ is large.
+
+By \eqref{low}, every $\norm{[v_i]_L}=O(\delta^{\beta/2})$.
+The error at length zero is $[v_0]_L$, and
+\begin{equation}
+ E_{iw}=y_i E_w+J_0^{-1}\sum_z y_w(z)[v_{z,i}]_L.
+ \label{word}
+\end{equation}
+Thus $d_k\le C\delta^{\beta/2}$ for $k<h$. The same telescoping
+gives this bound for the fixed family $[(y_a-y_a(z))P_z]_L$,
+$|a|=h$. For $h\le k\le K$, split off a prefix $a$ of length $h$
+and use \eqref{radstep} on the suffix errors, whose representative
+degrees are at most $K-h$ once $N$ is large. The remaining contribution
+is a sum over $z$ of the fixed family multiplied by the suffix values
+at $z$. Since $\sum_{|w|=j} y_w(z)^2\le\rho^{2j}$, we obtain
+\begin{equation}
+ d_k\le\rho^h d_{k-h}+C\rho^{k-h}\delta^{\beta/2},\qquad
+ d_k\le C(k+1)\rho^k\delta^{\beta/2}.
+ \label{d}
+\end{equation}
+The total squared error is $O(\delta^\beta)$. The $V$ columns lie
+in a space of dimension at most $s$. Projection onto that space
+bounds the spectral tail of the Gram matrix by the total squared
+error, also after retaining just one word per monomial. This proves
+\eqref{upper} for $b_N$.
+
+\subsection{Recovering the sharper power for the full error}
+
+Let $c_k$ be the Hilbert--Schmidt norm, over $z$ and length-$k$ words,
+of $\langle[P_z]_L,E_w\rangle$. At length zero this is
+$O(\delta^\alpha)$ by \eqref{low}. For $k<K$ the Hankel identity
+and \eqref{word} give, suppressing brackets,
+\[
+ \langle P_z,E_{iw}\rangle
+ =y_i(z)\langle P_z,E_w\rangle+J_0^{-1}\langle v_{z,i},E_w\rangle
+      +J_0^{-1}\sum_t y_w(t)\langle P_z,v_{t,i}\rangle .
+\]
+The final inner products are $O(\delta^\alpha)$ by \eqref{low}.
+The middle term has family norm at most $C\delta^{\beta/2}d_k$.
+Since $\alpha\le\beta$, this gives
+\[
+ c_{k+1}\le\rho c_k+C(k+1)\rho^k\delta^\alpha,\qquad
+ c_k\le C(k+1)^2\rho^k\delta^\alpha .
+\]
+Let $P$ be the selector columns and $Y_{zw}=y_w(z)$, so $V=PY$
+after concatenating through length $K$. We have
+$\norm Y_{\HS}\le C$, $\norm{P^*E}_{\HS}=O(\delta^\alpha)$
+and $\norm{P^*P-\operatorname{diag}(\omega)}_*=O(\delta^\alpha)$.
+Expand
+\begin{align*}
+ U^*U-Y^*\operatorname{diag}(\omega)Y
+  = E^*E+Y^*P^*E+E^*P Y
+        +Y^*(P^*P-\operatorname{diag}(\omega))Y .
+\end{align*}
+Apply $\norm{A^*B}_*\le\norm A_{\HS}\norm B_{\HS}$ and compress to
+one word per monomial. This proves the other bound in \eqref{upper}.
+All constants and starting orders in this section are independent
+of $N$. We have also proved (A)$\Rightarrow$(P).
+
+If $f\in\Jid$, every sufficiently high feasible $L$ has zero gap by
+\eqref{closures}; letting $\delta\downarrow0$ gives exact comparison.
+We now assume $f\notin\Jid$.
+
+\section{From the finite model back to each order}
+
+Fix $N$ sufficiently high for the preceding arguments and all fixed
+tests below. For $\varphi\in\Phi(\varepsilon)$ put
+$L'(q)=\varphi([q])$ through degree $2N$. This has mass one and
+$L'(f)=0$. Each original localizer satisfies
+\[
+ L'(g_i q^2)\ge-C_N\varepsilon\norm q^2
+\]
+in the coefficient norm on its multiplier space, since reduction to
+$\alg$ is linear. The factor $C_N$ may depend on this fixed order.
+
+Let $W_i$ be the common kernel of the $i$th block over all feasible
+functionals at $N$. Choose a single feasible $\nu$ whose localizer
+kernels are exactly $W_i$, simultaneously. This is possible by
+averaging finitely many functionals since the blocks are positive
+semidefinite and finite-dimensional. Omit absent blocks. For $q\in W_i$,
+Cauchy--Schwarz with $1$ gives $L(g_i q)=0$ for every feasible $L$ at
+$N$, hence $g_i q\in\Jid$. Since $\Jid\subseteq D$, we have
+$L'(g_i q r)=0$ for all $r$. Thus the negative bound needs repair
+only on $W_i^\perp$, where the $\nu$ block is positive definite.
+With a sufficiently large fixed $c_N>0$,
+\begin{equation}
+ H=\frac{L'+c_N\varepsilon\nu}{1+c_N\varepsilon}
+ \label{repair}
+\end{equation}
+is feasible. Its gap is $O_N(\varepsilon)$, and it agrees with
+$\varphi$ on any fixed list of polynomial classes up to
+$O_N(\varepsilon)$, by compactness of the model. The argument includes
+sets with empty interior. Choose $\varepsilon$ proportional to $\delta$
+with sufficiently small order-dependent proportionality, so the gap
+is at most $\delta$.
+
+If $\alpha<1$, choose a maximizing $\varphi,j$ in \eqref{G}. A fixed
+lift $q_j$ of $n_j$ vanishes on $Z$. Its degree is at most $2K$ for
+the orders under consideration, so evaluation is a linear combination
+of matrix entries. Since $\varepsilon=o(\varepsilon^\alpha)$,
+$|H(q_j)|\ge c'_N\delta^\alpha$ in \eqref{repair}. Every measure on
+$Z$ evaluates $q_j$ to zero, giving the desired lower estimate for
+$a_N$.
+
+\subsection{A projection inequality for the tail}
+
+If $\beta<1$, choose $\varphi$ maximizing the $W$ test. Then
+$H(W)\ge c'_N\delta^\beta$. Let $M_0=M_K(\mu_0)$ for the uniform
+measure on $Z$, and let $\Pi$ project onto $\ker M_0$. All coefficient
+vectors of $v_i$ lie in that kernel. Thus
+$H(W)\le C_N\tr(\Pi M_K(H))$. To lower-bound the spectral tail, mix
+$H$ with $\mu_0$ in equal parts. For a positive semidefinite matrix
+$B$ of bounded operator norm,
+\begin{equation}
+ \tail_s((M_0+B)/2)\ge c_N\tr(\Pi B).
+ \label{projection}
+\end{equation}
+Indeed for a rank-$\dim\ker M_0$ orthogonal projection $P$ minimizing
+$\tr(P(M_0+B))$ we have
+\begin{align*}
+ \tr(\Pi B)&\le2\tr(P B)+2\norm{\Pi-P}_{\rm F}^2\norm B_{\rm op},\\
+ \norm{\Pi-P}_{\rm F}^2&=2\tr(P(\mathrm{Id}-\Pi))
+   \le2\tr(P M_0)/\lambda_s(M_0).
+\end{align*}
+Apply this to $B=M_K(H)$, bounded at the fixed order by \eqref{repair}.
+This proves the lower estimate for $b_N$.
+
+The baseline lower bounds of order $\delta$ for both errors also hold.
+Since $f\notin\Jid$, there is a feasible $H_0$ at every sufficiently high
+order with $H_0(f)>0$. Also $W\notin\Jid$: otherwise each $v_i\in\Jid$
+by the real radical property, giving $I\subseteq\Jid$ and $f\in\Jid$.
+By averaging choose $H_0$ with both $H_0(W)>0$ and $H_0(f)>0$.
+Mix it in proportion $\delta/H_0(f)$ with $\mu_0$ for small $\delta$.
+Testing $f$ gives the lower bound for $a_N$ since $\deg f\le2K$;
+testing $W$ and mixing once more with $\mu_0$ as in \eqref{projection}
+gives the lower bound for $b_N$. This covers exponents equal to one.
+
+Both errors are now comparable at each sufficiently high fixed order to
+the powers in \eqref{upper}. They are semialgebraic by quantifier
+elimination, including when a supremum is not attained. For example the
+spectra and trace norms have semialgebraic graphs by orthogonal
+diagonalization. Divide by the powers and apply one-variable
+semialgebraic monotonicity to get positive finite limits. In particular
+neither power depends on the choice of quotient in \eqref{ideal}, basis
+or norm. Their construction is independent of the radial data and
+strict scale. This completes Theorem~1.\hfill$\square$
+
+\section{Nilpotency and sharpness in both parities}
+
+If $I^d\subseteq T$ and $m=\lceil d/2\rceil$, then $W^m\in T$.
+By \eqref{fixed}, $L(W^m)\le C e$. The moments $L(W^j)$, $0\le j\le m$,
+are log-convex by Cauchy--Schwarz with SOS weights $1$ or $W$, according
+to parity. Thus $L(W)\le C'e^{1/m}$. For fixed $q\in I$ write
+$q=\sum v_i q_i$ and apply Cauchy--Schwarz using bounded low moments to
+get $|L(q)|\le C_q e^{1/(2m)}$. The proof from \eqref{low} onward
+therefore gives the uniform upper estimates with these powers. By
+optimality this proves \eqref{nil}.
+
+\claim{Even $d=2m$.}
+Take $1-x^2$ on the interval and $f=x^d$. We have $\Jid=0$ by
+interior and $T=(x^d)$. Indeed modulo $x^d$ every nonzero member of the
+image of the module has positive leading coefficient at even order
+because the generator is positive at zero. There is no lineality in the
+image. The point $t>0$ has gap $t^d$ and first moment $t$. The equal
+mixture of $\pm t$ has second moment $t^2$; use \eqref{projection}
+after mixing with the origin.
+
+\claim{Odd $d\ge3$.}
+Take
+\[
+ g=(x^d,x^{d+1}-x^d,4-x^2),\qquad f=x^{d+1}.
+\]
+The feasible set is $\{0\}\cup[1,2]$, full-dimensional, with $\Jid=0$.
+Both signs of $x^d$ lie in $Q+(f)$. Modulo $x^d$ only free squares
+and the positive-at-zero ball generator remain, so $T=(x^d)$ exactly.
+Use the probability assigning masses $2^d/(2^d+1)$ and $1/(2^d+1)$
+to $t$ and $-2t$. Its $d$th moment vanishes. Its first and second
+moments have orders $t$ and $t^2$, and its gap has order $t^{d+1}$.
+
+Neither atom is feasible for small $t>0$. Nevertheless at each fixed
+$N$ the localizers for the first two generators are bounded below by
+$-C_N t^{d+1}$ times the identity, because the only possible terms of
+order $t^d$ vanish. The free and ball blocks are positive semidefinite.
+Mix in a sufficiently large constant times $t^{d+1}$ of normalized
+Lebesgue measure on $[5/4,7/4]$, whose localizers are all positive
+definite. This gives feasible functionals with the same orders of gap
+and first and second moments. Testing the first moment and applying
+\eqref{projection} to the second proves both lower bounds.
+This completes Theorem~2.\hfill$\square$
+
+\section{Which powers can occur?}
+
+We now prove Theorem~3. Theorem~1 gives rationality, positivity and
+$\alpha\le\beta\le1$. By the three-quarter threshold \cite{MT},
+$\beta>3/4$ implies $\beta=1$. For the corresponding gap in $\alpha$,
+augment the original constraints with both signs of generators of
+$\Jid$ and write $g^+$ for the resulting list. At a zero $z$ let
+\[
+ \mathcal C_z=\{u:a_i\cdot u\ge0\text{ for active }i,\ F\cdot u=0\},
+ \qquad a_i=\nabla g_i^+(z),\quad F=\nabla f(z).
+\]
+Nonnegative stationarity multipliers exist since $f\in Q^+$.
+If $\mathcal C_z=0$ at every zero, the maximal positive support of
+the multipliers spans the ambient space. Indeed each gradient vanishing
+on all of $\mathcal C_z$ belongs to some such support by the Farkas
+argument of \cite[Section~2]{MT}. One may average these multipliers,
+and the common kernel of all active gradients lies in $\mathcal C_z$.
+The second-order condition of \cite{MJ} holds on a zero kernel, so
+its linear trace bound gives $\alpha=1$.
+
+If some $\mathcal C_z$ contains a nonzero $u$, the first-order path of
+\cite[Section~5]{MJ} gives $\alpha\le1/2$. The lower example itself
+requires no second-order condition. At a fixed sufficiently high
+order choose $\nu$ realizing the common kernels as in Section~5 above,
+and use
+\[
+ L_t=\frac{\operatorname{ev}_z+t\partial_{z,u}+c_Nt^2\nu}{1+c_Nt^2},
+ \qquad \partial_{z,u}(q)=\nabla q(z)\cdot u .
+\]
+The derivative annihilates $\Jid$ by the two signs of the added equations.
+If $b$ belongs to a common kernel, $g_i b\in\Jid$, so the jet blocks
+annihilate the kernel. Active derivative blocks are positive
+semidefinite. On each inactive block, completing a square with the
+evaluation gives a lower bound $-O_N(t^2)$ times the identity.
+Thus the repair suffices for large $c_N$ and small $t>0$. The gap is
+$O_N(t^2)$, but $P_z(x)^2 u\cdot(x-z)$ has expectation of order $t$.
+This polynomial vanishes on all minimizers and is a linear combination
+of matrix entries, as required.
+
+\subsection{A common chain of quadratic inequalities}
+
+Take integers $k\ge1$ and $1\le j\le k$. Use variables
+$X_0,\ldots,X_k$, writing $Z_0=X_0$, $Y=X_k$ and $q=j/k$. Include
+the unit ball generator $1-\sum_{i=0}^k X_i^2$ and
+\begin{equation}
+ X_{i-1}X_{i+1}-X_i^2\ge0 \qquad (1\le i\le k-1),
+ \label{chain}
+\end{equation}
+an empty list when $k=1$. For feasible $L$ put $E_i=L(X_i^2)$,
+$E=E_0$, $m_i=L(X_i)$. Positivity gives
+\begin{equation}
+ E_i\le L(X_{i-1}X_{i+1})\le\sqrt{E_{i-1}E_{i+1}},\qquad
+ E_i\le E^{1-i/k}E_k^{i/k}.
+ \label{logconvex}
+\end{equation}
+Use convexity of the logarithms when positive. A zero propagates to
+every interior index by the same adjacent inequalities. Interpret
+endpoint bounds directly. The use of geometric means to encode rational
+powers is classical; compare \cite{Wang}. We need only the elementary
+chain, not optimal cone sizes.
+
+When $0$ is the only minimizer, if $\sum E_i\le C\delta^b$ and
+$\max |m_i|\le C\delta^a$ for $0<a\le b$, $0<\delta\le1$, then
+\begin{equation}
+ \tail_1(M_N(L))\le C'\delta^b,\qquad
+ \norm{M_N(L)-M_N(\operatorname{ev}_0)}_*\le C'\delta^a.
+ \label{elementary}
+\end{equation}
+Indeed the sum of the scaled degree-$l$ diagonal entries for $l\ge1$
+is bounded by $J_0^{-2l}L((\sum X_i^2)^l)\le J_0^{-2l}\sum E_i$
+by the ball localizer. Summation bounds the nonconstant principal
+block in trace norm and the spectral tail. In the row for $1$,
+degree one is controlled by the means. At degree $l\ge2$ use all
+ordered words; repeating a monomial only increases the bound.
+Cauchy--Schwarz at the first letter gives
+\[
+ \sum_{|w|=l} L(X_w)^2\le \Big(\sum E_i\Big)
+           L\Big(\big(\sum X_i^2\big)^{l-1}\Big)
+       \le\Big(\sum E_i\Big)^2 .
+\]
+After rescaling and summation this part of the row has Euclidean norm
+$O(\delta^b)$. The symmetric cross block has trace norm twice the
+row norm. Conversely, a first moment gives a trace-distance lower bound;
+a second moment gives a spectral-tail lower bound after mixing in
+equal parts with the origin, by \eqref{projection}.
+
+\subsection{The lower range: actual points suffice}
+
+Include the additional generators $Z_0$ and $X_j^2-Z_0^3$. Take $f=Y^2$.
+At a feasible point, $Y=0$ forces all interior coordinates to vanish by
+\eqref{logconvex}, and $X_j^2\ge Z_0^3$, $Z_0\ge0$ force $Z_0=0$.
+The origin is the only minimizer. There is a strict interior point:
+take $X_i=c\,2^{i^2}$ with $c>0$ sufficiently small. Thus $\Jid=0$.
+
+For $N\ge2$ and $L(f)\le\delta$, the $Z_0$-localizer gives
+\[
+ E^2\le L(Z_0)L(Z_0^3)\le\sqrt E\,E_j .
+\]
+Hence $E^{3/2}\le E_j\le E^{1-q}\delta^q$, and
+\begin{equation}
+ E\le\delta^\beta,\qquad
+ \beta=\frac{2q}{1+2q},\qquad \alpha=\frac{\beta}{2}.
+ \label{lowerfamily}
+\end{equation}
+The case $E=0$ is immediate. All $E_i\le\delta^\beta$ and
+$|m_i|\le\delta^\alpha$, yielding the upper estimates
+\eqref{elementary}. For sharpness take the actual point
+\[
+ X_i=t^{1+i/(2j)}.
+\]
+It satisfies \eqref{chain} with equality and $X_j^2=Z_0^3$; the ball
+holds for $t$ small. Its gap is $t^{2+k/j}$. The first and second
+moments of $Z_0$ are $t$ and $t^2$, proving both powers. As $q$ runs
+over rational $(0,1]$, $\beta$ takes all rational values in $(0,2/3]$
+and $\alpha$ all rational values in $(0,1/3]$.
+
+\subsection{The upper range: exact relaxations differ from measures}
+
+Keep \eqref{chain} and the ball. Instead of the preceding additional
+generators use
+\begin{equation}
+ X_j,\qquad X_j+X_i,\quad X_j-X_i\qquad(0\le i<j).
+ \label{linear}
+\end{equation}
+Take $f=Y^2+X_jZ_0^2$. For actual points, $X_j^2\ge Z_0^2$ combined
+with \eqref{logconvex} implies $|Y|\ge|Z_0|$ and then $|X_i|\le|Y|$
+for every $i$. Thus the true feasible set has a unique minimizer at
+zero and $f\ge|X|^2/(k+1)$ there. As above $X_i=c\,2^{i^2}$ gives
+strict feasibility and $\Jid=0$.
+
+For $N\ge2$ the two terms of $f$ belong to the quadratic module with
+their displayed degrees. If $L(f)\le\delta$, the two localizers
+$h_\pm=X_j\pm Z_0$ give
+\begin{equation}
+ E^2\le L(X_j)L(X_j Z_0^2)\le m_j\delta.
+ \label{crucial}
+\end{equation}
+Indeed $2E=L(h_+ Z_0)-L(h_- Z_0)$; apply Cauchy--Schwarz to the direct
+sum of these localizers on the constant and signed $Z_0$ columns.
+By \eqref{logconvex}, $m_j\le\sqrt{E_j}\le E^{(1-q)/2}\delta^{q/2}$.
+Consequently
+\begin{align}
+ E&\le\delta^\beta,\qquad E_i\le\delta^{\beta+(1-\beta)i/k},
+ \notag\\
+ \beta&=\frac{2+q}{3+q},\qquad
+ \alpha=\frac{1+q}{3+q}=2\beta-1.
+ \label{upperfamily}
+\end{align}
+In particular $|m_i|\le m_j\le\delta^\alpha$ for $i<j$ by
+\eqref{linear}, and $|m_i|\le\sqrt{E_i}\le\delta^\alpha$ for $i\ge j$.
+Use \eqref{elementary} to obtain the two upper bounds.
+
+\claim{A feasible table at each fixed order.}
+Put $u_i=2^{i^2}$ and $C=\mathrm{Id}+u u^\trans$. For $t>0$ small
+define a mass-one functional $L'$ by the following first and second
+moments, with all moments of degree at least three zero:
+\begin{equation}
+ m_i=0\ (i\ne j),\quad m_j=t^{k+j}/2,\qquad
+ L'(X_i X_l)=C_{il}t^{2k+j+(i+l)/2}.
+ \label{table}
+\end{equation}
+Write $D=\operatorname{diag}(t^{(2k+j+i)/2})$ and $M=D C D$.
+Then $M\succeq D^2$ and $m m^\trans\preceq D^2/4$.
+Put $r=3k+j$. Every localizer of $L'$ is bounded below by
+$-O_N(t^r)$ times the identity, as follows.
+
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item \emph{Free and ball blocks.}
+On constants and linear columns, the top-left entry is $1$ or
+$1-\tr M$, the cross vector is $m$ and the bottom block is $M$.
+These matrices are positive semidefinite even with top-left entry
+reduced to $1/2$. The only remaining couplings are between the constant
+and degree-two columns, of size $O_N(t^{2k+j})$. Use the spare constant
+diagonal to absorb them with cost $O_N(t^{4k+2j})=O_N(t^r)$.
+\item \emph{Quadratic chain.}
+For \eqref{chain} only the constant entry may be nonzero. Its coefficient
+is $u_{i-1}u_{i+1}-u_i^2-1=3u_i^2-1>0$, at exponent $2k+j+i$.
+\item \emph{Linear generators.}
+Each has constant entry $t^{k+j}/2$ and only constant-to-linear
+couplings, of size $O_N(t^{2k+j})$. Completing the square costs
+$O_N(t^{2(2k+j)-(k+j)})=O_N(t^r)$.
+\end{itemize}
+
+Let $\nu$ be normalized Lebesgue measure on a small ball around a
+strict interior point where every generator is positive. Its
+localizers are positive definite at each fixed $N$. Thus
+\[
+ L=\frac{L'+c_N t^r\nu}{1+c_Nt^r}
+\]
+is feasible for sufficiently large $c_N$ and small $t$. Its gap
+has order $t^r$ since $L'(Y^2)=C_{kk} t^r$ and $L'(X_j Z_0^2)=0$.
+The mean of $X_j$ has order $t^{k+j}$ and $E$ has order $t^{2k+j}$.
+Take $t$ a sufficiently small fixed multiple of $\delta^{1/r}$
+to get the matching lower estimates by \eqref{projection} and the
+first-moment test.
+
+Thus every rational $\beta\in(2/3,3/4]$ and every rational
+$\alpha\in(1/3,1/2]$ occurs. By contrast, actual measures in this
+family have spectral tail $O(\delta)$ because $|X|^2\le(k+1)f$
+on $S$. The different exponents concern the hierarchy, not merely
+growth of the objective on its geometric domain.
+
+\subsection{The remaining value}
+
+Both powers equal one with generators $x-x^2$ and $1-x^2$ on
+$[0,1]$, $f=x$. Every feasible $L$ satisfies
+$0\le L(x^2)\le L(x)\le\delta$. The elementary bound
+\eqref{elementary} applies, and the mixture with weights $1-\delta$
+and $\delta$ at $0$ and $1$ gives matching lower bounds.
+In every family the zero-gap estimates give the required optimal
+rank condition. This proves Theorem~3.\hfill$\square$
+
+\section*{Disclosure}
+This manuscript and internal mathematical checks were produced with
+OpenAI AI systems. They are not external peer review or verification
+by a proof assistant. The bounds concern exactly feasible functionals,
+not violations of numerical tolerances. No uniform lower bound as
+the hierarchy order grows is asserted.
+
+\begin{thebibliography}{BSS}
+\small\raggedright
+\bibitem[BM]{BM} L. Baldi and B. Mourrain.
+\emph{Exact moment representation in polynomial optimization}.
+\arx{2012.14652v5}.
+\bibitem[BSS]{BSS} S. Burgdorf, C. Scheiderer and M. Schweighofer.
+\emph{Pure states, nonnegative polynomials, and sums of squares}.
+\arx{0905.4161}.
+\bibitem[M]{Marshall} M. Marshall.
+\href{https://doi.org/10.5802/afst.1131}{\emph{Representations
+of non-negative polynomials having finitely many zeros}}.
+\bibitem[MJ]{MJ} \emph{A local criterion for spectral concentration}.
+Companion manuscript included in the archive.
+\bibitem[MS]{MS} \emph{Stability and the last moment layer}.
+Companion manuscript included in the archive.
+\bibitem[MT]{MT} \emph{A sharp three-quarter threshold for moment matrices}.
+Companion manuscript included in the archive.
+\bibitem[S]{Scheiderer} C. Scheiderer.
+\href{https://www.sciencedirect.com/science/article/pii/S0021869305000712}
+{\emph{Distinguished representations of non-negative polynomials}}.
+\bibitem[Sch]{Sch} C. Schlosser.
+\emph{Convergence rate for linear minimizer-estimators in the
+moment-sum-of-squares hierarchy}. \arx{2502.18370}.
+\bibitem[St]{Sturm} J. F. Sturm.
+\href{https://doi.org/10.1137/S1052623498338606}{\emph{Error bounds
+for linear matrix inequalities}}.
+\bibitem[W]{Wang} J. Wang.
+\href{https://doi.org/10.1137/22M1531257}{\emph{Weighted geometric
+mean, minimum mediated set, and optimal simple second-order cone
+representation}}. \arx{2206.05924}.
+\end{thebibliography}
+\end{document}

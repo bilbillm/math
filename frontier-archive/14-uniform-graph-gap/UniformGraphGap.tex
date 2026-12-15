@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={A uniform Fourier obstruction on the simplex},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}A uniform Fourier obstruction on the simplex\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\DeclareMathSizes{8}{8}{6}{5}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research note\enspace$\cdot$\enspace 15 December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries A uniform Fourier obstruction for\\[3pt]Putinar certificates on the simplex\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+For the weighted edge polynomial of a graph, a sharp two-coordinate computation gives a general ray lower bound on the minimum additive shift for a Putinar certificate of degree \(n\). We prove an explicit stability inequality above that bound, uniform in the dimension and the degree. One vertex in the support of a maximizing probability vector can witness an obstruction even if both endpoints of the obstructing edge avoid all such supports. In particular, over all triangle-free graphs with an edge, either deleting isolated vertices leaves a complete bipartite graph and the bound is exact at every \(n\ge3\), or it fails by a uniform positive proportion at every such degree. Our proof uses finite angular averages that retain the highest Fourier frequencies, followed by a one-dimensional estimate on transverse oscillation. The constant is deliberately conservative.
+
+\section{The stability theorem}
+
+For any nonzero finite graph quadratic \(q=\sum_{i<j}w_{ij}x_i x_j\) with \(w_{ij}\ge0\), use the individual coordinate generators and slack on \(\{x\ge0:\sum_i x_i\le1\}\), with each entire term of degree at most \(n\). Let \(E_n(q)\) be its least nonnegative additive shift in this quadratic module (or the infimum), \(M\) its maximum on the probability simplex, and \(b_{2k+1}=b_{2k+2}=1/[64k^2(4k^2-1)]\). Define
+\[
+ \begin{aligned}
+ B&=\{z:\exists x,y\text{ distinct from each other and }z,\quad
+             w_{xz}=w_{yz}=0,\ w_{xy}\ge2M\},\\
+ \beta&=\max_{p\ge0,\ \sum p_i=1,\ q(p)=M}\sum_{z\in B}p_z.
+ \end{aligned}
+\]
+\claim{Theorem.} For all \(n\ge3\) and all dimensions,
+\[
+                   E_n(q)\ge4M b_n(1+10^{-50}\beta).               \tag{1}
+\]
+The absolute number is very conservative; no optimality is intended. In particular all unweighted graphs with an edge qualify for the heavy-edge test since \(2M=1-1/\omega<1\) by Motzkin--Straus \cite{MS}. For triangle-free graphs with an edge which are not complete bipartite after removal of isolated vertices, \(\beta\ge1/2\): use the uniform measure on an edge incident to the third vertex of an induced one-edge triple in the retained graph.
+
+
+The term \(4Mb_n\) is the general ray bound. For a complete multipartite graph with at least two nonempty parts this value is attained at every \(n\ge3\) by the regular-simplex construction of \cite[\sref{7}]{FS}. In the complete bipartite case this also follows by grouping all coordinates in each part and applying the two-variable formula. Isolated vertices may be deleted by setting their coordinates to zero in one direction and including their weights in the slack in the other. The one-edge triple criterion used above follows because the absence of such a triple makes nonadjacency, augmented by equality, an equivalence relation. A maximum clique containing \(d\) vertices of \(B\) gives \(\beta\ge d/\omega\) by taking the uniform probability vector there.
+
+A clique of size at least three together with a disjoint single edge has \(\beta=1\), even though neither endpoint of the single edge lies in the support of any maximizer. Indeed splitting mass between components is strictly suboptimal and the clique has strictly larger maximum. This example distinguishes the finite-degree statement from the earlier three-active-vertex obstruction in \cite[\sref{10}]{FS}. In general, \(w_{xy}\ge2M\) is a sufficient test, not a claim of necessity. The objective already has minimum zero. The problem is different from finite convergence of a hierarchy for the \emph{maximization} of a graph quadratic; compare \cite{LV}.
+
+\section{Angular deficits from the ray comparison}
+
+By the even-degree absorption and ray argument of \cite[\sref{2}, \sref{5}]{FS} we can work at odd \(n=2k+1\) with \(k\ge1\). Suppose a certificate of shift \(a=4M b_n T\) violates (1), so \(\beta>0\), \(1\le T<1+10^{-50}\beta\). After absorption the normalized identity has the form
+\[
+ 1+q(x)/a=(1-\sum_i x_i)\|U(x)\|^2+\sum_i x_i\|G_i(x)\|^2
+\]
+with rows of degree at most \(k\) and \(e=U(0)\) unit. Write \(A=k(k+1)\) and
+\[
+ d_i=1+\left\langle e,\left.\frac{d}{dt}U(te_i/2)\right|_{t=0}\right\rangle/A .
+\]
+Here \(e_i\) are coordinate units. We recall the details giving \(d_i\ge0\) and for every maximizing probability vector \(p\) the bound
+\[
+ \sum_i p_i d_i\le12(T-1).                                            \tag{A}
+\]
+
+The absorption is immediate: unweighted square rows of degree \(k+1\) in a degree-\((2k+2)\) certificate have vanishing top forms, so the remaining unweighted squares may be multiplied by the sum of the individual generators, which is one.
+With the notation \(w(t)=1-t/2\), the individual axis vectors \(U(te_i/2)\) have norm at most \(1/\sqrt{w(t)}\) on \(0\le t<2\). Interpolation of the derivative at zero at the nodes \(t_j=1-\cos(2\pi j/n)\), \(0\le j\le k\), gives derivative norm at most \(A\) and hence \(d_i\ge0\). Indeed, putting \(C=T_k(1-t)\), \(S=U_{k-1}(1-t)\) for the two kinds of Chebyshev polynomials, \(C-tS\) attains the bounds with signs \((-1)^j\) opposite to the derivative weights; its derivative is \(-A\) at zero. The scalar nodal polynomial \(t[C+(2-t)S]\) gives derivative weights of magnitude \(\cos(\pi j/n)/\sin^2(\pi j/n)\) for \(j>0\).
+
+For the averaged derivative, let \(R_p(t)=\sum_i p_i U(te_i/2)\), \(D_p(t)=U(tp/2)\), so \(R_p'(0)=D_p'(0)\). Now
+\[
+ w(t)\|D_p(t)\|^2
+ \begin{cases}
+ \le 1+Mt^2/(4a)& (0<t<2),\\
+ \ge 1+Mt^2/(4a)& (t<0).
+ \end{cases}
+\]
+We give the interpolation details of \cite[\sref{2},\sref{9}]{FS} for the small-deficit case. Set
+\[
+ s^2(s^2-1)=(2k)^2((2k)^2-1)/T=M/(4a),\qquad s>1 .
+\]
+Thus \(2k/\sqrt T\le s\le2k\). With \(b=1+2s,\ c_*=s(s+1)\) define the degree-at-most-\(k\) polynomials
+\[
+ Q=C(1-c_*t)+tS(b-c_*t),\qquad P=-(2-t)S(1-c_*t)+C(b-c_*t).
+\]
+In these formulas \(C,S\) multiply the parenthesized quantities. The top powers cancel. From \(C^2+t(2-t)S^2=1\),
+\[
+ w Q^2+(t/2)P^2=1+Mt^2/(4a),\qquad Q(0)=1,\qquad Q'(0)=-(s-k)(s-k+1).
+\]
+There is a root \(v_j\) of \(P\) between successive zeros of \(C\) for \(1\le j<k\): the first zero is at least \(1/(2k^2)>1/c_*\) and the signs at those zeros alternate. Also \(P(0)=b-2k>0\) and \(P(-x)\sim 2^{k-1}(b-1-c_*)x^k<0\) as \(x\to+\infty\), so there is a negative root \(v_0\). These account for all roots. At them \(CQ=1-c_*t\), so \(Q(v_0)>0\) and \(\operatorname{sgn}Q(v_j)=(-1)^{j-1}\) for \(j>0\).
+
+Interpolate \(D_p(v_0)\) with the value and derivative at zero and values at \(v_1,\ldots,v_{k-1}\). The initial two coefficients have signs \(+,-\) respectively: after division by the positive \(\prod_{j>0}(1-v_0/v_j)\) they are \(-v_0P'(0)/P(0),v_0\), with
+\[
+ P'(0)=k(2k-1)(k-1)/3+(2k-1)s(s+1)-2sk^2>0.
+\]
+Here \((2k-1)(s+1)>2k^2\), valid also at \(k=1\). The signs of the remaining coefficients are \((-1)^{j-1}\). Hence the triangle inequality is sharp for \(Q\), and the displayed diagonal inequalities force \(\|R_p'(0)\|\ge(s-k)(s-k+1)\); otherwise the interpolated norm would be strictly below \(Q(v_0)\).
+
+Thus for \(\lambda=\|R_p'(0)\|/A\le1\),
+\[
+ 1-\lambda\le(2k-s)(s+1)/A\le2(T-1),
+\]
+using \(2k-s\le k(T-1)\). Let \(v=R_p'(0)/\|R_p'(0)\|\). In the axis derivative interpolation, the contribution to the triangle-inequality deficit from the zeroth node alone is
+\(|\ell_0'(0)|(1+\langle e,v\rangle)\), where here \(\ell_0\) denotes the zeroth Lagrange basis polynomial for the axis nodes \(t_j=1-\cos(2\pi j/n)\), \(0\le j\le k\). We have
+\[
+ |\ell_0'(0)|\ge1/t_1\ge n^2/(2\pi^2),\qquad
+ 1+\langle e,v\rangle\le (\pi^2/2)(1-\lambda).
+\]
+Consequently the left side of (A) equals \(1+\lambda\langle e,v\rangle\le (1+\pi^2/2)(1-\lambda)\). This proves (A).
+
+In particular some \(z\in B\) has \(d_z<10^{-48}\). Restrict to a witnessing triple by setting all other coordinates to zero, obtaining
+\[
+ 1+4L^2xy=(1-x-y-z)\|U\|^2+x\|G_x\|^2+y\|G_y\|^2+z\|G_z\|^2,
+ \quad L^2=\frac{w_{xy}}{4a}=\frac{\mu}{T} n(n-1)^2(n-2),          \tag{2}
+\]
+where \(2\le\mu=w_{xy}/M\le4\). The upper endpoint follows by splitting unit mass between the endpoints. For the rest it suffices that \(1\le T\le1+10^{-6}\) and \(d_z\le10^{-48}\).
+
+\section{Finite angular averages}
+
+For real \(X,Y\) let \(x=X^2/n^2,\ y=Y^2/n^2,\ r=x+y\le1\) and \(z=(1-r)\sin^2\theta\). Use the vector and scalar
+\[
+ \Phi(X,Y,\theta)=
+ \left(\sqrt{1-r}\cos\theta\,U,\ (X/n)G_x,\ (Y/n)G_y,\
+                         \sqrt{1-r}\sin\theta\,G_z\right),\qquad
+ F=\langle e,\Phi\rangle ,
+\]
+embedding \(e\) in the first block. In this notation
+\[
+ \|\Phi\|^2=1+cX^2Y^2,\qquad c=4L^2/n^4\le16.
+\]
+Each row has definite parity in \(X,Y\) and none is odd in both. For \(\theta_j=\pi j/n\) write \(F_j(X,Y)=F(X,Y,\theta_j)\). The nonnegative deficits \(1-(-1)^jF_j(0,0)\) are even in \(j\), periodic with period \(n\), and zero at \(j=0\). By the exact interpolation weights on the \(z\)-axis,
+\[
+ \sum_{j=1}^k \frac{1-(-1)^j F_j(0,0)}{\sin^2(\pi j/n)}=A d_z .      \tag{3}
+\]
+Indeed the derivative weight for \(t_j=1-\cos(2\pi j/n)\), \(j>0\), has magnitude \(\cos(\pi j/n)/\sin^2(\pi j/n)\); the norm bound at this node is the reciprocal cosine, and the zeroth term has zero deficit.
+
+For an integer \(0\le h<n\) use the nonnegative weights
+\[
+ p_j=\frac{1}{2n(h+1)}\left|\sum_{\ell=0}^h e^{\mathrm i\ell\theta_j}\right|^2,
+ \quad 0\le j<2n,\qquad
+ \bar F(X,Y)=\sum_j p_j(-1)^j F_j(X,Y).
+\]
+They sum to one by orthogonality. At \(j\notin n\mathbb Z\) the geometric sum gives
+\(p_j\le2/[n(h+1)\sin^2\theta_j]\). Grouping the four copies of each deficit in (3),
+\[
+                  0\le1-\bar F(0,0)\le2n d_z/(h+1).                \tag{4}
+\]
+Only frequencies of absolute value at least \(n-h\) survive this average of \(F\): the squared sum has frequencies \(-h,\ldots,h\), the sign translates by \(n\) modulo \(2n\), and \(F\) has angular degree at most \(n\).
+
+\section{The full-circle estimate for bounded degrees}
+
+Suppose \(3\le n\le10^{16}\). Take \(h=0\). Then \(\bar F(0,0)\) is the scalar cosine coefficient of frequency \(n\) in \(F(0,0,\theta)\). At general \(r\), the top frequencies of the first and last blocks of \(\Phi\) are
+\[
+ (1-r)^{n/2}a_0\cos(n\theta),\qquad (1-r)^{n/2}b_0\sin(n\theta).
+\]
+These come only from the pure \(z^k\) coefficient vectors of \(U,G_z\). They have equal norms, since the coefficient of \(z^{2k+1}\) on the axis in (2) vanishes and the scalar top coefficients of \(\cos\theta\sin^{2k}\theta,\sin^{2k+1}\theta\) have the same absolute value \(4^{-k}\). In particular
+\(\|a_0\|^2=\|b_0\|^2=1-\delta\), where \(0\le\delta\le4nd_z\): use the circle mean of the norm at \(r=0\) for the first inequality, and \(\langle e,a_0\rangle=\bar F(0,0)\) with (4) for the second. Thus \(n\delta\le4\cdot10^{-16}\), \(\delta\le4\cdot10^{-32}\).
+
+Average the squared norm of \(\Phi\) over the full circle, removing these two top harmonics and absorbing constant factors in the remaining rows. The result is the polynomial identity
+\[
+ P_\delta(r)+4L^2xy=(1-r)\|H(x,y)\|^2+x\|C(x,y)\|^2+y\|D(x,y)\|^2,
+ \qquad P_\delta(r)=1-(1-\delta)(1-r)^n.                             \tag{5}
+\]
+Indeed the first and last blocks have the common factor \(\sqrt{1-r}\) and the middle two have \(X/n,Y/n\); after removing these, each angular coefficient is polynomial in \(x,y\) of degree at most \(k\). Initially the identity holds on the simplex and thus polynomially. Write \(H_0=H(0,0)\), so \(\|H_0\|^2=\delta\). For the two axis polynomials \(J=(H(r,0)-H_0)/r\), \((H(0,r)-H_0)/r\), and \(K=(H(r/2,r/2)-H_0)/r\), all of degree at most \(k-1\), (5) gives on \(0<r<1\)
+\[
+ \begin{split}
+ \sqrt{r(1-r)}\|J(r)\|&\le\sqrt n+2\sqrt{\delta/r},\\
+ \sqrt{1-r}\|K(r)\|&\le\sqrt{L^2+n/r}+2\sqrt\delta/r .
+ \end{split}                                                        \tag{6}
+\]
+This uses \(P_\delta(r)\le nr+\delta\). On the negative diagonal \(r=-w<0\), when the radicand is positive, (5) gives
+\[
+ \sqrt{1+w}\|K(-w)\|\ge
+ \sqrt{L^2-[(1+w)^n-1]/w^2}-\sqrt{1+w}\sqrt\delta/w.                   \tag{7}
+\]
+
+If \(n=3\), both \(J\)'s and \(K\) are constant, \(K(0)\) being their average. At \(r=1/2\) the unrelaxed axis bound from (5) gives
+\(\|J\|\le\sqrt{7+\delta}+2\sqrt\delta<2.65\).
+But (7) at \(w=1/2\) gives \(\sqrt{3/2}\|K\|\ge\sqrt{24/(1+10^{-6})-19/2}-\sqrt6\sqrt\delta>3.8\), a contradiction.
+
+For \(n\ge5\), interpolate \(J(0)\) at the increasing nodes
+\(r=\sin^2((2j-1)\pi/(4k))\), \(1\le j\le k\), all at least \(1/(n-1)^2\). The comparison polynomial \(2U_{k-1}(1-2r)\) has values of magnitude \(1/\sqrt{r(1-r)}\) with the alternating interpolation signs, and value \(2k\) at zero. The first bound in (6) and \(n\delta\le4\cdot10^{-16}\) imply
+\[
+ \|K(0)\|\le (1+10^{-6})(n-1)\sqrt n,\qquad
+ \|K(0)\|/L\le\alpha=(1+2\cdot10^{-6})/\sqrt{2(n-2)} .
+\]
+At \(w=1/n^2\) use (7), \(L\ge n^2/2\), and \((1+1/n^2)^n\le1+1/(n-1)\). Then
+\[
+ \sqrt{1+w}\|K(-w)\|/L\ge
+ \sqrt{1-(1+10^{-6})125/384}-4\sqrt\delta>0.82,
+\]
+using \(n^3/[2(n-1)^3(n-2)]\le125/384\).
+In the opposite direction, interpolate \(K(-w)\) at \(r_j=\sin^2(\pi j/(n-2))\), \(0\le j\le k-1\), with coefficients \(\ell_j\) of signs \((-1)^j\), \(\ell_0\ge1\). At the positive nodes \(r_j\ge4/(n-2)^2\); hence (6) yields
+\[
+ \sqrt{1-r_j}\|K(r_j)\|/L
+ \le\sqrt{1+(1+10^{-6})\,3/128}+\sqrt\delta<41/40 .
+\]
+Here \((n-2)/(8(n-1)^2)\le3/128\). The degree-\((k-1)\) comparison polynomial \(\cos((n-2)\theta)/\cos\theta\) in \(r=\sin^2\theta\) gives
+\[
+ \sqrt{1+w}\sum_j|\ell_j|/\sqrt{1-r_j}
+     =\cosh((n-2)\operatorname{arsinh}\sqrt w).
+\]
+Because the zeroth coefficient after multiplication by \(\sqrt{1+w}\) is at least one and \(\alpha<41/40\), the interpolated upper bound is
+\[
+ \sqrt{1+w}\|K(-w)\|/L
+ \le\alpha+(41/40)[\cosh((n-2)/n)-1]<0.80 .
+\]
+For \(5\le n\le9\) use \(\alpha<0.41,\ \cosh(7/9)-1<1/3\); for \(n\ge11\) use \(\alpha<0.236,\ \cosh(1)-1\le6/11\). Compare the power series after its constant term with a geometric series of ratio \(t^2/12\). This contradiction concludes the bounded range.
+
+\section{Transverse flatness for large degrees}
+
+Suppose \(n\ge10^{16}\). Put \(\eta=10^{-16}\), \(h=\lfloor\eta n\rfloor\ge1\), \(a_*=\sqrt{h/n}\). We show
+\[
+ |\bar F(X,Y)-\bar F(0,0)|\le10^4\eta\rho^2,\qquad
+ \rho=\sqrt{X^2+Y^2}\le1,\qquad 1-\bar F(0,0)\le2\cdot10^{-32}.          \tag{8}
+\]
+The last claim is (4). We use Bernstein's classical inequality: a vector trigonometric polynomial of degree \(d\) has derivative norm bounded by \(d\) times its supremum norm, and iterate it. Indeed after translation its odd part is \(\sin t\,P(\cos t)\) with degree of \(P\) at most \(d-1\). Interpolate \(P(1)\) at the cosines of \((2j-1)\pi/(2d)\), \(1\le j\le d\), comparing with \(\sin(dt)/\sin t\) which attains the aligned scalar bounds. This gives the stated inequality. See also Queff\'elec and Zarouf \cite{QZ}.
+
+For a unit vector \(v\) in the \(X,Y\) plane, write \(\bar F_v(u)=\bar F(nuv_1,nuv_2)\). With \(h'\) the largest even integer not exceeding \(h\), the frequency filter of \sref{3} gives
+\[
+              \bar F_v(u)=(1-u^2)^{(n-h')/2} P_v(u),
+\]
+where \(P_v\) is even polynomial of degree at most \(h'\). In fact a monomial \(x^i y^j z^\ell\) of \(U\) contributes only up to angular frequency \(2\ell+1\) and has radial factor
+\(u^{2i+2j}(1-u^2)^{\ell+1/2}\) times constants. Survival requires \(2\ell+1\ge n-h'\); use \(i+j+\ell\le k\) to get the degree bound.
+
+For \(|u|\le a_*\) put \(D(u)=(1-u^2/a_*^2)^h\). Then \(0\le D(u)\le(1-u^2)^n\) by \((1-u^2)^{n/h}\ge1-(n/h)u^2\). Thus
+\[
+ G_v(u)=D(u)P_v(u)
+\]
+is an ordinary polynomial of degree at most \(3h\), bounded by \(1+2n^2u^2\) there, and by 1 on axis directions. This follows from the norm of \(\Phi\): \(\sqrt c\le4\), \(|v_1v_2|\le1/2\), and \(|G_v|\le|\bar F_v|\).
+
+For integers \(m\ge1\) write
+\[
+ D_m(s)=\left(\frac{\sin(ms)}{m\sin s}\right)^2
+ \quad\text{by continuity at removable points}.
+\]
+This is a trigonometric polynomial of degree \(2m-2\) between zero and one. With \(m=3h\), form
+\[
+ R_v(s)=D_m(s)G_v(a_*\sin s).
+\]
+It is even of degree at most \(9h\) and has supremum norm at most \(1+2nh/m^2\le2n/h\), and at most one in axis directions. Its second derivative at zero is the convex combination of those in the two axis directions with weights \(v_1^2,v_2^2\): near zero the radial factors are common and \(\bar F\) is separately even. Hence \(|R_v''(0)|\le(9h)^2\). Also \(\sup|R_v^{(4)}|\le(9h)^4\,2n/h\). At \(s=\arcsin(\rho/\sqrt{nh})\le2\rho/\sqrt{nh}\),
+\[
+ |R_v(s)-\bar F(0,0)|\le(9h)^2s^2/2+(9h)^4(2n/h)s^4/24
+     \le9000(h/n)\rho^2 .
+\]
+The factor multiplying \(\bar F_v(\rho/n)\) in \(R_v(s)\) is between \(1-37(h/n)\rho^2\) and 1. Indeed \(D(\rho/n)\ge1-\rho^2/n\), \(D_m(s)\ge1-m^2s^2\) by the sine estimate for \(|ms|\le1\), and the remaining divisor \((1-\rho^2/n^2)^{(n-h')/2}\) is at most one. This proves (8).
+
+\section{An explicit parity contradiction}
+
+Keep the same weights and define
+\[
+ W(X,Y)=\bigoplus_j\sqrt{p_j}\big((-1)^j\Phi(X,Y,\theta_j)-e\big),\qquad
+ V(X,Y)=D_n(\arcsin(\rho/n))\,W(X,Y).
+\]
+Thus
+\[
+                  \|W\|^2=2+cX^2Y^2-2\bar F .
+\]
+The mixed second derivative \(\partial_X\partial_Y V(0)=0\) by the separate parities and the even radial multiplier. The latter is a polynomial in \(\rho^2/n^2\) because \(D_n(s)=U_{n-1}(\cos s)^2/n^2\).
+
+The restriction \(V(n\sin s\,v)\) near zero extends to a vector trigonometric polynomial \(B_v(s)\) of degree at most \(3n\) on the entire circle: interpret \(\sqrt{1-r}\) there as signed \(\cos s\). The norm identity still holds, and on the full circle
+\[
+ \|B_v(s)\|\le D_n(s)(2+2n^2\sin^2s)\le4 .
+\]
+Bernstein's inequality gives \(\sup\|B_v^{(j)}\|\le4(3n)^j\). For \(0\le\rho\le1\) it follows that the second order Taylor polynomial of \(V\) at zero approximates \(V(\rho v)\) within \(200\rho^3\) in norm. To check the constant set \(u=\rho/n,\ s=\arcsin u\); then \(0\le s-u\le u^3,\ s\le2u\). The cubic error in the \(s\)-expansion is at most \(144\rho^3\), replacing \(s\) by \(u\) in the linear term costs at most \(12\rho^3\), and in the quadratic term at most \(54\rho^4/n^2\). These terms through order two in \(u\) give the Taylor polynomial in the original coordinates along \(v\).
+
+Take \(t=10^{-4}\). Since there is no mixed quadratic term,
+\[
+ \|V(t,t)-V(t,0)-V(0,t)+V(0,0)\|<1000 t^3=10^{-9}.                  \tag{9}
+\]
+But by (8), the norms at the last three points are each at most
+\(\sqrt{4\cdot10^{-32}+2\cdot10^4\eta t^2}<1.5\cdot10^{-10}\).
+At the first point \(c\ge4\) by (2) in this range, and \(D_n(\arcsin(\sqrt2t/n))\ge1/2\). Thus
+\[
+ \|V(t,t)\|\ge\tfrac12\sqrt{4t^4-4\cdot10^4\eta t^2}>9\cdot10^{-9},
+\]
+contradicting (9). This proves (1) using only finite-degree estimates.
+
+\section*{Disclosure}
+This research supplement and its independent internal mathematical checks were carried out with OpenAI AI systems. These checks are neither external peer review nor verification in a proof assistant. No numerical experiment or computer-algebra result is used in the proof.
+
+\begin{thebibliography}{MS}
+\small\raggedright
+\bibitem[FS]{FS} \emph{Sharp certificates on a simplex: five squares for the product of two coordinates}. Companion research note, 15 December 2026, supplied with the review archive.
+\bibitem[MS]{MS} T. S. Motzkin and E. G. Straus. \emph{Maxima for graphs and a new proof of a theorem of Tur\'an}. Canadian Journal of Mathematics 17 (1965), 533--540. \href{https://doi.org/10.4153/CJM-1965-053-6}{doi:10.4153/CJM-1965-053-6}.
+\bibitem[QZ]{QZ} H. Queff\'elec and R. Zarouf. \emph{On Bernstein's inequality for polynomials}. \arx{1903.10801}, 2019.
+\bibitem[LV]{LV} M. Laurent and L. F. Vargas. \emph{Finite convergence of sum-of-squares hierarchies for the stability number of a graph}. \arx{2103.01574}, 2021.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,377 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={A sharp three-quarter threshold for moment matrices},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}A sharp three-quarter threshold for moment matrices\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\DeclareMathSizes{8}{8}{6}{5}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tail}{\operatorname{tail}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rc}{\operatorname{rec}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research note\enspace$\cdot$\enspace 15 December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries A sharp three-quarter threshold for moment matrices\par}
+\vspace{5pt}
+\noindent{\large\color{second}A gap in the possible powers of spectral concentration\par}
+\vspace{11pt}
+
+\noindent\textbf{Abstract.}
+Suppose a polynomial has $s$ global minimizers on a compact basic
+semialgebraic set with a fixed Archimedean presentation. At one admissible
+level of the moment hierarchy, assume exactness in value and suppose that
+every feasible moment matrix with objective gap at most $\delta$ has
+spectral mass $o(\delta^{3/4})$ beyond its first $s$ eigenvalues.
+Then this mass is bounded by a constant times the gap, uniformly at
+all sufficiently high levels. The matrices use a fixed scaling and a
+prescribed loss of final layers. The threshold is sharp even for the
+full moment matrix of a two-variable square on a quarter disk.
+One redundant generator changes the example from the three-quarter
+power to a linear bound without changing any feasible point.
+
+\section{The statement}
+
+Let $g=(g_1,\ldots,g_r)$ be real polynomials on $\RR^n$, $n\ge1$,
+and put $g_0=1$. Discard identically zero generators. Suppose that
+$S=\{x:g_i(x)\ge0,\ 1\le i\le r\}$ is nonempty and that the quadratic
+module $Q=\bigcup_d Q_d$ is Archimedean, where
+\[
+ Q_d=\left\{\sum_{i=0}^r g_i\sigma_i:
+ \sigma_i\text{ sums of squares},\ \deg(g_i\sigma_i)\le d\right\}.
+\]
+We take a polynomial $f\ge0$ on $S$ with a nonempty finite set $Z$
+of zeros in $S$, and let $s=\# Z$. An order-$N$ feasible $L$ is a
+linear functional on polynomials through degree $2N$ satisfying
+$L(1)=1$ and $L(Q_{2N})\ge0$. The gap is $L(f)$ once the bound is
+exact, since $\min_S f=0$.
+
+Fix integers $h\ge1,p\ge0$ and a real $A\ge1$ with
+\begin{equation}
+ A^{2h}-|x|^{2h}\in\overline{Q_{2(h+p)}}.
+ \label{rad}
+\end{equation}
+All closures are in the coefficient space at the stated degree. Such
+data always exist by Archimedeanity. Set $K=N-p$, fix $J_0>A$ and
+let $b_K$ list $(x/J_0)^\alpha$, $|\alpha|\le K$, once each. Write
+\[
+ M_K(L)=L(b_K b_K^\trans),\qquad
+ \tail_s(M)=\sum_{j>s}\lambda_j(M),
+\]
+in decreasing eigenvalue order. The loss $p$ and strict scaling in
+\eqref{rad} are important for uniform upper bounds \cite{MS}.
+For the unit ball generator one can take $h=A=1,p=0$.
+
+\subsection{Equations seen at finite order}
+
+Let $\mathcal J=\sqrt[\RR]{Q\cap(-Q)}$. Append both signs of a fixed
+list of ideal generators $h_j$ of $\mathcal J$ to $g$ to obtain $g^+$.
+By Baldi and Mourrain \cite[Theorem~3.4]{BM},
+\begin{equation}
+ Q^+:=Q(g^+)=Q+\mathcal J=\bigcup_d\overline{Q_d}.
+ \label{BM}
+\end{equation}
+The last expression is not the closure of the union. In particular
+$\mathcal J$ is exactly the set of polynomials $a$ such that both
+$a$ and $-a$ lie in a common finite-order closure. In one direction
+this follows from the finite-closure theorem; in the other, the same
+theorem identifies the support of the union with $\mathcal J$.
+The added equations vanish on $S$.
+
+\newpage
+\claim{Theorem.} The following conditions are equivalent:
+\begin{enumerate}
+\setlength\itemsep{3pt}
+\item[(i)] At every $z\in Z$ there exist nonnegative multipliers on
+the active augmented constraints $g_i^+(z)=0$ such that
+\begin{equation}
+ \nabla f(z)=\sum_i\lambda_i\nabla g_i^+(z),\qquad
+ \nabla^2\Big(f-\sum_i\lambda_i g_i^+\Big)(z)\big|_{
+ \bigcap_{\lambda_i>0}\ker\nabla g_i^+(z)^\trans}\succ0 .
+ \label{H}
+\end{equation}
+Independence is not required; the test on a zero space is vacuous.
+\item[(ii)] At \emph{some} order $N$ with $2N\ge\deg f$ and $K\ge s$,
+all feasible $L$ satisfy $L(f)\ge0$ and
+\begin{equation}
+ \sup\{\tail_s(M_K(L)): L\text{ feasible},\ L(f)\le\delta\}
+       =o(\delta^{3/4})\qquad(\delta\downarrow0).
+ \label{sup}
+\end{equation}
+\item[(iii)] At \emph{all sufficiently high} orders every feasible $L$
+satisfies $\tail_s(M_K(L))\le C L(f)$, with $C>0$ independent of $N$.
+\end{enumerate}
+
+In particular, an upper bound with any power strictly above $3/4$ at
+one such level gives a linear bound at all high levels. Section~5
+shows why replacing little-$o$ by big-$O$ would be false.
+
+The implication (i)$\Rightarrow$(iii) is Theorem~B of the companion
+paper \cite{MJ}, included in the review archive. Its proof first
+obtains a positive remainder controlling the squared distance to the
+finite zero set, then propagates fixed-degree control to the growing
+matrix using \eqref{rad}. The implication (iii)$\Rightarrow$(ii) is
+immediate. We prove (ii)$\Rightarrow$(i).
+
+\section{Separating the second derivatives}
+
+Fix the order in (ii). By finite-dimensional bipolarity,
+$f\in\overline{Q_{2N}}\subset Q^+$. Indeed a functional nonnegative
+on $Q_{2N}$ can be normalized if its mass is positive; if its mass
+is zero, add a small positive evaluation and pass to the limit.
+
+Suppose \eqref{H} fails at $z$. Take all derivatives at $z$. Index
+the active augmented generators by $i$ and write
+\[
+ a_i=\nabla g_i^+,\quad F=\nabla f,\quad G_i=\nabla^2 g_i^+,\quad H_f=\nabla^2 f .
+\]
+Define
+\[
+ \Lambda=\{\lambda\ge0:\sum_i\lambda_i a_i=F\},\qquad
+ B=\{i:\exists\lambda\in\Lambda,\ \lambda_i>0\},\qquad
+ U=\bigcap_{i\in B}\ker a_i^\trans.
+\]
+In a certificate of $f$ in $Q^+$, free and inactive sums of squares
+vanish at $z$ and have zero gradient. The active SOS coefficients at
+$z$ give a member $\lambda^*$ of $\Lambda$ with
+\begin{equation}
+ (H_f-\sum_i\lambda_i^*G_i)|_U\succeq0.
+ \label{base}
+\end{equation}
+Indeed free and inactive terms contribute positive semidefinite
+forms. Each active mixed term vanishes on $U$ either because its
+constraint gradient annihilates $U$, or because the derivative of
+a vanishing SOS coefficient is zero.
+
+By finite averaging some member of $\Lambda$ is positive on all of
+$B$. If any member gave a positive definite restriction on $U$,
+mixing slightly with this full-support member would yield \eqref{H}.
+In particular $U\ne0$. Separate the convex set of restrictions
+$(H_f-\sum_i\lambda_iG_i)|_U$ from the open positive definite cone.
+By homogeneity and self-duality of the closed cone, we obtain a
+positive semidefinite $V$ of trace one with range in $U$ such that
+\begin{equation}
+ D_f\le\sum_i\lambda_i D_i\quad(\lambda\in\Lambda),\qquad
+ D_f=\tfrac12\tr(H_f V),\quad D_i=\tfrac12\tr(G_i V).
+ \label{sep}
+\end{equation}
+Equality holds at $\lambda^*$ by \eqref{base}.
+
+\claim{Two directions.} There are $w,b\in\RR^n$ with
+\begin{align}
+ F\cdot w&=0,\qquad a_i\cdot w=0\ (i\in B),\qquad
+ a_i\cdot w>0\ (i\notin B),\label{w}\\
+ F\cdot b+D_f&=0,\qquad a_i\cdot b+D_i\ge0\quad\text{for all }i.
+ \label{b}
+\end{align}
+Indeed the cone $\{w:a_i\cdot w\ge0,\ F\cdot w=0\}$ annihilates
+every $a_i$ for $i\in B$. If $a_j$ vanishes on this cone, polyhedral
+duality gives $-a_j=\sum_i r_i a_i+cF$, $r_i\ge0$. Add a sufficiently
+large multiple of a representation of $F$ in $\Lambda$ to
+$a_j+\sum_i r_i a_i=-cF$ and divide by the resulting positive
+coefficient of $F$. This forces $j\in B$. Summing one witness for
+each $j\notin B$ proves \eqref{w}; the empty sum is zero.
+
+For \eqref{b} first ask only for $F\cdot b\le-D_f$. The Farkas
+alternative would give $r_i,u\ge0$ with $\sum_i r_i a_i=uF$ and
+$\sum_i r_i D_i<uD_f$. For $u>0$ this contradicts \eqref{sep};
+for $u=0$ use \eqref{sep} at $\lambda^*+t r$ for large $t$.
+Finally any such $b$ satisfies
+$F\cdot b\ge-\sum_i\lambda_i^*D_i=-D_f$, proving equality.
+
+\section{A feasible perturbation in orders four, six and eight}
+
+For polynomials $P$ put
+\[
+ D_1(P)=\nabla P(z)\cdot w,\qquad
+ D_2(P)=\nabla P(z)\cdot b+\tfrac12\tr(\nabla^2P(z)V).
+\]
+These two functionals, as well as evaluation at $z$, annihilate
+$\mathcal J$. Both signs of each $h_j$ belong to $B$ by adding equal
+positive multipliers to both signs. Thus $V\nabla h_j=0$ and
+$D_1(h_j)=D_2(h_j)=0$ by \eqref{w}--\eqref{b}. The product rule
+gives the assertion for every multiple of $h_j$.
+
+We must repair positivity for the \emph{original} truncated constraints.
+For each localizer, including the free one, take its entire multiplier
+space $\deg P\le\lfloor(2N-\deg g_i)/2\rfloor$, ignoring absent
+blocks. Let $W_i$ be the common kernel of this block over all feasible
+functionals. A single feasible $\nu$ realizes precisely these kernels,
+by averaging a finite list: in finite dimensions intersections of
+subspaces reduce to finite intersections, and positive semidefinite
+kernels intersect under positive averaging.
+
+For $P\in W_i$, Cauchy--Schwarz with $1$ gives $L(g_iP)=0$ for
+every feasible $L$. Hence $g_iP\in\mathcal J$ by bipolarity with
+both signs and \eqref{BM}. Consequently the evaluation and both
+jets vanish on $g_i P R$ for every polynomial $R$. All lower estimates
+on the perturbed blocks need only be checked on $W_i^\perp$.
+
+For $t>0$ small write
+\[
+ L'_t=\ev_z+t^4D_1+t^6D_2 .
+\]
+For each inactive generator, including $1$, expand $L'_t(g_iP^2)$.
+The coefficient of $P(z)^2$ is $g_i(z)+O(t^4)>0$; the terms linear
+in $P(z)$ are bounded by $O_N(t^4)|P(z)|\,\norm P$ in a fixed
+coefficient norm. The remaining term is
+$t^6g_i(z)\nabla P(z)^\trans V\nabla P(z)\ge0$. Completing a square
+gives a lower bound $-O_N(t^8)\norm P^2$.
+
+For an active original generator the expression is exactly
+\[
+ [t^4 a_i\cdot w+t^6(a_i\cdot b+D_i)]P(z)^2+
+           2t^6P(z)a_i^\trans V\nabla P(z).
+\]
+For $i\in B$ the cross term vanishes and the block is positive
+semidefinite. Otherwise its positive $t^4$ coefficient pays for the
+cross term up to $-O_N(t^8)\norm P^2$. This is the step where
+$t^{12}/t^4=t^8$ balances the inactive-block cost.
+
+By positive definiteness of the blocks of $\nu$ on their kernel
+complements, for one sufficiently large $c_N>0$ the functional
+\[
+ L_t=\frac{L'_t+c_Nt^8\nu}{1+c_Nt^8}
+\]
+is feasible for all sufficiently small $t>0$. It has mass one and
+$L_t(f)=c_Nt^8\nu(f)/(1+c_Nt^8)$ by \eqref{w}--\eqref{b}. Neither
+a feasible point displacement nor nonempty interior was required.
+
+\section{Detecting the covariance after mixing}
+
+Let $\mu_0$ be uniform on $Z$. The matrix $M_0=M_K(\mu_0)$ has rank
+$s$ by interpolation. Let $\Pi$ project orthogonally onto its kernel.
+For any positive semidefinite matrix $H$ of the same size with bounded
+operator norm,
+\begin{equation}
+ \tail_s((M_0+H)/2)\ge c\,\tr(\Pi H),
+ \label{mix}
+\end{equation}
+where $c>0$ depends only on that bound and $\lambda_s(M_0)$.
+Indeed choose an orthogonal projection $P$ of rank $\dim\ker M_0$
+minimizing $\tr(P(M_0+H))$; its value is twice the left-hand side.
+Then
+\begin{align*}
+ \tr(\Pi H)&\le2\tr(PH)+2\norm{\Pi-P}_{\rm F}^2\norm H_{\rm op},\\
+ \norm{\Pi-P}_{\rm F}^2&=2\tr(P(I-\Pi))
+           \le2\tr(PM_0)/\lambda_s(M_0).
+\end{align*}
+These follow by applying the Frobenius norm inequality to
+$\Pi H^{1/2}$ and expanding the squared distance of equal-rank
+projections.
+
+Take $H=M_K(L_t)$, bounded by construction at the fixed order.
+Choose a polynomial $b_z$ of degree at most $s-1$ equal to $1$ at
+$z$ and $0$ at the other zeros. The coefficient vectors of
+$b_z(x)(x_j-z_j)$ lie in $\ker M_0$, so
+\[
+ C_N\tr(\Pi H)\ge L_t(b_z^2 |x-z|^2)
+       =\frac{t^6\tr V+O_N(t^8)}{1+c_Nt^8}.
+\]
+The test polynomial has zero gradient and Hessian $2I$ at $z$.
+By \eqref{mix}, the feasible mixture $(\mu_0+L_t)/2$ has spectral
+tail at least $c'_N t^6$ and gap at most $C'_N t^8$, for positive
+constants. This contradicts \eqref{sup} at $\delta=C'_N t^8$, even
+if $\nu(f)=0$. The theorem follows.\hfill$\square$
+
+\section{The sharp example}
+
+Take $g=(x,y,1-x^2-y^2)$ and $f=(x+y)^2$. The only zero on $S$ is
+the origin. Take $s=1$, $h=A=1$ and $p=0$. Since $S$ has interior,
+$\mathcal J=0$. The gradient equation forces both active multipliers
+to vanish, while the Hessian has rank one. Condition \eqref{H} fails.
+In Section~2 one can take
+\[
+ w=(1,1)^\trans,\qquad b=0,\qquad
+ V=\tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+The construction gives a worst-case spectral tail at least
+$c_N\delta^{3/4}$ at each fixed $N\ge2$ and all sufficiently small
+$\delta>0$, by taking $t$ a fixed order-dependent multiple of
+$\delta^{1/8}$.
+
+For the other direction set $e=L(f)$. For $N\ge2$, positivity
+and Cauchy--Schwarz give $0\le L(x)\le L(x+y)\le\sqrt e$. Also
+\[
+ 0\le L(x^3)\le L(x f)\le e .
+\]
+Indeed $x f=x^3+2x^2 y+xy^2$ has each term in $Q_3$, and the last
+inequality follows by multiplying
+$2(1-x)=(1-x)^2+y^2+(1-x^2-y^2)$ by the square $f$.
+Cauchy--Schwarz in the $x$-localizer gives
+\[
+ L(x^2)^2\le L(x)L(x^3)\le e^{3/2},
+\]
+and similarly for $y$. For $j=1,\ldots,N$ the sum of the scaled
+degree-$j$ diagonal entries is at most
+$J_0^{-2j} L((x^2+y^2)^j)\le2J_0^{-2j}e^{3/4}$ by the ball
+localizer. Sum over $j$ and retain the constant-coordinate direction
+to bound $\tail_1(M_N(L))$ by $2e^{3/4}/(J_0^2-1)$.
+
+For a true measure on $S$, $x^2+y^2\le f$ pointwise. The same argument
+gives a linear bound. Adding the redundant generator $xy$ restores this
+bound even for the moment relaxation, since $f-(x^2+y^2)=2xy$ then
+belongs to the quadratic module at degree two. Thus the power is a
+property of the presentation, not of the geometric region alone. The
+lower constants above are for fixed orders and are not asserted uniform
+as $N\to\infty$.
+
+\section*{Context and disclosure}
+Qualitative flatness and the finite-closure result are due to
+\cite{BM}. General semidefinite error bounds, including the dependence
+on singularity degree \cite{Sturm,SW}, do not give the stated
+three-quarter threshold for the spectral tail. Schlosser's estimates
+\cite[Theorem~5.2]{Sch} for prescribed entries involve a relaxation-order
+term as well as the objective error. We consider exactly feasible
+functionals at their stated order. These arguments and internal
+mathematical checks were produced with OpenAI AI systems; they are not
+external peer review or proof-assistant verification.
+
+\begin{thebibliography}{BM}
+\small\raggedright
+\bibitem[BM]{BM} L. Baldi and B. Mourrain.
+\emph{Exact moment representation in polynomial optimization}.
+\arx{2012.14652v5}.
+\bibitem[MJ]{MJ} \emph{A local criterion for spectral concentration}.
+Companion research manuscript included in the archive.
+\bibitem[MS]{MS} \emph{Stability and the last moment layer}.
+Companion research manuscript included in the archive.
+\bibitem[Sch]{Sch} C. Schlosser.
+\emph{Convergence rate for linear minimizer-estimators in the
+moment-sum-of-squares hierarchy}. \arx{2502.18370}.
+\bibitem[St]{Sturm} J. F. Sturm.
+\href{https://doi.org/10.1137/S1052623498338606}{\emph{Error bounds for linear matrix inequalities}}.
+\bibitem[SW]{SW} S. Sremac, H. J. Woerdeman and H. Wolkowicz.
+\href{https://doi.org/10.1137/19M1289327}{\emph{Error bounds and singularity degree
+in semidefinite programming}}.
+\end{thebibliography}
+\end{document}

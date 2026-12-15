@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={A sharp limit for Putinar certificates at the triangle corner},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}A sharp limit at the triangle corner\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research manuscript\enspace$\cdot$\enspace December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries A sharp limit for Putinar certificates\\[3pt]at the triangle corner\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+For $xy$ on the standard triangle, the smallest nonnegative shift making a Putinar certificate possible at total degree $n$ is asymptotic to $C_\triangle n^{-4}$ for a finite strictly positive constant. We identify the constant by a Euclidean band-limited square problem with three prescribed parity classes. The recovery argument uses a polynomial bound for absorbing arbitrary residuals in the quadratic module at a cost of two extra degrees. In particular the lower and upper limits in the normalized degree problem coincide. The characterization is variational, not a numerical evaluation.
+
+\claim{Context.} Goel \cite[Theorem~1.1]{Goel} gives the degree lower bound $\frac18\varepsilon^{-1/4}$ and asks about the sharp two-variable constant on p.~15. The matching order upper bound for the fixed objective follows from Taveira Blomenhofer et al.\ \cite[Theorem~2.19]{Blo}: the standard triangle has an Archimedean module and linearly independent active gradients. An elementary alternative is in \cite[\sref{2}]{Trans}. The simplex hierarchy in Slot \cite{Slot} uses Schm\"udgen certificates, in which $xy$ itself is an allowed multiplier. Henrion and Safey El Din \cite{HSE} give an exact error formula in a different, univariate constrained problem. We use the Gram-kernel scaling idea of our separate local-limit study \cite{LL} but prove the needed spectral arguments here. The obstruction and the absorption lemma are specific to the smaller cone.
+
+\section{The number and the theorem}
+
+Let \(\Delta=\{x,y\ge0,\ x+y\le1\}\). Let \(Q_n\) denote the Putinar quadratic module with generators \(x,y,1-x-y\) truncated at total degree \(n\) including each multiplier. Define
+\[
+ e_n=\inf\{a\ge0:xy+a\in Q_n\},\quad d(a)=\min\{n:xy+a\in Q_n\}.
+\]
+Budget \(n\) here is not half the total degree. We work with the Euclidean closed unit disk \(B\) as the local frequency body, in angular frequencies.
+
+Let \(C_\triangle\) be the infimum of \(c\ge0\) such that there are continuous functions \(v_0,v_1,v_2\) on \(\mathbb R^2\), with values in three real Hilbert spaces, satisfying:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item the coordinate parities of these functions are respectively even-even, odd-even and even-odd;
+\item the spectrum of each is in \(B\);
+\item \(\sum_{j=0}^2\|v_j(p)\|^2=p_1^2p_2^2+c\).
+\end{itemize}
+Spectrum in a closed disk means reproduction by convolution with every real even Schwartz kernel having smooth compactly supported Fourier multiplier identically 1 on a neighborhood of the disk. All functions here have at most polynomial growth. Use Fourier factors \(e^{i p\cdot\xi}\).
+
+\claim{Theorem.}
+\[
+  0<C_\triangle<\infty,\qquad
+  \lim_{n\to\infty} n^4 e_n=C_\triangle,\qquad
+  \lim_{a\downarrow0} a^{1/4}d(a)=C_\triangle^{1/4}.                  \tag{1}
+\]
+This gives a variational characterization of the sharp asymptotic constant, not a numerical evaluation. Parity is essential: an unrestricted factor \(p_1p_2\) would give zero local cost.
+
+\section{A near-degree-preserving absorption lemma for the triangle}
+
+\claim{Lemma.}There is an absolute finite \(C_0\) such that for every real polynomial \(R\) of degree at most \(n\ge1\),
+\[
+      C_0 n^{11}\|R\|_{\infty,\Delta}\pm R\in Q_{n+2}.               \tag{2}
+\]
+
+We detail the elementary ingredients. Write \(s=x+y\). A univariate polynomial in \(s\) nonnegative on \([0,1]\) of degree at most an odd \(b=2a+1\) lies in \(Q_b\). Indeed \((1+t^2)^b f(t^2/(1+t^2))\) is nonnegative on the real line and hence a sum of squares of polynomials of degree at most \(b\). Averaging under \(t\mapsto-t\) splits each into even and odd parts before squaring, giving terms \(A(t^2)^2\) and \(t^2 B(t^2)^2\), with \(\deg A,\deg B\le a\). Returning to \(s\) gives \(1-s\) or \(s\) times squares of degree-\(\le a\) factors. We may use \(s=x+y\) by distributing its multiplier.
+
+For any polynomial of degree \(\le n\) on \([0,1]\) we will use \(\|P'\|_\infty\le4n^3\|P\|_\infty\). Indeed the coefficients of \(P((1+t)/2)\) in the \(T_j(t)\) basis are bounded by \(2\|P\|_\infty\) by cosine integration and \(\|T_j'\|_\infty\le j^2\). The estimate iterates.
+
+Normalize \(\|R\|_{\infty,\Delta}\le1\). On writing \(x=s(1+z)/2,\ y=s(1-z)/2\) we can expand
+\[
+ R=\sum_{\ell=0}^n s^\ell R_\ell(s)T_\ell(z),\qquad
+ \deg R_\ell\le n-\ell,\qquad
+ \sup_{[0,1]}|s^\ell R_\ell(s)|\le2 .
+\]
+The degree and divisibility follow by expanding each homogeneous part; the last bound follows by cosine integration for each \(s\). The term \(\ell=0\) is covered by the univariate assertion.
+
+Fix \(\ell\ge1\). Choose \(n-\ell+1\) nodes \(t_i\in[0,1]\) maximizing the absolute determinant of evaluations of \(s^\ell,\ldots,s^n\). The maximum is positive, so the nodes are nonzero and distinct. The cardinal polynomials are
+\[
+ P_i(s)=\frac{s^\ell}{t_i^\ell}\prod_{j\ne i}\frac{s-t_j}{t_i-t_j}.
+\]
+They are bounded by 1 in absolute value by replacing one node in the determinant. Thus \(s^\ell R_\ell\) is a linear combination of the \(P_i\) with coefficients bounded by 2. It suffices to absorb a term \(P(s)T_\ell(z)\) with \(P=P_i\).
+
+\claim{Interlaced splitting.}Divide the \(n\) real roots of \(P\), in increasing order with multiplicities, alternately between two real factors \(P_-,P_+\), starting with \(P_-\) and sharing the absolute leading coefficient by equal square roots (place the sign on one factor). Write \(P_\pm=s^{m_\pm}r_\pm\), \(m_-=\lceil\ell/2\rceil,\ m_+=\lfloor\ell/2\rfloor\). Then
+\[
+                  \|P_\pm\|_{[0,1]}\le2e^2 n^3.                     \tag{3}
+\]
+For \(s\in[0,1]\) put \(h=n^{-3}\). Taylor expansion with the iterated derivative bound gives \(|P(s+ih)|\le e^4\). The distances of \(s+ih\) to the ordered roots decrease and then increase, and lie between \(h\) and 2. On each of the two monotone blocks the ratio of alternating distance products and its reciprocal are at most \(2/h\). For even length this follows by pairing adjacent terms and telescoping the gaps; for odd length the alternating quotient starting with a numerator lies between the two endpoint distances. Thus the ratio of the absolute factor values and its reciprocal are at most \(4/h^2\). Each squared factor is bounded by this number times \(|P(s+ih)|\), and passing back to real \(s\) only decreases each root distance. This proves (3), even with repeated zero roots.
+
+\claim{The parity step.}Set \(d_-=2m_--1,\ d_+=2m_++1\), both positive odd, with sum \(2\ell\). For \(d=d_-,d_+\) write
+\[
+ (\sqrt{x}+i\sqrt y)^d=\sqrt x\,A_d(x,y)+i\sqrt y\,B_d(x,y)
+\]
+where \(A_d,B_d\) are real homogeneous polynomials of degree \((d-1)/2\). Put \(U_\pm=r_\pm(s)A_{d_\pm},\ V_\pm=r_\pm(s)B_{d_\pm}\). Taking the real part of the product and the individual squared moduli gives the polynomial identities
+\[
+ \begin{aligned}
+   P(s)T_\ell(z)&=xU_-U_+-yV_-V_+,\\
+   xU_\pm^2+yV_\pm^2&=F_\pm(s):=s^{d_\pm}r_\pm(s)^2 .
+ \end{aligned}
+\]
+Here \(z=(x-y)/s\) for \(s>0\), and \(s^\ell T_\ell(z)\) is interpreted polynomially, since \(2\arg(\sqrt x+i\sqrt y)\) has cosine \(z\). The first line uses only individual multipliers. In the second, \(F_-=P_-^2/s,\ F_+=sP_+^2\); both have odd degree at most \(n+2\). Bound (3) and \(P_-(0)=0\) give \(\|F_\pm\|_{[0,1]}\le C_1 n^9\) by the derivative bound on \(P_-\). The univariate assertion therefore puts \(C_1 n^9-F_\pm\) in \(Q_{n+2}\). Also
+\[
+ F_-+F_+\ \pm 2P(s)T_\ell(z)
+       =x(U_-\pm U_+)^2+y(V_-\mp V_+)^2\in Q_{n+2},
+\]
+since the degrees of the displayed weighted squares are bounded by the larger of the two odd budgets. Adding and dividing by two absorbs the term. There are \(O(n^2)\) cardinal terms, with bounded coefficients, proving (2) by rescaling.
+
+\section{Lower limit by magnification at a pole}
+
+The known order \(d(a)=\Theta(a^{-1/4})\) implies \(e_n=\Theta(n^{-4})\) by threshold inversion (one can approximate an unattained infimum from above). Pass along a subsequence attaining the lower limit of \(n^4 e_n\) and choose feasible \(a_n\) with \(n^4 a_n\to c<\infty\).
+
+On the round unit sphere in variables \((u,v,w)\), substitute \(x=u^2,\ y=v^2,\ 1-x-y=w^2\). A certificate yields a finite vector \(U_n\) of real polynomials of degree at most \(n\) with
+\[
+                  \|U_n\|^2=u^2v^2+a_n
+\]
+there. Put rows arising from the ordinary SOS and from the slack multiplier in one block and those from \(x,y\) in their own two blocks. At the north pole \(o=(0,0,1)\), consider
+\[
+ X_n(p)=(p/n,\sqrt{1-|p|^2/n^2}),\qquad Y_n(p)=n^2 U_n(X_n(p)).
+\]
+On every fixed compact set these are defined eventually and \(\|Y_n(p)\|^2=p_1^2p_2^2+n^4a_n\). The three blocks have exactly the indicated parities.
+
+Here are details ensuring the spectral condition in the limit. At any bounded \(p\), choose a unit tangent vector \(h\) to the sphere at \(X_n(p)\) and set
+\[
+ \gamma_n(t)=X_n(p)\cos(t/n)+h\sin(t/n).
+\]
+The vector \(n^2 U_n(\gamma_n(t))\) has angular frequencies in \([-1,1]\), and norm \(O((1+|p|+|t|)^2)\) for every real \(t\), by the first two coordinates and the global identity. Thus it is reproduced by every Schwartz convolution with smooth compact multiplier one near \([-1,1]\); differentiating that kernel bounds its first derivative at zero, uniformly in the number of rows. Since the chart derivative has norm \(O(1/n)\) on compact sets, these bounds for unit tangents at speed \(1/n\) imply equicontinuity of \(Y_n\) there.
+
+For each block take the locally uniform subsequential limit of its Gram kernel
+\(\langle Y_{n,j}(p),Y_{n,j}(q)\rangle\) by Arzel\`a--Ascoli and diagonal extraction. Each limit is positive semidefinite. Equip formal linear combinations of evaluation symbols with this Gram form, quotient the nullspace and complete. The resulting continuous Hilbert vectors \(v_j(p)\) inherit the desired norm identity in sum and the individual parities. For any unit vector \(\theta\) in the plane choose \(h\) above tending to \((\theta,0)\), e.g. by normalized tangent projection. On bounded \(t\)-intervals, \(n\) times the first two coordinates of \(\gamma_n(t)\) tend uniformly to \(p+t\theta\), and its last coordinate stays positive. Testing the reproducing identity against \(Y_{n,j}(q)\) and passing to the limit by the displayed polynomial growth gives one-dimensional reproduction on every line for the limiting scalar Gram kernels, hence for the vectors by density.
+
+This implies reproduction for the disk: given a neighborhood of \(B\) where the desired multiplier is one, take a finite intersection of strips \(|\theta_i\cdot\xi|\le1+\delta\) lying inside it, including coordinate directions to ensure boundedness. Such strips exist by compactness and separation. Multiply one-dimensional smooth cutoffs on these projections, equal to one near \([-1,1]\) and supported in the strips. Their product gives a smooth compact multiplier reproducing the vectors by successive line convolutions. Composing with the original multiplier leaves this product unchanged. Polynomial growth and rapid decay justify the convolution interchanges. Thus \(C_\triangle\le c\).
+
+\section{Recovering the upper limit without a partition}
+
+Take an admissible vector \(v=(v_0,v_1,v_2)\) with cost \(c\), and fix \(0<\alpha<a<\beta<1\). The vector \(\widehat v(p)=\alpha^{-2} v(\alpha p)\) has spectrum in \(\alpha B\) by scaling convolution, with cost \(\alpha^{-4}c\). On the full real unit disk in \(q=(u,v')\) the vector
+\[
+                     n^{-2}\widehat v(n q)
+\]
+already has the correct squared norm \(u^2(v')^2+n^{-4}\alpha^{-4}c\) and exactly the required parities. We need only a polynomial approximation at degree \(m=\lfloor\beta n\rfloor\).
+
+\claim{Approximation detail.}Choose a smooth real even Fourier cutoff \(\phi\), supported in \(|\xi|<a\) and identically one on a neighborhood of \(\alpha B\). Reproduction writes
+\[
+ \widehat v(n q)=\int_{\mathbb R^2} K_n(q,t)\widehat v(t)\,dt,\qquad
+ K_n(q,t)=(2\pi)^{-2}\int e^{-it\cdot\xi}\phi(\xi)e^{in q\cdot\xi}\,d\xi .
+\]
+In this kernel replace \(e^{in q\cdot\xi}\) by the degree-\(m\) truncated Chebyshev expansion of \(e^{ina z}\) at \(z=q\cdot\xi/a\). Its error on \([-1,1]\), including derivatives of orders up to eight, is \(O(e^{-b n})\) for some \(b>0\). Indeed the cosine coefficients of \(e^{ina\cos\theta}\) are bounded by \(2\exp(na\sinh h-jh)\) in index \(j\), by shifting the Fourier contour by \(h>0\) in the decaying direction. Choose \(h\) small so \(a\sinh h<\beta h\); any fixed powers of \(j\) from iterated polynomial derivative estimates are absorbed in the exponential tail. The same bounds apply to \(\xi\)-derivatives of the error on the cutoff support. Integrating by parts with \((1-\Delta_\xi)^4\) bounds the kernel difference by \(O(e^{-b' n}(1+|t|^2)^{-4})\), uniformly for \(|q|\le1\). This is integrable against the quadratic growth of \(\widehat v\). The replacement gives a Hilbert-vector polynomial of degree at most \(m\) in \(q\): the coefficient kernels are rapidly decreasing, and there are finitely many. Take its real part and average in each block under the prescribed parity character. After multiplying by \(n^{-2}\), the uniform error remains exponentially small.
+
+The resulting vector polynomial has finite-dimensional coefficient span. Choose real orthonormal bases in the three blocks. Every scalar component is respectively a polynomial in \(u^2,(v')^2\), or \(u\) times such a polynomial, or \(v'\) times one. Hence its squared norm becomes \(S(x,y)\in Q_m\), since a monomial of factor degree \(j\) in \(u,v'\) has square degree \(j\) in \(x,y\). On \(\Delta\),
+\[
+ \|xy+n^{-4}\alpha^{-4}c-S\|_\infty=O(e^{-b''n})
+\]
+by the bounded target norm. This residual has degree at most \(m\) once \(m\ge2\). Apply (2); \(m+2\le n\) for large \(n\). It follows that
+\[
+           e_n\le n^{-4}\alpha^{-4}c+O(m^{11} e^{-b''n}).
+\]
+Taking the infimum over admissible \(c\), then \(\alpha\uparrow1\), proves the limit of \(n^4 e_n\). Positivity and finiteness follow also from the prior order.
+
+Finally for \(0<\epsilon<C_\triangle\) we have
+\((C_\triangle-\epsilon)n^{-4}\le e_n\le(C_\triangle+\epsilon)n^{-4}\) eventually. If \(n=d(a)\), \(e_n\le a\); conversely any \(n>((C_\triangle+\epsilon)/a)^{1/4}\) sufficiently large satisfies \(e_n<a\), so \(d(a)\le n\) by adding a nonnegative constant to a feasible certificate. This proves the last limit in (1).
+
+\claim{Consequence for simplex products.} Write $A_k=k^k/(k-2)^{k-2}$. For each fixed $k\ge3$, let $d_k(a)$ be the least Putinar degree for $k^k x_1\cdots x_k+a$ on $x_i\ge0$, $\sum_i x_i\le1$, using those $k+1$ generators. The two degree transfers in \cite{Trans} now give
+\[
+              \lim_{a\downarrow0} a^{1/4}d_k(a)=(A_k C_\triangle)^{1/4}.
+\]
+This last inference is the only step requiring the transfer theorem. Its two-variable reference is $xy$, not $4xy$.
+
+\claim{Disclosure.} OpenAI AI systems developed the proof, searched the literature, drafted the note and performed separate mathematical checks. This is a research draft, not a Lean verification or a report of journal peer review. No priority claim is made.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{Blo} A. Taveira Blomenhofer, S. Gribling, D. Henrion, M. Korda, P. Kumar, V. Magron, L. Slot, L. F. Vargas, and J. Vera.
+Optimal degree bounds for sum-of-squares representations. \arx{2610.24638v1}.
+\bibitem{Goel} D. Goel.
+Where Schm\"udgen needs degree 2, Putinar can need unbounded degree.
+\href{https://hexagonmath.org/pdf/2612.00320v2}{2612.00320v2} (4 December 2026).
+\bibitem{HSE} D. Henrion and M. Safey El Din.
+Convergence rate of the moment-SOS hierarchy for univariate polynomial optimization.
+\arx{2609.20544}.
+\bibitem{Slot} L. Slot.
+Sum-of-squares hierarchies for polynomial optimization and the Christoffel--Darboux kernel.
+\emph{SIAM Journal on Optimization} 32 (2022), 2612--2635.
+\href{https://doi.org/10.1137/21M1458338}{doi:10.1137/21M1458338}.
+\bibitem{LL} \emph{Local limits and a quartic dichotomy for sums of squares}. Companion research draft, December 2026.
+\bibitem{Trans} \emph{Exact reduction of simplex product degree constants to a triangle}. Companion research draft, December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

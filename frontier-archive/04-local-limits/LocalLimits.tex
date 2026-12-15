@@ -1,0 +1,597 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Local limits and a quartic dichotomy for sums of squares},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}Local limits for sums of squares\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research manuscript\enspace$\cdot$\enspace December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries Local limits and a quartic dichotomy\\[3pt]for sums of squares\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+Let $e_N(f)$ be the smallest nonnegative shift of an objective with minimum zero that makes it a sum of squares of factors of degree or bandwidth at most $N$. On the unit sphere and on tori with centrally symmetric convex frequency bodies, we identify the leading constant of this error by an exact squared-norm problem for band-limited Hilbert-space-valued functions on tangent spaces. If the objective is comparable to the $d$-th power of distance to its zero set, the limit of $N^d e_N(f)$ is the worst local cost of a degree-$d$ Taylor form. A separate argument covers the homogeneous Motzkin and Choi--Lam examples, including the cube preordering.
+
+For arbitrary zero sets the error multiplied by $N^4$ has a finite limit, even after taking the supremum over any fixed bounded semialgebraic family of bounded degree. The limit comes from generally inhomogeneous quartics obtained by letting the centers move and contracting directions of diverging curvature. It is positive precisely when one of those polynomials is not a polynomial sum of squares. Otherwise the error is $O(N^{-4-\delta})$ for some $\delta>0$. This dichotomy is decidable over algebraic input. The conclusions also apply to the full disjoint-extension hierarchy for exchangeable colors. We characterize constants variationally; no numerical evaluations of the positive constants are asserted.
+
+\medskip
+\noindent{\small\textbf{Keywords.} Sums of squares, polynomial optimization, Bernstein asymptotics, Fourier approximation, semialgebraic sets, flag inequalities.}
+
+\section*{Introduction}
+A polynomial that is nonnegative on a compact set need not be a sum of squares in the relevant polynomial ring. Allowing a small upward shift and increasing the degree of the factors produces a sequence of increasingly accurate lower bounds for its minimum. A convergence exponent says how fast the shift disappears. It does not say whether two problems with the same local behavior have the same leading error, whether a rescaled error has a limit, or how to decide that the leading scale vanishes.
+
+Our starting point is to look at an entire vector of square factors under a change of scale, not to track a particular Gram matrix. A degree-$N$ polynomial on a great circle becomes a unit-band-limited function when distance is measured in units of $1/N$. Under this magnification, a contact of order $d$ suggests a shift of size $N^{-d}$. Since the number of square factors is unbounded, we pass to a limit of their pairwise inner products. Conversely, we transfer a local vector factor back at slightly reduced bandwidth. Keeping a strict frequency margin permits the error of this transfer to be absorbed by an exact sum of squares without changing the limiting constant.
+
+The more delicate issue is that a minimum with several curvature scales may not be described by its lowest Taylor form. To address it we allow the center of magnification to move. We use a cubic completion theorem to make large linear directions of vector factors explicit. Contracting these directions leaves a limiting square plus an inhomogeneous polynomial in the other directions. Semialgebraicity makes the passage to these limiting models quantitative in the reverse direction. In non-Euclidean frequency bodies, extending the low-dimensional factor presents an additional obstruction: projecting a frequency body need not give a subset of its central section. We allow a frequency-dependent phase in the missing directions and use the large linear factors to correct the resulting change of squared norm.
+
+\paragraph{Organization.}
+Theorem 1 in \sref{1} concerns contact of fixed order; its proof occupies \sref{2}--\sref{5}. Theorem 2 in \sref{6} gives a second class of objectives allowing degenerate extra zeros. Section 7 identifies the simplex version with a full hierarchy of colored flag tests. Theorem 3 in \sref{8} treats arbitrary minima at quartic scale for Euclidean bandwidth. Sections 9--13 prove it. Theorem 4 in \sref{14} treats oblique frequency bodies and in particular total degree on the cube.
+
+
+\paragraph{Prior work and scope.}
+For spherical polynomial optimization, Fang and Fawzi \cite{FF} derive quantitative bounds by polynomial kernels. Bach and Rudi \cite[\sref{4.1}--\sref{4.5}]{BR} use partitions in squares, separate local and exterior representations, Fourier truncation and absorption of a small residual to obtain exponential convergence for trigonometric problems with finitely many nondegenerate minima. We use these established ideas, at shrinking scales and with potentially positive local costs. The comparison of polynomial and entire-function problems by magnification has a classical analogue in Bernstein asymptotics; see Ganzburg \cite{Ganz} on sharp Bernstein--Nikolskii constants with convex spectra. The functional in the present paper is different: an exact Hilbert-space square identity, not an extremal ratio of norms.
+
+The power laws for the individual Motzkin and Choi--Lam cube examples are already known. Blomenhofer et al.\ \cite[Theorem 2.15]{Blo} prove matching bounds of order $N^{-6}$ for Motzkin in the cube preordering. Their Theorem 2.17 gives a lower bound of order $N^{-4}$ for Choi--Lam; their Theorem 2.10 supplies the matching upper bound. See also their general constraint-qualification result, Theorem 2.19, and the formal development accompanying their work \cite{Slot}. Zhao and Gan \cite[Theorems 10.9--10.10]{ZG} establish the quartic worst-case order for the full unconstrained torus and use a non-SOS quartic as an obstruction. Our proof for arbitrary minima uses their uniform cubic completion, Lemma 10.6. In their coordinate Fourier convention \cite[(10.2)]{ZG}, a budget $d$ permits factors with $\ell^\infty$ frequency norm at most $\lfloor d/2\rfloor$. This is a box, not the $\ell^1$ ball for total degree. Their Theorem 10.10 also rescales a quartic $P$ by $8/\max_{[-1,1]^4}P$ and uses sines; translating all angles interchanges sines and cosines, while multiplying an objective by a positive scalar multiplies its error by that scalar.
+
+Finite convergence has separate sufficient conditions based on the behavior at zeros, including Marshall's boundary Hessian conditions \cite{Marshall} and Nie's optimality hypotheses \cite{Nie}. Our decision concerns the leading quartic scale only. Exact errors have also been obtained for specific constrained problems: Henrion and Safey El Din \cite{HSE} exhibit the error $1/(2r(r-1))$ at order $r$ in a univariate example. We address neither arbitrary presentations of a semialgebraic set nor the complexity of quantifier elimination. Our focus is the limit constant for the stated degree and bandwidth filtrations, and the alternative of a strictly faster power law.
+
+\section{Local cost and the flat limit}
+
+Take either of these settings:
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item the real unit sphere $M=S^m\subset\mathbb R^{m+1}$, with $V_N$ the restrictions of real polynomials of total degree at most $N$, and $K\subset\mathbb R^m$ the closed Euclidean unit ball; or
+\item $M=(\mathbb R/2\pi\mathbb Z)^m$, with $V_N$ the real trigonometric polynomials supported on $N K\cap\mathbb Z^m$, where $K$ is \emph{any} fixed centrally symmetric compact convex body centered at zero with nonempty interior.
+\end{itemize}
+
+Here $m\ge1$. We abbreviate sum of squares by SOS. Use the usual round or flat metric. On a sphere identify tangent spaces orthonormally with $\mathbb R^m$; on the torus use the standard parallel coordinates. For a real polynomial or trigonometric polynomial $f\ge0$ with nonempty zero set $Z$ put
+\[
+ e_N(f)=\inf\{c\in\mathbb R:f+c=\sum_{\nu=1}^L u_\nu^2,\quad L<\infty,\quad u_\nu\in V_N\}.
+\]
+Equality means equality of functions on $M$. This is the error in a lower bound for the minimum. Empty infima mean $+\infty$.
+
+For a nonnegative form $P$ of degree $d=2s>0$ on $\mathbb R^m$ define the local number
+\[
+ \mathcal E_K(P)=\inf\{c\ge0:\;\|v(y)\|_{\mathcal H}^2=P(y)+c,\quad {\rm spec}(v)\subset K\}.             \tag{1}
+\]
+The function $v$ must be continuous, with values in a real Hilbert space, allowed to depend on $P,c$. Spectrum uses angular frequency, i.e. $e^{i\xi\cdot y}$ has frequency $\xi$. We give an elementary convolution description below. The norm identity already implies polynomial growth. This is an entire-function type analogue of a Bernstein constant, but concerns exact Hilbert-square identities. It is invariant under simultaneous orthogonal changes of coordinates on the argument and frequency side.
+
+\claim{Theorem 1 (flat contact).}Suppose for fixed positive constants $a,b$,
+\[
+              a\,{\rm dist}(x,Z)^d\le f(x)\le b\,{\rm dist}(x,Z)^d
+                       \qquad (x\in M).                              \tag{2}
+\]
+At $z\in Z$ let $P_z$ be the degree-$d$ term of the Taylor expansion in the indicated tangent coordinates. All lower terms vanish. Then, allowing infinity,
+\[
+                   \lim_{N\to\infty}N^d e_N(f)=\sup_{z\in Z}\mathcal E_K(P_z).           \tag{3}
+\]
+In particular the limit is finite if $Z$ is a compact smooth embedded submanifold without boundary (including a finite set). In this case it is \emph{strictly positive exactly when at least one $P_z$ is not a polynomial sum of squares}. If all the leading forms are SOS the conclusion is $o(N^{-d})$, not necessarily finite convergence. The lower bound at an individual zero requires only vanishing of the terms of degree less than $d$ at that zero.
+
+For example, take any positive definite non-SOS form $P$ in $m$ variables of degree $d$ and on $S^m$ take $f(x)=P(x_1,\ldots,x_m)$. Then $N^d e_N(f)$ tends to the positive finite number (1). The constant is characterized variationally, not evaluated numerically.
+
+\section{Band limitation and elementary compactness}
+
+For a continuous function of polynomial growth we use the following formulation of spectral support. If $\eta$ is any real even Schwartz function on $\mathbb R^m$ with smooth compactly supported Fourier transform identically one near $K$, then $v=\eta*v$. This formulation can be used throughout as a definition. In particular the function is smooth by convolution. It agrees with support of the distributional Fourier transform (take scalar products with fixed vectors); no compactness of the Hilbert unit ball in norm is assumed.
+
+A useful sufficient test is reproduction on each line by every such one-dimensional kernel for the interval $[-h(\theta),h(\theta)]$, where $\theta$ is a unit direction and $h(\theta)=\max_{\xi\in K}\theta\cdot\xi$. Indeed, in any prescribed open neighborhood $U$ of $K$ a finite intersection of slabs
+\[
+             |\theta_i\cdot\xi|\le h(\theta_i)+\delta
+\]
+lies inside $U$. Include coordinate directions to obtain a compact box, then use strict separation outside $U$ and a finite subcover in the box. Choose one-dimensional multipliers supported in the indicated intervals, equal to one on neighborhoods of the smaller intervals. Their product as functions of the projections $\theta_i\cdot\xi$ is smooth with compact support in $U$, identically one near $K$. The corresponding convolution reproduces $v$ by successive line convolutions (finite measures with all moments, so Fubini applies). Taking $U$ where a given multiplier is one proves reproduction by that multiplier. Conversely if a function is reproduced in the full-space sense, it is reproduced along every such line: preconvolve by a full-space kernel with support of its multiplier in the corresponding open slab of constancy, then convolve along the line. These arguments use only Fourier inversion and multiplication of convolution transforms.
+
+We record three basic facts about (1).
+
+\claim{Attainment.}Whenever finite, the infimum is attained. Given a sequence of admissible $v_j$ with bounded constants converging to the infimum, the real kernels $G_j(u,w)=\langle v_j(u),v_j(w)\rangle$ are bounded and equicontinuous on compact sets. Indeed a fixed reproducing convolution bounds derivatives there via the uniform polynomial growth. Pass to a locally uniform limit $G$ by diagonal extraction. It is positive semidefinite on each finite set. Realize it by vectors $v(u)$: put the form $G$ on the free vector space on the points, quotient by its nullspace and complete. Continuity follows from the squared-distance formula, and the vectors span densely. For fixed $w$ the reproduction identities for $G_j(\cdot,w)$ pass to the limit by dominated convergence. Testing against the spanning vectors proves the vector identities; the diagonal gives the desired norm.
+
+
+\claim{Zero cost.}$\mathcal E_K(P)=0$ if and only if $P$ is a polynomial SOS. In a zero-cost representation $\|v(u)\|=O(|u|^s)$, so derivatives below $s$ vanish. The squared norm of the degree-$s$ Taylor term is $P$, and its coefficients span a finite-dimensional space. Conversely an ordinary SOS has spectrum at zero.
+
+
+\claim{Finiteness.}If $P$ is positive definite then the number is finite. Choose real even Schwartz $\rho$ with spectrum inside $K$ and $\int\rho^2=1$. Convolution by $\rho^2$ on polynomials of degree at most $d$ is the identity plus a degree-lowering operator. Solve $\rho^2*q=P$ there. The highest term of $q$ is $P$, so $q+c\ge0$ on $\mathbb R^m$ for some $c\ge0$. Use the $L^2(dy)$-valued function
+\[
+                v(u)(y)=\rho(u-y)\sqrt{q(y)+c}.
+\]
+Convolution reproduces it, since it reproduces $\rho$ and the other factor depends only on $y$; rapid decay gives the necessary integrability. The norm is as required.
+
+For smooth $Z$, $\operatorname{dist}(\exp_z(ty),Z)/|t|\to|\Pi_z y|$ with $\Pi_z$ the orthogonal projection to the normal space, by the tangent graph description. Hence $a|\Pi_z y|^d\le P_z(y)\le b|\Pi_z y|^d$. A polynomial bounded on every translate of the tangent space is constant there, so $P_z$ depends only on the normal component. Apply the finiteness argument in the normal space using a fixed ball inside $K$ and extend constantly along tangential directions (or use the line test). The costs are uniformly bounded: in each of finitely many possible normal dimensions take one fixed $\rho$, the coefficient norms of $P_z$ are bounded by equivalence of norms, hence so are the lower coefficients of $q$; $a|u|^d$ dominates them uniformly at infinity. In normal dimension zero the cost is zero. This proves the supplementary claims once (3) is established.
+
+\section{Lower bound: magnifying one minimum}
+
+Fix $z$ where all terms below degree $d$ vanish. On the compact manifold Taylor's theorem near $z$ and boundedness elsewhere give $f(x)\le C\,{\rm dist}(x,z)^d$. Along any subsequence with finite scaled lower limit $c$, take finite vector polynomials $U_N$ of degree or bandwidth at most $N$ with
+\[
+                \|U_N(x)\|^2=f(x)+c_N N^{-d},\qquad c_N\longrightarrow c.
+\]
+A vector polynomial means a finite linear combination of basis functions with vector coefficients. Set $W_N(y)=N^s U_N(\exp_z(y/N))$. Globally on $\mathbb R^m$,
+\[
+                 \|W_N(y)\|\le C'(1+|y|^s).
+\]
+Along any geodesic $t\mapsto\exp_x(t\theta/N)$ with unit tangent $\theta$, the restriction of $N^s U_N$ is a finite exponential sum in $t$ with frequencies in $[-1,1]$ on the sphere, since this is a great circle. On the torus the interval is $[-h(\theta),h(\theta)]$. A fixed one-dimensional Schwartz convolution reproduces all these sums, taking its multiplier to be one on a neighborhood of all the intervals. If $\operatorname{dist}(x,z)\le R/N$, their values are bounded in norm by $C'(1+(R+|t|)^s)$, uniformly in $N$. Differentiating that convolution bounds the unit-direction derivatives at $t=0$ by a constant depending only on $R$ and the fixed data. This bounds the derivatives of $W_N(y)$ on $|y|\le R$ by the chain rule: the differential of $\exp_z(y/N)$ has norm $O_R(1/N)$.
+
+As in \sref{2} take a locally uniform limit of the real Gram kernels and realize it by vectors $v(y)$. The diagonal gives
+\[
+                       \|v(y)\|^2=P_z(y)+c.
+\]
+To check every line through $a\in\mathbb R^m$, start at $x_N=\exp_z(a/N)$ and take the geodesic with a unit direction $\theta_N$ obtained by parallel transport of $\theta$ along the short radial segment. For bounded $t$, its coordinates multiplied by $N$ in the chart at $z$ tend to $a+t\theta$, by differentiability of the chart and exponential map at the origin. In the torus case this is exact. Test its rescaled vector against $W_N(w)$ for fixed $w$. The resulting scalar exponential sum is reproduced by every kernel for the stated one-dimensional interval. On bounded $t$ it tends to $\langle v(a+t\theta),v(w)\rangle$ by the Gram convergence. There is a uniform polynomial bound for all $t$ by the distance estimate. Dominated convergence therefore passes each line identity to the limit. The spanning property and \sref{2} now give the full band limit. This proves the asserted lower bound.
+
+\section{Three approximation facts}
+
+Write $O(N^{-\infty})$ for a bound $C_jN^{-j}$ for every integer $j>0$, with the stated data fixed. Vector norms are Hilbert norms.
+
+\claim{A. Absorbing a very small polynomial.}If $r_N$ has sup norm $O(N^{-\infty})$ and belongs to $V_{2N}$ on the sphere, or has Fourier support in $2(1-\gamma)NK$ on the torus for a fixed $\gamma>0$, then for some $\delta_N\ge0$ of order $O(N^{-\infty})$ the function $r_N+\delta_N$ is a sum of squares from $V_N$.
+
+For the torus split each frequency $k$ into two integer vectors in $NK$: round $k/2$ coordinate by coordinate for the first and take the remainder. The bounded rounding loss fits inside $\gamma NK$ for large $N$. Both $1+\cos(k\cdot x+\psi)$ and $1-\cos(k\cdot x+\psi)$ are half the squared modulus of a sum or difference of two complex unit exponentials with frequency difference $k$ (put the phase into one of them). Real and imaginary parts belong to $V_N$. Sum this construction, noting that each Fourier coefficient is at most $\|r_N\|_\infty$ in modulus and the number of terms is polynomial.
+
+For the sphere take the reproducing kernel $L(x,y)$ of $V_{2N}$ for normalized surface measure $\sigma$, using an orthonormal basis. Orthogonal invariance gives $L(x,x)=\dim V_{2N}$ and $|L(x,y)|\le\dim V_{2N}=O(N^{m+1})$. For fixed $y$ it is a polynomial in $t=x\cdot y$ of degree at most $2N$: restrict to a meridian $x=ty+\sqrt{1-t^2}w$ and average over the signs of $w$ to remove odd powers of the radical. Its expansion in $T_j(t)=\cos(j\arccos t)$ has all coefficients bounded by twice the dimension, by cosine orthogonality. Each $1\pm T_j(t)$, $0\le j\le 2N$, is SOS of degree at most $N$ in the factors on the sphere. For $j=2l$ use $2T_l^2$ or $2(1-t^2)U_{l-1}^2$, with $U$ the Chebyshev polynomial of the second kind and $j=0$ treated directly. For $j=2l+1$ use $(1\pm t)$ times the square of a polynomial of degree at most $l$, obtained by dividing $\cos((l+1/2)\theta)$ by $\cos(\theta/2)$ or $\sin((l+1/2)\theta)$ by $\sin(\theta/2)$, $t=\cos\theta$ (the addition recurrence gives the degrees). Here $1-t^2=\|x-ty\|^2$ and $1\pm t=\|x\pm y\|^2/2$. Consequently $D_N\pm L(\cdot,y)$ are SOS for $D_N=2(2N+1)\dim V_{2N}$. Integrate against $|r_N(y)|\,d\sigma(y)$ choosing the sign of $r_N(y)$, and use reproduction. The SOS cone is closed here: in an orthonormal basis the trace of a positive semidefinite Gram matrix is the integral of the represented function, hence bounded on convergent sequences, giving compactness. Thus taking integrals is legitimate.
+
+\claim{B. Smooth functions on a slow scale.}Fix $0<\epsilon<1$, $h=N^{-1+\epsilon}$ (now $h$ is a scale, not the support function of \sref{2}). Smooth scalar or vector functions whose derivatives of order $l$ are bounded by $C_l N^A h^{-l}$, with $A$ fixed, admit uniform approximations to order $O(N^{-\infty})$ in $V_{\lfloor\gamma N\rfloor}$ for any fixed $\gamma>0$. One may use fixed local charts on the compact manifold. On the torus integrate by parts $l$ times in a largest-frequency coordinate for every frequency outside $\lfloor\gamma N\rfloor K$; summing gives $O_l(N^{A+m-\epsilon l})$ for $l>m$. On the sphere first extend to an ambient cube by radial projection times a fixed smooth radial cutoff that vanishes near the origin and equals one near radius one. Substitute cosines in the cube coordinates. The bounds are preserved, and truncating to a sufficiently small coordinate box of frequencies of order $N$ costs a superpolynomially small error by the torus argument. Evenness in every variable converts this to a polynomial of the required total degree via Chebyshev polynomials.
+
+\claim{C. Localized band-limited factors.}Let $\phi_z(x)$ be tangent-plane projection of $x$ on the sphere (using the frame at $z$), or the local difference $x-z$ on the torus. It is a chart near $z$ with differential the chosen identification. Let $\chi$ satisfy the bounds in B with $A=0$, supported in the chart within $C h$ of $z$. Suppose $v$ has spectrum in $\lambda K$ for a fixed $0<\lambda<1$ and $\|v(y)\|\le C(1+|y|^s)$. Then
+\[
+                        \chi(x)v(N\phi_z(x))
+\]
+can be uniformly approximated with error $O(N^{-\infty})$ by vector polynomials of bandwidth or degree at most $\lfloor\lambda' N\rfloor$ for any fixed $\lambda<\lambda'<1$, uniformly under the stated bounds.
+
+Choose $\lambda<\lambda_0<\lambda_1<\lambda'$ and a reproducing kernel $\eta$ for $\lambda K$ with multiplier supported inside $\lambda_0 K$. In $v=\eta*v$ truncate the integration in the value variable to $|y|\le N^2$. On the arguments used here, of size at most $C'N$, the error is $O(N^{-\infty})$ by Schwartz decay. Fourier inversion and Fubini express the truncated function as a superposition of plane waves $e^{iN\omega\cdot\phi_z(x)}$, $\omega\in\lambda_0 K$, with total vector-coefficient norm at most a fixed polynomial in $N$ (bound by a constant times $\int_{|y|\le N^2}\|v(y)\|\,dy$). Complexification is harmless: take real parts after approximation.
+
+On the torus the Fourier coefficients of $\chi(x)e^{iN\omega\cdot(x-z)}$ are locally computed on the chart. For $k\notin\lambda_1 NK$, $|k-N\omega|\ge c(N+|k|)$ by convexity and the fixed margin. Integrating by parts as in B gives the desired uniform error. On the sphere the plane wave is $e^{iN|\omega|t}$ where $t$ is the scalar product with a unit vector, and the zero frequency is trivial. Its Chebyshev expansion beyond degree $\lfloor\lambda_1 N\rfloor$ has tail $O(N^{-\infty})$: the Fourier coefficients of $e^{iN|\omega|\cos\theta}$ at $|j|>\lambda_1N$ are $O_l(|j|^{-l})$ by repeated integration by parts, since the phase divided by $|j|$ has first derivative bounded away from zero and higher derivatives uniformly bounded. No boundary terms occur by periodicity. Approximate $\chi$ separately by B within the spare degree. Integrating the uniform approximations costs only the polynomial factor already noted. Every vector polynomial so obtained uses finitely many coefficient vectors, hence its squared norm is a finite sum of real squares.
+
+\section{Upper bound: gluing without loss of the leading constant}
+
+Suppose $C_*=\sup_Z\mathcal E_K(P_z)<\infty$, as otherwise the lower bound suffices. Fix $c>C_*$ and choose $0<\lambda<1$ sufficiently close to 1 that $\lambda^{-d}C_*<c$. By rescaling the minimal factor in (1) to $\lambda^{-s}v(\lambda y)$, at each $z$ we have factors $v_z$ of spectrum in $\lambda K$ with
+\[
+             \|v_z(y)\|^2=P_z(y)+c_z,\qquad 0\le c_z\le c-\delta
+\]
+for fixed $\delta>0$. Their polynomial growth bounds are uniform by Taylor's theorem; they need not vary continuously in $z$.
+
+Take $0<\epsilon<1/(d+1)$ and $h=N^{-1+\epsilon}$ as above. Use finitely many smooth cutoffs $\chi_z$, centered at members of an $h$-separated net in $Z$, and one outer cutoff $\chi_0$, with
+\[
+              \chi_0^2+\sum_z\chi_z^2=1.
+\]
+Each inner cutoff is supported within $4h$ of its center. The outer cutoff vanishes where the distance to $Z$ is at most $h$. All derivatives of order $l$ are $O_l(h^{-l})$. Indeed choose a maximal separated net and bumps equal to one up to radius $2h$ and zero from radius $3h$, scaled in geodesic coordinates. The number of net points is $O(h^{-m})$ with bounded local overlap by packing. Add as outer bump a smooth function of the sum of squared bumps, equal to one for arguments below $1/4$ and zero for arguments above $3/4$; normalize by the square root of the new sum of squares, bounded away from zero.
+
+Put $H=f+cN^{-d}$. On the support of each inner cutoff and a slightly larger ball the identity
+\[
+ H(x)=\|N^{-s}v_z(N\phi_z(x))\|^2 + R_z(x),\qquad
+ R_z(x)=(c-c_z)N^{-d}+f(x)-P_z(\phi_z(x))                         \tag{4}
+\]
+has a positive remainder. In fact the last two terms of $R_z$ together are $O(h^{d+1})=o(N^{-d})$, uniformly, because the chart has the prescribed differential and all lower jets vanish. Their derivatives of order $l$ are bounded by $C_l h^{d+1-l}$, using ordinary boundedness for $l>d+1$. Thus the derivatives of $\chi_z\sqrt{R_z}$ are $O_l(N^{-s}h^{-l})$, by differentiating the square root of $N^dR_z$, uniformly bounded below by $\delta/2$. The cutoff product extends by zero outside that ball.
+
+On the support of the outer cutoff write $D={\rm dist}(x,Z)\ge h$. By (2), $H\ge a D^d$, $H\le C D^d$, and derivatives of $H$ of positive order $l$ are $O_l(D^{d-l})$ by Taylor expansion from a nearest zero; again use boundedness if $l>d$. Hence $\sqrt H$ there has derivatives $O_l(D^{s-l})$ and $\chi_0\sqrt H$ satisfies the bounds in B. We do not differentiate a distance function.
+
+Multiply (4) by $\chi_z^2$ and sum with $\chi_0^2H$. Approximate the factors by B and C at a common fixed fraction $\lambda'<1$ of bandwidth, $\lambda'>\lambda$. Their norms grow at most polynomially, the number of terms is at most polynomial and all approximation bounds are uniform. Thus $H$ is a sum of admissible squares plus a polynomial remainder of order $O(N^{-\infty})$. The remainder lies in $V_{2N}$ on the sphere and has support inside $2\lambda' NK$ on the torus for large $N$, since $f$ is fixed. Apply A. We have proved $e_N(f)\le cN^{-d}+O(N^{-\infty})$. Letting $c$ decrease to $C_*$ proves (3).
+
+\section{Homogeneous objectives with additional zeros}
+
+This extension treats the unperturbed Motzkin and Choi--Lam examples, for which assuming a positive definite leading form at the origin would be inappropriate.
+
+\claim{Lemma.}Let $P$ be nonnegative and homogeneous of degree $d=2s$ on $\mathbb R^m$. Suppose that its restriction to the unit sphere is locally a finite sum of squares of smooth real functions. Then $\mathcal E_K(P)<\infty$.
+
+Take a finite cover and a smooth partition of unity in squares on that sphere, multiply the local factors by the partition factors and concatenate. Extend by positive homogeneity of degree $s$ to a finite vector $W$ on $\mathbb R^m$, zero at zero. Then $\|W\|^2=P$, $W$ is smooth away from the origin and its derivatives there are bounded by $C_l|x|^{s-l}$. Choose a real even Schwartz kernel $\eta$ with multiplier supported in $\lambda K$ for $0<\lambda<1$ and identically one near zero. The smooth vector $V=\eta*W$ has spectrum in $\lambda K$. Moreover $V-W$ decays faster than every inverse power at infinity, with all derivatives. To see this put $r=|x|$ and Taylor-expand $W(x-y)$ at $x$ on $|y|<r/2$, to arbitrary order $l$ with remainder $O(r^{s-l-1}|y|^{l+1})$. Integrate against $\eta(y)$ or any fixed derivative thereof. Outside this ball both the original and Taylor integrals cost a superpolynomially small error. For $l$ at least the derivative order, the polynomial integrals over all space recover precisely the corresponding derivatives at $x$ by the vanishing moments of $\eta$ of every positive order.
+
+Thus $E=P-\|V\|^2$ is Schwartz, with spectrum in $2\lambda K$. The latter follows also by first cutting off $W$ on expanding balls before convolving: the approximating convolutions are Schwartz, their squares have spectrum in $2\lambda K$, and they converge locally uniformly with uniform polynomial growth so one may test against Schwartz functions. The polynomial term has spectrum at zero. Write
+\[
+ E(x)=\int\cos(\xi\cdot x+\psi(\xi))\,d\mu(\xi)
+\]
+by Fourier inversion, $\mu$ the finite nonnegative absolute Fourier measure supported on $2\lambda K$. Adding its total mass gives a square norm: use as complex coordinate
+\[
+     \big(e^{i\xi\cdot x/2}+e^{-i\xi\cdot x/2-i\psi(\xi)}\big)/\sqrt{2}
+\]
+in $L^2(\mu)$ considered as a real Hilbert space. Its spectrum is contained in $\lambda K$. Together with $V$ this proves the lemma.
+
+\claim{Theorem 2 (homogeneous examples).}Under the lemma's hypothesis, on the sphere take $f(x)=P(x_1,\ldots,x_m)$. On the torus take $f(\theta)=P(\cos\theta_1,\ldots,\cos\theta_m)$ with $K$ unconditional (invariant under coordinate sign flips). Then
+\[
+                   \lim_{N\to\infty}N^d e_N(f)=\mathcal E_K(P).
+\]
+Here $K$ is the ball on the sphere as always. The lemma guarantees finiteness. No distance assumption at any of the other zeros is needed.
+
+Write $y$ for the vector of the first $m$ coordinates or of the cosines. Above $y=0$ the map is a smooth chart with isometric differential (signed coordinate axes in the cosine case). The lower bound is \sref{3}. For the upper bound use \sref{5} with inner cutoffs only near the finitely many preimages of zero. On the exterior use the exact smooth square factors $W(y)$ just constructed, multiplied by the outer cutoff. On their support $|y|\gg h$, so derivatives of order $l$ are $O_l(h^{-l})$, as required in B. Inside use (4) with $\phi_z=y$ and $P$ itself, so the remainder is simply the positive constant $(c-c_z)N^{-d}$. In the torus case C stays true: write $y=S(\theta-z)+O(|\theta-z|^2)$ with $S$ a diagonal sign matrix. In a plane wave put the exponential of the nonlinear remainder into the cutoff. Its derivatives of order $l$ on this support are $O_l(h^{-l})$, since in rescaled variables $(\theta-z)/h$ the phase remainder and all its derivatives are $O_l(Nh^2)=O_l(1)$. The linear frequency stays in $\lambda_0 K$ by unconditionality. The approximation and absorption steps are unchanged.
+
+\claim{Cube preordering.}On $[-1,1]^m$, define the error by representing $P+c$ as a sum of terms
+\[
+        \prod_{i\in I}(1-x_i^2)\,q(x)^2,\qquad |I|+\deg q\le N .
+\]
+This is exactly $e_N(P(\cos\theta))$ for $K$ the $\ell^1$ unit ball. Substitution gives the forward direction. Conversely average the squares over independent angle reflections $\theta_i\to-\theta_i$. Each factor splits into orthogonal parity components under this finite group, so the cross terms drop out. A component odd on $I$ and even elsewhere is $\prod_{i\in I}\sin\theta_i$ times a polynomial of degree at most $N-|I|$ in the cosines: use $\sin(l\theta)=\sin\theta\,U_{l-1}(\cos\theta)$ and $\cos(l\theta)=T_l(\cos\theta)$. This proves the correspondence also in total degree.
+
+In particular the two \emph{fixed} forms below have positive finite limits in Theorem 2, including the cube preordering.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item $P_{\rm M}=x^4 y^2+x^2y^4+z^6-3x^2y^2z^2$ (degree six). At zeros with $z=0$ on the unit sphere, suppose $x\ne0$ by symmetry. Use $x^2y^2(x^2+y^2-3z^2)+z^6$ with positive parenthesis nearby. At any other zero the three positive AM--GM inputs are nonzero. Their positive cube roots $A,B,C$ are smooth nearby; use $A^3+B^3+C^3-3ABC=(A+B+C)((A-B)^2+(B-C)^2+(C-A)^2)/2$.
+\item $P_{\rm C}=x^4+y^2z^2+z^2w^2+w^2y^2-4xyzw$ (degree four). At zeros with some coordinate zero we have, up to symmetry, $y\ne0$ and the other coordinates zero. Use $x^4+z^2w^2+(yz-2xw)^2+(y^2-4x^2)w^2$ nearby. At a nonzero-coordinate zero the product is positive. For $A=x^2,B=|yz|,C=|zw|,D=|wy|$ the expression there is $(A-B)^2+(C-D)^2+2(\sqrt{AB}-\sqrt{CD})^2$.
+\end{itemize}
+
+Both forms are nonnegative by AM--GM and are classical non-SOS examples. For completeness a polynomial SOS of a homogeneous form of degree $2s$ may be taken with homogeneous factors of degree $s$: inspect largest and smallest degrees in any SOS. In the quartic case the absent pure fourth powers remove $y^2,z^2,w^2$ from all factors. Absent $x^2 y^2,x^2 z^2,x^2w^2$ then remove $xy,xz,xw$, making the mixed term impossible. In the sextic, absent $x^6,y^6$ first remove $x^3,y^3$; absent $x^4z^2,y^4z^2$ then remove $x^2z,y^2z$, and absent $x^2z^4,y^2z^4$ remove $xz^2,yz^2$. The negative coefficient of $x^2y^2z^2$ is now impossible.
+
+For positive definite non-SOS examples in every even degree $d\ge4$, multiply the quartic by $x^{d-4}$. It remains non-SOS, since vanishing at $x=0$ forces every square factor to be divisible by $x$, allowing repeated division. Add a sufficiently small positive multiple of the $d$-th power of Euclidean norm. The SOS cone of forms is closed by the same trace argument as in \sref{4} on fixed-degree homogeneous polynomials with the sphere inner product. Thus non-SOS status persists.
+
+\section{Full colored flags and the simplex}
+
+The following disjoint-extension square tests, in the spirit of Razborov's flag algebras \cite{Raz}, motivated the question. Let $p$ range over the probability simplex on $m+1$ colors. For an objective $F(p)$ polynomial of fixed degree, put $B=\max F$. At order $N\ge \deg F$ take an exchangeable probability on $N$ color letters, and require \emph{all} inequalities
+\[
+                 \mathbb E[g(R,A)g(R,A')]\ge0 .
+\]
+Here $R,A,A'$ are ordered disjoint sets of $k,l,l$ places with $k+2l\le N$; $g$ is any real function of the exposed colors. Evaluate each monomial $p^\alpha$, $|\alpha|\le N$, by the probability of any fixed word of that composition on distinct places. Denote the largest objective value by $B_N$. Then for every such $N$,
+\[
+               B_N-B=e_N\!\left(B-F(X_1^2,\ldots,X_{m+1}^2)\right)                \tag{5}
+\]
+on $S^m$.
+
+Indeed the word probabilities define a functional $L$ on degree-$\le N$ polynomials on the simplex: consistency is exactly multiplication of lower-degree monomials by $\sum p_i=1$, and homogenizing to degree $N$ eliminates this relation. The inequalities are equivalent to $L(p^\alpha q^2)\ge0$ whenever $|\alpha|+2\deg q\le N$. First localize to a fixed root word. Every degree-$\le l$ polynomial on the simplex is the iid expectation of some real function on an $l$-word by homogenization, and expansion gives the flag test. Conversely these conditions with $L(1)=1$ recover an exchangeable law by assigning $L(p^\alpha)$ to each word of composition $\alpha$ at level $N$; constants $q=1$ give nonnegativity and summation gives one.
+
+Substitution $p_i=X_i^2$ takes the indicated cone of sums onto the sphere SOS cone in the sign-invariant subspace: average any representation over coordinate signs and separate parity components as above, obtaining factors $X^\alpha q(X^2)$ with $\alpha\in\{0,1\}^{m+1}$. Substitution is injective on simplex functions. The cone is closed by \sref{4} and one is interior by the polynomial absorption argument there (which bounds the required added constant by a finite multiple of the sup norm at fixed $N$). Finite-dimensional separation now proves (5): a strict separator of a point outside the cone is positive on one and can be normalized to be a feasible $L$. Thus (3) describes the excess in the \emph{unrestricted-width colored hierarchy} whenever (2) holds after the lift. In particular if the maximizing points are finite and interior and the deficit has positive definite leading forms of the same degree $d$ there, (2) holds after the lift by the local diffeomorphism property. Taking $m=4$ and $B-F$ to be a positive definite non-SOS form from \sref{6} in the first four centered simplex coordinates gives a positive finite scaled limit in every even degree $d\ge4$. No sufficiency statement follows for uncolored flags on general hypergraphs.
+
+
+\section{Arbitrary minima: the quartic limit}
+
+Let $M$ be the round unit sphere $S^m$ or the standard $m$-torus, $m\ge 1$. For Sections 8--13 use the \emph{Euclidean ball} as the tangent frequency body, i.e. the sphere degree filtration or Euclidean Fourier cutoff on the torus. Use the notation of Section 1. Let $\mathcal F$ be a nonempty bounded semialgebraic family of nonnegative polynomial (respectively real trigonometric polynomial) objectives on $M$ of bounded degree, all with minimum zero. The family is fixed, not dependent on $N$. It is semialgebraic in the finite-dimensional coefficient space, with real parameters allowed. A single objective is allowed. Put
+\[
+                           E_N=\sup_{f\in\mathcal F} e_N(f).
+\]
+
+\claim{Theorem 3 (quartic dichotomy).}There is a finite limit
+\[
+                \lim_{N\to\infty} N^4 E_N
+                   =D=\sup_{P\in\mathcal T}\mathcal E(P).                         \tag{6}
+\]
+Here $\mathcal T$ is a semialgebraically specified family of nonnegative, generally \emph{inhomogeneous} polynomials of degree at most four in at most $m$ variables (defined below). The local error $\mathcal E(P)$ is the least $c\ge0$ for which $P+c$ is the squared norm of a continuous real Hilbert-space-valued function band-limited to the closed unit ball, as in (1). In zero variables the value is zero. There is also a dichotomy:
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item $D>0$ if and only if $\mathcal T$ contains a polynomial which is \emph{not} an ordinary polynomial sum of squares.
+\item Otherwise $E_N=O(N^{-4-\delta})$ for some $\delta>0$ depending on the family. For semialgebraic input over the real algebraic numbers, which alternative holds is decidable by quantifier elimination.
+\end{itemize}
+
+In particular no isolated-minimum, regular-stratum, rank-constancy or distance-growth assumption is required. The test decides the quartic scale, not finite convergence. Notice that it uses \emph{moving} jets with collapsed directions, not just the first nonzero Taylor form at individual minimizers. The exact correspondence (5) gives the same conclusion for fixed or bounded semialgebraic families of polynomial objectives on the simplex with all colors exposed and all disjoint-extension flag squares. For maximization first subtract the objective from its maximum; this operation preserves boundedness and semialgebraicity by quantifier elimination.
+
+The proof requires one quantitative result from the literature, stated next.
+
+\section{Jet completion and local costs}
+
+\claim{Cubic completion (Zhao--Gan, Lemma 10.6).}If a real cubic or lower polynomial $p$ in $j\ge1$ variables satisfies $p(x)\ge-M|x|^4$ everywhere, $M\ge0$, then
+\[
+                 p(x)+6000j^6 M|x|^4
+\]
+is a polynomial sum of squares of factors of degree at most two \cite[Lemma 10.6]{ZG}.
+
+All facts on convolution and compactness from \sref{2} hold with the bound $C(1+|y|^2)$ on the factor norm, regardless of homogeneity. We need two observations.
+
+First, for any nonnegative polynomial $P$ of degree at most four, $\mathcal E(P)$ is finite and bounded in terms of just the dimension and the coefficient bound on the \emph{homogeneous quartic part} $P_4$. In fact $J_y(t)=P(y+t)-P_4(t)$ is a cubic with $J_y(t)\ge-M|t|^4$ for $M=\sup_{|t|=1}|P_4(t)|$. Complete to
+\[
+              \|Q_y(t)\|^2=J_y(t)+6000j^6 M|t|^4 .
+\]
+Choose the factors measurably in $y$. For example in the monomial basis of degrees at most two, take the unique feasible positive semidefinite Gram matrix of least squared Frobenius norm (closed convex feasibility, coercive strictly convex objective) and its positive square root. These choices are semialgebraic by quantifier elimination, hence Borel. With a fixed real Schwartz $\rho$ of Fourier support inside the unit ball, $\int\rho^2=1$, take the $L^2(dy)$ vector with finite-dimensional entries
+\[
+                            v(x)(y)=\rho(x-y)Q_y(x-y).
+\]
+Its squared norm equals $P(x)+\int \rho(t)^2(6000j^6M|t|^4-P_4(t))\,dt$. Each coordinate as a function of $x$ at fixed $y$ is reproduced by the convolutions of \sref{2}, since multiplication by a polynomial does not enlarge the Fourier support. Indeed, on $|t|\le1$ the norm formula for $Q_y(t)$ bounds its polynomial coefficients by $O((1+|y|)^2)$, by equivalence of norms. This estimate and rapid decay justify Fubini in $L^2$ and continuity by dominated convergence on compact sets. Thus this is admissible. The same compactness argument as in \sref{2} shows attainment of the infimum.
+
+Second, if $P$ has zero-cost representations at arbitrarily small positive bandwidths, then $P$ is an ordinary polynomial SOS. Take limits of the Gram kernels as in \sref{2} using the fixed growth bound. All convolutions with multiplier one on a neighborhood of the origin now reproduce the resulting factor. Differentiating the convolution with the dilated kernel $a^j\eta(a\,\cdot)$, $a\downarrow0$, shows every order-three derivative vanishes: on fixed compact sets the norm is $O(a^3(1+a^{-2}))$. Thus the factor is a vector polynomial of degree at most two, using only finitely many coefficient vectors. We do not infer this from a single bandwidth in the inhomogeneous case.
+
+\section{The semialgebraic set of tangent models}
+
+Use a base point $z\in M$ and an orthonormal tangent frame. Denote by $\psi_z$ the inverse of the chart of \sref{4C} in this frame. On the sphere it is $w\mapsto z\sqrt{1-|w|^2}+Uw$ for an isometry $U$ to $z^\perp$; on the torus it is $z+Uw$ modulo periods. The chosen frame will be allowed to vary. Write $J_i$ for the Taylor polynomial of $f\circ\psi_z$ at $0$ through order $i$. All their coefficients for any fixed $i$ are uniformly bounded. The order-four jets are semialgebraic in the data: represent a torus point by its sine and cosine coordinates and use the elementary derivatives there.
+
+Choose $M_0>0$ uniform such that $J_3(w)\ge-M_0|w|^4$ on all space. This follows by fourth-order remainder near the origin and bounded coefficients elsewhere. It can be selected over rational numbers by testing successive integers using quantifier elimination for algebraic input. Set $A=6000m^6 M_0$ and let $q=\binom{m+2}2$. Use cubic completion and Gram factorization to write
+\[
+ J_3(w)+A|w|^4 = \|c+Lw+Q(w)\|^2,\qquad
+ R(w)=J_4(w)-J_3(w)-A|w|^4.                                      \tag{7}
+\]
+Here $c\in\mathbb R^q$, $L$ has $q$ rows and $m$ columns, and $Q$ is vector-valued homogeneous quadratic. All coefficients are uniformly bounded, independently of the choice of factorization: evaluate the norm identity on the unit ball and use equivalence of norms. By singular value decomposition, rotating the tangent frame and the factor rows, take $L$ diagonal rectangular with nonnegative singular values in decreasing order. Include \emph{all} such choices.
+
+For $0<r\le1$ define $C=r^{-2}c$ and $\lambda_i=r^{-1}L_{ii}$. The scaled fourth Taylor polynomial is
+\[
+ T_r(w)=r^{-4}J_4(rw)=\|C+\operatorname{diag}(\lambda)w+Q(w)\|^2+R(w),             \tag{8}
+\]
+with zero padding of the diagonal. For $0\le k\le m$ require $\lambda_i>0$ for $i\le k$. Put
+\[
+        b=(\lambda_1^{-1},\ldots,\lambda_k^{-1}),\qquad
+        Z=(C,\lambda_{k+1},\ldots,\lambda_m,Q,R).
+\]
+Take the closure of the semialgebraic set of such triples $(r,b,Z)$ in ordinary finite-dimensional Euclidean space. Retain the fiber $(0,0,Z)$ in that closure. For each retained $Z$ split $w=(x,y)$ with $x\in\mathbb R^k$, and split the factor rows after row $k$. Define
+\[
+\begin{aligned}
+ B(w)&=C_{1:k}+Q_{1:k}(w),\\
+ F(w)&=\|C_{>k}+\operatorname{diag}(\lambda_{>k})y+Q_{>k}(w)\|^2+R(w),\\
+ P(y)&=F(0,y).
+\end{aligned}                                                       \tag{9}
+\]
+The same notation applies to data before taking limits. The union of the resulting $P$ over all retained data is $\mathcal T$, tagged by dimension. Empty blocks are omitted. For example $k=m$ yields a constant. There are retained data: at a fixed minimum $c=0$ in (7), and one can take $k$ to be the number of strictly positive singular values of $L$. All defining operations are semialgebraic, including closure.
+
+Each $P$ in the family is nonnegative. Indeed along convergent data in (8) put $w=(\operatorname{diag}(b)t,y)$ for bounded $t,y$. Then $r^{-4}f(\psi_z(rw))$ tends locally uniformly to
+\[
+                 \|t+B(0,y)\|^2+P(y),                              \tag{10}
+\]
+by the Taylor error $O(r|w|^5)$. Set $t=-B(0,y)$. The quartic coefficients of all such $P$ are bounded by (7),(9); thus the right side of (6) is finite by \sref{9}. Moreover $\mathcal T$ is invariant under the rescaling $P\mapsto a^{-4}P(a\,\cdot)$ for every $a>0$: replace the approaching $r$ by $ar$, scaling $C$ by $a^{-2}$ and $\lambda$ by $a^{-1}$. Consequently $D=0$ forces every $P$ to have zero-cost factors at arbitrarily small bandwidths (apply this to the rescaled polynomials and rescale back). The second observation in \sref{9} proves the non-SOS criterion, once the limit is established. Conversely polynomial SOS makes the local cost zero.
+
+\section{Lower bound with collapsing axes}
+
+Take a retained model (9). Approaching data can be chosen with $r=1/N$ \emph{for all sufficiently large integers}. Indeed for each positive tolerance the projection of the portion with $(b,Z)$ within this tolerance of the target onto the $r$-axis is semialgebraic and accumulates at zero from above. Being a finite union of points and intervals it contains $(0,\rho)$ for some $\rho>0$. Use a diagonal choice of tolerances. Thus we can work along a subsequence realizing the scaled liminf, assumed finite and denoted by $a$.
+
+Choose finite vector factors $U_N\in V_N$ for the selected $f_N$ satisfying $\|U_N\|^2=f_N+a_N N^{-4}$, with $a_N\to a$, increasing the offset by a constant square if necessary. With the moving centers and frames of the selected data define
+\[
+ V_N(t,y)=N^2 U_N\big(\psi_z(w/N)\big),\qquad w=(\operatorname{diag}(b)t,y).
+\]
+These functions are defined on every fixed compact set for large $N$. Their squared norms converge to (10) plus $a$.
+
+We justify Gram compactness and the bandwidth carefully. Put $D_N=\operatorname{diag}(b,I_{m-k})$, so that $\|D_N\|\le1$ eventually and $\|D_N^{-1}\|\le C N$ by (7). At a bounded parameter $p=(t,y)$ take a unit direction $v$ in parameter space. Start the geodesic $\gamma(\tau)$ at $X=\psi_z(D_Np/N)$ with velocity
+\[
+                  d\psi_z|_{D_Np/N}(D_Nv)/N .
+\]
+In the original tangent chart, measured in units of $1/N$,
+\[
+ N\psi_z^{-1}(\gamma(\tau))
+         = D_Np+\tau D_Nv+O((1+|\tau|)^3/N^2),\qquad |\tau|\le c_0 N,          \tag{11}
+\]
+for fixed sufficiently small $c_0>0$, uniformly for $p$ in any fixed compact set. This is exact on the torus. On the sphere apply tangent projection to $X\cos(l\tau)+\gamma'(0)\sin(l\tau)/l$, $l=|\gamma'(0)|=O(1/N)$, using that the projected initial position and velocity are exactly $D_Np/N$ and $D_Nv/N$. In fact, while the geodesic stays in the spherical chart, the exact identity in parameter coordinates is
+\[
+ D_N^{-1}N\psi_z^{-1}(\gamma(\tau))=p\cos(l\tau)+v\,\frac{\sin(l\tau)}l,
+\]
+with the continuous convention at $l=0$. Thus for bounded $\tau$ these parameters converge uniformly to $p+\tau v$.
+
+The function $\tau\mapsto N^2 U_N(\gamma(\tau))$ is a finite exponential sum with frequencies in $[-Nl,Nl]$. Here $Nl\le1+O(N^{-2})$, and $Nl\to0$ for a direction purely in the first $k$ coordinates. These sums have a polynomial growth bound on the entire real line, uniform on bounded initial parameters and all unit directions. In fact within (11), the scaled chart coordinate $w'$ is $O(1+|\tau|)$, and its first $k$ coordinates multiplied by the large $\lambda_i$ are $O((1+|\tau|)^3)$ by (11) and $\lambda_i\le CN$. All the other data in (8) are bounded along the converging sequence. Apply (8) and its remainder $O(|w'|^5/N)$ to bound the squared norm. Beyond $c_0N$ use the global $O(N^2)$ bound for the vector.
+
+As in \sref{3}, convolution differentiation at $\tau=0$ bounds the directional derivatives of $V_N$ on compact sets, since the chosen geodesic has exactly the desired initial velocity. Pass to a locally uniform limit of the Gram kernels on expanding compact sets and realize it by a vector function $V(t,y)$. For fixed $p,v$ and bounded $\tau$, (11) and equicontinuity permit replacing the geodesic by $p+\tau v$ when passing to scalar products with a spanning vector. Dominated convergence in every one-dimensional reproducing convolution then proves:
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item for fixed $t$ the spectrum in $y$ lies in the closed unit ball;
+\item for fixed $y$ the spectrum in $t$ is at the origin.
+\end{itemize}
+
+Indeed for low directions every multiplier equal to one on a neighborhood of $[-1,1]$ works eventually, and for high directions every multiplier equal to one near zero does. The line test of \sref{2} applies in each block. Since
+\[
+               \|V(t,y)\|^2=\|t+B(0,y)\|^2+P(y)+a,
+\]
+the growth in $t$ is at most linear for fixed $y$. The dilation argument of \sref{9} with second derivatives now shows $V$ is affine in $t$. Its coefficients are unit-band-limited functions of $y$, by evaluating at zero and the coordinate vectors. Hence $V(-B(0,y),y)$ is also unit-band-limited in $y$ (polynomial multiplication preserves support), with squared norm $P(y)+a$. We obtain $\mathcal E(P)\le a$. This proves the lower bound in (6).
+
+\section{Quantitative closure}
+
+We state explicitly the elementary semialgebraic estimate needed in the reverse direction. Restrict in \sref{10} to $0\le b_i\le1$, and compactify $Z$ by
+\[
+                   u=(1+|Z|^2)^{-1/2},\qquad W=uZ.
+\]
+Take the compact closure of the resulting tuples. On that closure, the distance to its fiber $r=b=0$ is bounded by $C\max(r,|b|)^\theta$ for some $\theta>0$ near the fiber. If the fiber is empty no data approach it. To prove the estimate take the supremum of the distance over $\max(r,|b|)\le t$. This is semialgebraic in $t$ by real quantifier elimination, and tends to zero by compactness. Its graph is contained in the zero set of a nonzero polynomial: in a quantifier-free description using nonzero polynomials at least one must vanish at each graph point, as the graph has empty interior. Remove all powers of $t$ dividing the polynomial. The specialization at $t=0$ is a nonzero univariate polynomial of the value coordinate, so near zero its modulus is at least a positive constant times an integer power of that coordinate. On the graph that modulus is $O(t)$, proving the assertion. Take one exponent $0<\theta\le1$ for all finitely many splits.
+
+Consequently, if $\max(r,|b|)=O(N^{-\beta})$ and $|Z|=O(N^\alpha)$ with $\theta\beta>2\alpha$, a retained model $Z'$ exists with
+\[
+                          |Z-Z'|=O(N^{2\alpha-\theta\beta}).           \tag{12}
+\]
+Indeed a nearest compactified point on the fiber has $u'$ comparable with $u$, since $u\gg N^{-\alpha}$. It has $u'>0$ and so corresponds to an actual retained model. Dividing $W'$ by $u'$ loses at most the factor $O(N^{2\alpha})$.
+
+\section{Upper bound: two kinds of patches}
+
+Fix $c_*>D$. We construct representations up to $O(N^{-\infty})$ with offset $c_* N^{-4}$. If every model is an ordinary SOS we use instead $c_*=N^{-\epsilon}$ below. All constants except those explicitly involving $N$ are uniform over $\mathcal F$. Choose a fixed $H$ so large that $\theta H>100$. Fix $\epsilon>0$ so small that $8\epsilon H^{m+1}<1/2$ and $20\epsilon<1/2$. Set
+\[
+                  h=N^{-1+\epsilon},\qquad t=N^{-1+2\epsilon}.
+\]
+Cover $M$ by patches of radius at most $3h$ with a smooth partition in squares of cutoffs having derivatives of order $l$ bounded by $C_l h^{-l}$. Use a separated net as in \sref{5}; the number of patches is polynomial. Work on a slightly larger ball of radius $4h$ for each patch to allow zero extension after cutoff multiplication.
+
+\subsection{Patches separated from small values}
+
+Let $z$ be the patch center. If $f\ge t^4$ within $2t$ of $z$, then
+\[
+                   J_3(w)-t^4\ge -M_1 |w|^4
+\]
+on all of $\mathbb R^m$, with $M_1$ fixed. For $|w|\le t$ use $\operatorname{dist}(\psi_z(w),z)\le 2|w|$ and the Taylor remainder. For $|w|>t$ use $J_3(w)\ge-M_0|w|^4$. Complete this cubic to an SOS by adding $6000m^6 M_1|w|^4$. Its factors have uniformly bounded coefficients by the norm argument following (7). The remainder in $f+c_*N^{-4}$ in the same chart is $t^4+c_*N^{-4}+O(h^4)$ on the patch, with order-$l$ derivatives of the last term bounded by $C_l h^{4-l}$ by Taylor's theorem. Since $h/t\to0$ the square root of this remainder has derivatives bounded by $C_l t^2 h^{-l}$. All factors multiplied by the cutoff can be handled by the slow-function approximation \sref{4B}.
+
+\subsection{Patches near small values}
+
+Otherwise choose as new base point $z$ a point within $2t$ of the original center with $f(z)<t^4$. Use (7)--(9) there with $r=1/N$. Write $w=N\psi_z^{-1}(X)=(x,y)$ on the patch, so $|w|=O(N^{2\epsilon})$. We have $|C|\le N^{4\epsilon}$. Among the $m+1$ disjoint intervals
+\[
+               (N^\alpha,N^\beta],\qquad
+       \alpha=8\epsilon H^j,\quad\beta=H\alpha,\qquad 0\le j\le m
+\]
+one contains none of the $m$ singular values $\lambda_i$. Let $k$ count those above $N^\beta$. The rest are at most $N^\alpha$. Hence (12) applies. Write $P'$ for the retained polynomial and continue to use $B,F$ for the unprimed data of this patch.
+
+We describe a polynomial square completion on this moving patch. Set $\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_k)$ and separate the difference that belongs to the ideal of $x=0$:
+\[
+ F(x,y)-F(0,y)=x\cdot G(w).
+\]
+Here $G$ has degree at most three and coefficients $O(N^{2\alpha})$, by splitting monomials. Define
+\[
+                 T(w)=\Lambda x+B(w)+\tfrac12\Lambda^{-1}G(w).
+\]
+By (8),
+\[
+\begin{aligned}
+ T_r(w)-\|T(w)\|^2-P'(y)
+    &= F(0,y)-P'(y)\\
+    &\quad-B(w)\cdot\Lambda^{-1}G(w)-\tfrac14\|\Lambda^{-1}G(w)\|^2 .                  \end{aligned} \tag{13}
+\]
+For $k=0$ omit the high block; for $k=m$ the low argument is empty. On $|w|\le C_1N^{2\epsilon}$, including the patch, the right side is $O(N^{-2\epsilon})$ together with all derivatives in $w/N^{2\epsilon}$, uniformly for fixed $C_1$. Indeed the first term difference has degree at most four with coefficients $O(N^{3\alpha-\theta\beta})$ by (12) and quadratic dependence on the data. The other terms have degree at most six, coefficients $O(N^{3\alpha-\beta}+N^{4\alpha-2\beta})$. Evaluation and the stated derivatives cost at most $O(N^{12\epsilon})$. For the replacement of $T_r(w)$ by $N^4 f(X)$ the cost is $O(N^{-1+10\epsilon})$ in the same scaled derivatives from Taylor's theorem through degree four. Thus
+\[
+           N^4 f(X)=\|T(w)\|^2+P'(y)+e(w),\qquad
+           \|\partial_{w/N^{2\epsilon}}^l e\|=O_l(N^{-2\epsilon}).    \tag{14}
+\]
+
+Take a fixed $\lambda<1$ sufficiently close to one that $\lambda^{-4}D<c_*$. There are factors of $P'(y)+c'$ band-limited to radius $\lambda$ with $0\le c'\le\lambda^{-4}D$. To see this use the model $\lambda^4P'(y/\lambda)$, admissible by the dilation in \sref{10}, and rescale its unit-band-limited factor to $\lambda^{-2}v(\lambda y)$. Their growth is bounded by $C N^A(1+|y|^2)$ for a fixed $A$, by the norm identity and the coefficient bounds. If every model is polynomial SOS instead, simply take polynomial factors and $c'=0$, so any fixed $\lambda\in(0,1)$ works even with $c_*=N^{-\epsilon}$. Extending a function of $y$ constantly in $x$ preserves this Euclidean bandwidth. This last step is a reason for using Euclidean balls here.
+
+The remainder $c_*-c'+e(w)$ is positive and bounded below by half the offset margin for all large $N$. Its square root has uniformly bounded derivatives in $w/N^{2\epsilon}$: first divide by the margin, which is at least a positive constant or $N^{-\epsilon}$, then use (14). Hence after multiplication by the cutoff it satisfies \sref{4B}. The same holds for the cutoff times $T(w)$ with a fixed polynomial loss $N^A$: its degree in $w$ is fixed and its coefficients are polynomially bounded.
+
+For clarity, \sref{4C} applies to the factors of $P'$ even though the chart is centered up to $2t$ away from the patch center, and there is a growth prefactor $N^A$. On the sphere its plane-wave approximation is uniform on the entire sphere before multiplying by the cutoff. On the torus the recentered chart is just a translated and rotated flat chart, with orthogonal rotations preserving the Euclidean frequency margin. The Fourier integration by parts uses only the derivative estimates of the cutoff and its containment in the chart. The multiplier truncation there uses only $|w|\le C N$, and the polynomial prefactor is absorbed in the arbitrary decay order. Thus all factors after multiplication by the cutoff and $N^{-2}$ admit superpolynomially accurate approximations from $V_{\lfloor\lambda' N\rfloor}$ for a common $\lambda'<1$.
+
+\subsection{Conclusion}
+
+Sum the squared patch factors. Their norms and number of patches are polynomially bounded, so the total error is still $O(N^{-\infty})$. The squared norms of vector polynomials use only finitely many coordinates after a change of basis. By \sref{4A} absorb the error with an additional offset of order $O(N^{-\infty})$, since all approximating factors have a fixed bandwidth margin and the original objectives have uniformly bounded degree. Therefore
+\[
+                   E_N\le c_* N^{-4}+O(N^{-\infty}).
+\]
+For fixed $c_*>D$ let it decrease to $D$. Together with \sref{11} this proves (6). When every model is SOS our alternative choice gives $E_N=O(N^{-4-\epsilon})$. To decide between the alternatives over algebraic input, form the semialgebraic models of \sref{10} by real quantifier elimination. Membership in polynomial SOS for a degree-four or lower polynomial is a semialgebraic condition by the Gram matrix of monomials through degree two. Universal quantification over the retained data now decides the claimed predicate. This is an existence algorithm without a practicality or complexity estimate.
+
+
+\section{Oblique frequencies and the total-degree cube preordering}
+
+For the torus we now allow any centrally symmetric compact convex body $K$ centered at zero with nonempty interior.
+
+\claim{Theorem 4 (general torus).}Theorem 3 holds unchanged for this bandwidth, with the following convention in the limiting constant. In \sref{10} retain also the orthogonal frame $U$ as part of $Z$ before taking closure. The frequency body assigned to $P$ is
+\[
+              J=\pi_y(U^\top K)
+\]
+where $\pi_y$ is orthogonal projection onto the last $m-k$ coordinates. Take $D$ to be the supremum over the tagged models of $\mathcal E_J(P)$. Consequently the zero/positive alternative and the decision algorithm do not depend on the choice of body. Taking $K$ to be the $\ell^1$ unit ball and using \sref{6} gives the unrestricted-zero-set quartic limit and dichotomy for the standard total-degree \emph{Schmüdgen preordering of the cube}. This is not a quadratic-module assertion.
+
+The theorem needs an extension argument: a low-frequency vector with spectrum in a projection of $K$ cannot in general be extended constantly in the omitted variables keeping spectrum in $K$. Our method extends with a varying phase, then absorbs the change of squared norm in the factors belonging to the large singular values.
+
+\subsection{Reductions and Fourier conventions}
+
+The boundedness of $D$ follows by using the same fixed ball inside all projections. The dilation rule retains the frames, so the zero criterion is unchanged. The lower proof in \sref{11} is simpler in flat coordinates: the frequency set in parameter space is $D_N R_N^\top K$ with $D_N$ the positive diagonal contraction there and $R_N$ denoting the moving frame. The sets approach $\{0\}^k\times J$ in Hausdorff distance. The same line-convolution argument, using coordinate bounds from a fixed ball containing all supports, gives the declared low spectrum and zero high spectrum. The argument of \sref{12} includes the bounded additional coordinates of the frame and gives (12) unchanged. The upper proof for zero $D$ in Section 13 uses only polynomial factors for the low model, so it works for any $K$ by \sref{4B}. The remaining issue is the upper bound with fixed $c_*>D$.
+
+Use complex vectors with subsequent realification by real and imaginary parts, allowed by central symmetry. All spectra below have a fixed strict margin inside their target body. A function $u$ of growth $\|u(w)\|\le A(1+|w|)^a$ with compact spectrum has the representation
+\[
+             u(w)=\langle T(\omega),e^{i w\cdot\omega}\rangle,
+       \qquad T=(2\pi)^{-p}\widehat u
+\]
+in $p$ variables, with the distribution tested linearly (no complex conjugation). A cutoff equal to one near the support is implicit. For tests supported in a fixed bounded set, the norm of this pairing is bounded by $C A$ times the sup norms of finitely many derivatives of the test, with order depending only on $p,a$. Indeed integrate the inverse Fourier integral of the test against $u$ and use integration by parts to order greater than $p+a$. Conversely, a compact distribution with such bounds gives polynomial growth with exponent the derivative order. These facts also apply in Hilbert norm. The Fourier support of products lies in the sum of the two supports, and conjugation reverses support; one may use convolution of the compact distributions, or cut off in physical space and then reproduce by a Schwartz kernel with arbitrarily small spectral margin as in \sref{6}. This also applies to a squared Hilbert norm by finite-dimensional orthogonal projection followed by dominated convergence against Schwartz tests.
+
+For $B=U^\top K$ write $J=\pi_y B$. The following operations have uniform bounds when $U$ varies and fixed strict margins are used. Every output growth constant is bounded by a fixed polynomial in the input growth constants; all growth and distribution orders needed depend only on dimensions and initial growth exponents, not on the margins. Constants in these estimates may depend on $K$ and the margins.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \emph{Lifting.} For $0<a<b<1$, on a neighborhood of $aJ$ there is a smooth section $\eta\mapsto(\sigma(\eta),\eta)$ taking values in the interior of $bB$. At each point select a lift in $aB$ and keep its first component fixed on a small ball in the projected coordinates, using the uniform inradius of $B$. A smooth partition of unity on such balls gives the section by convexity. A separated net at a fixed sufficiently small radius and normalized bumps give uniform derivative bounds of every fixed order. Thus a vector $v(y)$ of spectrum in $aJ$ extends to
+\[
+ \widetilde v(x,y)
+       =\langle T_v(\eta),e^{i(y\cdot\eta+x\cdot\sigma(\eta))}\rangle
+\]
+of spectrum in $bB$, agreeing at $x=0$. This is the pushforward of a compact distribution under the section. The test-function bounds above prove the stated polynomial growth estimates.
+\item \emph{Division on a slice.} Suppose a real function $E(w)$ has spectrum in $aB$ and $E(0,y)=0$. Then $E(x,y)=x\cdot G(w)$ with real vector $G$ of spectrum in $bB$. Indeed write the frequency variables as $(\xi,\eta)$ and use a section as above. The pushforward of $T_E$ under $\pi_y$ is zero, by the vanishing of the restriction and Fourier inversion. Therefore in the pairing for $E$ the exponential may be replaced by the difference from the section exponential. By the fundamental theorem of calculus this difference equals
+\[
+  x\cdot\int_0^1 i(\xi-\sigma(\eta))
+       e^{\,i(y\cdot\eta+x\cdot((1-t)\sigma(\eta)+t\xi))}\,dt .
+\]
+The segment lies in $bB$ on the support. Pair inside the integral and take real parts. This proves the claim with the bounds just described. The same operation works with $2B$ in place of $B$.
+\item \emph{Splitting.} For a vector $G$ of support in frequency space in $2aB$, write
+\[
+           G(w)=\sum_{j=1}^L e^{-i\zeta_j\cdot w}G_j(w)
+\]
+with $\zeta_j\in bB$ and each $G_j$ of spectrum in $bB$. Near each frequency $\omega_0\in 2aB$ use $\zeta_j=-\omega_0/2$ and a smooth frequency partition as above, then modulate the pieces. The number $L$ is uniformly bounded; growth bounds follow by applying the smooth multipliers.
+\end{itemize}
+
+For completeness, all statements also have the natural zero-dimensional versions: a constant extends constantly, and a vanishing function on the whole space requires no division.
+
+\subsection{Absorbing a small band-limited function on a large patch}
+
+Let $0<a<b<1$, $R=N^{2\epsilon}$, and $r$ real with spectrum in $2aB$ and $|r(w)|\le A(1+|w|)^p$ globally, $A$ at most polynomial in $N$. On $|w|\le C_0 R$ we may write
+\[
+             r(w)+\delta_N=\|v_r(w)\|^2+O(N^{-\infty}),\quad
+             0\le\delta_N\le C A R^{p+m},                              \tag{15}
+\]
+where $v_r$ is globally bounded in norm by $(2\delta_N)^{1/2}$, of spectrum in $bB$. To see this multiply $r$ by a smooth real cutoff $\chi(w/R)$ equal to one on the specified ball, using a fixed compactly supported $\chi$. Its Fourier transform is bounded in absolute value by $C A R^{p+m}$. The integral of its absolute value outside $2bB$ is $O(N^{-\infty})$: this transform is the convolution of the compact distribution $T_r$ with $R^m\widehat\chi(R\,\cdot)$, up to a fixed normalization. Apply the finite derivative bound to a cutoff on a slightly enlarged support inside $2bB$. The distance from a point $\omega$ outside $2bB$ to that enlarged support is at least $c(1+|\omega|)$, and the Schwartz decay beats all fixed derivative losses and powers of $N$. Restrict the Fourier integral to $2bB$ and use the cosine-square construction of \sref{6} with $\delta_N$ equal to the total variation of the retained inverse Fourier measure. This proves (15).
+
+\subsection{Correcting the high factors}
+
+Return to a near patch of \sref{13.2}. Use the retained frame $U'$ in $B=(U')^\top K$, and let $J=\pi_y B$. The actual patch uses the original frame $U$, with $U-U'=o(1)$ uniformly by (12), so any fixed strict spectral margin for $B$ transfers to one for $U^\top K$. This follows from the uniform inradius and circumradius and convexity.
+
+Fix $0<a_0<a_1<a_2<a_3<a_4<a_5<1$ with $a_0^{-4}D<c_*$. By the dilation in \sref{13.2} the retained polynomial $P'$ has a factor $v$ with spectrum in $a_0 J$ and
+\[
+                   \|v(y)\|^2=P'(y)+c',\qquad 0\le c'\le a_0^{-4}D .
+\]
+Lift it to $\widetilde v$ with spectrum in $a_1B$. The difference $\|\widetilde v(x,y)\|^2-P'(y)-c'$ has spectrum in $2a_1B$ and vanishes when $x=0$; write it as $x\cdot G_b(w)$ with spectrum of $G_b$ in $2a_2B$. Subtract this vector from the polynomial vector $G$ in \sref{13.2} and split
+\[
+                    G-G_b=\sum_{j=1}^L e^{-i\zeta_j\cdot w}G_j(w)
+\]
+with $\zeta_j$ and the spectra of $G_j$ in $a_3B$. Use $B_0(w)$ to denote the polynomial denoted $B(w)$ in (9), and set $A(w)=\Lambda x+B_0(w)$. Replace the earlier high vector by the direct sum of
+\[
+        T_j(w)= L^{-1/2}e^{i\zeta_j\cdot w}A(w)
+                    +\tfrac{\sqrt L}2\Lambda^{-1}G_j(w).
+\]
+All are band-limited to $a_3B$. Because $G-G_b$ is real, direct expansion gives
+\[
+\begin{aligned}
+ r_0(w)&=T_r(w)+c'-\|\widetilde v(w)\|^2-\sum_j\|T_j(w)\|^2\\
+   &=F(0,y)-P'(y)- B_0(w)\cdot\Lambda^{-1}(G-G_b)(w)\\
+    &\quad-\tfrac L4\sum_j\|\Lambda^{-1}G_j(w)\|^2 .            \end{aligned} \tag{16}
+\]
+If $k=0$ no high factor is needed and (16) is just $F-P'$. Thus the unbounded linear coefficient has disappeared, even though the low factor was not extended constantly.
+
+The spectrum of (16) lies in $2a_3 B$. For some fixed $M$ it obeys
+\[
+              |r_0(w)|\le C N^{M\alpha-\theta\beta}(1+|w|)^M.
+\]
+Indeed the first difference has coefficients $O(N^{3\alpha-\theta\beta})$ as in Section 13. The original low factor is bounded by $C N^\alpha(1+|y|)^2$ by the retained coefficient bounds. Each operation of \sref{14.1} incurs only a fixed polynomial dependence on these bounds and a fixed increase of growth exponents. Every other term in the final expression has at least one factor $O(N^{-\beta})$, and $\theta\le1$. This choice of $M$ is independent of $\alpha,\beta,H,\epsilon$, since the list of operations and dimensions and initial growth exponents are fixed.
+
+Use the construction of Section 13, choosing $H$ still larger if necessary, say $\theta H>100(1+M+m)$, and then choose $\epsilon$ as there. Apply (15) to (16) with $a=a_3$ and $b=a_4$. Its offset is $O(N^{M\alpha-\theta\beta+2\epsilon(M+m)})=O(N^{-2\epsilon})$. Thus on the patch $T_r+c'+\delta_N$ is the sum of the displayed square norms and the additional squared norm in (15), to error $O(N^{-\infty})$. In $N^4 f+c_*$ the remaining term is
+\[
+              c_*-c'-\delta_N + (N^4 f-T_r).
+\]
+It is bounded below by half the fixed margin and its square root has the derivative estimates in Section 13 since only the ordinary Taylor error remains. No slow-derivative bound on the oscillatory quantity (16) was used.
+
+All the band-limited vectors have globally polynomial growth with a fixed polynomial loss in $N$, so \sref{4C} applies with the uniform margin after transferring $a_4 B$ into $a_5 U^\top K$. In that argument the multiplier can be supported in a single intermediate dilation of $K$ in the original torus coordinates. The cutoff derivative bounds and torus integration by parts are unchanged by rotation. The rest of the patching and absorption is exactly that of \sref{13.3}. This proves Theorem~4.
+
+\claim{Normalization check.}Writing $D(K)$ for the right hand side, we have $D(aK)=a^{-4}D(K)$ for every $a>0$. Indeed the tagged polynomial family is unchanged by $P(y)\mapsto a^4 P(y/a)$, and rescaling factors by $v(y)\mapsto a^2 v(y/a)$ takes bandwidth $aJ$ to $J$ and multiplies the cost by $a^4$. For total polynomial degree $r=2N$ in the cube preordering, $r^4$ times the error therefore tends to $16D$ when $N^4$ times the error tends to $D$. Changing the shape of the frequency body is not just a factor-of-two conversion.
+
+\section*{A check: a positive limit hidden by a square}
+On $S^5$ with coordinates $(x,y,z)$, $y=(a,b,c,d)\in\mathbb R^4$, put $q=|y|^2$ and
+\[
+ P(y)=a^4+b^2c^2+c^2d^2+d^2b^2-4abcd+q^2/64,\qquad
+ f=(x-q)^2+P(y).
+\]
+There are only two zeros, $(0,0,\pm1)$, since $P$ is positive definite by AM--GM. In tangent projection coordinates $(x,y)$ the quadratic term is $x^2$. The fourth-order term restricted to its nullspace is $q^2+P(y)$, also an ordinary SOS: subtract $2(ab-cd)^2$ and all remaining monomials are positive multiples of squares. Nevertheless,
+\[
+                 \lim_{N\to\infty}N^4e_N(f)=\mathcal E_{B_2^4}(P)>0,
+\]
+where $B_2^4$ is the Euclidean unit ball in four variables.
+
+Define $\ell$ on quartics by assigning $1,4,64,1,2$ to $a^4,a^2 b^2,b^4,b^2 c^2,abcd$, respectively. Extend by symmetry in $b,c,d$ and assign zero elsewhere. Then $\ell$ is nonnegative on squares of quadratic forms. Its matrix on quadratic monomials splits into three blocks $\left(\begin{smallmatrix}4&2\\2&1\end{smallmatrix}\right)$ and a block on pure squares with leading entry $1$ and Schur complement $63I-15\,\mathbf{1}\mathbf{1}^\top$ of size three. Yet $\ell(P)=-4+223/64<0$.
+
+At either pole, (7) can use the row $x-q$ and quadratic factors of $A|(x,y)|^4-q^2$, with $A\ge1$. Taking $k=1$ in (9) leaves $P$: the minimization in (10) removes the whole square, not just $x^2$. This gives the lower bound by \sref{11}. For the reverse bound take a degree-$N$ factor representation of $P$ plus a shift on $S^4$ with coordinates $(y,u)$. Average over the sign of $u$, separating factors into $g(y,u^2)$ and $u h(y,u^2)$. Put $u^2=x^2+z^2$ and replace each odd square by the two squares with factors $xh$ and $zh$. Degrees do not increase. Add the square $(x-q)^2$ for $N\ge2$ and use Theorem 2 on $S^4$. This proves the assertion. In particular, inspecting only the quadratic term and the fourth-order term on its nullspace can miss a positive quartic limit.
+
+\section*{Scope and disclosure}
+The constants above are specified by variational problems. The decision test distinguishes a positive quartic limit from a polynomial improvement. It does not evaluate a positive constant, decide finite convergence, or determine the next exponent. The statements for the cube use its full preordering; no analogous limit for the smaller quadratic module is inferred.
+
+OpenAI AI systems developed the arguments, carried out literature searches, prepared this manuscript, and performed separate proof-reading passes. The proofs in this manuscript are mathematical arguments, not Lean-checked theorems. No journal peer review or human authorship certification is represented. Formal verifications of results cited from other works cover those results only.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{BR} F. Bach and A. Rudi.
+Exponential convergence of sum-of-squares hierarchies for trigonometric polynomials.
+\arx{2211.04889v4}.
+\bibitem{Blo} A. T. Blomenhofer, S. Gribling, D. Henrion, M. Korda, P. Kumar, V. Magron, L. Slot, L. F. Vargas, and J. Vera.
+Optimal degree bounds for sum-of-squares representations. \arx{2610.24638v1}.
+\bibitem{FF} K. Fang and H. Fawzi.
+The sum-of-squares hierarchy on the sphere, and applications in quantum information theory. \arx{1908.05155}.
+\bibitem{Ganz} M. I. Ganzburg.
+Sharp constants of approximation theory. I. Multivariate Bernstein--Nikolskii type inequalities. \arx{1901.04400v2}.
+\bibitem{HSE} D. Henrion and M. Safey El Din.
+Convergence rate of the moment-SOS hierarchy for univariate polynomial optimization.
+\arx{2609.20544}.
+\bibitem{Marshall} M. Marshall.
+Representations of non-negative polynomials having finitely many zeros.
+\emph{Annales de la Facult\'e des Sciences de Toulouse}, 15 (2006), 599--609.
+\href{https://doi.org/10.5802/afst.1131}{doi:10.5802/afst.1131}.
+\bibitem{Nie} J. Nie.
+Optimality conditions and finite convergence of Lasserre's hierarchy. \arx{1206.0319}.
+\bibitem{Raz} A. A. Razborov. Flag algebras.
+\emph{Journal of Symbolic Logic} 72 (2007), 1239--1282.
+\href{https://doi.org/10.2178/jsl/1203350785}{doi:10.2178/jsl/1203350785}.
+\bibitem{Slot} L. Slot and contributors.
+Optimal convergence rates: Lean formalization accompanying \cite{Blo}.
+\href{https://github.com/Lucas-Slot/OptimalConvergenceRates}{github.com/Lucas-Slot/OptimalConvergenceRates}.
+\bibitem{ZG} Y. Zhao and T. Gan.
+Sharp degree bounds for Putinar certificates in terms of the positivity margin via analytic sums of squares. \arx{2610.26976v2}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

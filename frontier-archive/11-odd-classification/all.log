@@ -1,0 +1,143 @@
+PASS k = 1 family linear positive minors 2
+PASS k = 2 family linear positive minors 3
+PASS k = 3 family linear positive minors 6
+PASS k = 4 family linear positive minors 11
+PASS k = 5 family linear positive minors 18
+PASS k = 6 family linear positive minors 27
+PASS k = 7 family linear positive minors 38
+PASS k = 8 family linear positive minors 51
+PASS k = 9 family linear positive minors 66
+PASS k = 10 family linear positive minors 83
+A 22
+B 26
+C 20
+U00 3
+W00 3
+U01 3
+W01 3
+P00 1
+P01 1
+U10 3
+W10 3
+U11 3
+W11 3
+P10 1
+P11 1
+terms 5880898 cols 867
+shape 655 867 42
+array (657, 867, 2, 43) 738740024520000
+0 rows 657 rank 19 height 49 max degree 34
+1 rows 597 rank 35 height 49 max degree 33
+2 rows 580 rank 61 height 49 max degree 32
+3 rows 561 rank 79 height 49 max degree 31
+4 rows 543 rank 94 height 51 max degree 30
+5 rows 524 rank 104 height 53 max degree 30
+6 rows 496 rank 116 height 54 max degree 30
+7 rows 482 rank 122 height 52 max degree 30
+8 rows 455 rank 124 height 71 max degree 30
+9 rows 435 rank 124 height 73 max degree 30
+10 rows 422 rank 124 height 78 max degree 30
+11 rows 378 rank 124 height 82 max degree 30
+12 rows 362 rank 124 height 82 max degree 30
+13 rows 353 rank 124 height 117 max degree 30
+14 rows 325 rank 124 height 139 max degree 30
+15 rows 313 rank 124 height 204 max degree 30
+16 rows 300 rank 124 height 266 max degree 30
+17 rows 282 rank 124 height 310 max degree 30
+18 rows 279 rank 124 height 313 max degree 30
+19 rows 275 rank 124 height 322 max degree 30
+20 rows 275 rank 124 height 323 max degree 30
+21 rows 272 rank 124 height 310 max degree 30
+22 rows 272 rank 124 height 304 max degree 30
+23 rows 267 rank 124 height 223 max degree 30
+24 rows 234 rank 124 height 223 max degree 30
+25 rows 193 rank 124 height 223 max degree 30
+26 rows 161 rank 124 height 223 max degree 30
+27 rows 127 rank 124 height 223 max degree 30
+28 rows 126 rank 124 height 223 max degree 30
+29 rows 125 rank 124 height 223 max degree 30
+30 rows 124 rank 124 height 223 max degree 30
+step 0 rows 124 rank 19 height 49
+step 1 rows 124 rank 29 height 53
+step 2 rows 124 rank 47 height 53
+step 3 rows 124 rank 60 height 55
+step 4 rows 124 rank 85 height 56
+step 5 rows 124 rank 100 height 57
+step 6 rows 124 rank 113 height 61
+step 7 rows 124 rank 119 height 61
+step 8 rows 124 rank 123 height 64
+step 9 rows 124 rank 123 height 64
+step 10 rows 124 rank 123 height 68
+step 11 rows 124 rank 124 height 73
+PASS k = 11 family quadratic positive minors 96
+PASS k = 12 family quadratic positive minors 96
+PASS k = 13 family quadratic positive minors 96
+PASS k = 14 family quadratic positive minors 96
+PASS k = 15 family quadratic positive minors 96
+PASS k = 16 family quadratic positive minors 96
+PASS k = 17 family quadratic positive minors 96
+PASS k = 18 family quadratic positive minors 96
+PASS k = 19 family quadratic positive minors 96
+PASS k = 20 family quadratic positive minors 96
+PASS k = 21 family quadratic positive minors 96
+PASS k = 22 family quadratic positive minors 96
+PASS k = 23 family quadratic positive minors 96
+PASS k = 24 family quadratic positive minors 96
+PASS k = 25 family quadratic positive minors 96
+PASS k = 26 family quadratic positive minors 96
+PASS k = 27 family quadratic positive minors 96
+PASS k = 28 family quadratic positive minors 96
+PASS k = 29 family quadratic positive minors 96
+PASS k = 30 family quadratic positive minors 96
+PASS k = 31 family quadratic positive minors 96
+PASS k = 32 family quadratic positive minors 96
+PASS k = 33 family quadratic positive minors 96
+PASS k = 34 family quadratic positive minors 96
+PASS k = 35 family quadratic positive minors 96
+PASS k = 36 family quadratic positive minors 96
+PASS k = 37 family quadratic positive minors 96
+PASS k = 38 family quadratic positive minors 96
+PASS k = 39 family quadratic positive minors 96
+PASS k = 40 family quadratic positive minors 96
+PASS k = 41 family quadratic positive minors 96
+PASS k = 42 family quadratic positive minors 96
+PASS k = 43 family quadratic positive minors 96
+PASS k = 44 family quadratic positive minors 96
+PASS k = 45 family quadratic positive minors 96
+PASS k = 46 family quadratic positive minors 96
+PASS k = 47 family quadratic positive minors 96
+PASS k = 48 family quadratic positive minors 96
+PASS k = 49 family quadratic positive minors 96
+PASS k = 50 family quadratic positive minors 96
+PASS k = 51 family quadratic positive minors 96
+PASS k = 52 family quadratic positive minors 96
+PASS k = 53 family quadratic positive minors 96
+PASS k = 54 family quadratic positive minors 96
+PASS k = 55 family quadratic positive minors 96
+PASS k = 56 family quadratic positive minors 96
+PASS k = 57 family quadratic positive minors 96
+PASS k = 58 family quadratic positive minors 96
+PASS k = 59 family quadratic positive minors 96
+PASS k = 60 family quadratic positive minors 96
+PASS k = 61 family quadratic positive minors 96
+PASS k = 62 family quadratic positive minors 96
+PASS k = 63 family quadratic positive minors 96
+step 0 rows 124 rank 110 height 73
+step 1 rows 124 rank 124 height 73
+transformed (124, 867, 2, 87)
+step 0 rows 124 rank 118 height 73
+step 1 rows 124 rank 124 height 73
+transformed (124, 867, 2, 89)
+step 0 rows 124 rank 117 height 73
+step 1 rows 124 rank 123 height 73
+step 2 rows 124 rank 124 height 73
+transformed (124, 867, 2, 91)
+step 0 rows 124 rank 123 height 73
+step 1 rows 124 rank 124 height 73
+transformed (124, 867, 2, 93)
+bounds 186823171 229085659459349068 425745755071485372
+M degree 25
+R 87017824553865637080017518620687494329550562 2854495385411919762116571938898990272765493248
+S 470956812724295996506271236335264725033941409043 6129982163463555433433388108601236734474956488734408704
+controls through 0 / 1 minors 2208
+PASS interval k >= 64; all odd N >= 3; linear orders 2 through 11

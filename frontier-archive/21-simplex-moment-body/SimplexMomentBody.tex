@@ -1,0 +1,747 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={A three-moment body on the simplex},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}A three-moment body on the simplex\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\DeclareMathSizes{8}{8}{6}{5}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\im}{\mathrm i}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tail}{\operatorname{tail}}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\col}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research manuscript\enspace$\cdot$\enspace 15 December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries A three-moment body on the simplex\par}
+\vspace{5pt}
+\noindent{\large\color{second}An exact projection of the moment hierarchy at every order\par}
+\vspace{11pt}
+
+\noindent\textbf{Abstract.}
+We determine exactly which permutation-invariant quadratic moment
+tables on a simplex extend to any prescribed order of the ordinary
+moment hierarchy. Besides elementary scalar constraints, the answer
+is a single tridiagonal matrix of size three, independent of both
+order and dimension. The same body occurs for a family of vector
+configurations without permutation symmetry. On the certificate side,
+we give a scalar test for membership in the truncated quadratic
+module and an explicit construction by matching two univariate
+polynomial profiles. The boundary determines how much a feasible
+table can violate a product inequality at a prescribed objective
+gap. We compute the transition between the fourth power of inverse
+order and the three-quarter power of the gap, including leading
+constants for the associated spectral tail.
+
+\section{The body and its dual}
+
+Let $x=(x_1,\ldots,x_p)$ with $p\ge2$, let $h=\sum_i x_i$, and
+let $\Delta_p=\{x:x_i\ge0,\ h\le1\}$. The only generators are
+\[
+  g_0=1,\quad g_i=x_i\ (1\le i\le p),\quad g_{p+1}=1-h .
+\]
+In particular we do not allow products of distinct generators
+as additional generators. Put
+\[
+ \calQ_n=\left\{\sum_{i=0}^{p+1}g_i\sigma_i:
+      \sigma_i\text{ sums of squares},\ \deg(g_i\sigma_i)\le n\right\}.
+\]
+An order-$N$ feasible table is a real linear functional $L$ on
+polynomials through degree $2N$ with $L(1)=1$ and $L(\calQ_{2N})\ge0$.
+All feasibility statements are exact. Throughout,
+\[
+       N\ge2,\qquad k=N-1,\qquad d=2k-1=2N-3.
+\]
+
+For vectors $v_i$ in any real Euclidean space satisfying
+\begin{equation}
+ \norm{v_i}\le1,\qquad 0\in\operatorname{conv}\{v_i:\norm{v_i}=1\},
+ \label{hull}
+\end{equation}
+define $Z=\sum_i x_i v_i$ and $q=h^2-\norm{Z}^2$. When all vectors
+are unit, $q=\sum_{i<j}\norm{v_i-v_j}^2x_ix_j$. For $p=2$ and
+$v_1=1,v_2=-1$ this gives $q=4xy$, with $x,y$ the two coordinates.
+The three numbers of interest are
+\[
+       m=L(h),\qquad e=L(h^2),\qquad D=-L(q).
+\]
+A probability measure on $\Delta_p$ always has $D\le0$. The amount
+by which a table may exceed zero is determined by its first two
+radial moments.
+
+\claim{Theorem 1 (exact projection).}
+A triple $(m,e,D)$ occurs at order $N$ if and only if
+\begin{equation}
+ 0\le m\le1,\quad m^2\le e\le m,\quad D\ge-e,\qquad
+ \begin{pmatrix}
+ r+d^2\ell &\ell&0\\
+ \ell&e&d(e+2D)\\
+ 0&d(e+2D)&\ell+d^2 e
+ \end{pmatrix}\succeq0,                                      \label{body}
+\end{equation}
+where $r=1-2m+e$ and $\ell=m-e$. Every boundary point is attained.
+Equivalently, for $(m,e)\ne(1,1)$ the matrix condition is
+\begin{equation}
+ 4d^2(r+d^2\ell)D(e+D)\le (m-e)(e-m^2).                     \label{surface}
+\end{equation}
+At $m=e=1$ require $D\le0$ instead. In particular the greatest $D$
+is strictly positive whenever $m^2<e<m$.
+
+The matrix in \eqref{body} can be replaced by two rotated quadratic
+cones: split $e=s+t$, $s,t\ge0$, and require
+\[
+   \ell^2\le (r+d^2\ell)s,\qquad
+   d^2(e+2D)^2\le(\ell+d^2 e)t.
+\]
+This is the Schur complement at the two outer diagonal entries;
+a zero entry forces its coupling to vanish. With $m^2\le e$ there
+are just three rotated cone tests.
+
+\claim{All symmetric second moments.}
+Take the vectors
+$v_i=\sqrt{p/(p-1)}\,(\mathbf e_i-\mathbf 1/p)$, with $\mathbf e_i$
+the coordinate vectors and $\mathbf1$ the all-ones vector. Then
+\begin{equation}
+ q=\frac{p}{p-1}\left(h^2-\sum_i x_i^2\right).                \label{regular}
+\end{equation}
+Averaging over permutations preserves $(m,e,D)$. Conversely these
+three numbers determine the entire permutation-invariant table
+through degree two: the linear entries coincide, the square entries
+coincide and the distinct-coordinate entries coincide. Thus
+Theorem~1 tests extension of all such tables, not just three entries
+of some special symmetric examples. Similarly, every permutation-invariant
+quadratic is of the form in the next theorem.
+
+\claim{Theorem 2 (certificate test).}
+Let $P$ be a real polynomial of degree at most two and $c$ real.
+Then $P(h)+cq\in\calQ_{2N}$ if and only if $P(h)+cq\in\calQ_{2N-1}$,
+and both are equivalent to the following conditions:
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item $P(h)$ and $P(h)+ch^2$ are nonnegative on $[0,1]$;
+\item with $A=\sqrt{P(0)}$, $B=\sqrt{P(1)}$ and
+$U=\sqrt{P'(0)+2A(A+B)}$, one has
+\begin{equation}
+             \sqrt{P(1)+c}\ \le\ B+2dU+2d^2 A.              \label{test}
+\end{equation}
+\end{enumerate}
+All square roots are nonnegative. Equivalently, for $P\ge0$ on
+$[0,1]$ the maximal $c\ge0$ is
+\[
+      c_* =4R(B+R),\qquad R=dU+d^2 A.
+\]
+In particular this is a degree test, not just an asymptotic estimate.
+
+\subsection{An example with small integers}
+
+For $p=2$ and $q=4xy$ consider the following proposed moment matrix
+in the basis $1,x,y$:
+\[
+  \frac1{256}\begin{pmatrix}
+         256&64&64\\64&49&-1\\64&-1&49
+       \end{pmatrix}.
+\]
+No true measure on the triangle can have $L(xy)=-1/256$. Yet the
+matrix extends to order two. It has $m=1/2,\ e=3/8,\ D=1/64$.
+The left side of \eqref{surface} is $50/4096$ at $N=2$, below
+$64/4096$ on the right. At $N=3$ it is $1350/4096$. Indeed
+Theorem~2 with $P=h$ gives $h+48q\in\calQ_5$, whereas the proposed
+table assigns it $-1/4$.
+
+For a direct check in the other direction let $b=(x,y,1-h)^{\trans}$.
+The following localizing blocks, together with the swap of the first
+two coordinates for $L(ybb^{\trans})$, form a symmetric third-order
+tensor with exactly the indicated lower moments:
+\[
+ 512L(xbb^{\trans})=\begin{pmatrix}84&1&13\\1&1&-4\\13&-4&23\end{pmatrix},
+\qquad
+ 512L((1-h)bb^{\trans})=
+ \begin{pmatrix}13&-4&23\\-4&13&23\\23&23&146\end{pmatrix}.
+\]
+Their leading principal minors before division are $84,83,292$ and
+$13,153,4352$, respectively. The fourth layer can be added by the
+extension argument in \sref{4}.
+
+\subsection{Background and method}
+
+Symmetry-adapted block decompositions of sum-of-squares programs
+are classical \cite{GP}. In particular, Riener, Theobald, Jansson
+Andr\'en and Lasserre \cite[Theorem 4.7]{RT} obtain stabilization
+of block sizes in the number of variables at \emph{fixed} order.
+Here the projected condition has constant size also in the order.
+We use the simplex with its $p$ coordinate facets and its single
+slack facet. No change to a preordering, a different presentation,
+or a hierarchy for a dual measure bound is implicit.
+
+Taveira Blomenhofer et al.\ \cite[Theorem 2.19]{TB} give a fourth-power
+order bound applicable to the standard simplex. Goel \cite[Conjecture
+5.2 and ensuing discussion]{Goel} asks for the numerical degree
+constant for the two-coordinate product. Our earlier calculation
+for that product, reproduced by a specialization below, addresses
+one supporting direction. The present argument determines the
+entire three-coordinate body. Near-optimal moments are also
+studied by Schlosser \cite[Theorem 5.2]{Sch}, who bounds prescribed
+entries with both an order term and an objective-gap term. Here we
+calculate a transition curve and a growing-matrix spectral tail for
+a particular family.
+
+We prove Theorem~2 first. Necessity comes from a derivative at a
+common endpoint of two restrictions, one along coordinate axes
+and the other along a ray where $Z=0$. The converse has an extra
+requirement: a univariate remainder must be nonnegative on the
+whole real line, not just on the simplex. Once both directions
+are proved, the matrix in Theorem~1 is obtained by a change of
+variables. We then determine the boundary with $m$ free and the
+spectral consequence.
+
+\section{A matched pair of endpoint problems}
+
+The two univariate restrictions in Theorem~2 are necessary by
+evaluating on a unit coordinate ray and a probability ray with
+$Z=0$. A quadratic $P$ nonnegative on $[0,1]$ has the representation
+\begin{equation}
+ P(t)=[A(1-t)-Bt]^2+U^2t(1-t),\qquad A,B,U\ge0.                \label{pair}
+\end{equation}
+Indeed subtract the square with the indicated endpoint values.
+The remainder is a constant times $t(1-t)$. A negative constant
+would contradict nonnegativity at the zero of the square or near
+a zero endpoint. The derivative at zero fixes the stated $U^2$.
+Conversely \eqref{pair} gives $P(h)\in\calQ_3$ since
+$h(1-h)=h(1-h)^2+h^2(1-h)$.
+
+For $c\le0$ use \eqref{pair} for $P(h)+ch^2$ and add
+$-c\norm{Z}^2$. For $c\ge0$, by convexity it suffices to find the
+largest $c$. To see the significance of \eqref{test}, define
+\begin{equation}
+ B_*=B+2dU+2d^2 A,\qquad U_*=U+2dA.
+ \label{critical}
+\end{equation}
+Then $B_*^2-B^2=c_*$ and $U_*^2-U^2=2A(B_*-B)$.
+Thus $P(t)+c_* t^2$ has parameters $(A,B_*,U_*)$ in \eqref{pair}.
+
+Set $t=\sin^2\theta$ and
+\[
+ X(A,B,U)=A\cos^2\theta-B\sin^2\theta
+                  +\im U\sin\theta\cos\theta.
+\]
+Define polynomials $f,g$ and $Q,G$ in $t$ by the identities
+\begin{align}
+ \cos\theta\, f+\im\sin\theta\,g
+    &=\exp(\im d\theta)\,X(A,B,U),\nonumber\\
+ \cos\theta\, Q+\im\sin\theta\,G
+    &=\exp(-\im d\theta)\,X(A,B_*,U_*).                       \label{profiles}
+\end{align}
+All have degree at most $k$: expand the odd power
+$(\cos\theta+\im\sin\theta)^d$ and divide the respective parts
+by $\cos\theta$ and $\sin\theta$. Taking squared moduli gives
+\begin{align}
+ (1-t)f^2+t g^2 &=P(t),\nonumber\\
+ (1-t)Q^2+t G^2 &=P(t)+c_*t^2.                               \label{profilesquares}
+\end{align}
+At zero the two pairs have the following agreement:
+\begin{align}
+ f(0)&=Q(0)=A,\qquad g(0)=G(0)=U+dA,\nonumber\\
+ f'(0)&=-B-(d^2+1)A/2-dU
+       =-B_*-(d^2+1)A/2+dU_*=Q'(0).                           \label{match}
+\end{align}
+
+\subsection{Why a larger coefficient is impossible}
+
+Suppose first that $P$ is strictly positive on $[0,1]$, so $A,B,U>0$.
+Assume for contradiction that $P(h)+c q\in\calQ_{2N}$ with $c>c_*$.
+Only the free squares could contribute terms of degree $2N$,
+so their degree-$N$ parts vanish by summing their squares. Absorb
+the remaining free rows using $1=(1-h)+\sum x_i$. We have
+\[
+ P(h)+cq=(1-h)\norm{S(x)}^2+\sum_i x_i\norm{S_i(x)}^2
+\]
+with polynomial vectors through degree $k$. Choose probability weights
+$\pi_i$ on unit directions with $\sum \pi_i v_i=0$. Set
+\[
+ \mathcal A(t)=\sum_i\pi_i S(t\mathbf e_i),\qquad
+ \mathcal D(t)=S(t\pi).
+\]
+These vectors have the same value at zero, of norm $A$, and the
+same derivative there. The axis and diagonal tests are
+\begin{align}
+ (1-t)\norm{\mathcal A(t)}^2&\le P(t) &&(0\le t<1),\nonumber\\
+ (1-t)\norm{\mathcal D(t)}^2&\le P(t)+ct^2 &&(0<t<1),\nonumber\\
+ (1-t)\norm{\mathcal D(t)}^2&\ge P(t)+ct^2 &&(t<0).             \label{tests}
+\end{align}
+The first uses convexity on the axes, where $q=0$. In the last
+the sign reverses because all coordinate terms are nonpositive,
+not because the negative ray is assumed feasible.
+
+\claim{Axis derivative.}
+The continuous argument of $X(A,B,U)$ on $[0,\pi/2]$ increases
+strictly from zero to $\pi$. The numerator of its derivative is
+$U(A\cos^2\theta+B\sin^2\theta)>0$. Thus the argument of the first
+profile in \eqref{profiles} increases from zero to $(2k+1)\pi/2$.
+Its crossings of $j\pi$ give $k$ distinct roots $r_j$ of $g$ in
+$(0,1)$ in increasing order, with $\operatorname{sgn} f(r_j)=(-1)^j$.
+In Lagrange interpolation of a derivative at zero from $0,r_1,\ldots,r_k$
+the coefficient of the origin is negative and those of $r_j$ have
+signs $(-1)^{j-1}$. Consequently all terms for $f$ have the same
+sign. By \eqref{tests} and \eqref{profilesquares}, the triangle
+inequality gives
+\begin{equation}
+       \norm{\mathcal A'(0)}\le |f'(0)|.                       \label{axis}
+\end{equation}
+
+\claim{Diagonal derivative.}
+Put $C=\sqrt{B^2+c}>B_*$ and $V_C=\sqrt{U^2+2A(C-B)}>U_*$.
+In the second profile of \eqref{profiles} replace $B_*,U_*$ by
+$C,V_C$ and call the resulting pair $Q_C,G_C$. Its squared modulus
+is $P(t)+ct^2$. Its argument starts at zero with derivative
+$V_C/A-d>0$ and ends at $(3/2-k)\pi$. Thus $G_C$ has $k-1$ distinct
+positive roots $w_j$ in $(0,1)$ with $Q_C(w_j)$ of sign
+$(-1)^{j+1}$: take crossings of $0,-\pi,\ldots,-(k-2)\pi$ in
+order after the initial rise. For $k=1$ the list is empty.
+
+We also have $G_C(0)=V_C-dA>0$. At $t=-\sinh^2 u$, $u>0$,
+\[
+ \sinh(u)\,G_C(t)
+   =-\sinh(du)[A\cosh^2u+C\sinh^2u]
+                    +\cosh(du)V_C\sinh u\cosh u .
+\]
+This is negative for large $u$ because $A+C>V_C$. Indeed at
+$C=B_*$ the difference is
+$B+(2d-1)U+(2d^2-2d+1)A>0$ and its derivative in $C$ is
+$1-A/V_C>0$. Thus there is a negative root $w_0$, where substitution
+gives $Q_C(w_0)>0$. All the roots are simple by degree. Moreover
+\[
+ G_C'(0)=d(A+C)+A d(d^2-1)/6-V_C(d^2+1)/2>0.
+\]
+At $C=B_*$ this equals
+$dB+(3d^2-1)U/2+A d(7d^2-1)/6$; its derivative in $C$ is positive
+since $V_C\ge2dA$.
+
+Interpolate evaluation at $w_0$ from the value and derivative at
+zero and the values at $w_1,\ldots,w_{k-1}$. The first two
+coefficients are
+\[
+ \left(1+w_0\sum_{j\ge1}\frac{1}{w_j}\right)
+      \prod_{j\ge1}(1-w_0/w_j),\qquad
+ w_0\prod_{j\ge1}(1-w_0/w_j).
+\]
+The second is negative. The first is positive because its first
+factor is $-w_0G_C'(0)/G_C(0)$. The remaining coefficients have
+signs $(-1)^{j-1}$ by the Lagrange product with a double zero at
+the origin. Thus for $Q_C$ all contributions are positive:
+\[
+ Q_C'(0)=-C-(d^2+1)A/2+dV_C<f'(0)<0,
+\]
+since equality with $f'(0)$ held at $C=B_*$ and the derivative
+in $C$ is $-1+dA/V_C<0$. At all positive nodes the norms of
+$\mathcal D$ are at most the absolute values of $Q_C$, whereas
+$\norm{\mathcal D(w_0)}\ge Q_C(w_0)$ by \eqref{tests}. The triangle
+inequality in the interpolation therefore forces
+$\norm{\mathcal D'(0)}\ge |Q_C'(0)|$. This contradicts
+\eqref{axis} and equality of the vector derivatives.
+
+If $P$ is merely nonnegative, add a positive constant to $P$,
+apply necessity, then let the constant decrease to zero in
+\eqref{test}. This proves necessity including zero endpoints.
+
+\section{A certificate at the endpoint}
+
+The conditions \eqref{match} make
+\[
+ W=\frac{f-Q}{t^2},\qquad V=\frac{g-G}{t},\qquad
+ L_0=V^2+t(1-t)W^2
+\]
+polynomials through degrees $k-2,k-1,2k-2$, respectively; a negative
+degree bound means zero. The key is that $L_0$ is nonnegative even
+outside the interval.
+
+\subsection{A full-line inequality}
+
+Put
+\begin{align*}
+ Y(A,B,U;z)&=(A+B+U)z^2+2(A-B)z+(A+B-U),\\
+ H(z)&=\frac{z^dY(A,B,U;z)-Y(A,B_*,U_*;z)}{(z-1)^3}.
+\end{align*}
+In fact $H$ is a polynomial. With
+$C_j=2A j(j+1)+(2j+1)U+A+B$ one has
+\[
+ H(z)=\sum_{j=0}^{d-1} C_{d-1-j} z^j,
+\]
+by multiplying through by $(z-1)^3$ and using
+$C_{j+d}(A,B,U)=C_j(A,B_*,U_*)$. Its coefficients are nonnegative
+and nonincreasing, so $H\ge0$ on $[-1,\infty)$ by pairing
+alternating terms on $[-1,0]$. For $0<y\le1$ the reverse sum gives
+\begin{align*}
+ (1+y)^3 y^{d-1} H(-1/y)&=\Psi(A,B,U;y)+y^d\Psi(A,B_*,U_*;y),\\
+ \Psi(A,B,U;y)&=A(1-y)^2+B(1+y)^2+U(1-y^2)\ge0.
+\end{align*}
+Here $d$ is odd. This proves $H\ge0$ on the whole line.
+
+With $z=\exp(2\im\theta)$, we have $X=Y/(4z)$ with the
+corresponding parameters. Thus the difference in \eqref{profiles}
+is $\exp(-\im(d+2)\theta)(z-1)^3 H(z)/4$. Taking the squared modulus
+gives the Laurent polynomial identity
+\[
+ L_0\left(\frac{2-z-z^{-1}}4\right)=4H(z)H(z^{-1}),
+\]
+since $|z-1|^2=4t$ on the circle and
+$(1-t)(f-Q)^2+t(g-G)^2=t^3L_0$. Real $z\ne0$ covers every real $t$
+outside $[0,1]$, giving $L_0(t)\ge0$ there. On the interval the
+definition suffices.
+
+\subsection{Lifting the two restrictions}
+
+A globally nonnegative univariate polynomial through degree $2k-2$
+is a sum of two real squares through degree $k-1$, by factoring real
+roots evenly and splitting conjugate pairs. Write $L_0=\norm{C}^2$
+for a two-vector $C$ of polynomials, now unrelated to the endpoint
+in the necessity proof. By a constant orthogonal change take
+$C(0)=\mathbf e_1 V(0)$, since $L_0(0)=V(0)^2$. Then
+$J=(C-\mathbf e_1 V)/t$ is polynomial through degree $k-2$.
+
+First assume that all directions are unit. Evaluate all profiles
+at $t=h$ and put
+\begin{align*}
+ S&=Q+\norm{Z}^2 W,\\
+ S_i&=\mathbf e_1 G+\langle v_i,Z\rangle C-\norm{Z}^2 J,\qquad
+ T_i=(v_i\wedge Z)\otimes C.
+\end{align*}
+The wedge has components $v_{ia}Z_b-v_{ib}Z_a$ for $a<b$. All rows
+have degree at most $k$. We claim
+\begin{equation}
+ (1-h)S^2+\sum_i x_i\big(\norm{S_i}^2+\norm{T_i}^2\big)
+                  = P(h)+c_* q.                              \label{glue}
+\end{equation}
+
+For $h>0$, $x_i\ge0$, put $\tau=\norm{Z}^2/h^2$ and use the weights
+$x_i/h$. Then $S=(1-\tau)Q+\tau f$. The mean of $(S_i,T_i)$
+is $(\mathbf e_1[(1-\tau)G+\tau g],0)$ and its variance is
+$h^2\tau(1-\tau)L_0$, because
+$\langle v_i,Z\rangle^2+\norm{v_i\wedge Z}^2=\norm{Z}^2$.
+Expanding the two squares of means, the left side of \eqref{glue}
+is therefore
+\begin{align*}
+ &(1-\tau)(P(h)+c_*h^2)+\tau P(h)\\
+ &\qquad +\tau(1-\tau)
+       [h^3 L_0-(1-h)(f-Q)^2-h(g-G)^2].
+\end{align*}
+The last bracket vanishes. This proves the polynomial identity.
+For shorter directions use the two unit vectors
+$(v_i,\pm\sqrt{1-\norm{v_i}^2})$ and replace the two corresponding
+variables by $x_i/2$ each. This preserves $h$ and $\norm{Z}$ and
+requires only the original generators after substitution. Hence
+\eqref{glue} gives sufficiency in Theorem~2, including degenerate
+endpoint data.\hfill$\square$
+
+\section{From certificates to moments}
+
+\subsection{The projected set is closed}
+
+First consider a positive normalized table through degree $2N-1$
+on $\calQ_{2N-1}$. It always extends to order $N$. Indeed the
+Gram form on polynomials through degree $N-1$ is positive semidefinite.
+If $P$ belongs to its kernel then $L(P^2)=0$, so $L(gP^2)=0$ for
+each linear generator $g$, since their sum is one. Cauchy--Schwarz
+in the localizers gives $L(gPR)=0$ for $\deg R\le N-1$. The
+presence of every $x_i$ among the generators kills all couplings
+of $P$ to homogeneous degree $N$. Fill in degree $2N$ by a sufficiently
+large multiple of integration on a fixed open bounded ball, applied
+only to this homogeneous layer. It gives a large positive definite
+top block. The Schur complement on the complement of the kernel
+ensures positivity of the full matrix. Linear localizers do not
+use the new layer.
+
+The lower table space is compact. Since $1-x_i^2\in\calQ_3$ by
+\eqref{pair} applied in that coordinate with $1-x_i=(1-h)+\sum_{j\ne i}x_j$,
+we have $L(P^2)\le1$ for monomials of degree through $N-1$ by
+induction. Cauchy--Schwarz bounds the moments through degree $2N-2$.
+Each remaining monomial is $x_iPR$ with both other factors of degree
+$N-1$. Use Cauchy--Schwarz in the $x_i$ block, with
+$L(x_iP^2)\le L(P^2)$. The conditions are closed. Thus the set
+of triples is compact and convex.
+
+The cone $\calQ_{2N}$ is closed as well. Along a convergent sequence
+of targets integrate the representations over a small ball strictly
+inside the simplex. Each generator is bounded below there by a
+positive constant, and the integral Gram forms of monomials are
+positive definite. Thus all positive semidefinite Gram matrices
+used in the representations have bounded trace. Extract convergent
+subsequences. By separation, the projected triples are now tested
+exactly by the inequalities associated to $P(h)+cq\in\calQ_{2N}$.
+Indeed, a separator for a polynomial outside the cone which has
+zero mass may first be perturbed by a sufficiently small evaluation,
+preserving strict separation, and then normalized.
+
+\subsection{Reduction to three rows}
+
+Necessarily $0\le m\le1$ and $m^2\le e\le m$ by the square and
+$h(1-h)$ tests. Also $D\ge-e$ by $\norm{Z}^2\ge0$ in sum-of-squares
+order. For these $m,e$ every $-e\le D\le0$ occurs on true measures.
+Take a distribution of $h$ with these first two moments on $[0,1]$
+(use $0,e/m$ if $m>0$), then use a fixed center ray or a unit axis,
+or mix them.
+
+For $D\ge0$ only $c\ge0$ matters, as negative $c$ gives
+$L(P(h))-cD\ge0$ by \eqref{pair}. The strongest tests in
+Theorem~2 are exactly
+\begin{equation}
+ r A^2-2\ell AB+eB^2+\ell U^2
+       \ \ge\ 4D d(U+dA)[B+d(U+dA)]                          \label{form}
+\end{equation}
+for all nonnegative $A,B,U$. The form on moving the right side
+to the left has nonpositive off-diagonal coefficients. It is
+nonnegative on the nonnegative orthant if and only if it is positive
+semidefinite, by replacing coordinates by their absolute values.
+With $V=U+dA$ and $B_{\rm new}=-(B+dV)$ this form in
+$A,B_{\rm new},V$ has the matrix \eqref{body}. For $-e\le D\le0$ the
+matrix is positive semidefinite by convexity from $D=0$ and $D=-e$,
+which differ by changing a row and column sign.
+
+Its determinant is
+\[
+  (e-m^2)\ell-4d^2D(e+D)(r+d^2\ell).
+\]
+For $0<e<1$ both outer diagonal entries are positive, so the
+determinant condition suffices by Schur complementation. At $e=0$
+we have $m=0$ and both tests give $D=0$. For $e=1$ we have $m=1$,
+and the last two rows give $-1\le D\le0$. This proves Theorem~1.
+\hfill$\square$
+
+\section{The boundary at prescribed second moment}
+
+Let $\mathcal D_N(e)$ denote the maximum of $D$ at prescribed
+$L(h^2)=e$ with $m$ free. The minimum is $-e$, attained on a center
+ray. For $u\ge 1/\sqrt2$ put $s=u+d$ and write
+\[
+ F(w)=w^2(w^2-1),\qquad A=F(u),\quad B=F(s),\quad
+ a=F'(u),\quad b=F'(s),\quad H=aB-Ab.
+\]
+Here $A,B$ are new notation for the support parametrization.
+
+\claim{Theorem 3 (the free first moment).}
+The upper boundary has the parametrization
+\begin{equation}
+  e=\frac{b-a}{4H},\qquad
+  \mathcal D_N(e)=\frac{a}{4H}
+     =\frac{1-e}{d(2s^2-1)(2s+1/u)} .                        \label{curve}
+\end{equation}
+The parameter $e$ decreases strictly from $1$ to $0$, the latter
+endpoint taken by continuity. For $v(t)>0$ defined by
+$4t=v^{-3}-(v+1)^{-3}$, uniformly for $0<e<1$ as $d\to\infty$,
+\begin{equation}
+ \mathcal D_N(e)=
+ \frac{1-e}{4d^4(1+v(d^4 e))^3}\,(1+o(1)).                   \label{cross}
+\end{equation}
+In the inner region one has, even allowing fixed orders,
+\begin{equation}
+ \mathcal D_N(e)\sim c_0 \frac{e^{3/4}}{d}
+ \quad\text{as }d e^{1/4}\to0,\qquad
+ c_0=\frac12\sqrt{\frac{2}{3\sqrt3}}.                          \label{micro}
+\end{equation}
+Consequently for all $N\ge2$ and $0<e<1$ with absolute constants,
+\begin{equation}
+ \mathcal D_N(e)\asymp(1-e)\min\{d^{-4},\,e^{3/4}/d\}.          \label{uniform}
+\end{equation}
+
+\subsection{Proof by supporting lines}
+
+Set $\alpha=A/(B-A)$ and $T=1/[4(B-A)]$. We claim $T$ is the
+least shift for $\alpha h^2+q$. To check the endpoint in Theorem~2
+after division by $T$, take $P(h)=1+4A h^2$. Its parameters
+in \eqref{pair} are $1,2u^2-1,2u$. Formula \eqref{test} has equality
+at $c=4(B-A)$, since the new endpoint square root is $2s^2-1$.
+The axis restriction is nonnegative, including the limiting case
+$u=1/\sqrt2$. Any smaller shift would permit a slightly larger
+coefficient of $q$ at shift $T$, contrary to this equality.
+Indeed, if the shift could be reduced by $\epsilon>0$, add back
+$\epsilon+\eta q$ for small enough $\eta>0$, allowed by Theorem~2
+applied to the positive constant $\epsilon$.
+
+We have $H>0$ since for $A\le0$ this is immediate and for $A>0$
+one uses the strict decrease of $(\log F)'$ on $(1,\infty)$.
+Thus $\alpha'=H/(B-A)^2>0$. The parameter $\alpha$ increases
+from a negative number to infinity. By the separation in \sref{4},
+\[
+ T(\alpha)=\max_{0\le e\le1}(\mathcal D_N(e)-\alpha e).
+\]
+In the interior of this parameter range its derivative is
+$-(b-a)/(4H)$. Every maximizing $e$ must equal $-T'(\alpha)$,
+by comparing the two neighboring slopes. The derivative of this
+$e$ with respect to $u$ is
+\[
+ \frac{(B-A)(aF''(s)-bF''(u))}{4H^2}<0
+\]
+since $F''(u)/F'(u)=1/u+4u/(2u^2-1)$ decreases strictly above
+$1/\sqrt2$. The endpoint values follow by evaluation and the limit
+at infinity. Thus $\mathcal D_N(e)=T+\alpha e=a/(4H)$; at both
+endpoints Theorem~1 gives zero. The second expression in
+\eqref{curve} follows by dividing $1-e$ by $\mathcal D_N(e)$
+and using $1+4F(w)=(2w^2-1)^2$.
+
+\subsection{Asymptotics and the deformation of a square}
+
+Along any sequence with $u/d\to\infty$,
+\[
+ H\sim 4du^6,\qquad b-a\sim 12du^2,\qquad
+ e\sim 3/(4u^4),\qquad \mathcal D_N(e)\sim 1/(4du^3).
+\]
+Indeed the leading difference in $H$ is $4du^3s^3$ and the lower
+terms are $O(du^4)$ by vanishing at $s=u$. Conversely
+$d e^{1/4}\to0$ forces $u/d\to\infty$. For bounded $d$ this follows
+from monotonicity at each fixed order. For $d\to\infty$, at each
+fixed $v>0$ with $u=vd$,
+\begin{equation}
+ d^4e\longrightarrow [v^{-3}-(v+1)^{-3}]/4,\qquad
+ d^4\mathcal D_N(e)\longrightarrow 1/[4(v+1)^3].              \label{critical2}
+\end{equation}
+Compare to any fixed $v$ by monotonicity of $e$. This proves
+\eqref{micro}. For \eqref{cross} take an arbitrary sequence with
+$d\to\infty$ and pass to a subsequence where $u/d$ has a limit
+in $[0,\infty]$. A finite positive limit gives \eqref{critical2}.
+For infinite limit use \eqref{micro} and $v(t)\sim (3/(4t))^{1/4}$
+at zero. For zero limit, comparison with arbitrarily small positive
+$v$ in \eqref{critical2} shows that $d^4e\to\infty$. Then
+$v(d^4e)\to0$ and the second expression in \eqref{curve} gives the
+result even if $e\to1$. This proves uniformity.
+Now \eqref{uniform} follows from \eqref{cross} for large orders
+and from \eqref{curve}, \eqref{micro} and continuity for the remaining
+finitely many orders.\hfill$\square$
+
+For $\lambda>0$ let $t_N(\lambda)$ be the least shift for
+$h^2+\lambda q$. Taking $\alpha=1/\lambda$ above gives the exact
+value $t_N(\lambda)=1/(4A)$. As $\lambda\downarrow0$, uniformly
+in $N\ge2$,
+\[
+ t_N(\lambda)\sim\frac{\lambda^4}{1024\,d^4}.
+\]
+Indeed $\alpha\to\infty$ forces $u/d\to\infty$ by the same
+comparison at fixed $u/d$, and then $\alpha\sim u/(4d)$.
+
+At the other extreme, $\alpha=0$ gives $u=1$ and the shift
+$1/[16k^2(4k^2-1)]$ for $q$. Thus for $xy$ on the triangle the
+least shift at both degrees $2k+1$ and $2k+2$ is
+$1/[64k^2(4k^2-1)]$. Equivalently, for least whole degree
+$D_{\rm Put}$, the limit of $\varepsilon^{1/4}D_{\rm Put}(xy+\varepsilon)$
+is $1/2$. This is the unnormalized product in \cite[p.~15]{Goel};
+for $4xy$ the value is $1/\sqrt2$. These statements about two
+coordinates do not by themselves give the constant for a product
+of more coordinates.
+
+\section{Spectral mass beyond the first direction}
+
+Fix $J>1$ and let $M$ be the moment matrix in the monomials
+$(x/J)^\gamma$ through degree $N-1$, each once. Denote by
+$b_{N,p}(\delta)$ the supremum, for feasible $L$ with
+$L(h^2)\le\delta$, of the eigenvalue sum of $M$ after its
+largest eigenvalue. We exclude degree $N$ because the highest
+homogeneous part can be evaluated at any fixed vector with
+arbitrary nonnegative weight and added to the table, preserving
+all linear localizers and the objective. Several independent such
+evaluations can inflate the tail.
+
+\claim{Theorem 4.}
+For $0<\delta\le 1/2$,
+\[
+ b_{N,p}(\delta)\asymp_J \delta+\frac{\delta^{3/4}}d .
+\]
+Uniformly in $p,N$ as $d\delta^{1/4}\to0$ through positive values,
+\[
+ b_{N,p}(\delta)\sim
+   \frac{p-1}{p}\,\frac{c_0\delta^{3/4}}{J^2d}.
+\]
+For actual probability measures the rate is instead of order
+$\delta$, with constants depending only on $J$.
+
+\begin{proof}
+Write $u=\sum_i x_i^2$. The regular simplex choice \eqref{regular}
+shows that the maximum of $L(u)$ at exact $e$ is
+\begin{equation}
+        e+\frac{p-1}{p}\mathcal D_N(e).                        \label{trace}
+\end{equation}
+We have $x_i(1-x_i)\in\calQ_3$ as in \sref{2}. Thus
+$1-u=(1-h)+\sum_i x_i(1-x_i)\in\calQ_3$, giving $L(u)\le1$ and
+$L(u^j)\le L(u^{j-1})$ for $j\le N-1$. For $N\ge3$ we have
+\[
+          L(u^2)\le L(h u)\le L(h^3)\le e.
+\]
+For the first inequality multiply $h-u\in\calQ_3$ by the sum of
+squares $u$. The second uses
+$h^3-hu=\sum_i[x_i(h-x_i)^2+(h-x_i)x_i^2]$,
+and the last uses the slack.
+
+Retaining only the constant coordinate, the spectral tail is at
+most $L(u)/J^2+O_J(e)$ independently of dimension. Indeed at degree
+$j$ the squared unscaled monomials sum to at most $u^j$ in
+sum-of-squares order. Sum the geometrically scaled bounds. For
+$N=2$ only degree one occurs.
+
+Conversely average a maximizing table for \eqref{trace} over
+permutations. Compress to the constant and the $p-1$ linear
+contrasts perpendicular to the all-ones vector. This compression
+is diagonal in any orthonormal contrast basis, with entries $1$
+and $(L(u)-e/p)/[(p-1)J^2]$ repeated $p-1$ times. The latter entry
+is at most one. By interlacing and \eqref{trace}, the supremum
+of the tail at exact $e$ is at least
+$(p-1)(e+\mathcal D_N(e))/(pJ^2)$. Now use \eqref{micro} and
+\eqref{uniform}, taking $e=\delta$ below and $e\le\delta$ above.
+For actual measures $u\le h^2$ pointwise and the uniform distribution
+on the $p$ points $\sqrt\delta\,\mathbf e_i$ gives the matching order.
+\end{proof}
+
+\section*{Scope and disclosure}
+This manuscript and the associated internal mathematical reviews were
+produced with OpenAI AI systems. They do not constitute external peer
+review or proof-assistant verification. The results concern exactly
+feasible functionals and the stated generators. They are not
+numerical solver tolerance bounds, nor a characterization of all
+nonsymmetric multivariate quadratics. Independent arguments and
+exact algebra checks are described in the accompanying archive.
+
+\begin{thebibliography}{TB}
+\small\raggedright
+\bibitem[G]{Goel} D. Goel.
+\href{https://hexagonmath.org/pdf/2612.00320v2}{\emph{Where
+Schm\"udgen Needs Degree 2, Putinar Can Need Unbounded Degree}}.
+Hexagon 2612.00320v2.
+\bibitem[GP]{GP} K. Gatermann and P. A. Parrilo.
+\href{https://doi.org/10.1016/j.jpaa.2003.12.011}{\emph{Symmetry groups,
+semidefinite programs, and sums of squares}}.
+\bibitem[RT]{RT} C. Riener, T. Theobald, L. Jansson Andr\'en and
+J. B. Lasserre. \emph{Exploiting symmetries in SDP-relaxations for
+polynomial optimization}. \arx{1103.0486}.
+\bibitem[Sch]{Sch} C. Schlosser.
+\emph{Convergence rate for linear minimizer-estimators in the
+moment-sum-of-squares hierarchy}. \arx{2502.18370}.
+\bibitem[TB]{TB} A. Taveira Blomenhofer et al.
+\emph{Optimal degree bounds for sum-of-squares representations}.
+\arx{2610.24638v1}.
+\end{thebibliography}
+\end{document}

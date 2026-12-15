@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Weighted initial forms and the degree of Putinar certificates},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}Weighted initial forms and Putinar degree\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research manuscript\enspace$\cdot$\enspace December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries Weighted initial forms and the degree\\[3pt]of Putinar certificates\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+We prove the lower bound in Baldi and Ko\v{c}vara's Conjecture~2 on the product of two generators at a transverse corner, including arbitrary additional generators strictly positive there. Together with the known upper bound this gives the two-sided order $\Theta(\varepsilon^{-1/4})$. The lower bound comes from a more general local obstruction: a certificate with shift $o(D^{-2s})$ and degree budget $D$ forces a weighted initial-form identity. The argument uses two-sided polynomial arcs and degree-independent bounds on a fixed number of their Taylor coefficients. For completeness we also give a direct upper construction.
+
+\claim{The corner problem.} Fix real polynomials $g_1,\ldots,g_m$ in $n$ variables. Assume their quadratic module $Q(g)$ is Archimedean, i.e., $R-\|x\|^2\in Q(g)$ for some $R$, or equivalently every polynomial is bounded above and below by constants in the module order. Assume there is a point $z$ with
+\[
+ g_1(z)=g_2(z)=0,\qquad
+ \operatorname{rank}\big(dg_1(z),dg_2(z)\big)=2,\qquad
+ g_i(z)>0 \ \ (i>2).
+\]
+Write $\operatorname{sosdeg}_g(F)$ for the least degree of a Putinar certificate as defined in \sref{1}, with value $+\infty$ if none exists. Then
+\[
+ \operatorname{sosdeg}_g(g_1g_2+\varepsilon)=\Theta_g(\varepsilon^{-1/4})
+ \qquad(\varepsilon\downarrow0).
+\]
+This is precisely the setting of \cite[Conjecture~2, p.~8]{BK}. Only a single transverse intersection satisfying the displayed conditions is needed. The two directions are proved in \sref{4} and \sref{5}.
+
+\claim{Prior work.} For the square and its standard generators $1-x^2,1-y^2$, Baldi and Slot \cite{BS} proved a degree lower bound with exponent $1/8$. Taveira Blomenhofer et al.\ \cite[Theorems~2.10 and 2.12]{Blo} established the sharp exponent $1/4$ in that example; their Remark~2.13 records the two-generator question. Baldi and Ko\v{c}vara \cite{BK} point out that the general product upper bound already follows from prior results. Goel \cite[Theorems~1.1 and 1.2]{Goel} obtains lower bounds for simplex and two-ball lens examples, leaving the general two-generator question as Conjecture~5.1 in version~2.
+
+Zhao and Gan \cite[Theorem~10.10 and Lemmas~10.11--10.12]{ZG} use a non-SOS quartic initial form and vector derivative bounds independent of the number of squares in the torus setting. Our argument keeps the initial forms of the individual generators, including those which vanish. At a corner, giving the coordinates weight two rules out all the odd-weight terms that active generators would need. No rational parametrization of a boundary component is required.
+
+\section{Degree and local assumptions}
+
+Take fixed real polynomials \(g_0=1,g_1,\ldots,g_m\) in \(n\) variables. The quadratic module consists of identities
+\[
+           F=\sum_{i=0}^m g_i\|B_i\|^2
+\]
+with real vector polynomials \(B_i\) of arbitrary finite dimensions. Its degree bound is the maximum total degree of a summand with its multiplier included. Terms with a zero factor can be omitted. A degree bound \(D\) implies in particular \(\deg B_i\le D\), since the leading homogeneous terms in a sum of squares cannot cancel. Harmless factors of two in indexing the hierarchy do not affect the statements.
+
+Choose affine linear coordinates about a point \(z\), writing \(x=z+Uy\) with \(U\) invertible, and give variables positive integer weights \(w_1,\ldots,w_n\). Write \(\delta_t y=(t^{w_j}y_j)_j\). Let the following be identities of Taylor coefficients in \(t\):
+\[
+ \begin{aligned}
+ f(z+U\delta_t y)&=t^{2s}(P(y)+O_y(t)),\\
+ g_i(z+U\delta_t y)&=t^{2q_i}(G_i(y)+O_y(t)).
+ \end{aligned}
+\]
+Here \(s\ge1\), \(q_i\ge0\) are integers, \(P,G_i\) are the nonzero initial forms, \(q_0=0,G_0=1\), and there exists a nonempty open set \(W\) on which \emph{all} \(G_i>0\). In particular the two-sided real arcs for fixed \(y\in W\) are feasible near \(t=0\). The terms denoted by \(O_y(t)\) are polynomials divisible by \(t\), not just estimates of values.
+
+\claim{Theorem.}If \(P\) does not admit an identity
+\[
+        P=\sum_{q_i\le s}G_i\|H_i\|^2,\qquad
+        H_i\text{ weighted homogeneous of degree }s-q_i,                 \tag{1}
+\]
+then there exists \(c>0\) depending only on the fixed data such that every identity for \(f+\varepsilon\) of degree at most \(D\ge1\), \(\varepsilon\ge0\), requires
+\[
+                        \varepsilon D^{2s}\ge c .
+\]
+No compactness, Archimedean assumption or global constraint qualification is needed for this lower bound.
+
+\section{A univariate bound, uniform in the number of squares}
+
+Suppose \(\deg p_D\le CD\) for real Euclidean-vector polynomials of possibly varying dimension, and
+\[
+ \|p_D(t)\|\le C'(|t|^s+D^{-s})\qquad(|t|\le \rho).
+\]
+For every fixed \(j\), the coefficient of \(r^j\) in \(D^s p_D(r/D)\) is bounded independently of \(D\) and of that dimension.
+
+Indeed \(T_D(\tau)=D^s p_D(\rho\sin(\tau/D))\) is a finite exponential sum of angular frequencies in \([-C,C]\) with norm bounded by \(C''(1+|\tau|^s)\) on the entire real axis. Choose a real Schwartz kernel whose Fourier transform is smooth, compactly supported and one on this interval. Convolution by this kernel fixes every \(T_D\). Differentiate the kernel to bound every fixed derivative at zero in norm, integrating its absolute value times that fixed growth bound. Finally compose with \(D\arcsin(r/(\rho D))\), whose fixed-order Taylor coefficients at zero are uniformly bounded, to obtain the assertion.
+
+\section{Proof of the theorem}
+
+If the conclusion fails choose identities with \(\varepsilon D^{2s}\to0\). We can take \(D\to\infty\): on a bounded-degree subsequence with \(\varepsilon\to0\), enlarge the degree bounds arbitrarily slowly, without changing the identities. Pass to a strictly increasing subsequence of bounds and label it by \(D\); subsequences need not include every integer.
+
+Fix any \(y\in W\). Along its arc write \(g_i=t^{2q_i}G_i(t,y)\), so \(G_i(0,y)=G_i(y)>0\); likewise write \(f=t^{2s}P(t,y)\). For \(|t|\le \rho_y\) the finitely many \(G_i(t,y)\) are bounded below by a strictly positive constant. Each term is nonnegative. Therefore
+\[
+ p_{i,D}(t)=t^{q_i} B_{i,D}(z+U\delta_t y)
+ \quad\text{satisfies}\quad
+ \|p_{i,D}(t)\|\le C_y(|t|^s+D^{-s}).
+\]
+Its degree in \(t\) is at most \((\max w_j+q_i)D\). Put \(V_{i,D}(r,y)=D^s p_{i,D}(r/D)\) and write \(V_{i,D,j}(y)\) for its coefficient of \(r^j\). By \sref{2} each fixed coefficient is bounded in Euclidean norm for the fixed \(y\).
+
+The exact scaled identity is
+\[
+ r^{2s}P(r/D,y)+D^{2s}\varepsilon
+   =\sum_i G_i(r/D,y)\|V_{i,D}(r,y)\|^2 .                              \tag{2}
+\]
+For \(j<s\), comparison of coefficients of \(r^{2j}\), inductively, gives \(V_{i,D,j}(y)\to0\) in norm. In fact all terms other than
+\(\sum_iG_i(y)\|V_{i,D,j}(y)\|^2\)
+contain at least one coefficient of index below \(j\), paired with a bounded coefficient of index at most \(2j\). The left side tends to zero and every weight in the displayed sum is positive. At \(j=s\) the identical argument gives
+\[
+             P(y)=\lim_D\sum_iG_i(y)\|V_{i,D,s}(y)\|^2 .
+\]
+
+The coefficient \(V_{i,D,s}\) vanishes for \(q_i>s\), and otherwise is a vector of weighted forms of degree \(s-q_i\). To pass to an actual identity, choose finitely many points of \(W\) whose evaluations span the dual of each of these fixed finite-dimensional spaces: a polynomial vanishing on an open set is identically zero. The norm bounds at those points give bounds on the vectors multiplying each monomial by fixed linear combinations. Their Gram matrices have fixed size and bounded entries regardless of how many squares appear. Pass simultaneously to convergent subsequences and factor the limiting positive semidefinite matrices. The resulting forms give (1) on \(W\), hence identically. This contradiction proves the theorem.
+
+\section{Consequences at a regular corner}
+
+\claim{Second-order obstruction.}Suppose \(z\) is feasible, at least one constraint vanishes, and some direction strictly increases all vanishing constraints to first order. Let \(f(z)=0,\nabla f(z)=0\), and suppose the Hessian at \(z\) has a negative direction. Then every identity for \(f+\varepsilon\) costs degree \(\Omega(\varepsilon^{-1/4})\). Indeed give \emph{every} coordinate weight 2. Then \(s=2\), the inactive multipliers have \(q_i=0\), and each active one has \(q_i=1\) and initial form its differential. The strictly inward directions give \(W\). There are no weighted forms of degree 1, so (1) would make the quadratic Taylor term a sum of squares of linear forms, impossible. This argument also applies when some active gradients are linearly dependent, provided they have a common strictly inward direction.
+
+\claim{Transverse products.}Suppose \(g_1(z)=g_2(z)=0\), their gradients at \(z\) are linearly independent, and \(g_i(z)>0\) for \(i>2\). The map of directions to the two differentials is onto \(\mathbb R^2\). Directions mapping to \((1,1)\) and \((1,-1)\) give strict inwardness and negative curvature of \(g_1g_2\), respectively. Thus the preceding result gives the lower bound in Conjecture 2 including all additional generators. The complementary upper bound under the Archimedean hypothesis is recalled and proved below.
+
+\claim{Anisotropic variant.}If \(T\) is the common kernel of the active differentials, take weight 1 along \(T\) and weight 2 along any complement. For an active constraint the initial form is then \(dg_i(z)[u]+\tfrac12d^2g_i(z)[v,v]\), with \(u\) in the complement and \(v\in T\); \(W\) exists by strict inwardness, taking \(v=0\) first. This gives (1) as a mixed tangential/normal condition, not just a Hessian-sign test. For example a non-SOS nonnegative quartic in free tangent coordinates is still an obstruction after adjoining independent nonnegative normal coordinates (set all normals to zero in (1), for affine active constraints). In the interior one can use weight 1 on every coordinate, recovering the non-SOS leading-form obstruction.
+
+\section{A direct upper bound for products}
+
+For completeness we give a univariate construction. The upper order for transverse products was already noted by Baldi--Ko\v{c}vara. More generally let \(a,b\) be any two fixed members of an Archimedean quadratic module \(Q\). Divide them by fixed positive constants so that \(a,1-a,b,1-b\) all belong to \(Q\); this is possible by the Archimedean property. Then \(a(1-a)=a(1-a)^2+(1-a)a^2\in Q\), and similarly for \(b\).
+
+For \(k\ge1\), let \(T_k,U_{k-1}\) be the two Chebyshev polynomials with the usual cosine and sine conventions. Put \(\delta=1/(4k^2)\) and
+\[
+ r(t)=\delta(1-T_k(1-2t)^2)
+     =t(1-t) (U_{k-1}(1-2t)/k)^2,\qquad h(t)=t-r(t).
+\]
+The polynomial \(h\) is globally nonnegative. On \([0,1]\) use \(|U_{k-1}(x)|\le k\) for \(|x|\le1\); for \(t<0\) use \(U_{k-1}(x)\ge k\) for \(x>1\); for \(t>1\), \(r(t)\le0\). The first two inequalities follow from the finite geometric sum for \(U_{k-1}(\cos\theta)\) and its hyperbolic version. Hence \(h\) is a univariate polynomial SOS by real factorization, with factors of degree at most \(k\).
+
+Write \(r_a=r(a)\), \(h_a=h(a)\), and likewise for \(b\). We have \(r_a\in Q\), and also \(\delta^2-r_a^2=(\delta-r_a)(\delta+r_a)\in Q\) since the first factor is a square and the second belongs to \(Q\). Now
+\[
+ ab+\delta^2
+  = b h_a+r_a h_b+
+       \tfrac12\left[(r_a+r_b)^2+(\delta^2-r_a^2)+(\delta^2-r_b^2)\right].
+\]
+Every term belongs to \(Q\). After composition the degrees including multipliers are \(O(k)\), using the fixed auxiliary certificates and closure under multiplication by squares. Increasing the constant shift if needed gives degree \(O(\varepsilon^{-1/4})\) for \(ab+\varepsilon\), with scaling restored. Together with \sref{4} this proves the two-sided conclusion of the stated transverse-product question.
+
+The argument is local on the lower side and makes no assertion about optimal constants or general rates for all Archimedean modules. It does not address Conjectures 1 or 3 of \cite{BK}.
+
+
+\claim{Disclosure.} OpenAI AI systems developed the proof, searched the literature, drafted the note and performed separate mathematical checks. This is a research draft, not a Lean verification or a report of journal peer review. No priority claim is made.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{BK} L. Baldi and M. Ko\v{c}vara.
+Conjectures in real algebra and polynomial optimization through high precision semidefinite programming. \arx{2612.07255v1}.
+\bibitem{BS} L. Baldi and L. Slot.
+Degree bounds for Putinar's Positivstellensatz on the hypercube. \emph{SIAM Journal on Applied Algebra and Geometry} 8 (2024), 1--25. \arx{2302.12558}.
+\bibitem{Blo} A. Taveira Blomenhofer, S. Gribling, D. Henrion, M. Korda, P. Kumar, V. Magron, L. Slot, L. F. Vargas, and J. Vera.
+Optimal degree bounds for sum-of-squares representations. \arx{2610.24638v1}.
+\bibitem{Goel} D. Goel.
+Where Schm\"udgen needs degree 2, Putinar can need unbounded degree.
+\href{https://hexagonmath.org/pdf/2612.00320v2}{2612.00320v2} (4 December 2026).
+\bibitem{ZG} Y. Zhao and T. Gan.
+Sharp degree bounds for Putinar certificates in terms of the positivity margin via analytic sums of squares. \arx{2610.26976v2}.
+\end{thebibliography}
+\endgroup
+\end{document}

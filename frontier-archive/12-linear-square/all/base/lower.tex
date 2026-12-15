@@ -1,0 +1,128 @@
+% Proof fragment, original Theorem B and sections 2--4 only.
+% The mathematical notation and item numbering refer to the original.
+Let \(\beta=\sqrt2-1\), and let \(g_N\) denote the error for \((1-X)(1-Y)\)
+with four entrywise linear generators \(1\pm X,1\pm Y\) in the ordinary quadratic module.
+Use \(e_N\) as in the odd-order note. Both degree budgets are \(2N\).
+\claim{Theorem B (finite comparisons).}
+For every integer \(k\ge1\),
+\[
+ g_{k+1}\ge \frac{\beta^4}{k^2(k^2-\beta^2)},\qquad
+ e_{2k+1}\ge \frac{\beta^4}{4k^2(k^2-\beta^2)}.
+ \tag{1}
+\]
+\claim{Conventions.}
+Write \(T=T_k(1-t)\) and \(S=U_{k-1}(1-t)\), so \(T=\cos(k\theta)\), \(S=\sin(k\theta)/\sin\theta\) when \(t=1-\cos\theta\). Thus
+\[
+         T^2+t(2-t)S^2=1,\quad T(0)=1,\quad T'(0)=-k^2,\quad S(0)=k.
+\]
+\section{Axis comparison}
+
+Suppose a real polynomial vector \(R(t)\) of degree at most \(k\) satisfies
+\[
+            \|R(t)\|^2\le \tfrac12(1+(1-t/2)^{-1})\qquad(0\le t<2).
+\]
+Then
+\[
+                     \|R'(0)\|\ \le\ k^2+k/\sqrt2.                  \tag{2}
+\]
+Consider the scalar polynomials
+\[
+ p=T-\sqrt2\,t S,\qquad q=T,\qquad P=T+\sqrt2\,(2-t)S .
+\]
+Direct expansion gives
+\(
+ (2-t)p^2+2q^2+tP^2=4
+\)
+and \((2-t)p=2q-tP\). The polynomial \(P\) has one simple root \(u_j\) in each interval
+\[
+      1-\cos((j-1)\pi/k)<t<1-\cos(j\pi/k),\qquad 1\le j\le k.
+\]
+Indeed its endpoint signs are \((-1)^{j-1},(-1)^j\), with \(P(0)>0\) and \(P(2)=(-1)^k\). At these roots \(T=-\sqrt2(2-t)S\) has sign \((-1)^j\). Thus \(R_*=(p+q)/2\) attains the displayed norm bound at all \(u_j\), with alternating signs \((-1)^j\), by equality in weighted Cauchy--Schwarz. At zero \(R_*(0)=1\). Interpolate the derivative at zero at \(0,u_1,\ldots,u_k\). The coefficient of the zeroth value is \(-\sum 1/u_j<0\); the coefficient of \(R(u_j)\) has sign \((-1)^{j-1}\) by the Lagrange formula. Hence the triangle inequality is sharp for \(R_*\), which gives (2) since \(R_*'(0)=-k^2-k/\sqrt2\).
+
+\section{Diagonal comparison}
+
+Let \(a>0\), and let \(D(t)\) be a polynomial vector of degree at most \(k\) taking values in an orthogonal direct sum of two real Euclidean spaces. Empty summands are allowed. Set
+\[
+       W(t)=\operatorname{diag}\bigl(\sqrt{1-t/2}\,\mathrm{Id},\mathrm{Id}\bigr)
+           \qquad(t<2).
+\]
+Assume
+\[
+ \begin{aligned}
+ &\|D(0)\|=1,\qquad\|D'(0)\|\le 2k^2+\sqrt2\,k,\\
+ &\|W(t)D(t)\|^2\le 1+t^2/a &&(0<t<2),\\
+ &\|W(t)D(t)\|^2\ge 1+t^2/a &&(t<0).
+ \end{aligned}                                                       \tag{3}
+\]
+We claim \(a\ge\beta^4/[k^2(k^2-\beta^2)]\).
+
+Suppose otherwise. Choose \(s>k/\beta\) so that \(1/a=s^2(s^2-1)\), and put \(b=1+2s,\ c=s(s+1)\). Define
+\[
+ Q=T(1-ct)+t S(b-ct),\qquad
+ P=-(2-t)S(1-ct)+T(b-ct).
+\]
+Both have degree at most \(k\) by cancellation in \(T+tS\) and \(T-(2-t)S\). The weighted rotation identity gives
+\[
+    (2-t)Q^2+tP^2=(2-t)(1-ct)^2+t(b-ct)^2=2+2t^2/a.
+\]
+Also
+\[
+     Q(0)=1,\qquad Q'(0)=-(s-k)^2-(s-k)<-2k^2-\sqrt2\,k.
+\]
+There are precisely \(k-1\) positive simple roots \(v_j\) of \(P\), one between consecutive zeros of \(T\) in increasing order, and one simple negative root \(v_0\). Indeed the first zero of \(T\) is \(1-\cos(\pi/(2k))\ge1/(2k^2)>1/c\), by concavity of sine on \([0,\pi/2]\). Hence at those \(k\) zeros \(P\) has the successive signs of \(S\), starting positive. Furthermore \(P(0)=b-2k>0\), while
+\[
+ P(-x)\sim 2^{k-1}(b-1-c)x^k<0\qquad(x\to+\infty).
+\]
+For this last formula use \(T-(2-t)S=-S-U_{k-2}(1-t)\), interpreting \(U_{-1}=0\), and \(P=(1-ct)(T-(2-t)S)+(b-1)T\). At any of these roots \(TQ=1-ct\) by the inverse rotation. Thus \(Q(v_0)>0\) and \(Q(v_j)\) has sign \((-1)^{j+1}\) for \(1\le j<k\).
+
+Now express evaluation at \(v_0\) by Hermite interpolation from the value and first derivative at zero and the values at \(v_1,\ldots,v_{k-1}\). The first coefficient is
+\((1+v_0\sum 1/v_j)\prod(1-v_0/v_j)\), the derivative coefficient is \(v_0\prod(1-v_0/v_j)<0\), and the other coefficients have signs \((-1)^{j-1}\) by the Lagrange formula with an extra squared zero. The first coefficient is positive: the sum of all reciprocals of the roots of \(P\) is \(-P'(0)/P(0)\), and \(P'(0)>0\) as shown below. Empty products and sums have their usual meanings.
+
+In fact
+\[
+ P'(0)=k+2k(k^2-1)/3+2kc-bk^2-c
+       =k(2k-1)(k-1)/3 +(2k-1)s(s+1)-2s k^2>0 .
+\]
+Here \(S'(0)=-k(k^2-1)/3\), and \(s>k/\beta>2k\) implies \((2k-1)(s+1)>2k^2\). Therefore
+\(1+v_0\sum_{j\ge1}1/v_j=-v_0P'(0)/P(0)>0\).
+
+Multiply the interpolation formula for \(D\) by \(W(v_0)\). Its norm at the evaluation point is bounded below by \(\sqrt{1+v_0^2/a}=\sqrt{1-v_0/2}\,Q(v_0)\), while the norm of \(W(v_0)\) equals \(\sqrt{1-v_0/2}\) or is at most that if the first summand is empty. At positive nodes,
+\[
+   \|D(v_j)\|\le\frac{\sqrt{1+v_j^2/a}}{\sqrt{1-v_j/2}}=|Q(v_j)|.
+\]
+The bounds at zero agree with or strictly improve on the norms of \(Q(0),Q'(0)\). By the coefficient signs the triangle inequality is sharp for the scalar \(Q\), and the derivative term for \(D\) is strictly smaller. This contradicts the lower bound at \(v_0\), proving the claim.
+
+\section{Transfer from the two square problems}
+
+For each problem we exhibit \(R,D\) as above with \(R(0)=D(0)\) and \(2R'(0)=D'(0)\). It suffices to consider positive shifts, since a zero shift permits arbitrarily small positive ones.
+
+\claim{Problem 5.} Put \(x=1-X,\ y=1-Y\) in \([0,2]\). At order \(k+1\) any unweighted square factor has degree at most \(k\), since terms of degree \(2k+2\) could arise only in the unweighted SOS and thus must vanish. Absorb these squares into the linear generators by \(1=(x+(2-x))/2\). Average with the exchanged identity, putting the two lists of rows in a direct sum with scale \(1/\sqrt2\). Divide by the shift \(a\). The identity becomes
+\[
+  1+xy/a
+  =x\|p(x,y)\|^2+y\|p(y,x)\|^2
+    +(2-x)\|q(x,y)\|^2+(2-y)\|q(y,x)\|^2
+\]
+with polynomial vectors of degree at most \(k\). Set \(D(t)=2q(t,t)\) entirely in the first block, and \(R(t)=q(t,0)+q(0,t)\). The axis bound follows from
+\((2-t)\|q(t,0)\|^2+2\|q(0,t)\|^2\le1\)
+by weighted Cauchy--Schwarz. The diagonal inequalities follow by the sign of \(t\) on the omitted terms, giving (3).
+
+\claim{Problem 6, odd order \(2k+1\).} Put \(x=2(1-X^2),\,y=2(1-Y^2)\), and divide the certificate by its shift \(a_0\); now the left side is \(1+xy/a\) with \(a=4a_0\). Average over the two independent signs of \(X,Y\) to split each square by parity, and average over exchange. After stripping off the monomial of powers 0 or 1 representing the parity, the squares are squares of polynomials in \(x,y\). Put \(w(t)=1-t/2\). The normalized unweighted part is the sum
+\[
+ \|h(x,y)\|^2+w(x)w(y)\|j(x,y)\|^2
+   +w(x)\|p(x,y)\|^2+w(y)\|p(y,x)\|^2 ,
+\]
+with \(\deg h\le k,\ \deg j\le k-1,\ \deg p\le k\). All remaining terms have a multiplier \(x\) or \(y\) times a nonnegative constant, powers 0 or 1 of \(w(x),w(y)\), and a real polynomial square. Thus the unweighted expression equals 1 at zero, is at most 1 on the axes in \([0,2]\), is at most \(1+t^2/a\) on \(x=y=t\in(0,2)\), and at least that quantity for \(t<0\).
+
+Set
+\[
+ \begin{split}
+ D(t)&=(\sqrt2\,p(t,t);\ h(t,t),\,w(t)j(t,t)),\\
+ R(t)&=\left(
+   \frac{p(t,0)+p(0,t)}{\sqrt2};\
+   \frac{h(t,0)+h(0,t)}2,\
+   (1-t/4)\frac{j(t,0)+j(0,t)}2\right).
+ \end{split}
+\]
+The semicolon separates the two blocks. The axis and degree requirements hold. Indeed, for \(L(t)=\tfrac12(1+1/w(t))\), the squared norm of the first block of \(R(t)\) is bounded by \(L(t)\) times the axis contribution of the \(p\)-pair. For the \(h\)-block use convexity of squared norm and \(L(t)\ge1\). For the \(j\)-block use the same convexity and \((1-t/4)^2/w(t)\le L(t)\), all for \(0\le t<2\). Sum these bounds and average the two axis evaluations. The factor \(1-t/4\) ensures the exact derivative relation, and the extra degree is available for \(j\). The unweighted diagonal is exactly \(\|W(t)D(t)\|^2\). Thus (3) applies and \(4a_0\) has the claimed lower bound. This proves (1).
+
+

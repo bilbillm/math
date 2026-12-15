@@ -1,0 +1,187 @@
+PASS k = 1 family linear positive minors 2
+PASS k = 2 family linear positive minors 3
+PASS k = 3 family linear positive minors 6
+PASS k = 4 family linear positive minors 11
+PASS k = 5 family linear positive minors 18
+PASS k = 6 family linear positive minors 27
+PASS k = 7 family linear positive minors 38
+PASS k = 8 family linear positive minors 51
+PASS k = 9 family linear positive minors 66
+PASS k = 10 family linear positive minors 83
+A 22
+B 26
+C 20
+U00 3
+W00 3
+U01 3
+W01 3
+P00 1
+P01 1
+U10 3
+W10 3
+U11 3
+W11 3
+P10 1
+P11 1
+branch k mod 2 = 0 columns 656 blocks [('A', 22), ('B', 26), ('m01', 2), ('j21', 5), ('j41', 5), ('j10', 2), ('j30', 2), ('j50', 1), ('m11', 2), ('j21j10', 1), ('j21j30', 1), ('j21j50', 1), ('j21m11', 1), ('j41j10', 1), ('j41j30', 1), ('j41j50', 1), ('j41m11', 1)]
+0 rows 657 rank 16 height 31 max degree 18
+1 rows 599 rank 33 height 31 max degree 17
+2 rows 583 rank 57 height 33 max degree 16
+3 rows 564 rank 75 height 35 max degree 15
+4 rows 546 rank 90 height 35 max degree 15
+5 rows 528 rank 100 height 34 max degree 14
+6 rows 498 rank 114 height 35 max degree 14
+7 rows 482 rank 119 height 37 max degree 14
+8 rows 440 rank 121 height 45 max degree 14
+9 rows 431 rank 121 height 56 max degree 14
+10 rows 417 rank 121 height 68 max degree 14
+11 rows 361 rank 121 height 71 max degree 14
+12 rows 338 rank 121 height 88 max degree 14
+13 rows 328 rank 121 height 89 max degree 14
+14 rows 298 rank 121 height 171 max degree 14
+15 rows 233 rank 121 height 178 max degree 14
+16 rows 226 rank 121 height 179 max degree 14
+17 rows 174 rank 121 height 179 max degree 14
+18 rows 164 rank 121 height 176 max degree 14
+19 rows 135 rank 121 height 174 max degree 14
+20 rows 134 rank 121 height 168 max degree 14
+21 rows 130 rank 121 height 164 max degree 14
+22 rows 121 rank 121 height 121 max degree 14
+step 0 rows 121 rank 16 height 31
+step 1 rows 121 rank 26 height 38
+step 2 rows 121 rank 45 height 38
+step 3 rows 121 rank 58 height 39
+step 4 rows 121 rank 83 height 40
+step 5 rows 121 rank 98 height 40
+step 6 rows 121 rank 111 height 43
+step 7 rows 121 rank 117 height 43
+step 8 rows 121 rank 120 height 46
+step 9 rows 121 rank 121 height 47
+PASS k = 12 positive minors 75
+PASS k = 14 positive minors 75
+PASS k = 16 positive minors 75
+PASS k = 18 positive minors 75
+PASS k = 20 positive minors 75
+PASS k = 22 positive minors 75
+PASS k = 24 positive minors 75
+PASS k = 26 positive minors 75
+PASS k = 28 positive minors 75
+PASS k = 30 positive minors 75
+PASS k = 32 positive minors 75
+PASS k = 34 positive minors 75
+PASS k = 36 positive minors 75
+PASS k = 38 positive minors 75
+PASS k = 40 positive minors 75
+PASS k = 42 positive minors 75
+PASS k = 44 positive minors 75
+PASS k = 46 positive minors 75
+PASS k = 48 positive minors 75
+PASS k = 50 positive minors 75
+PASS k = 52 positive minors 75
+PASS k = 54 positive minors 75
+PASS k = 56 positive minors 75
+PASS k = 58 positive minors 75
+PASS k = 60 positive minors 75
+PASS k = 62 positive minors 75
+step 0 rows 121 rank 109 height 47
+step 1 rows 121 rank 121 height 47
+transformed (121, 656, 2, 87)
+step 0 rows 121 rank 105 height 47
+step 1 rows 121 rank 115 height 47
+step 2 rows 121 rank 121 height 47
+transformed (121, 656, 2, 89)
+step 0 rows 121 rank 120 height 47
+step 1 rows 121 rank 121 height 47
+transformed (121, 656, 2, 91)
+bounds 184549376 9574018885217910 2963946799075743925
+M degree 23
+R 3506854423444324632945248296175137211491 2854495385411919762116571938898990272765493248
+S 321494966021750459725541938776719677704690788176 383123885216472214589586756787577295904684780545900544
+controls through 0 / 4 minors 2325
+controls through 1 / 4 minors 4650
+controls through 2 / 4 minors 6975
+controls through 3 / 4 minors 9300
+PASS entire branch k mod 2 = 0 including k >= 64
+branch k mod 2 = 1 columns 671 blocks [('A', 22), ('B', 26), ('j20', 2), ('j40', 2), ('m01', 2), ('m11', 2), ('j11', 5), ('j31', 5), ('j51', 5), ('j20j11', 1), ('j20j31', 1), ('j20j51', 1), ('j40j11', 1), ('j40j31', 1), ('j40j51', 1), ('m01j11', 1), ('m01j31', 1), ('m01j51', 1)]
+0 rows 657 rank 16 height 35 max degree 20
+1 rows 600 rank 33 height 36 max degree 19
+2 rows 583 rank 57 height 39 max degree 18
+3 rows 564 rank 75 height 42 max degree 17
+4 rows 548 rank 91 height 41 max degree 17
+5 rows 534 rank 101 height 42 max degree 17
+6 rows 500 rank 114 height 43 max degree 17
+7 rows 484 rank 121 height 43 max degree 17
+8 rows 446 rank 123 height 53 max degree 17
+9 rows 431 rank 123 height 64 max degree 17
+10 rows 420 rank 123 height 84 max degree 17
+11 rows 361 rank 123 height 87 max degree 17
+12 rows 347 rank 123 height 102 max degree 17
+13 rows 339 rank 123 height 101 max degree 17
+14 rows 339 rank 123 height 158 max degree 17
+15 rows 287 rank 123 height 162 max degree 17
+16 rows 263 rank 123 height 212 max degree 17
+17 rows 254 rank 123 height 213 max degree 17
+18 rows 245 rank 123 height 210 max degree 17
+19 rows 207 rank 123 height 210 max degree 17
+20 rows 170 rank 123 height 205 max degree 17
+21 rows 147 rank 123 height 196 max degree 17
+22 rows 135 rank 123 height 186 max degree 17
+23 rows 131 rank 123 height 118 max degree 17
+24 rows 123 rank 123 height 118 max degree 17
+step 0 rows 123 rank 16 height 34
+step 1 rows 123 rank 26 height 39
+step 2 rows 123 rank 45 height 41
+step 3 rows 123 rank 58 height 42
+step 4 rows 123 rank 83 height 43
+step 5 rows 123 rank 98 height 42
+step 6 rows 123 rank 111 height 48
+step 7 rows 123 rank 117 height 46
+step 8 rows 123 rank 122 height 51
+step 9 rows 123 rank 123 height 51
+PASS k = 11 positive minors 80
+PASS k = 13 positive minors 80
+PASS k = 15 positive minors 80
+PASS k = 17 positive minors 80
+PASS k = 19 positive minors 80
+PASS k = 21 positive minors 80
+PASS k = 23 positive minors 80
+PASS k = 25 positive minors 80
+PASS k = 27 positive minors 80
+PASS k = 29 positive minors 80
+PASS k = 31 positive minors 80
+PASS k = 33 positive minors 80
+PASS k = 35 positive minors 80
+PASS k = 37 positive minors 80
+PASS k = 39 positive minors 80
+PASS k = 41 positive minors 80
+PASS k = 43 positive minors 80
+PASS k = 45 positive minors 80
+PASS k = 47 positive minors 80
+PASS k = 49 positive minors 80
+PASS k = 51 positive minors 80
+PASS k = 53 positive minors 80
+PASS k = 55 positive minors 80
+PASS k = 57 positive minors 80
+PASS k = 59 positive minors 80
+PASS k = 61 positive minors 80
+PASS k = 63 positive minors 80
+step 0 rows 123 rank 111 height 51
+step 1 rows 123 rank 123 height 51
+transformed (123, 671, 2, 87)
+step 0 rows 123 rank 105 height 51
+step 1 rows 123 rank 115 height 53
+step 2 rows 123 rank 123 height 55
+transformed (123, 671, 2, 89)
+step 0 rows 123 rank 122 height 55
+step 1 rows 123 rank 123 height 55
+transformed (123, 671, 2, 91)
+bounds 186068327 4098484115832117 3162877836764930560
+M degree 24
+R 3663963798996687885798983518403840542879 2854495385411919762116571938898990272765493248
+S 194348493535078676039334254266849546027019763738 383123885216472214589586756787577295904684780545900544
+controls through 0 / 4 minors 2480
+controls through 1 / 4 minors 4960
+controls through 2 / 4 minors 7440
+controls through 3 / 4 minors 9920
+PASS entire branch k mod 2 = 1 including k >= 64
+PASS all linear orders N >= 2; by substitution also all quadratic odd orders N >= 3

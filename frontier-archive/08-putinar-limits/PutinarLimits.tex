@@ -1,0 +1,438 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Quartic limits and power gaps for Putinar certificates},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}Quartic limits for Putinar certificates\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research manuscript\enspace$\cdot$\enspace December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\newcommand{\parttag}[2]{\clearpage\setcounter{section}{0}\renewcommand\thesection{#1.\arabic{section}}\renewcommand\theHsection{#1.\arabic{section}}\noindent{\bfseries\color{second}\small PART #1}\par\vspace{2pt}\noindent{\color{ink}\Large\bfseries #2}\par\vspace{3pt}{\color{ink}\hrule height .6pt}}
+\noindent{\color{ink}\LARGE\bfseries Quartic limits and power gaps\\[3pt]for Putinar certificates\par}
+\vspace{9pt}
+\noindent{\large\color{second}Universal models on the standard simplex and cube}\par
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+We study the least constant shift needed to certify nonnegative polynomials by a sum of squares plus one sum of squares times each individual generator. On the standard simplex and cube the worst error $E_N$ over a fixed bounded semialgebraic family of bounded degree has a finite limit after multiplication by $N^4$. The limit is the supremum of local band-limited costs with restricted parities. It is positive exactly when one moving quartic model fails an ordinary polynomial square test with those parities. Otherwise there is a uniform improvement by a positive power. We also prove a sup-norm absorption lemma on every simplex with at most one extra degree.
+
+\claim{Which cone?} Write $g_i$ for the boundary generators. The difference between the two cones already appears at a corner:
+\[
+\begin{array}{ccl}
+\text{Putinar}&\quad&\displaystyle \sigma_0+\sum_i g_i\sigma_i\\[4pt]
+\text{Full preordering}&&\displaystyle\sum_{A}\Big(\prod_{i\in A} g_i\Big)\sigma_A .
+\end{array}
+\]
+The $\sigma$'s are sums of real polynomial squares. In the second line $g_1g_2$ needs no shift. In the first, even on a triangle, the necessary shift can have a positive quartic-scale limit. Theorems S and C concern the \emph{first} line.
+
+\claim{Budgets and ingredients.} On the simplex the total budget is $N$; on the cube it is $2N$, including the multiplier in both cases. Part R is a separate algebraic estimate. Part S constructs parity-compatible moving models and a recovery with no loss of the leading constant. Part C handles the additional frequency constraint on the cube. The dependency structure is
+\[
+ \underbrace{\text{Part R}}_{\text{simplex absorption}}\quad+\quad
+ \underbrace{\text{LL, \S\S 2, 4, 8--13}}_{\text{local analysis}}
+ \quad\longrightarrow\quad \text{Part S}
+ \quad\xrightarrow{\ \text{LL, \S 14}\ }\quad\text{Part C}.
+\]
+LL denotes the companion manuscript \cite{LL}. References with a prefix indicate that manuscript or the named part; unprefixed references are internal to their part. LL alone does not give the present smaller-cone result.
+
+\claim{Scope.} The order $O(N^{-4})$ was already known in the settings indicated in Parts S and C. Our focus is the leading limit and the classification of zero versus positive cost. A positive value is specified variationally, not evaluated in closed form. No general conclusion for other generating sets is asserted.
+
+\parttag{R}{Absorbing bounded perturbations on a simplex}
+\section{Statement}
+
+For \(d\ge1\) put \(\Delta_d=\{x_i\ge0,\ 1-\sum_{i=1}^d x_i\ge0\}\). Write \(Q_N^{(d)}\) for these generators' Putinar quadratic module, with total degree including the multiplier at most \(N\), and write \(b(n)\) for the least odd integer at least \(n\). Sup norms on the appropriate simplex are understood.
+
+\claim{Theorem R.}For each \(d\) there are constants \(C_d,A_d\) such that for integers \(n\ge1\) and all polynomials \(R\) of degree at most \(n\),
+\[
+             C_d n^{A_d}\|R\|_\infty\ \pm R\in Q_{b(n)}^{(d)}.              \tag{1}
+\]
+In particular the degree overhead is zero for odd \(n\), one for even \(n\). This parity caveat cannot generally be omitted: at even budget \(n\) the top part is an ordinary SOS, so a constant shift cannot pay for \(-x_1^n\).
+
+All generic polynomial bounds below mean \(C_d n^{A_d}\) with possibly different positive constants at different occurrences. Only finitely many such bounds depending on \(d\) are combined in each induction step.
+
+\section{One-variable tools}
+
+Every real polynomial of degree at most \(2a+1\) nonnegative on \([0,1]\) belongs to \(Q_{2a+1}^{(1)}\). Indeed multiply \(f(t^2/(1+t^2))\) by \((1+t^2)^{2a+1}\), factor the resulting globally nonnegative univariate polynomial into a sum of squares with factor degrees at most \(2a+1\), and average under sign change of \(t\). Even and odd parts give squares of \(A(t^2)\) and of \(t B(t^2)\) with \(A,B\) of degree at most \(a\). Substituting back gives \(1-s\) or \(s\) times squares with factor degrees at most \(a\). This proves (1) in dimension one.
+
+Use the elementary derivative bound \(\|P'\|_{[0,1]}\le4n^3\|P\|_{[0,1]}\) at degree \(\le n\): the Chebyshev coefficients after the affine change of interval are bounded by twice the sup norm by cosine integration, and \(\|T_j'\|\le j^2\) on \([-1,1]\). The bound iterates.
+
+Suppose \(P\) has degree exactly \(n\), all roots in \([0,1]\) with multiplicities, and norm at most 1 there. Split its roots in increasing order alternately into \(P_-,P_+\), beginning with \(P_-\). Use equal absolute leading coefficients so \(P=P_-P_+\). Then
+\[
+                    \|P_\pm\|_{[0,1]}\le2e^2n^3 .                      \tag{2}
+\]
+For \(s\in[0,1]\) put \(h=n^{-3}\). Taylor expansion with the iterated derivative estimate gives \(|P(s+ih)|\le e^4\). Distances to the ordered roots decrease then increase and lie in \([h,2]\). On either monotone block the alternating product quotient and its reciprocal are bounded by \(2/h\): for even length telescope the successive gaps in the logarithms, and for odd length the quotient with the first term in the numerator lies between the endpoint distances. Thus the factor ratio and its reciprocal are at most \(4/h^2\), so each squared absolute value is at most \(4e^4/h^2\). Returning to real \(s\) only decreases distances to the roots.
+
+\section{Odd homogeneous induction}
+
+Assume the theorem in dimension \(d-1\), with \(d\ge2\). Write \(s=\sum_{i=1}^d x_i\) and \(z=x/s\) for \(s>0\). Thus \(z\) belongs to the barycentric \((d-1)\)-simplex \(\Gamma=\{z_i\ge0,\sum z_i=1\}\). For a homogeneous polynomial \(H(x)\) of \emph{odd} degree \(j\), with \(1\le j\le n\) and polynomially bounded norm on \(\Gamma\), induction implies
+\[
+       M s^j\pm H(x)=\sum_{i=1}^d x_i\sum_{\nu} A_{i\nu,\pm}(x)^2,       \tag{3}
+\]
+where \(M\) is polynomially bounded, \(A_{i\nu,\pm}\) homogeneous of degree \((j-1)/2\). Indeed eliminate \(z_d\) and use (1) on \(\Delta_{d-1}\) at budget exactly \(j\). Homogenize each term by \(s\) to degree \(j\), so each individual multiplier \(z_i\) leaves an even remaining power of \(s\), absorbed inside the square. A term without a multiplier has odd remaining power; split one copy as \(\sum_i x_i\) and absorb the rest in the square. The identities hold polynomially by homogeneity.
+
+Hereafter, by a homogeneous row vector of order \(j\) we mean the list of rows \(\sqrt{x_i}\,A_{i\nu}(x)\) as above. Its squared norm is understood polynomially. Rowwise products require matching labels \(i\). A row list multiplied by a polynomial of degree \(a\), then squared, is in the full \(d\)-simplex module at degree \(j+2a\).
+
+\section{Radial and angular expansion}
+
+Normalize \(\|R\|_{\Delta_d}\le1\). Give \(\Gamma\) uniform probability measure. In its polynomial function space choose an orthonormal basis \(Y_{\ell,j}\) adapted to the degree filtration, of exact degree \(\ell\) and orthogonal to every lower-degree polynomial, \(0\le\ell\le n\). Each has polynomially bounded sup norm: if a normalized polynomial has absolute maximum \(M\) at \(z_*\), the one-variable estimate on segments from \(z_*\) gives absolute value at least \(M/2\) on the homothetic copy \(z_*+(8n^3)^{-1}(\Gamma-z_*)\). Its measure is \((8n^3)^{-(d-1)}\). Thus the bound follows from norm one.
+
+Expand
+\[
+                R(sz)=\sum_{\ell,j} a_{\ell,j}(s)Y_{\ell,j}(z).
+\]
+Projection of every homogeneous term separately shows \(\deg a_{\ell,j}\le n\) and \(s^\ell\mid a_{\ell,j}\). Cauchy--Schwarz gives \(\|a_{\ell,j}\|_{[0,1]}\le1\). The constant angular mode can be absorbed by the univariate assertion, since \(s=\sum_i x_i\) and \(1-s\) are allowed.
+
+For \(\ell\ge1\) choose \(n-\ell+1\) points \(t_i\in[0,1]\) maximizing the absolute determinant of the evaluations of \(s^\ell,\ldots,s^n\). They are distinct and nonzero because the maximum is positive. The cardinal polynomials
+\[
+                P_i(s)=(s/t_i)^\ell\prod_{j\ne i}\frac{s-t_j}{t_i-t_j}
+\]
+have norm at most 1 by determinant row replacement. They have degree \(n\), all roots real in \([0,1]\), and exactly \(\ell\) roots at zero. Expand \(a_{\ell,j}\) in these polynomials by interpolation. All new scalar coefficients have modulus at most 1. The number of angular and radial terms together is polynomial in \(n\) for fixed \(d\). It remains to absorb a single \(P(s)Y(z)\) of this type. Write \(H(x)=s^\ell Y(x/s)\), a polynomial homogeneous of degree \(\ell\).
+
+Split \(P_\pm=s^{m_\pm}r_\pm\) as in \sref{2}, with \(m_-=\lceil\ell/2\rceil\), \(m_+=\lfloor\ell/2\rfloor\). Set \(j_-=2m_--1,\ j_+=2m_++1\). The univariate polynomials
+\[
+ F_-=s^{j_-}r_-^2=P_-^2/s,\qquad
+ F_+=s^{j_+}r_+^2=sP_+^2
+\]
+have polynomially bounded sup norm on \([0,1]\), by (2), \(P_-(0)=0\) and the derivative estimate. Their degrees are respectively \(2\lceil n/2\rceil-1,\ 2\lfloor n/2\rfloor+1\), at most \(b(n)\). Hence we can use
+\(K_\pm-F_\pm\in Q_{b(n)}^{(d)}\)
+for polynomially bounded constants \(K_\pm\), by the univariate assertion.
+
+\section{Matching the two row orders}
+
+If \(\ell\) is odd, the orders \(j_-,j_+\) are both \(\ell\). By (3) we have rows \(A,B\) of order \(\ell\) with
+\(\|A\|^2=M s^\ell+H,\ \|B\|^2=M s^\ell-H\).
+Put \(U=(A,B)/\sqrt2,\ V=(A,-B)/\sqrt2\), with the same multiplier labels on corresponding rows. Then
+\[
+    U\cdot V=H,\qquad \|U\|^2=\|V\|^2=M s^\ell.
+\]
+
+If \(\ell\) is even, \(j_-=\ell-1,\ j_+=\ell+1\). Use Euler's identity
+\(H=\sum_i x_i H_i,\ H_i=\partial_i H/\ell\).
+Each \(H_i\) has polynomially bounded norm on \(\Gamma\): at \(z\) there,
+\(\partial_i H(z)=\ell H(z)+D H(z)[e_i-z]\);
+the last term is a derivative along a segment in \(\Gamma\). Apply the odd case just established to each \(H_i\) of degree \(\ell-1\), obtaining row arrays \(U_i,V_i\) with
+\(U_i\cdot V_i=H_i\) and squared norms \(M_i s^{\ell-1}\). Set \(U=\bigoplus_i U_i,\ V=\bigoplus_i x_i V_i\). Their inner product is \(H\), and
+\[
+  \|U\|^2=M s^{\ell-1},\qquad
+  M s^{\ell+1}-\|V\|^2=\sum_i M_i s^{\ell-1}(s^2-x_i^2)
+                              \in Q_{\ell+1}^{(d)},\quad M=\sum_i M_i .
+\]
+The last membership follows because \(s^{\ell-2}\) is a square and
+\[
+ s(s^2-x_i^2)=(s-x_i)s^2+x_i(s-x_i)^2+(s-x_i)x_i^2.
+\]
+All factors outside squares here are sums of single generators.
+
+For both parities \(U,V\) have the required respective orders \(j_-,j_+\). Multiply the norm identities or inequalities by the individual squares \(r_-^2,r_+^2\). Together with the bounds for \(F_\pm\) this gives polynomially bounded constant upper certificates for \(\|r_-U\|^2,\|r_+ V\|^2\) within budget \(b(n)\). Completing a rowwise square now uses
+\[
+ \|r_- U\pm r_+ V\|^2
+    =\|r_-U\|^2+\|r_+ V\|^2\pm2P(s)Y(x/s)\in Q_{b(n)}^{(d)} .
+\]
+The degree follows from the larger of the two row budgets, with matching individual generators. All expressions are polynomials including at \(s=0\). Adding the two constant upper certificates and dividing by two proves the required absorption of each mode. Summing over the polynomially many terms and scaling proves (1).
+
+\parttag{S}{The simplex quadratic module}
+\section{Statement and the uniform prior bound}
+
+On \(\Delta_m=\{p\in\mathbb R^m:p_i\ge0,\ p_{m+1}:=1-\sum_{i\le m}p_i\ge0\}\), \(m\ge1\), write \(Q_N\) for the Putinar module with exactly these \(m+1\) generators and total degree at most \(N\) including each multiplier. Only constant and individual boundary factors, not arbitrary products, may multiply sums of squares. For a nonempty bounded semialgebraic family \(\mathcal F\) of real polynomials of bounded degree, each of minimum zero on this simplex, put
+\[
+ e_N(f)=\inf\{a\ge0:f+a\in Q_N\},\qquad E_N=\sup_{f\in\mathcal F} e_N(f).
+\]
+All data are fixed as \(N\) varies. Singletons are included.
+
+\claim{Theorem S.}There is a finite limit
+\[
+                \lim_{N\to\infty} N^4 E_N
+                  =D=\sup_{(P,I_{\rm lo})}\mathcal E_{I_{\rm lo}}(P).
+\]
+The models and cost are defined in \sref{2}. The limit is positive if and only if some retained model does not admit the polynomial SOS representation with the prescribed parities. Otherwise \(E_N=O(N^{-4-\epsilon})\) for some \(\epsilon>0\). For semialgebraic input over the real algebraic numbers the alternative is decidable by quantifier elimination. The decision does not evaluate a positive constant or identify the next exponent.
+
+For the known order see Taveira Blomenhofer et al.\ \cite[Theorems~2.10, 2.12 and 2.19]{Blo}, and Goel \cite[Theorem~1.1]{Goel}, for the simplex product lower example. We use the \emph{uniform cube bound} of Theorem 2.10 to give \(E_N=O(N^{-4})\). Here is a direct transfer: on the box \(0\le t_i\le1\), \(1\le i\le m+1\), write \(s=\sum_i t_i\),
+\[
+ \phi(s)=((m+1-s)/m)^m,\qquad
+             p_i(t)=t_i\phi(s)+(1-s\phi(s))/(m+1).
+\]
+The coordinates are nonnegative and sum to 1 since \(s\phi(s)\) attains its maximum 1 at \(s=1\). On the barycentric simplex this polynomial map is the identity. The extension \(f(p(t))\) has bounded degree and the same sup norm. Apply the cube bound after the affine change from the standard cube, and restrict by \(t_i=p_i\) to the affine hyperplane. Each box generator becomes \(4p_i(1-p_i)\), certified at degree three by
+\(p_i(1-p_i)=p_i(1-p_i)^2+(1-p_i)p_i^2\)
+with \(1-p_i\) a sum of other generators. Restriction costs at most one extra degree, apart from any fixed factor of two in the input order convention. The polynomial map is used only for a crude bound, not for sharp recovery.
+
+
+\claim{Scope check in low dimension.} For $m=1$ the error vanishes eventually by Part R, \sref{2}. For every $m\ge2$ the objective $p_1p_2$ has exactly the triangle error at every budget. Restrict a certificate to $p_i=0$ for $3\le i\le m$ in one direction; in the other, replace $1-p_1-p_2$ by the sum of the other barycentric coordinates. Thus its quartic limit is positive by Goel's lower bound and Theorem S. In particular a low-dimensional vanishing result for a full preordering cannot simply be transferred to this cone.
+
+\section{Allowed parities and tagged models}
+
+Lift \(f\) to \(F(X)=f(X_1^2,\ldots,X_m^2)\) on the round unit \(S^m\). A shift admits a certificate at budget \(N\) exactly when its lift is a sum of squares of degree-\(\le N\) spherical factors, each even in all coordinates or odd in exactly one coordinate and even in all others. Indeed project a polynomial representing such a factor onto its sign character by averaging with signs. The resulting polynomial has the form \(X^\alpha q(X^2)\), \(\alpha\) zero or a coordinate unit vector, \(|\alpha|+2\deg q\le N\). Conversely every such term gives the corresponding sphere square. The substitution is injective on simplex functions by surjectivity of squaring. This uses fewer characters than LL~\sref{7}.
+
+Take \emph{any} subset \(I\) of coordinates which vanish at a base point \(z\in S^m\), possibly empty or smaller than the full vanishing set. In the tangent space take the axes \(e_i\), \(i\in I\), as distinguished coordinate axes; the remaining tangent space has an arbitrary orthonormal frame. The sphere chart \(\psi_z(w)=z\sqrt{1-|w|^2}+Uw\) is equivariant for independent reflections of the distinguished axes. For a vector function, ``allowed on \(I\)'' means its rows have characters trivial or odd on just one of these coordinates. The others are unrestricted. A Hilbert vector here has a finite orthogonal decomposition into the character blocks; individual blocks may be infinite-dimensional or zero.
+
+Use \(J_j\) for the Taylor polynomial of \(F\circ\psi_z\) through degree \(j\) at zero. As in LL~\sref{10}, complete
+\[
+                     J_3(w)+A|w|^4=\|c+Lw+Q(w)\|^2
+\]
+by the uniform cubic completion of Zhao and Gan \cite[Lemma~10.6]{ZG}, as quoted in LL~\sref{9}. Here \(Q\) in the completion denotes a vector of quadratic forms, not the quadratic module. Use at most \(\binom{m+2}2\) rows before projection. Choose fixed \(A\) as in LL, and allow all such factorizations. Project the rows to the characters of the sign group on \(I\), taking the direct sum over characters. The squared norm is unchanged since the polynomial on the left is invariant. Delete every non-allowed block. Its rows were purely homogeneous quadratic (they were odd in at least two coordinates), so this changes \emph{only} the fourth-order term. Reuse \(c,L,Q\) for the retained blocks and put
+\[
+ R(w)=J_4(w)-\|c+Lw+Q(w)\|^2 .
+\]
+Then \(R\) is homogeneous quartic, invariant under the distinguished signs. All stored coefficients are uniformly bounded: evaluate the original squared norm on the unit ball, use equivalence of norms and the fixed number of rows, then orthogonal projection and rotation.
+
+Diagonalize \(L\) by singular values respecting the characters. Concretely, the even rows have linear parts in the undistinguished variables only, and each single-odd block has at most one column, its own distinguished variable. Rotate rows within each block and rotate the undistinguished variable frame, padding zero rows as needed. Sort the singular values with matching row and variable permutations, carrying all labels. Thus the distinguished axes are only permuted, not mixed. Include all the indicated choices, with finitely many discrete tag patterns.
+
+Use LL~(8)--(9) with these data:
+\[
+ C=r^{-2}c,\quad\lambda_i=r^{-1}L_{ii},\quad
+ T_r(w)=r^{-4}J_4(rw)=\|C+\operatorname{diag}(\lambda)w+Q(w)\|^2+R(w),
+\]
+where the displayed diagonal has padded rows. For each \(0\le k\le m\) with \(\lambda_i>0\) for \(i\le k\), write \(w=(x,y)\), \(b_i=1/\lambda_i\) for the first \(k\) (high) indices and \(Z=(C,\lambda_{>k},Q,R)\). Take the ordinary Euclidean closure of the data \((r,b,Z)\) with \(0<r\le1\) separately for each pattern; retain the fiber \(r=0,b=0\). Within a pattern \(I_{\rm lo}\) consists of the distinguished axes in the low, or \(y\), block. For retained data, and analogously before passing to the limit, put
+\[
+ \begin{aligned}
+ B(w)&= C_{1:k}+Q_{1:k}(w),\\
+ L_0(w)&=\|C_{>k}+\operatorname{diag}(\lambda_{>k})y+Q_{>k}(w)\|^2+R(w),\\
+ P(y)&=L_0(0,y).
+ \end{aligned}
+\]
+This yields the tags \((P,I_{\rm lo})\) used above. Every such polynomial is nonnegative: for bounded \(t,y\), evaluate along approaching data at \(w=(\operatorname{diag}(b)t,y)\). The rescaled objective tends to
+\[
+                         \|t+B(0,y)\|^2+P(y)                         \tag{A}
+\]
+by the bounded order-five Taylor remainder, then take \(t=-B(0,y)\). All \(P\) are invariant under the indicated low reflections. The tag sets are semialgebraic, being obtained from finite jets, polynomial identities, orthogonal changes, finite projections and closures. They are stable under \(P\mapsto a^{-4}P(a\,\cdot)\) for any fixed \(a>0\) by replacing approaching \(r\) by \(ar\). There are retained data by taking any minimum and the fixed-frame split at the rank of \(L\).
+
+Define \(\mathcal E_{I_{\rm lo}}(P)\) as the infimum of \(c'\ge0\) such that \(P+c'\) is the squared norm of a continuous real Hilbert-valued function on the low space, allowed on \(I_{\rm lo}\), with angular-frequency support in its closed Euclidean unit ball. Use the convolution definition from LL~\sref{2}. In dimension zero the cost is zero. Existence, when the infimum is finite, follows by the compactness proof of LL~\sref{2} separately in each of the finitely many character blocks.
+
+\section{Lower bound and the test for zero}
+
+Use the argument of LL~\sref{11} at each retained tag. Semialgebraic projection gives approaching data with \(r=1/N\) for every sufficiently large integer, by the same interval and diagonal argument. Along a subsequence realizing \(a=\liminf N^4 E_N<\infty\), choose sphere vector factors with the required global characters for the selected objectives, increasing the shift by a constant square if needed to get scaled shifts tending to \(a\). In the chart the vectors
+\[
+      V_N(t,y)=N^2 U_N\big(\psi_z((\operatorname{diag}(b)t,y)/N)\big)
+\]
+are allowed on \(I\). Their squared norms tend to (A) plus \(a\). The estimates in LL~\sref{11} require only the scaled polynomial identity, bounded stored data, \(\lambda_i=O(N)\), and the uniform Taylor and global bounds, all verified above. In particular along a great circle with the prescribed velocity, the scaled parameter is exactly \(p\cos(l\tau)+v\sin(l\tau)/l\) in the local chart, \(l=O(1/N)\), and the vector growth used for line convolutions is polynomial uniformly on compact parameter sets. Pass to the Gram limit block by block. As there, the Hilbert vector \(V(t,y)\) is affine in \(t\) and has unit low bandwidth. Evaluation at \(t=-B(0,y)\) preserves that bandwidth since the coefficients are band-limited and \(B\) is polynomial.
+
+For a distinguished high axis \(i\), the \(i\)-th row of \(B\) is odd in the corresponding high variable, so \(B_i(0,y)=0\). All other high rows are invariant in the distinguished low variables. Hence the graph respects all the remaining distinguished signs, and the vector at the graph is allowed on \(I_{\rm lo}\). Its squared norm is \(P(y)+a\); thus \(D\le a\), including finiteness.
+
+If \(D=0\), dilation of the tags gives zero-cost representations of each \(P\) at arbitrarily small bandwidths. Apply the proof in LL~\sref{9} to each character block: Gram limits retain the parities; third derivatives vanish by convolution and the uniform quadratic growth bound, so the vector is polynomial of degree at most two with finite-dimensional coefficient span. Conversely an allowed polynomial SOS has cost zero. Membership in this allowed SOS cone at degree four or below uses only quadratic factors, tested by a positive semidefinite Gram matrix for each permitted monomial block. Thus the alternative in the theorem is decidable on the stated inputs once the upper proof is in place.
+
+\section{Sign-compatible patches}
+
+For the upper proof take the same small parameters as LL~\S\sref{12}--13. The distance estimate LL~(12) holds here separately for each discrete pattern by the same compactification and quantifier-elimination argument. Choose the minimum exponent \(0<\theta\le1\) over the finitely many patterns. Write
+\[
+ H>1,\quad\theta H>100,\quad
+ 8\epsilon H^{m+1}<1/2,\quad20\epsilon<1/2,\quad
+ h=N^{-1+\epsilon},\quad T=N^{-1+2\epsilon}.
+\]
+Use \(c_*>D\), or \(c_*=N^{-\epsilon}\) if every tag is an allowed polynomial SOS.
+
+Choose an \(h\)-separated maximal net in the closed positive orthant of \(S^m\). At each net point \(o\), take a nonnegative smooth bump supported within \(3h\), equal to one within \(h\), with derivatives of order \(j\) bounded by \(C_j h^{-j}\). Let \(I\) consist of the coordinates with \(o_i\le10h\). Sum the bump over reflections of the \(I\) coordinates. The sum is invariant under that subgroup and supported within \(O_m(h)\) of the normalized projection \(z_0\) of \(o\) to the subspace \(X_i=0,\ i\in I\). Its translates by different sign choices outside \(I\) have disjoint supports for this net point. Take all these translates and normalize by the square root of the sum of their squares over the whole cover. This denominator is invariant, at least one, and has the required derivative bounds by bounded overlap (reflected separated nets and the fixed finite sign group). We get a smooth partition in squares with the indicated invariances and bounds.
+
+For each such cutoff we need only produce local factors allowed on \(I\), defined on a slightly enlarged patch around \(z_0\) and then multiplied by the cutoff. Translate their rows by the remaining signs and \emph{sum the translates in the same row}. The supports before polynomial approximation are disjoint and hence no cross terms are introduced. The resulting row has the same character on \(I\), extended trivially in the other coordinates. It is therefore globally allowed. If the local rows have polynomially bounded norms and superpolynomial approximations by spherical polynomials of degree at most \(\lfloor\lambda' N\rfloor\) with a fixed \(\lambda'<1\), the translated sum has the same property. Project the polynomial approximation onto the desired global character by averaging; this preserves degree and does not increase the uniform error.
+
+\section{Finding a tiny value on a fixed stratum}
+
+If \(F\ge T^4\) within \(2T\) of \(z_0\), use the far-patch proof in LL~\sref{13}. At \(z_0\), \(J_3-T^4\) is bounded below by \(-M_1|w|^4\) globally. The cubic completion followed by character projection and deletion as in \sref{2} supplies allowed rows with a uniformly bounded change only at order four. The remaining function on the patch is \(T^4+c_*N^{-4}+O(h^4)\), with order-\(j\) derivatives of the error \(O_j(h^{4-j})\); its positive square root is invariant on \(I\). After cutoff multiplication all rows are slow as in LL~\sref{4}B.
+
+Otherwise pick \(\widetilde z\) with \(F(\widetilde z)<T^4\) within \(2T\) of \(z_0\). Normalize its projection to \(X_i=0\) for \(i\in I\) to obtain \(z\). This is within \(O_m(T)\) of \(z_0\), and
+\[
+                                  F(z)\le C T^4.                     \tag{B}
+\]
+To see this, write \(\widetilde z=z\sqrt{1-u^2}+u v\) with \(0\le u=O(T)\) and unit \(v\) supported on \(I\), omitting the argument when \(u=0\). The function along this chart line is even and nonnegative, and equals \(a_0+a_2 t^2+O(t^4)\) with uniform remainder, \(a_0=F(z)\). It follows that \(a_2\ge-C\sqrt{a_0}\): for small \(a_0>0\) test at \(t=a_0^{1/4}\), at zero use nonnegativity, and away from zero use bounded coefficients. Thus \(a_0-C\sqrt{a_0}\,T^2\le C'T^4\), proving (B). This step avoids a loss of two powers from merely projecting a nearby tiny value. If further coordinates of \(z\) vanish they need not be tagged. Estimate (B) is an \(O(T^4)\) bound, not a little-oh estimate: for \((p_i-\tau)^2\) with \(\tau\) comparable to \(T^2\), a nearby exact zero can project to a value \(\tau^2\) on the face. Its role is only to bound the scaled constant row. The actual scaled recovery error in \sref{6} tends to zero.
+
+\section{Near patches and recovery}
+
+Use \sref{2} at this \(z\), \(r=1/N\). In the chart put \(w=N\psi_z^{-1}(X)\); on the patch \(|w|=O(N^{2\epsilon})\), \(|C|=O(N^{4\epsilon})\) by (B). Pick the empty interval \((N^\alpha,N^\beta]\) among the \(m+1\) intervals with \(\alpha=8\epsilon H^j,\ \beta=H\alpha,\ 0\le j\le m\), for the \(m\) scaled singular values. Take the high variables to be those above this interval. With \(|Z|=O(N^\alpha)\), \(|b|=O(N^{-\beta})\), LL~(12) gives retained data in the \emph{same pattern} at distance \(O(N^{2\alpha-\theta\beta})\). Let \(P'\) be their low model.
+
+Write \(L_0(w)-L_0(0,y)=x\cdot G(w)\) by splitting monomials, assigning each monomial to a high variable dividing it. Each component of \(G\) has the same sign character as that high variable, since \(L_0\) is invariant. With \(\Lambda=\operatorname{diag}(\lambda_{1:k})\), set
+\[
+                       V(w)=\Lambda x+B(w)+\tfrac12\Lambda^{-1}G(w).
+\]
+All rows are allowed. The exact expansion of LL~(13) applies with \(L_0\) replacing its low term:
+\[
+ T_r-\|V\|^2-P'=L_0(0,y)-P'(y)-B\cdot\Lambda^{-1}G-\tfrac14\|\Lambda^{-1}G\|^2 .
+\]
+The estimates in LL~\sref{13} apply: coefficients are respectively \(O(N^{3\alpha-\theta\beta})\), \(O(N^{3\alpha-\beta})\) and \(O(N^{4\alpha-2\beta})\); degree at most six costs \(N^{12\epsilon}\) on the scaled patch, and the Taylor error costs \(O(N^{-1+10\epsilon})\). Consequently
+\[
+           N^4 F(X)=\|V(w)\|^2+P'(y)+e(w),\qquad
+        \|\partial_{w/N^{2\epsilon}}^j e\|=O_j(N^{-2\epsilon}).
+\]
+All errors are invariant on \(I\). Empty blocks use their literal zero-dimensional meanings.
+
+As in LL~\sref{13}, choose \(0<\lambda<1\) with \(\lambda^{-4} D<c_*\) in the positive-limit construction. The tagged dilation supplies representations of \(P'+c'\) at bandwidth \(\lambda\), with \(0\le c'\le\lambda^{-4}D\), allowed on \(I_{\rm lo}\). For the power gap take allowed polynomial factors and \(c'=0\). Extending the low functions constantly in the high variables preserves the Euclidean bandwidth and yields allowed rows on all of \(I\). The remaining scalar \(c_*-c'+e\) has an invariant square root with the derivative bounds in LL~\sref{13} because the margin dominates the error. Multiply the rows by \(N^{-2}\) and the cutoff. The norm identity bounds growth of the low factors by a fixed polynomial in \(N\) times \(1+|y|^2\). The slow rows and the band-limited rows hence have superpolynomial approximations by LL~\sref{4}B--C with a common fixed margin in degree; the chart is shifted at most \(O_m(T)\) as explicitly allowed in LL~\sref{13}.
+
+Apply \sref{4} to assemble globally allowed polynomial rows. The number of patches and the norms grow at most polynomially. Vector polynomials have finite-dimensional coefficient span, and taking a basis in each character block preserves the required signs. Their norm sum corresponds to \(S\in Q_{\lfloor\lambda' N\rfloor}\), and
+\[
+             \|f+c_*N^{-4}-S\|_{\infty,\Delta_m}=O(N^{-\infty}).
+\]
+This residual is polynomial of degree at most \(\lfloor\lambda' N\rfloor\) for large \(N\). Apply \emph{R} (1) to absorb it at budget at most \(\lfloor\lambda' N\rfloor+1\le N\) for a superpolynomially small additional shift. This proves \(E_N\le c_*N^{-4}+O(N^{-\infty})\) uniformly over the family. Letting \(c_*\downarrow D\), or using the gap choice, finishes the argument.
+
+This statement is specific to the displayed standard simplex presentation; it is not a general LICQ or arbitrary Archimedean-module assertion.
+
+\parttag{C}{The cube and oblique frequency recovery}
+\section{Statement}
+
+On \(x\in[-1,1]^m\) use the generators \(1-x_i^2\). We seek certificates
+\[
+      f+a=\sum_j p_{0j}^2+\sum_{i=1}^m (1-x_i^2)\sum_j p_{ij}^2,
+        \qquad\deg p_{0j}\le N,\quad\deg p_{ij}\le N-1.
+\]
+The total degree budget including generators is \emph{\(2N\)}. Take any fixed nonempty bounded semialgebraic family of bounded-degree polynomials \(f\), each of minimum zero on the cube, and let \(E_N\) be the supremum over the family of the infimum feasible nonnegative shift.
+
+More generally let \(K\subset\mathbb R^m\) be a fixed unconditional convex body (compact, nonempty interior, invariant under arbitrary coordinate sign changes), and lift by \(x_i=\cos\theta_i\) to the standard \(m\)-torus. Require a representation of \(F(\theta)+a=f(\cos\theta)+a\) by squares of real trigonometric polynomials of frequencies in \(N K\cap\mathbb Z^m\), each even in all coordinates or odd in a single one and even elsewhere. For \(K\) the unit \(\ell^1\) ball this is exactly the displayed cube certificate: use \(\cos(j\theta)=T_j(\cos\theta)\), \(\sin(j\theta)=\sin\theta\,U_{j-1}(\cos\theta)\) and tensor expansion. Conversely any displayed factor lifts with the appropriate extra sine in a weighted term.
+
+\claim{Theorem C.}In these conventions
+\[
+       \lim_{N\to\infty}N^4 E_N
+          =D=\sup_{(P,I_{\rm lo},J)}\mathcal E_{I_{\rm lo},J}(P)<\infty .
+\]
+The model and cost use the prescriptions of \sref{2}. The limit is positive exactly when some retained polynomial fails the allowed polynomial SOS test of S. Otherwise \(E_N=O(N^{-4-\epsilon})\) for some \(\epsilon>0\). The alternative is independent of the choice of unconditional \(K\) and is decidable for semialgebraic inputs over real algebraic numbers. For the standard module using the total degree \(2N\) in the rescaling multiplies the constant by 16. A budget of \(2N+1\) gives the same feasible cone as \(2N\), by the even degree of the highest part of any nonzero SOS and the individual degree constraints.
+
+The order bound follows from Taveira Blomenhofer et al.\ \cite[Theorem~2.10]{Blo} for the standard cube; for arbitrary \(K\) inscribe a fixed positive multiple of the unit \(\ell^1\) ball. Their Theorem 2.12 gives the matching cube example. The result here concerns the constant and the alternative below that order.
+
+For \((1-x^2)(1-y^2)\) on the square, the numerical conjecture of Baldi and Ko\v{c}vara \cite[\sref{3.2}, Problem~6, (10)]{BK} would imply
+\(D=[2(\sqrt{2}-1)]^4/4\) in the normalization \(N=\omega\). Theorem C gives existence and a variational characterization, neither this numerical value nor the proposed finite-order formula.
+
+\section{Model and lower bound}
+
+Apply S~\sref{2} with the following modifications.
+The base point \(z\) lies on the torus, the chart is \(z+Uw\) modulo periods, and \(I\) is any subset of the coordinates with \(z_i=0\) or \(\pi\) modulo \(2\pi\). The chart frame \(U\) retains the corresponding coordinate axes as distinguished variables, free to permute but not to mix with other axes. Complete the cubic and discard the non-allowed character rows, then diagonalize respecting the character blocks, exactly as in S. Store the full frame \(U\) as part of \(Z\) before closure. The data and projections are semialgebraic: use cosine-sine coordinates and jets of order at most four. In particular no membership test for \(K\) enters formation of the retained data. At a split \(w=(x,y)\), here using \(x\) for high chart coordinates only, put
+\[
+                   B=U^\top K,\qquad J=\pi_y B .
+\]
+The cost is as in S with low bandwidth \(J\) rather than the unit ball. Its zero test via dilation of retained polynomial data with the same frame is unchanged. The full body \(B\) is centrally symmetric and invariant under each reflection in the distinguished coordinate axes, even if it is not invariant under reflections in the other \emph{frame} axes. Orthogonal projections setting any subset of the distinguished coordinates to zero preserve \(B\), by averaging. Setting the entire undistinguished block to zero also preserves it, by averaging the identity with central inversion followed by all distinguished flips. The same statements hold for every dilate.
+
+The lower bound \(D\le\liminf N^4 E_N\) follows by S~\sref{3} and the flat lower argument of LL~\sref{14}. The spectra of the rescaled factors are contained in
+\(\operatorname{diag}(b,\mathrm{Id})\,U_N^\top K\)
+for the approaching frames \(U_N\), converging in Hausdorff distance to \(\{0\}^k\times J\). Polynomial growth from the scaled Taylor identity holds on the whole parameter space: on \(|p|\le cN\) it follows from the bounded scaled data and cancellation of \(\lambda_i b_i\) on high variables; outside use the global \(O(N^2)\) bound for the rescaled vector. Gram compactness block by block, zero high bandwidth and the affine high-variable growth give the affine dependence in the limit; restricting to \(t=-B_0(0,y)\), with \(B_0\) the vector called \(B\) in S~\sref{2}, preserves the prescribed low parity and bandwidth. This also proves finiteness by the prior order bound.
+
+\section{Global absorption at a strict spectral margin}
+
+The following argument is included for the degree conventions. Suppose an even-in-each-coordinate real trigonometric polynomial \(R\) has frequencies inside \(2\lambda N K\) with fixed \(\lambda<1\). Then, for large \(N\),
+\[
+              C N^m\|R\|_\infty\pm R
+\]
+is a sum of allowed squared factors of frequencies in \(N K\). Indeed a product mode is \(\prod_i \cos(j_i\theta_i)\) for a nonnegative integer vector \(j\in2\lambda N K\); there are \(O(N^m)\) modes, with coefficients bounded by \(2^m\|R\|_\infty\). Use
+\[
+ \cos(j_i\theta_i)=2\cos(\lfloor j_i/2\rfloor\theta_i)
+   \cos(\lceil j_i/2\rceil\theta_i)-\cos((j_i\bmod 2)\theta_i).
+\]
+After expansion each term is a scalar times \(AB\), where \(A,B\) are products of single-coordinate cosines with frequencies bounded coordinatewise by \(j_i/2+1\) (put any last residual cosine into just one factor). The scalar absolute sum is at most \(3^m\). All resulting signed frequency vectors, and those obtained by deleting coordinates, are in \(N K\) for large \(N\) by unconditionality and the fixed margin. Use
+\[
+       1\pm AB=\tfrac12[(A\pm B)^2+(1-A^2)+(1-B^2)].
+\]
+Each last difference is a telescoping sum of single sine squares times preceding cosine squares. These are allowed rows. No module product closure is used.
+
+\section{Patches and the polynomial part}
+
+Use the cover in S~\sref{4} on the closed chamber \([0,\pi]^m\), reflecting across the endpoints on the torus. Mark a coordinate within \(10h\) of either endpoint, and project the center onto all the marked endpoints. For large \(N\) there is at most one choice of endpoint for each marked coordinate. The invariant cutoff and disjoint-translate construction carry over verbatim with flat distances. The projected tiny-value estimate S~(B) follows from the same even one-dimensional Taylor argument on the normal line. All far-patch conclusions hold. All estimates LL~(12) and S~\sref{6} on a near patch hold up to and including the polynomial identity with its scaled Taylor errors: use stored frames, and the compactification proof of LL~\sref{12} with these bounded additional coordinates.
+
+For the zero case, where all models admit polynomial factors of the prescribed parities, the rest of S~\sref{6} works directly. Use the torus slow-factor approximation LL~\sref{4}B (with any small fixed inscribed ball) and then \sref{3}. The more difficult case is a positive \(D\), for which a low factor of spectrum in \(J\) need not lift constantly to \(B\).
+
+We give all changes to the proof of LL~\sref{14} for the required parity. Fix
+\(0<a_0<a_1<a_2<a_3<a_4<a_5<1\)
+with \(a_0^{-4}D<c_*\). Below \(B\) refers to the \emph{retained} frame, with all discrete labels as on the actual patch. The frame difference tends to zero uniformly by LL~(12); hence the fixed margin from \(a_4 B\) to \(a_5 U_{\rm actual}^{\top}K\) holds for large \(N\). As in S, \(w=(x,y)\), \(\Lambda\) denotes the high diagonal, \(B_0\) the high-row polynomial, and \(L_0\) the low term. Before taking retained data the scaled Taylor polynomial is
+\[
+ T_r=\|A\|^2+L_0(0,y)+x\cdot G(w),\qquad A=\Lambda x+B_0(w).
+\]
+Each component of \(G\) can have the sign character of its high coordinate by allocating invariant monomials, as in S. Write \(P'\) for the retained low polynomial.
+
+\section{Three parity-preserving frequency operations}
+
+Use the compact Fourier distribution conventions and polynomial growth estimates of LL~\sref{14}. In particular every operation below takes a polynomial growth bound to a polynomial growth bound, with a fixed power loss independent of the large parameter. The dimensions, growth orders and number of steps are fixed. Constants may depend on the spectral margins, but growth exponents need not.
+
+\claim{(i) Lift and divide.}Obtain an allowed vector \(v(y)\) for \(P'(y)+c'\) with spectrum in \(a_0J\), \(0\le c'\le a_0^{-4}D\), by dilation. In the high coordinates separate distinguished axes \(H_s\) from the remaining free axes \(H_f\). Extend \(v\) as in LL~\sref{14} to spectrum in \(a_1 B\) with the section chosen to have zero \(H_s\) entries: zero out these entries in the smooth section, which preserves the margin by convexity and reflection symmetry. Thus the extension is independent of \(H_s\). Project each row onto its prescribed low character by averaging. This preserves the spectrum, independence of \(H_s\) and restriction at \(x=0\). Call the resulting real vector \(\widetilde v\), taking real parts if necessary.
+
+The invariant difference
+\(\|\widetilde v\|^2-P'-c'\)
+has spectrum in \(2a_1B\), is independent of \(H_s\), and vanishes at \(x_{H_f}=0\). Divide by the free high variables as in LL~\sref{14} to obtain \(x\cdot G_b\), with \(G_b\) real of spectrum in \(2a_2 B\), zero entries on \(H_s\), and invariant entries on \(H_f\). In detail apply the section division in the subspace omitting \(H_s\): the projection body is exactly the central slice there by the reflection symmetries. Average the output over distinguished reflections, preserving the identity since free high coordinates do not change. If \(H_f\) is empty the difference is zero.
+
+\claim{(ii) Split invariant high corrections with even windows.}Let \(G_*=(G-G_b)_{H_f}\), a real vector invariant in all distinguished coordinates with spectrum in \(2a_2B\). We can write
+\[
+                  G_*=\sum_{\nu=1}^L\overline{h_\nu}\,W_\nu
+\]
+where \(h_\nu,W_\nu\) are invariant, possibly complex, with spectra in \(a_3B\). In addition each \(1-|h_\nu|^2\) is a sum of allowed squares with the same spectral bound. The number of terms is bounded independently of the patch.
+
+To prove this, cover frequency space near \(2a_2B\) by the same type of fixed-radius partition as LL~\sref{14}. For a piece centered at \(2\zeta\) with \(\zeta\in a_2B\), take out \(e^{i\zeta_F\cdot w_F}\) in the undistinguished coordinates \(F\) (including high and low). For each distinguished coordinate use the identity
+\[
+ e^{i\omega_i w_i}
+   =2\cos(\zeta_i w_i)e^{i(\omega_i-\zeta_i)w_i}
+                       -e^{i(\omega_i-2\zeta_i)w_i}.
+\]
+After expansion, \(\overline{h_\nu}\) is the free phase times a product of a subset of these cosines, and all scalar coefficients are put in \(W_\nu\). Its frequencies are reflected projections of \(\zeta\) in \(a_2B\). The remaining factors have frequencies close to \(\zeta\) with a subset of distinguished components set to zero. Taking the piece radii sufficiently small places each remaining spectrum inside \(a_3B\). The identities hold also for compact distributions by multiplication by smooth functions and frequency translations. Since the sum is invariant, project every \(W_\nu\) onto the invariant character. Each \(1-|h_\nu|^2\) is \(1-\prod\cos^2(\zeta_i w_i)\); telescoping uses a single sine per row times preceding cosines. Their frequencies have all free components zero, still in \(a_2B\) as noted in \sref{2}.
+
+\claim{(iii) Absorb an invariant oscillatory error.}In LL~(15), let a real scalar error be invariant in distinguished variables, with spectrum in \(2a_3B\), and growth bounded by \(A_0(1+|w|)^p\). Use an invariant spatial cutoff, equal to one on \(|w|\le C_1 R_*\), \(R_*=N^{2\epsilon}\). Exactly as in LL~\sref{14}, the truncated inverse Fourier integral on \(2a_4B\) has total variation \(O(A_0 R_*^{p+m})\), and the dropped tail is \(O(N^{-\infty})\) for polynomially bounded \(A_0\). For clarity the spatial integral bounds the transform by \(O(A_0 R_*^{p+m})\); outside \(2a_4B\) the convolution of the compact Fourier distribution with the rescaled Schwartz transform of the cutoff decays to arbitrary order using the fixed spectral gap.
+
+The retained integral is invariant and real. Average its real phases over the distinguished signs. Each unit-amplitude integrand now has the form
+\[
+                \cos(\omega_F\cdot w_F+\phi)
+                         \prod_{i\in I}\cos(\omega_i w_i).
+\]
+In each factor use \(\cos t=2\cos^2(t/2)-1\). The absolute coefficient sum is at most \(3^{m+1}\). Each resulting product of cosine squares is an invariant square, and its complement to 1 is a sum of allowed squares by telescoping (the sine of the free phase is invariant). Half-frequencies with signed or omitted distinguished coordinates and the free block included or omitted are in \(a_4B\). Thus the averaged integrand plus \(3^{m+1}\) has an allowed square representation at that bandwidth. Integrate those rows in the direct-sum \(L^2\) space of the absolute Fourier weight, keeping the character blocks separate; the multipliers reproduce the resulting vector by bounded convergence. This gives an allowed version of LL~(15), with scalar shift \(\delta_N=O(A_0 R_*^{p+m})\) and vector norm bounded by \(\sqrt{2\delta_N}\).
+
+\section{High correction and closing the proof}
+
+For \(H_s\) use the polynomial vector
+\(A_s+\tfrac12\Lambda_s^{-1}G_s\).
+For \(H_f\) use the direct sum of the following blocks:
+\[
+ L^{-1/2}h_\nu A_f+\tfrac{\sqrt L}{2}\Lambda_f^{-1}W_\nu,\qquad
+ L^{-1/2}g_{\nu,j}A_f,
+ \quad\sum_j g_{\nu,j}^2=1-|h_\nu|^2 .
+\]
+Here subscripts \(f,s\) mean restriction to the two high row sets, and the functions \(g_{\nu,j}\) are those from \sref{5}(ii). Empty high blocks are omitted. All these vectors are allowed with spectra in \(a_3B\); for complex blocks take real and imaginary parts, using central symmetry. Multiplication by polynomial rows does not enlarge spectral support. Write \(\mathcal U\) for the assembled high vector. The extra squares restore precisely the missing portion of \(\|A_f\|^2\). The cross term uses the real sum \(\sum\overline{h_\nu}W_\nu=G_*\). Consequently, just as in LL~(16),
+\[
+\begin{aligned}
+ r_0&=T_r+c'-\|\widetilde v\|^2-\|\mathcal U\|^2\\
+ &=L_0(0,y)-P'(y)-B_0\cdot\Lambda^{-1}(G-G_b)
+       -\tfrac14\|\Lambda_s^{-1}G_s\|^2
+       -\tfrac L4\sum_\nu\|\Lambda_f^{-1}W_\nu\|^2 .
+\end{aligned}
+\]
+This is invariant and supported spectrally in \(2a_3 B\). It satisfies
+\[
+                  |r_0(w)|\le C N^{M\alpha-\theta\beta}(1+|w|)^M
+\]
+for a fixed \(M\). Indeed the low coefficient mismatch is \(O(N^{3\alpha-\theta\beta})\) and all other terms carry \(N^{-\beta}\) or better. The remaining polynomial losses follow from the fixed growth orders as in LL~\sref{14}: finite sign projections, phase translations, and trigonometric windows add only bounded losses. In particular \(M\) is independent of the gap exponents \(\alpha,\beta,H,\epsilon\). Choose \(\theta H>100(1+M+m)\) before taking \(\epsilon\) sufficiently small as in S. Then \sref{5}(iii) absorbs \(r_0\) up to superpolynomially small error with \(\delta_N=O(N^{-2\epsilon})\). The residual scalar
+\[
+                        c_*-c'-\delta_N+(N^4F-T_r)
+\]
+has a uniformly positive lower bound and the slow square-root estimates of S~\sref{6} because only the Taylor remainder remains. No derivative estimate for the oscillatory \(r_0\) at the slow scale is needed.
+
+Multiply by the scaling \(N^{-2}\) and cutoffs. With the common strict spectral margin the approximation of LL~\sref{4}B--C applies, with polynomial losses harmless as in LL~\sref{14}. Average over the full reflection group with the desired extended character after assembling disjoint translates as in S~\sref{4}. The resulting squares leave only an invariant superpolynomially small error with spectrum in \(2\lambda N K\) for a fixed \(\lambda<1\). Section 3 absorbs it with superpolynomially small extra shift. Thus the sharp upper proof as well as the polynomial alternative hold.
+
+The statement concerns the standard cube and its listed generators, not arbitrary presentations of the same set or all Archimedean quadratic modules.
+
+\claim{Disclosure.} OpenAI AI systems developed the proof, searched the literature, drafted the note and performed separate mathematical checks. This is a research draft, not a Lean verification or a report of journal peer review. No priority claim is made.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{BK} L. Baldi and M. Ko\v{c}vara.
+Conjectures in real algebra and polynomial optimization through high precision semidefinite programming. \arx{2612.07255v1}.
+\bibitem{Blo} A. Taveira Blomenhofer, S. Gribling, D. Henrion, M. Korda, P. Kumar, V. Magron, L. Slot, L. F. Vargas, and J. Vera.
+Optimal degree bounds for sum-of-squares representations. \arx{2610.24638v1}.
+\bibitem{Goel} D. Goel.
+Where Schm\"udgen needs degree 2, Putinar can need unbounded degree.
+\href{https://hexagonmath.org/pdf/2612.00320v2}{2612.00320v2} (4 December 2026).
+\bibitem{ZG} Y. Zhao and T. Gan.
+Sharp degree bounds for Putinar certificates in terms of the positivity margin via analytic sums of squares. \arx{2610.26976v2}.
+\bibitem{LL} \emph{Local limits and a quartic dichotomy for sums of squares}.
+Companion research draft, December 2026. The referenced version accompanies this manuscript in the review archive.
+\end{thebibliography}
+\endgroup
+\end{document}

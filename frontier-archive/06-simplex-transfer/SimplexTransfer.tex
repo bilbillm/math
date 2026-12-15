@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Exact reduction of simplex product degree constants to a triangle},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}Simplex products and the triangle\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research manuscript\enspace$\cdot$\enspace December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries Exact reduction of simplex product\\[3pt]degree constants to a triangle\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+For a normalized product of $k$ coordinates on the standard simplex, we compare its Putinar degree as the positive shift vanishes with that of $xy$ on the standard triangle. The normalized lower and upper limits separately equal the corresponding two-variable constants times the fourth root of the peak codimension-two mixed Hessian. This gives the $\Theta(\sqrt{k})$ growth of the lower limit asked for in Goel's Conjecture~5.2 \cite[pp.~14--15]{Goel}. The main step is an algebraic partition isolating the pairs of near-zero coordinates. More complicated terms admit separate certificates at arbitrarily small cost on the leading scale.
+
+\section{Statement and conventions}
+
+For \(k\ge2\), work on
+\[
+ \Delta_k=\{x\in\mathbb R^k:x_i\ge0,\quad s_0=1-\sum_i x_i\ge0\}
+\]
+with just the listed generators. Write \(Q_D^{(k)}\) for their quadratic module truncated at total degree \(D\), including each multiplier in this degree. Thus an identity is a sum of an ordinary polynomial SOS and one SOS times each individual generator. Let \(Q^{(k)}\) be the union; write \(D^{(k)}(f)\) for the least budget giving \(f\). These are the scalar Putinar conventions in Goel, p. 4. Set
+\[
+ d(u)=D^{(2)}(xy+u),\quad
+ d_k(u)=D^{(k)}(k^k x_1\cdots x_k+u),\quad
+ A_k=\frac{k^k}{(k-2)^{k-2}}\quad(k\ge3).
+\]
+Use \(c_2^-,c_2^+\) for the liminf and limsup of \(u^{1/4}d(u)\) as \(u\downarrow0\), and \(\widetilde c_k^-,\widetilde c_k^+\) for the corresponding limits with \(d_k\). Notice that the two-variable benchmark is \emph{not} multiplied by four: replacing \(xy\) by \(4xy\) would multiply its constants by \(4^{1/4}\).
+
+\claim{Theorem.}For every fixed integer \(k\ge3\),
+\[
+   \widetilde c_k^\pm=A_k^{1/4}c_2^\pm,\qquad
+   0<c_2^-\le c_2^+<\infty.                                           \tag{1}
+\]
+In particular the liminf in Goel's Conjecture 5.2 is asymptotic to \(\sqrt e\,c_2^-\sqrt{k}\) as \(k\to\infty\). First take the shift to zero with \(k\) fixed, then let \(k\) grow. There is no simultaneous-limit assertion. Neither the numerical value of \(c_2^-\) nor equality of the two triangle constants is asserted here.
+
+Goel's Theorem~1.1 \cite{Goel} gives \(d(u)>\frac18u^{-1/4}\) for \(0<u\le1\). A matching order upper bound follows from Taveira Blomenhofer et al.\ \cite[Theorem~2.19]{Blo}, or the elementary estimate in \sref{2} below. Goel \cite[Conjecture~5.2 and its preceding calculation]{Goel} already gives \(\widetilde c_k^-\ge A_k^{1/4}/8\) and the slice used in \sref{3}. We prove two degree transfers. For every fixed \(\eta>0\), and all sufficiently small \(u>0\),
+\[
+ d((1+\eta)u)\le d_k(A_k u),\qquad
+ d_k((A_k+\eta)u)\le d(u)+O_{k,\eta}(1).                             \tag{2}
+\]
+Multiplying these inequalities by \(u^{1/4}\), taking either lower or upper limits, and letting \(\eta\) decrease to zero gives (1), without assuming convergence. Finally \(A_k\sim e^2 k^2\).
+
+\section{Module tools and a small residual}
+
+We omit superscripts when the dimension is clear. Throughout, any of \(t=x_i,1-x_i\) have \(t,1-t\in Q_1\), since \(1-x_i=s_0+\sum_{j\ne i}x_j\). In particular
+\[
+ t(1-t)=t(1-t)^2+(1-t)t^2\in Q_3,\qquad
+ 1-t^2=(1-t)+t(1-t)\in Q_3.
+\]
+Hence the module is Archimedean, by summing the latter bounds. We use Putinar's Positivstellensatz only for \emph{fixed} polynomials strictly positive on the simplex: every such polynomial is in \(Q\) at some finite budget. See \cite{Put}.
+
+Two elementary rules keep the degree bounds under control. If \(M_j^2-z_j^2\in Q\) for positive constants \(M_j\), telescoping gives
+\[
+  M^2-Z^2\in Q,\qquad
+  M\pm Z=\big((M\pm Z)^2+M^2-Z^2\big)/(2M)\in Q,
+  \quad M=\prod_j M_j,\quad Z=\prod_j z_j .
+\]
+Indeed each difference is multiplied only by constants and squares of preceding factors. If the individual budgets \(b_j\) dominate \(2\deg z_j\), a budget \(\sum_j b_j\) suffices. Likewise, for SOS polynomials \(a_j\) with \(M_j-a_j\in Q\), \(M-\prod_j a_j\in Q\) by telescoping with preceding SOS factors, with the sum of the individual budgets if each dominates \(\deg a_j\). Products of SOS polynomials are SOS. No product closure for general elements of \(Q\) is invoked.
+
+For \(n\ge1\) let \(\delta=1/(4n^2)\) and use Chebyshev polynomials \(T_n,U_{n-1}\) to split
+\[
+ t=p_n(t)+r_n(t),\qquad
+ r_n(t)=\delta(1-T_n(1-2t)^2)
+       =t(1-t)(U_{n-1}(1-2t)/n)^2 .
+\]
+Then \(r_n(t)\in Q_{2n+1}\),
+\(\delta^2-r_n(t)^2\in Q_{4n+1}\), and \(p_n\) is a univariate SOS of degree at most \(2n\). In fact \(\delta-r_n\) is a square, \(\delta+r_n\) is in the module, and \(p_n\) is nonnegative on the whole line. For \(0\le t\le1\) use \(|U_{n-1}(1-2t)|\le n\); for \(t<0\) use \(U_{n-1}(1-2t)\ge n\); for \(t>1\) use \(r_n(t)\le0\). The two Chebyshev bounds follow respectively from the finite geometric sum on the unit circle and its hyperbolic version. A nonnegative real univariate polynomial is SOS by factorization. In particular \(xy+\delta^2\in Q_{8n+2}^{(2)}\): expand \(x,y\) using the split, pay for the two-residual term by the first telescoping rule, and leave the other terms in the module. This proves the elementary upper order for \(d\).
+
+\section{Transfer from the simplex to the triangle}
+
+The substitution
+\[
+ (x_1,x_2,x_3,\ldots,x_k)=(x,y,s/m,\ldots,s/m),
+ \qquad s=1-x-y,\quad m=k-2,
+\]
+sends each generator into the triangle module at degree one (the slack is sent to zero). It is exactly the slice from Goel's Conjecture 5.2. After division by \(A_k\) we get
+\(xy s^m+u\in Q_{d_k(A_k u)}^{(2)}\).
+
+We claim that for every fixed \(\eta>0\),
+\[
+ xy(1-s^m)+\eta u\in Q^{(2)}_{O_{k,\eta}(\log(1/u))}                \tag{3}
+\]
+for small \(u\). Put \(V=xy(x+y)=xy^2+yx^2\in Q_3\),
+\(H=1+s+\cdots+s^{m-1}\), and \(w=1-H/m\). On \(\Delta_2\) we have \(0\le w\le1-1/m<\lambda=1-1/(2m)\). Thus \(\lambda^2-w^2\) and \(1-V^2\) are strictly positive there (indeed \(V\le1/4\)), with fixed module certificates.
+
+Let \(S_J(t)=1-\sum_{\ell=1}^J b_\ell t^\ell\) truncate the expansion of \(\sqrt{1-t}\), with \(b_\ell>0\). Comparing coefficients gives
+\[
+ S_J(t)^2-(1-t)=\sum_{\ell=J+1}^{2J}c_\ell t^\ell,\qquad
+ c_\ell\ge0,\qquad \sum_\ell c_\ell\le1 .
+\]
+For the last assertion use \(S_J(1)^2\le1\), since \(\sum b_\ell=1\) by letting \(t\uparrow1\) in the positive series. For \(J\ge1\),
+\[
+ xy(1-s^m)=V H=mV S_J(w)^2-m\sum_{\ell=J+1}^{2J}c_\ell V w^\ell .
+\]
+The first telescoping rule shows \(\lambda^\ell-Vw^\ell\in Q_{O_k(\ell+1)}\) by repeating the fixed factor \(w\). The positive shift required is at most \(m\lambda^{J+1}\); taking \(J=O_{k,\eta}(\log(1/u))\) gives (3). The total budget to add two identities is their maximum. Since \(d((1+\eta)u)\) grows faster than this logarithm, the first inequality of (2) follows.
+
+\section{Fixed localization near pairs of faces}
+
+Choose a large integer \(L\), fixed before \(u\) tends to zero. For each coordinate use the exact polynomial identity
+\[
+ x=h(x)+x\,a(x)+(1-x)b(x),\quad
+ h=x[1-(1-x)^{2L+1}],\quad a=(1-x)^{2L+2},\quad b=x^2(1-x)^{2L}.
+\]
+All \(h,a,b\) are SOS, since \(h\ge0\) on the full real line. On \([0,1]\),
+\[
+ 0\le h\le x,\qquad a\le1,\qquad b\le(L+1)^{-2},
+ \qquad x a\le(2L+3)^{-1}.
+\]
+The last two estimates follow by maximizing \(x(1-x)^j\). Expand \(\prod_i x_i\). Each term is
+\[
+      W(x)\prod_{i\in S} t_i,\qquad
+      W=\prod_{i\notin S} h(x_i)\prod_{i\in S} w_i(x_i),
+\]
+where \((w_i,t_i)\) is either \((a,x_i)\) or \((b,1-x_i)\). If \(|S|\le1\) the term is already in \(Q\).
+
+The principal terms have precisely two selected factors and both are of type \(a\). For a pair \(i,j\) the triangle certificate \(xy+u\) lifts to \(x_i x_j+u\) at budget \(d(u)\), because \(1-x_i-x_j=s_0+\sum_{\ell\ne i,j}x_\ell\). Multiplication by the SOS weight and addition of the pair certificates cost budget \(d(u)+O_{k,L}(1)\) and require total polynomial shift \(u B_L\), with
+\[
+ B_L=\sum_{i<j} a(x_i)a(x_j)\prod_{\ell\ne i,j}h(x_\ell).
+\]
+We have
+\[
+ \limsup_{L\to\infty}\max_{\Delta_k} B_L\le M_k=(k-2)^{-(k-2)} .
+\]
+Indeed, take a convergent subsequence of maximizing points. A term can survive only if both selected coordinates vanish in the limit and no other coordinate vanishes, since \(a(x)\to0\) uniformly away from zero and \(h(x)\le x\). Thus at most one pair survives. Its limsup is bounded by the product of the other limiting coordinates, hence by \(M_k\) by AM--GM. For any fixed \(\zeta>0\), choosing \(L\) sufficiently large makes \(M_k+\zeta-B_L\) strictly positive on the simplex. One fixed Putinar certificate now allows replacing the shift by \((M_k+\zeta)u\).
+
+\section{The remaining terms cost arbitrarily little}
+
+For \(|S|\ge2\) excluding the principal cases, split each \(t_i=p_n(t_i)+r_n(t_i)\) as in \sref{2}. The terms with zero or one residual already lie in \(Q\). For a set \(J\subseteq S\) of \(j\ge2\) residuals (allowing \(J=S\)), write
+\[
+ C=W\prod_{i\in S\setminus J}p_n(t_i),\qquad
+ Z=\prod_{i\in J}r_n(t_i).
+\]
+We have \(\delta^j+Z\in Q_{j(4n+1)}\) by \sref{2}. Since \(C\) is SOS, a shift \(\delta^j C\) suffices for \(C Z\). It remains to replace \(C\) by a small constant when \(j=2\).
+
+Regroup \(C\) into one SOS factor per coordinate: \(h(x_i)\), \(w_i(x_i)\), or \(w_i(x_i)p_n(t_i)\). Each admits a module upper bound by 2 at cost \(2n+O_{k,L}(1)\), via the fixed strict bounds \(2-h,2-w_i,2-w_i t_i\) and \(w_i(t_i-p_n(t_i))=w_i r_n(t_i)\in Q\). For coordinates without a factor \(p_n\) the budget is just \(O_{k,L}(1)\). For \(j=2\) one of those factors admits instead the bound \(2/L\):
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item if a \(b\) occurs, use \(b\le(L+1)^{-2}\), with or without \(p_n\);
+\item otherwise all are of type \(a\), and \(|S|\ge3\) since this is not a principal term. At least one selected index is not in \(J\); there use \(a(x_i)x_i\le(2L+3)^{-1}\).
+\end{itemize}
+In both cases the improved fixed bound is strict before subtracting \(w_i p_n\) in place of \(w_i t_i\). Thus by the SOS telescoping rule \(2^k/L-C\in Q\) for \(j=2\), and \(2^k-C\in Q\) for \(j\ge3\), at budgets at most \(2kn+O_{k,L}(1)\). Combining with the \(Z\) certificate costs at most
+\[
+  4jn+2(|S|-j)n+O_{k,L}(1)\le4kn+O_{k,L}(1)
+\]
+for that part. Summing at most \(6^k\) pieces, a constant shift
+\[
+                C_k(\delta^2/L+\delta^3)
+\]
+suffices for all nonprincipal terms. The constant depends on \(k\) but \emph{not} on \(L,n\); the additive degree overhead may depend on \(L\).
+
+Take \(n=\lfloor d(u)/(4k)\rfloor\). By the two-variable lower bound, for sufficiently small \(u\), \(n\ge1\), \(\delta^2=O_k(u)\) and \(\delta^3=O_k(u^{3/2})\). After multiplying the full identity by \(k^k\), the required shift is no larger than
+\[
+       (A_k+k^k\zeta)u+C'_k(u/L+u^{3/2})
+\]
+at budget \(d(u)+O_{k,L,\zeta}(1)\). Given \(\eta>0\), first choose \(\zeta>0\) small, then \(L\) sufficiently large, then \(u>0\) sufficiently small, in this order. Increasing the constant shift to \((A_k+\eta)u\) proves the second inequality of (2) and finishes the proof.
+
+\claim{Disclosure.} OpenAI AI systems developed the proof, searched the literature, drafted the note and performed separate mathematical checks. This is a research draft, not a Lean verification or a report of journal peer review. No priority claim is made.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{Blo} A. Taveira Blomenhofer, S. Gribling, D. Henrion, M. Korda, P. Kumar, V. Magron, L. Slot, L. F. Vargas, and J. Vera.
+Optimal degree bounds for sum-of-squares representations. \arx{2610.24638v1}.
+\bibitem{Goel} D. Goel.
+Where Schm\"udgen needs degree 2, Putinar can need unbounded degree.
+\href{https://hexagonmath.org/pdf/2612.00320v2}{2612.00320v2} (4 December 2026).
+\bibitem{Put} M. Putinar.
+Positive polynomials on compact semi-algebraic sets.
+\emph{Indiana University Mathematics Journal} 42 (1993), 969--984.
+\end{thebibliography}
+\endgroup
+\end{document}

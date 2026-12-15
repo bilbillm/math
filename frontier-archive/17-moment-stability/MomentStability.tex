@@ -1,0 +1,663 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Stability and the last moment layer},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}Stability and the last moment layer\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\DeclareMathSizes{8}{8}{6}{5}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tail}{\operatorname{tail}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rc}{\operatorname{rec}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research note\enspace$\cdot$\enspace 15 December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries Stability and the last moment layer\par}
+\vspace{4pt}
+\noindent{\large\color{second}Trace-norm recovery under a boundary Hessian condition\par}
+\vspace{11pt}
+
+\noindent\textbf{Abstract.}
+We study feasible moment functionals for a polynomial objective satisfying
+the boundary Hessian condition. Above a controlled starting order, an
+objective gap $e$ gives trace-norm distance $O(\sqrt e)$ from a probability
+mixture on the actual minimizers. The spectral mass beyond the number
+of minimizers is $O(e)$. With a fixed rescaling these estimates are
+uniform in the relaxation order, after discarding a fixed number of final
+matrix layers. We characterize the least such number and give a geometric
+criterion for retaining the full matrix. Every nonnegative integer occurs
+as the necessary loss. For a full-dimensional feasible set the linearized
+critical cones determine exactly when the square-root estimate improves
+to a linear one. At gap zero we identify every optimal functional,
+including any nonrepresentable top-degree terms.
+
+\section{Setup and statements}
+Fix real polynomials $g=(g_1,\ldots,g_r)$ in $n\ge1$ variables,
+$g_0=1$. Discard identically zero generators. Write
+\[
+ S=\{x:g_i(x)\ge0,\ 1\le i\le r\},\qquad
+ Q_d=\left\{\sum_{i=0}^r g_i\sigma_i:
+ \sigma_i\text{ sums of squares},\ \deg(g_i\sigma_i)\le d\right\}.
+\]
+Suppose $S\ne\varnothing$ and $Q=\bigcup_d Q_d$ is Archimedean.
+An order-$N$ feasible functional acts on polynomials of degree at most
+$2N$ and satisfies $L(1)=1$, $L(Q_{2N})\ge0$. Denote their set by
+$\mathcal F_N$. Throughout, feasibility means exact positivity, not a
+numerical tolerance.
+
+Let $f\ge0$ on $S$ have nonempty finite zero set $Z$ of size $s$.
+Thus $e=L(f)$ is the objective gap once the relaxation is exact.
+At each $z\in Z$ choose some active constraints whose gradients form a
+full-column-rank matrix $A_z$. For positive multipliers $\lambda_i$ on
+these constraints require
+\begin{equation}
+ \nabla f(z)=A_z\lambda,\qquad
+ \nabla^2\Big(f-\sum_i\lambda_i g_i\Big)(z)\big|_{\ker A_z^\trans}\succ0 .
+ \label{bhc}
+\end{equation}
+Empty cases are vacuous. This is the boundary Hessian condition in
+\cite{BD}. The chosen constraints need not be all the active ones.
+
+Fix $R\ge1$ with $R^2-1-|x|^2\in Q$. As in \cite{BD}, take
+$0<\tau,\Gamma\le1$ bounding below respectively all the singular,
+multiplier and tangent eigenvalue margins in \eqref{bhc}, and
+$f(x)/\dist(x,Z)^2$ on $S\setminus Z$. The second margin exists by
+local quadratic growth and compactness. A quantity is \emph{controlled}
+if bounded by a fixed power times a fixed constant in
+\[
+ B=2+\deg f+\sup_{[-R,R]^n}|f|+\tau^{-1}+\Gamma^{-1}.
+\]
+We allow fixed presentation, radial-certificate and scale data in
+these constants, but never the relaxation order. A positive quantity
+is \emph{substantial} if its reciprocal is controlled.
+
+\subsection{Radial data and scaling}
+Fix integers $h\ge1$, $p\ge0$ and $A\ge1$ such that
+\begin{equation}
+ A^{2h}-|x|^{2h}\in\overline{Q_{2(h+p)}} .
+ \label{radial}
+\end{equation}
+Closure is in the fixed finite-dimensional coefficient space. Such data
+exist by Archimedeanity, with $h=1$ and possibly $p>0$. In particular
+$|x|\le A$ on $S$. Let $K=N-p$, choose a fixed $J\ge A$, and let $b_k$
+list the monomials $(x/J)^\alpha$ with $|\alpha|\le k$, once each. Write
+\[
+ M_k(L)=L(b_k b_k^\trans),\qquad
+ \tail_s(M)=\sum_{j>s}\lambda_j(M),
+\]
+where eigenvalues are in decreasing order. We use $\norm{\cdot}_*$
+for trace norm. For $|x|\le A$, $\norm{b_k(x)}^2\le
+\sum_{j=0}^k(A/J)^{2j}$. Keeping $J>A$ prevents basis vectors from
+growing with $k$.
+
+\claim{Theorem 1 (uniform stability).}
+For all $N$ above a controlled threshold the optimum of $L(f)$ is zero.
+For each $L\in\mathcal F_N$ with $0\le e\le1$, there is a probability
+measure $\mu$ on $Z$ such that, if $J>A$,
+\begin{equation}
+ \norm{M_K(L)-M_K(\mu)}_*\le C\sqrt e,\qquad
+ \tail_s(M_K(L))\le C e ,
+ \label{uniform}
+\end{equation}
+where $C$ is controlled. If $J=A$, with $m=K+1$, the corresponding
+right sides are
+\begin{equation}
+ C\min(m,m^2\sqrt e),\qquad C\min(m,m^3 e).
+ \label{critical}
+\end{equation}
+The growth factors at this critical scaling cannot be improved in general.
+
+Define the linearized critical cone and margin
+\begin{align*}
+ \mathcal C_z&=\{u:\nabla g_i(z)\cdot u\ge0\text{ for all active }i,\
+                  \nabla f(z)\cdot u=0\},\\
+ \chi&=\min_{z\in Z,\,|u|=1}
+ \max\big(\,|\nabla f(z)\cdot u|,\ \max_{i\ {\rm active}}-\nabla g_i(z)\cdot u\,\big).
+\end{align*}
+Ignore any empty inner maximum. If all $\mathcal C_z=\{0\}$, then
+$\chi>0$ and the first bound in \eqref{uniform} improves to $C'e$,
+with $C'$ allowed polynomial dependence also on $\chi^{-1}$.
+If $S$ has nonempty interior, the exponent $1$ in this case or $1/2$
+otherwise is best possible even at any sufficiently high \emph{fixed}
+order. This concerns feasible pseudo-moments, not necessarily measures.
+
+\claim{Theorem 2 (the exact loss).}
+Let $p_*$ be the least integer $p$ for which \eqref{radial} holds with
+some $A,h$. If $0\le p<p_*$, then for every sufficiently large fixed $N$
+there are feasible functionals with $e\to0$ and
+$\tr M_{N-p}(L)\to\infty$, at every fixed positive monomial scale.
+Thus $p_*$ is the exact number of final layers that must in general
+be discarded. For full-dimensional $S$ the closure can be omitted.
+
+Moreover $p_*=0$ if and only if there is no unit $u$ with
+\begin{equation}
+ g_i^{\rm top}(u)\ge0\qquad\text{for every even-degree generator }g_i.
+ \label{horizon}
+\end{equation}
+Here $g_i^{\rm top}$ is the highest homogeneous part. This same
+condition of \emph{no} common direction is equivalent both to boundedness
+of $\mathcal F_N$ at every sufficiently high order and to representability
+of every optimal $L$ by a probability measure on $Z$ through degree $2N$
+at every sufficiently high order.
+
+\claim{Theorem 3 (exact optimal face).}
+For all $N$ above a controlled threshold, every optimal $L$ decomposes
+uniquely as
+\begin{equation}
+ L(q)=\int_Z q\,d\mu+T(q_{2N}),
+ \label{decomp}
+\end{equation}
+where $\mu$ is a probability on $Z$ and $q_{2N}$ denotes the homogeneous
+part of degree $2N$, possibly zero. The functional $T$ on degree-$2N$
+forms can be any element of the recession cone, whose conditions are
+exactly
+\begin{equation}
+ T(g_i^{\rm top} a^2)\ge0\quad
+ (\,\deg g_i=2l,\ a\text{ homogeneous of degree }N-l\,),
+ \label{recession}
+\end{equation}
+including $g_0=1$. Thus exact optimality always recovers \emph{all}
+moments through degree $2N-1$. The last block is flat in the sense
+$\rank M_N=\rank M_{N-1}$ precisely when $T=0$.
+
+\subsection{Context}
+Nie \cite[Example~1.1]{Nie} already shows how a free last moment can
+prevent flat extension. Baldi and Mourrain \cite[Theorems~4.1, 4.4
+and 4.7]{BM} prove qualitative flat truncation and exactness under
+boundary Hessian assumptions, with order criteria involving interpolation
+and ideal data. A redundant ball constraint gives boundedness by a
+classical trace argument; see \cite[Lemma~3]{JH}. We use these results
+for comparison rather than as premises of our stability proof.
+
+Our estimates concern \emph{near-optimal} functionals and a matrix
+of growing size. They are distinct from approximating all feasible
+moments by measures on $S$ at a prescribed truncation, as in
+\cite{TT}, and from residual error bounds for algorithms on Boolean
+moment SDPs \cite{Kang}. We rely on the controlled certificate and
+division formulas of the companion paper \cite{BD}, included in the
+review archive. The norm, fixed scale, loss of layers and gap are all
+part of the conclusions.
+
+\section{First-order reduction at the minimizers}
+We recall the precise inputs from \cite[Sections~2--4]{BD}.
+There are controlled polynomials $P_z$ with
+\[
+ P_z(y)=\mathbf1_{z=y},\qquad \nabla P_z(y)=0\qquad(z,y\in Z).
+\]
+Control for polynomials includes degree and norm on the entire box.
+The zero count $s$ is controlled. The vector $v$ has blocks
+\[
+ v_0=1-\sum_z P_z,\qquad v_z=P_z(x)(x-z).
+\]
+
+\claim{Certificate with slack.}
+The scalar decomposition in \cite[Equation~(11)]{BD} shows that for
+some substantial $b>0$ and all sufficiently high orders,
+\begin{equation}
+ f-b|v|^2-\sum_z\sum_{j\ {\rm selected\ at}\ z} B_{zj}\in Q_{2N},
+ \qquad B_{zj}=g_j s_z^2\ell_{zj}^2\in Q_{2N}.
+ \label{slack}
+\end{equation}
+Indeed reserve $b=\delta/(32m_v)$ from each diagonal residual, where
+$m_v$ is the length of $v$ and $\delta$ the positive matrix margin there.
+The remaining coefficients have substantial minima, so the same scalar
+strict theorem \cite[Theorem~1.7]{BMstrict} applies. The terms $B_{zj}$
+from the initial square subtraction vanish at all zeros; their gradients
+are $\lambda_j\nabla g_j(z)$ at $z$ and zero elsewhere. We therefore
+have optimum zero by evaluation at any $z$, and
+\begin{equation}
+ L(|v|^2)\le e/b,\qquad 0\le L(B_{zj})\le e .
+ \label{first}
+\end{equation}
+
+\claim{Double zeros.}
+For a controlled polynomial $a$ vanishing in value and gradient at every
+$z$, $|L(a)|\le C e$ with a controlled threshold and constant. Indeed
+the exact division in \cite[Section~3.1]{BD} uses only these vanishing
+conditions, and gives $a=v^\trans H v$ with controlled symmetric $H$.
+Apply the strict scalar theorem to $M\pm H_{ij}$ with
+$M=1+\sup_{[-R,R]^n}|H_{ij}|$, and multiply by $(v_i\pm v_j)^2$
+with both matched and exchanged signs, now in scalar coordinates.
+This gives
+\[
+ 2|L(H_{ij}v_i v_j)|\le M L(v_i^2+v_j^2).
+\]
+Sum and use \eqref{first}. We use this estimate only for a fixed list
+of constructions with polynomially many indices, not for degrees that
+grow with $N$.
+
+\claim{First jets.}
+Put $w_z=L(P_z^2)$, $m_z=L(P_z^2(x-z))$. For each required controlled
+$a$, subtract $\sum_z P_z^2(a(z)+\nabla a(z)\cdot(x-z))$ to obtain
+\begin{equation}
+ L(a)=\sum_z\left(w_z a(z)+\nabla a(z)\cdot m_z\right)+O(Ce).
+ \label{jet}
+\end{equation}
+Applying this to $1$, $P_z P_y$ for $z\ne y$, $P_zv_0$ and $P_zv_y$
+for $z\ne y$ gives
+\[
+ \sum_z w_z=1+O(Ce),\qquad L(P_zP_y),\ L(P_zv_0),\ L(P_zv_y)=O(Ce)
+ \quad(z\ne y).
+\]
+The $P_zv_0$ bound holds for every $z$, including $s=1$.
+Here and below $C$ can change by controlled factors.
+Nonnegativity gives $w_z\ge0$, and Cauchy--Schwarz with \eqref{first}
+gives $|m_z|\le C\sqrt e$ for $e\le1$. Put
+$\omega_z=w_z/\sum_y w_y$ or take arbitrary probability weights if
+the sum vanishes. Then $\sum_z|\omega_z-w_z|=|1-\sum_z w_z|\le Ce$.
+The measure in Theorem~1 is $\mu=\sum_z\omega_z\delta_z$.
+
+For the linear improvement use \eqref{jet} on $P_z^2 g_i$ for every
+active $i$. Positivity gives $\nabla g_i(z)\cdot m_z\ge-Ce$.
+Apply \eqref{jet} also to $B_{zj}$ and use \eqref{first} to get
+$|\lambda_j\nabla g_j(z)\cdot m_z|\le Ce$.
+Stationarity gives $|\nabla f(z)\cdot m_z|\le Ce$.
+If every critical cone is zero then $\chi>0$ by compactness, so
+$|m_z|\le Ce/\chi$.
+
+\section{Tensor recurrence and trace norm}
+Work in the real Hilbert space of polynomials of degree at most $N$
+modulo the nullspace of $\langle a,b\rangle=L(ab)$. Denote the class
+of $a$ by $[a]$. Write $y=x/J$, $\rho=A/J$. For each word $w$ of
+length $k$ on $\{1,\ldots,n\}$, let $y_w$ be the product of the
+corresponding coordinates of $y$, with $y_\emptyset=1$. Form columns
+in this Hilbert space
+\[
+ U_w=[y_w],\qquad V_w=\sum_z y_w(z)[P_z],\qquad E_w=U_w-V_w .
+\]
+Let $u_k,v_k,d_k$ be the respective Hilbert--Schmidt norms over words
+of length $k$. Multiple words can represent one monomial; selecting one
+occurrence per monomial is an orthogonal compression.
+
+\subsection{Bounds at each length}
+For any polynomial $q$ of degree at most $K-h$,
+\begin{equation}
+ \sum_{|a|=h}\norm{[y_a q]}^2\le\rho^{2h}\norm{[q]}^2.
+ \label{shift}
+\end{equation}
+Indeed the sum uses all ordered words and equals
+$L(|x|^{2h}q^2)/J^{2h}$. Multiply \eqref{radial} by $q^2$ and apply
+$L$, using continuity at the fixed cap. For the first few shifts
+on low-degree polynomials, the same estimate with a fixed constant
+instead of the displayed factor holds by iterating an ordinary ball
+certificate from Archimedeanity. Its degree cost fits for all sufficiently
+high orders since we only need it on $1$, the coordinates of $v$,
+and a fixed number of their shifts.
+
+For $k<h$ we have $u_k\le C$ and $d_k\le C\sqrt e$. The latter
+estimate starts at $E_\emptyset=[v_0]$ and uses the identity on
+polynomial representatives
+\begin{equation}
+ E_{iw}=y_i E_w+J^{-1}\sum_z y_w(z)v_{z,i}.
+ \label{one-step}
+\end{equation}
+We are not assuming that coordinate multiplication acts on the
+entire truncated quotient. The same fixed-length telescoping, starting
+at zero, bounds the family $[(y_a-y_a(z))P_z]$ over $|a|=h$ by
+$C\sqrt e$ for each $z$, since $(y_i-y_i(z))P_z=v_{z,i}/J$.
+
+For $h\le k\le K$ split a word into prefix $a$ of length $h$ and
+suffix $w$ of length $k-h$. Then
+\[
+ E_{aw}=y_a E_w+\sum_z y_w(z)(y_a-y_a(z))P_z .
+\]
+Use \eqref{shift} on the first term, taking $K-h\ge\max_z\deg P_z$.
+For the second use $\sum_{|w|=j}|y_w(z)|^2\le\rho^{2j}$. This yields
+\[
+ u_k\le\rho^h u_{k-h},\qquad
+ d_k\le\rho^h d_{k-h}+C\rho^{k-h}\sqrt e.
+\]
+Since $\rho>0$ is fixed, a loss of a fixed number of factors
+$\rho^{-1}$ is harmless. Iteration and the bound on the selector
+columns give
+\begin{equation}
+ u_k+v_k\le C\rho^k,\qquad d_k\le C(k+1)\rho^k\sqrt e.
+ \label{words}
+\end{equation}
+
+\subsection{The two matrix estimates}
+Concatenate all columns through length $K$ as matrices $U,V,E$.
+Let $W_{zw}=y_w(z)$ and let $P$ have columns $[P_z]$, so $V=PW$.
+By \eqref{jet},
+\[
+ \norm{P^*P-\operatorname{diag}(\omega)}_*\le Ce,\qquad
+ \norm W_{\HS}^2\le s\sum_{k=0}^K\rho^{2k}.
+\]
+Here $*$ denotes the adjoint and $\HS$ the Hilbert--Schmidt norm.
+The full word Gram error is
+\[
+ U^*U-W^*\operatorname{diag}(\omega)W
+ =U^*E+E^*V+W^*(P^*P-\operatorname{diag}(\omega))W.
+\]
+Use $\norm{D^*F}_*\le\norm D_{\HS}\norm F_{\HS}$ and \eqref{words}.
+For $\rho<1$ the sums of $\rho^{2k}$ and $(k+1)^2\rho^{2k}$ are
+bounded, giving the first bound in \eqref{uniform}.
+For $\rho=1$ they are $O(K+1)$ and $O((K+1)^3)$, giving
+$C(K+1)^2\sqrt e$. In the latter case the sum of the two traces is
+also at most $C(K+1)$. Compress to one word per monomial.
+
+For the tail, project the columns onto the range of $P$, a subspace
+of dimension at most $s$. Since $V$ lands there, the squared
+Hilbert--Schmidt error is at most $\norm E_{\HS}^2$, including
+after selecting one representative per monomial. The minimum-trace
+principle for eigenvalues now gives the second bounds in
+\eqref{uniform} and \eqref{critical}, with the trivial trace bound
+available as well.
+
+\subsection{Why a zero critical cone gives a linear error}
+Suppose $\rho<1$ and all $\mathcal C_z=\{0\}$. Let $c_k$ be the
+Hilbert--Schmidt norm over $z$ and $|w|=k$ of $\langle P_z,E_w\rangle$.
+We have $c_0\le Ce$. By \eqref{one-step} and the Hankel identity
+for multiplication,
+\[
+ \langle P_z,E_{iw}\rangle
+ =y_i(z)\langle P_z,E_w\rangle
+   +J^{-1}\langle v_{z,i},E_w\rangle
+   +J^{-1}\sum_t y_w(t)\langle P_z,v_{t,i}\rangle.
+\]
+All degrees fit for $|w|<K$. The final inner products are $O(C'e)$
+by the first-jet estimates, including the diagonal $m_z$.
+The middle term is bounded in family norm by $C\sqrt e\,d_k$.
+Therefore
+\[
+ c_{k+1}\le\rho c_k+C'(k+1)\rho^k e,\qquad
+ c_k\le C'(k+1)^2\rho^k e .
+\]
+It follows that $\norm{P^*E}_{\HS}\le C'e$. Expanding
+$U^*U-V^*V=E^*E+W^*P^*E+E^*PW$ proves the linear improvement.
+
+\section{Sharpness}
+\subsection{Growth at critical scaling}
+Take the interval generated by $1-x^2$ with $f=(x-1)^2$, $A=J=1$,
+$K=N$. The selected subset at the zero can be empty, since the ambient
+Hessian equals two. The point mass at $1-t$ has $e=t^2$ for $0\le t\le1$,
+and the only comparison is $\delta_1$. The absolute trace difference is
+\[
+ \sum_{j=0}^K(1-(1-t)^{2j})\asymp\min(K+1,(K+1)^2 t)\qquad(K\ge1),
+\]
+as seen by using $j\ge K/2$ for the lower bound.
+
+For the tail take the equal mixture at $1$ and $1-t$, where
+$0<t\le1/(2K)$; then $e=t^2/2$. Its rank-two matrix is
+$(u u^\trans+v v^\trans)/2$, with $u_j=1$, $v_j=(1-t)^j$,
+$0\le j\le K$. The two-column Gram formula gives, with $m=K+1$,
+\[
+ \lambda_1\le m,\qquad
+ \lambda_1\lambda_2=\tfrac14\sum_{0\le i<j\le K}(v_i-v_j)^2.
+\]
+By Bernoulli's inequality $v_i-v_j\ge(j-i)t/2$ in this range.
+Since $\sum_{i<j}(j-i)^2=m^2(m^2-1)/12$,
+\[
+ \lambda_2\ge e m(m^2-1)/96\ge e m^3/128 .
+\]
+Thus the cubic factor in \eqref{critical} is necessary, and at
+$t=1/(2K)$ the tail already attains order $K+1$. This is a statement
+about the growth and crossover scales, not the best numerical constants.
+
+\subsection{The exponents at fixed order}
+Suppose $S$ has interior, and $0\ne u\in\mathcal C_z$ for some $z$.
+Fix $N$ large enough. Choose a probability measure $\nu$ with positive
+density on a ball where all nonzero generators are strictly positive.
+Such a ball exists since a finite union of proper algebraic hypersurfaces
+has empty interior. Its localizing matrices, that is, the Gram matrices
+of $\int g_i q^2\,d\nu$ on $\deg q\le N-\lceil\deg g_i/2\rceil$, are
+positive definite.
+
+At $z+tu$ for small $t>0$ we have $g_i\ge-Ct^2$ by linearization.
+The evaluation localizers are therefore bounded below by $-C_N t^2 I$
+in coefficient coordinates. With a sufficiently large fixed $c_N$,
+\[
+ L_t=(1-c_N t^2)\ev_{z+tu}+c_N t^2\nu
+\]
+is feasible for all small $t>0$. Its gap is $O_N(t^2)$ because
+$\nabla f(z)\cdot u=0$. Yet the polynomial $P_z^2\,u\cdot(x-z)$
+vanishes on $Z$ and has value $t|u|^2+O_N(t^2)$ under $L_t$.
+At this fixed order it is a linear combination of entries of $M_K$
+once its degree is at most $2K$. Thus no exponent greater than $1/2$
+is possible, even if the point $z+tu$ itself is infeasible.
+
+In the linear case, mixing a minimizer with a point of $S$ where $f>0$
+excludes exponents greater than one by testing $f$. Such a point exists
+since $Z$ is finite. Similarly mixing an optimal atom with $\nu$ in
+proportion $t$ gives a tail at least a positive multiple of $t$ at
+each fixed large $N$, since $M_K(\nu)$ is positive definite and the
+matrix size exceeds $s$. This proves the claimed sharpness.
+
+\section{Exact optimizers and the recession cone}
+Assume $e=0$. Then \eqref{first} gives $[v]=0$ coordinatewise.
+For every $q$ of degree at most $N$, Taylor division of $q(x)-q(z)$
+by the coordinates of $x-z$ and Cauchy--Schwarz give
+\[
+ L(P_z q)=q(z)L(P_z),\qquad L(q)=\sum_z q(z)L(P_z).
+\]
+In the second equality use $[v_0]=0$. Taking $q=P_z$ in the first
+gives $L(P_z)=w_z\ge0$, with the weights summing to one. For
+$\mu=\sum_z w_z\delta_z$ we have
+\[
+ L(q^2)-\int q^2\,d\mu=
+ \left\|[q]-\sum_z q(z)[P_z]\right\|^2\ge0 .
+\]
+Thus $T'=L-\mu$ is positive semidefinite on squares and $T'(1)=0$.
+
+Any such functional vanishes through degree $2N-1$. Indeed $1$ is a
+null column. If a monomial $a$ of degree at most $N-2$ is a null
+column then $T'((x_i a)^2)=T'(a\cdot x_i^2 a)=0$ by Cauchy--Schwarz.
+This gives nullity through degree $N-1$, sufficient by products.
+Only the homogeneous functional $T$ of \eqref{decomp} remains.
+
+For a generator of degree $2l$, including $g_0=1$, and a homogeneous
+$a$ of degree $N-l$, take $q=a-\sum_z a(z)P_z$. With
+$N-l>\max_z\deg P_z$, $q$ has top part $a$ and vanishes on $Z$.
+Thus $T(g_i^{\rm top}a^2)=L(g_iq^2)\ge0$.
+Conversely every $T$ satisfying \eqref{recession}, extended by zero
+on lower degrees, is nonnegative on $Q_{2N}$: odd-degree generators
+cannot reach degree $2N$ in a whole term. It is a recession direction
+of $\mathcal F_N$, and adding it to $\mu$ gives an optimal $L$ when
+$2N>\deg f$. Every recession direction has mass zero and is positive
+semidefinite on squares. The null-column argument above proves these
+are all the recession directions. Uniqueness follows from $w_z=L(P_z)$.
+
+\claim{Removing the last-block error.}
+Write
+\[
+ M_N(L)=\begin{pmatrix}D&B_1\\ B_1^\trans&H\end{pmatrix},\qquad
+ D=M_{N-1}(L).
+\]
+For $\mu$ the evaluation vectors on its support are already independent
+through degree $N-1$ by the selectors. In a Gram realization the high
+columns lie in the span of the low ones. Hence the bottom block for
+$\mu$ is $B_1^\trans D^\dagger B_1$, with $\dagger$ the Moore--Penrose
+inverse. The only change for $L$ is the positive semidefinite block
+$H-B_1^\trans D^\dagger B_1$, precisely the homogeneous moment block
+of $T$ with the given scaling. The rank increases by the rank of this
+block, which vanishes exactly when $T=0$ since products span degree-$2N$
+forms. Replacing $H$ by $B_1^\trans D^\dagger B_1$ therefore recovers
+the entire atomic moment matrix. This proves Theorem~3.
+
+\section{How many layers must be discarded?}
+\subsection{Optimality of the integer lag}
+For $1\le k\le N$, boundedness of $L(|x|^{2k})$ over $\mathcal F_N$
+is equivalent to
+\begin{equation}
+ M-|x|^{2k}\in\overline{Q_{2N}}\quad\text{for some }M\ge1.
+ \label{bipolar}
+\end{equation}
+One direction follows by positivity. For the other take any common
+bound $M\ge1$. Every functional nonnegative on $Q_{2N}$ has nonnegative
+mass. If the mass is positive, normalize. If it is zero, add an
+arbitrarily small positive multiple of evaluation at a feasible point
+and pass to the limit. The finite-dimensional bipolar theorem gives
+\eqref{bipolar}.
+
+If $p<p_*$ and $k=N-p\ge1$, there are consequently feasible $H_j$
+with $R_j=H_j(|x|^{2k})\to\infty$. For sufficiently high fixed $N$,
+$0\le H_j(f)\le \sup_S f+1$, by \eqref{slack} and strict positivity
+applied to $\sup_S f+1-f$. Fix $z\in Z$ and put, for $R_j\ge1$,
+\[
+ L_j=(1-R_j^{-1/2})\ev_z+R_j^{-1/2} H_j .
+\]
+These feasible functionals have gaps tending to zero, while
+$L_j(|x|^{2k})\ge\sqrt{R_j}$. The ordinary scaled monomial trace
+diverges as well: all diagonal entries are nonnegative and at fixed
+$k$ the multinomial weights and rescaling cost a finite factor.
+The atomic comparison set is compact at this order.
+Conversely Theorem~1 applies to any witnesses of \eqref{radial}
+with $p=p_*$. This identifies the least lag, without giving a finite
+a priori search bound for $h$.
+
+When $S$ has interior, integrate over a ball where every generator is
+strictly positive. The localizing matrices are positive definite.
+For a convergent sequence of polynomials in $Q_{2N}$, their integrals
+are bounded, hence the traces of their positive semidefinite Gram
+factors are bounded by the fixed smallest localizer eigenvalues.
+Extract a subsequence of these factors to obtain closure.
+
+\subsection{A geometric test for zero lag}
+A common unit direction $u$ in \eqref{horizon} gives a nonzero recession
+direction at every large $N$, by evaluating the highest homogeneous part
+at $u$. Adding arbitrary multiples to an optimal evaluation violates
+both boundedness and full representability, by Theorem~3. Furthermore
+applying this same homogeneous evaluation at order $h$ to any proposed
+zero-lag \eqref{radial} gives $-1$, an immediate contradiction.
+
+Conversely suppose there is no such direction. On the unit sphere put
+$d_i=g_i^{\rm top}$ for the even-degree generators except $g_0$.
+There are continuous $a_i$ with $-\sum_i a_i^2d_i>2$ on the sphere:
+use a common large multiple of $\sqrt{\max(-d_i,0)}$ and compactness.
+Approximate uniformly by polynomials to retain a value greater than one.
+Apply strict Putinar to $-1-\sum_i a_i^2 d_i$ on the sphere with
+generators $\pm(1-|x|^2)$, then restrict to the sphere. This gives
+$-1=\sigma_0+\sum_i a_i^2 d_i$ there, with $\sigma_0$ a sum of squares.
+
+Average under $x\mapsto-x$ to split each square into its even and odd
+parts. For a sufficiently large power of two $h$, homogenize the factors
+of $\sigma_0$ to degree $h$ and those at $d_i$ to degree
+$h-\deg(d_i)/2$. To adjust parity first replace $b^2$ by
+$\sum_j(x_j b)^2$ on the sphere when necessary, then multiply the
+homogeneous pieces of each factor by suitable powers of $|x|^2$.
+This gives an identity of forms
+\[
+ -|x|^{2h}=S_0+\sum_i S_i d_i
+\]
+with homogeneous sum-of-squares multipliers.
+
+Set $F=-|x|^{2h}-2\sum_i S_i g_i$. Its top part is
+$|x|^{2h}+2S_0$. The polynomial $1+|x|^{2h}$ is interior to the
+sum-of-squares cone through degree $2h$. Indeed for $a=1$, $b=|x|^2$,
+\[
+ a^h+b^h-2^{1-h}(a+b)^h
+\]
+is a sum of squares by induction on powers of two. Use
+$a^{2j}+b^{2j}=(a^j-b^j)^2/2+(a^j+b^j)^2/2$ and factor the remaining
+difference of squares using the previous inequality. Also
+$(1+|x|^2)^h$ has a positive diagonal Gram matrix in all monomials
+through degree $h$, which gives interiority by surjectivity of the
+Gram map. Thus $1+F(tx)/t^{2h}$ is a sum of squares for all sufficiently
+large $t$, by coefficient convergence. Scaling back gives
+$t^{2h}-|x|^{2h}\in Q_{2h}$, even without taking closure.
+
+Now \eqref{shift} with $p=0$ and the short initial shifts bound all
+$u_k$ for $k\le N$, hence give boundedness of $\mathcal F_N$ for
+each large $N$. The zero-gap case of Theorem~1 gives full
+representability. This finishes Theorem~2.
+
+\section{Every positive lag occurs}
+Fix an integer $p\ge1$, let $a=p+1$ and take
+\[
+ g_1=(1-x^2)(1+y^{2a-2}),\qquad g_2=1-y^2,\qquad g_3=1-y^{2a-2}.
+\]
+These describe $[-1,1]^2$ and
+\[
+ 3-x^2-y^2=g_1+g_2+g_3+(xy^{a-1})^2 .
+\]
+Thus \eqref{radial} holds with $h=1$, $A=\sqrt3$ and lag $p$.
+Take $f=x^2+y^2$, with strictly positive ambient Hessian at its
+only zero. We show not just failure of the next matrix layer, but
+divergence in scalar degree $2K+1$.
+
+Fix large $N$ and $K=N-p$. Let $\nu$ be uniform on the segment
+$\{(x,0):|x|\le1/2\}$. There is a constant $C_N\ge1$ such that
+for all $T\ge1$ and all $b$ of degree at most $N-a=K-1$,
+\[
+ (T^2-1)b(T,0)^2\le C_N T^{2K}\int g_1 b^2\,d\nu .
+\]
+This is a finite-dimensional coefficient norm bound on $b(x,0)$.
+Put $\beta=T^{-1/2}$, $\alpha=\beta T^{-2K}/(2C_N)$.
+For large $T$,
+\[
+ L=(1-\beta-\alpha)\ev_{(0,0)}+\beta\nu+\alpha\ev_{(T,0)}
+\]
+is feasible. The only negative localizer contribution comes from
+$g_1$ at $(T,0)$, and the last estimate pays for it because the degree
+cap there is indeed $N-a$. We have
+\[
+ L(f)=O(\beta)\longrightarrow0,\qquad
+ L(x^{2K+1})=\beta T/(2C_N)\longrightarrow\infty .
+\]
+Fixed positive scaling does not change divergence. By Theorem~1 no
+smaller lag works here, so $p_*=p$. The half-layer obstruction is an
+example, not a claim that the first omitted scalar degree diverges
+for every presentation. Nor is there a contradiction with Theorem~3:
+the gap tends to zero but is not zero.
+
+\section*{Disclosure}
+This research manuscript and its separate internal mathematical checks
+were produced with OpenAI AI systems. The checks are not external peer
+review or verification by a proof assistant. The proof uses no numerical
+experiment. No bound for floating-point violations of feasibility or
+iteration counts of a solver is claimed.
+
+\begin{thebibliography}{BMS}
+\small\raggedright
+\bibitem[BD]{BD} \emph{Polynomial degree bounds at boundary zeros:
+a quantitative boundary Hessian theorem for quadratic modules}.
+Companion research manuscript, 15 December 2026. Included in the archive.
+\bibitem[BM]{BM} L. Baldi and B. Mourrain.
+\emph{Exact moment representation in polynomial optimization}.
+\arx{2012.14652v5}.
+\bibitem[BMS]{BMstrict} L. Baldi and B. Mourrain.
+\emph{On the effective Putinar's Positivstellensatz and moment
+approximation}. \arx{2111.11258v4}.
+\bibitem[JH]{JH} C. Josz and D. Henrion.
+\emph{Strong duality in Lasserre's hierarchy for polynomial optimization}.
+\arx{1405.7334}.
+\bibitem[K]{Kang} S. Kang. \emph{Benign degeneracy for first-order methods
+in exact Boolean moment-SOS relaxations}. \arx{2610.20270v2}.
+\bibitem[N]{Nie} J. Nie.
+\href{https://mathweb.ucsd.edu/~njw/PUBLICPAPERS/FlaTrn.pdf}
+{\emph{Certifying convergence of Lasserre's hierarchy via flat truncation}}.
+Author's manuscript, Example~1.1.
+\bibitem[TT]{TT} H. A. Tran and K.-C. Toh.
+\emph{On the convergence rates of moment-SOS hierarchies approximation
+of truncated moment sequences}. \arx{2507.00572v1}.
+\end{thebibliography}
+\end{document}

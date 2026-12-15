@@ -1,0 +1,20 @@
+Hidden.lean: OK
+check.sh: OK
+lean-toolchain: OK
+Verified Mathlib and eight dependency checkouts.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'LocalLimits.Hidden.extract_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.ell4_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.ell4_pert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.not_quadratic_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.not_polynomial_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.CL_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.pert_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.hidden_on_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.hidden_on_valley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.normal_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.restricted_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLimits.Hidden.exposed_not_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 14 reports; only propext, Classical.choice, Quot.sound.

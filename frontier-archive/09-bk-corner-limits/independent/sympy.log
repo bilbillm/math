@@ -1,0 +1,11 @@
+main00: 4 exact positive leading determinants
+main11: 3 exact positive leading determinants
+main10: 8 exact positive leading determinants
+EO0: 2 exact positive leading determinants
+OE0: 2 exact positive leading determinants
+EO1: 2 exact positive leading determinants
+OE1: 2 exact positive leading determinants
+EO01: 1 exact positive leading determinants
+EO10: 1 exact positive leading determinants
+EO11: 1 exact positive leading determinants
+PASS independent SymPy ring identity; nonzero support sizes target 16 whole RHS 16 base 329 ordered positive branch 400

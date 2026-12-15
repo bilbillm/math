@@ -1,0 +1,11 @@
+main00 positive definite, dimension 4
+main10 positive definite, dimension 8
+main11 positive definite, dimension 3
+EO0 positive definite, dimension 2
+EO01 positive definite, dimension 1
+EO1 positive definite, dimension 2
+EO10 positive definite, dimension 1
+EO11 positive definite, dimension 1
+OE0 positive definite, dimension 2
+OE1 positive definite, dimension 2
+PASS: 67 upper/lower triangular entries; 430 Laurent monomials checked over Q(sqrt(2))

@@ -1,0 +1,532 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Sharp corner constants for two sum-of-squares hierarchies on the square},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}Sharp corner constants on the square\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\DeclareMathSizes{8}{8}{6}{5}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research manuscript\enspace$\cdot$\enspace 15 December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries Sharp corner constants for two\\[3pt]sum-of-squares hierarchies on the square\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+For two examples of Baldi and Ko\v{c}vara, we determine the leading constants in the quartic decay of the relaxation error. At order \(N\), the limits of \(N^4\) times the errors are \((\sqrt2-1)^4\) and \(4(\sqrt2-1)^4\), respectively. Weighted Chebyshev comparison gives finite-order lower bounds, including a distinction between odd and even orders. For the upper bounds we construct a band-limited sum of squares at a corner and transfer it to polynomials without introducing products of constraints. The construction uses a finite identity over \(\mathbb Q(\sqrt2)\); all entries and a verification procedure are included. The proposed finite-order equalities remain a separate question.
+
+\section{Two presentations of the square}
+
+On \([-1,1]^2\) consider an objective \(f\) and generators \(\mathcal G\). At order \(N\) a certificate for the shift \(a\) is a polynomial identity
+\[
+ f+a=\sum_j p_j^2+\sum_{G\in\mathcal G}G\sum_j q_{G,j}^2,\qquad
+  2\deg p_j\le2N,\quad\deg G+2\deg q_{G,j}\le2N ,
+\]
+with finitely many real polynomials. This is the ordinary quadratic module: one may not multiply two different generators together. Write \(g_N,e_N\) for the infima of feasible shifts in the two rows below, with the numbering of \cite[\sref{3.2}]{BK}:
+\[
+\begin{array}{c|c|c|c}
+\text{problem}&f&\mathcal G&\text{error}\\ \hline
+5&(1-X)(1-Y)&1-X,1+X,1-Y,1+Y&g_N\\
+6&(1-X^2)(1-Y^2)&1-X^2,1-Y^2&e_N
+\end{array}
+\]
+Both true minima are zero. Thus these errors are nonnegative and are the negatives of the lower bounds in \cite{BK}, where \(N=\omega\). With the full preordering both products would be allowed from the start.
+
+\claim{Theorem A (asymptotic constants).}
+Let \(\beta=\sqrt2-1\) and \(r_N=(\log N/N)^{2/3}\). As \(N\to\infty\),
+\[
+ \boxed{\displaystyle
+   g_N=\frac{\beta^4}{N^4}\bigl(1+O(r_N)\bigr),\qquad
+   e_N=\frac{4\beta^4}{N^4}\bigl(1+O(r_N)\bigr).}
+\]
+Using \((2N)^4\) in place of \(N^4\) multiplies both limits by \(16\).
+
+\claim{Theorem B (finite comparisons).}
+For every integer \(k\ge1\),
+\[
+ g_{k+1}\ge \frac{\beta^4}{k^2(k^2-\beta^2)},\qquad
+ e_{2k+1}\ge \frac{\beta^4}{4k^2(k^2-\beta^2)}.
+ \tag{1}
+\]
+For \(k\ge2\), put \(s_*=k/\beta-1\). Then \(e_{2k}\ge [4s_*^2(s_*^2-1)]^{-1}\).
+
+\claim{Prior work and scope.}
+Baldi and Slot \cite[Theorem 4 and \sref{5}]{BS} treated the quadratic example, proving a lower degree bound of order \(\varepsilon^{-1/8}\). Taveira Blomenhofer et al.\ \cite[Theorems 2.10 and 2.12]{BG} give matching fourth-power error orders for this example. The linear presentation also has this order by their Theorem 2.19 for the upper bound (the module is Archimedean by the identity in \sref{10}, and active gradients are independent) and a substitution for the lower bound: \(X\mapsto2X^2-1,\ Y\mapsto2Y^2-1\) gives \(e_{2N}\le g_N/4\). Indeed \(1-X\) becomes \(2(1-X^2)\), while \(1+X\) becomes \(2X^2\), and similarly in \(Y\).
+
+The constants in Theorem A were predicted by the numerical formulas in \cite[(9)--(10)]{BK}. Theorem B proves the lower-bound direction for the errors. To compare even orders, set \(\alpha=2\beta\); then
+\[
+ \frac{1}{4s_*^2(s_*^2-1)}
+   =\frac{\alpha^4/4}{(2k-\alpha)^2((2k-\alpha)^2-\alpha^2)}.
+\]
+The authors report numerical agreement in Problem 6 for the tested odd orders and the tested even orders from eight onwards, not for orders four and six. Our lower bounds also apply to four and six. We neither prove finite-order equality in general nor determine the second term.
+
+\claim{Proof strategy.}
+The restrictions of a certificate to the two axes control its derivative at their intersection. On the diagonal, a negative interpolation node forces a bound in the opposite direction. Sections 2--5 combine these restrictions to prove Theorem B, hence the lower half of Theorem A. For the upper half we need a vector of functions whose squared norm is a constant plus \(u^2v^2\), with one parity class forbidden. The evident square \((uv)^2\) is exactly that forbidden class. Sections 6--8 construct a substitute; Sections 9--10 transfer it to a polynomial certificate with a small loss in the degree budget.
+
+\claim{Conventions.}
+Write \(T=T_k(1-t)\) and \(S=U_{k-1}(1-t)\), so \(T=\cos(k\theta)\), \(S=\sin(k\theta)/\sin\theta\) when \(t=1-\cos\theta\). Thus
+\[
+         T^2+t(2-t)S^2=1,\quad T(0)=1,\quad T'(0)=-k^2,\quad S(0)=k.
+\]
+\section{Axis comparison}
+
+Suppose a real polynomial vector \(R(t)\) of degree at most \(k\) satisfies
+\[
+            \|R(t)\|^2\le \tfrac12(1+(1-t/2)^{-1})\qquad(0\le t<2).
+\]
+Then
+\[
+                     \|R'(0)\|\ \le\ k^2+k/\sqrt2.                  \tag{2}
+\]
+Consider the scalar polynomials
+\[
+ p=T-\sqrt2\,t S,\qquad q=T,\qquad P=T+\sqrt2\,(2-t)S .
+\]
+Direct expansion gives
+\(
+ (2-t)p^2+2q^2+tP^2=4
+\)
+and \((2-t)p=2q-tP\). The polynomial \(P\) has one simple root \(u_j\) in each interval
+\[
+      1-\cos((j-1)\pi/k)<t<1-\cos(j\pi/k),\qquad 1\le j\le k.
+\]
+Indeed its endpoint signs are \((-1)^{j-1},(-1)^j\), with \(P(0)>0\) and \(P(2)=(-1)^k\). At these roots \(T=-\sqrt2(2-t)S\) has sign \((-1)^j\). Thus \(R_*=(p+q)/2\) attains the displayed norm bound at all \(u_j\), with alternating signs \((-1)^j\), by equality in weighted Cauchy--Schwarz. At zero \(R_*(0)=1\). Interpolate the derivative at zero at \(0,u_1,\ldots,u_k\). The coefficient of the zeroth value is \(-\sum 1/u_j<0\); the coefficient of \(R(u_j)\) has sign \((-1)^{j-1}\) by the Lagrange formula. Hence the triangle inequality is sharp for \(R_*\), which gives (2) since \(R_*'(0)=-k^2-k/\sqrt2\).
+
+\section{Diagonal comparison}
+
+Let \(a>0\), and let \(D(t)\) be a polynomial vector of degree at most \(k\) taking values in an orthogonal direct sum of two real Euclidean spaces. Empty summands are allowed. Set
+\[
+       W(t)=\operatorname{diag}\bigl(\sqrt{1-t/2}\,\mathrm{Id},\mathrm{Id}\bigr)
+           \qquad(t<2).
+\]
+Assume
+\[
+ \begin{aligned}
+ &\|D(0)\|=1,\qquad\|D'(0)\|\le 2k^2+\sqrt2\,k,\\
+ &\|W(t)D(t)\|^2\le 1+t^2/a &&(0<t<2),\\
+ &\|W(t)D(t)\|^2\ge 1+t^2/a &&(t<0).
+ \end{aligned}                                                       \tag{3}
+\]
+We claim \(a\ge\beta^4/[k^2(k^2-\beta^2)]\).
+
+Suppose otherwise. Choose \(s>k/\beta\) so that \(1/a=s^2(s^2-1)\), and put \(b=1+2s,\ c=s(s+1)\). Define
+\[
+ Q=T(1-ct)+t S(b-ct),\qquad
+ P=-(2-t)S(1-ct)+T(b-ct).
+\]
+Both have degree at most \(k\) by cancellation in \(T+tS\) and \(T-(2-t)S\). The weighted rotation identity gives
+\[
+    (2-t)Q^2+tP^2=(2-t)(1-ct)^2+t(b-ct)^2=2+2t^2/a.
+\]
+Also
+\[
+     Q(0)=1,\qquad Q'(0)=-(s-k)^2-(s-k)<-2k^2-\sqrt2\,k.
+\]
+There are precisely \(k-1\) positive simple roots \(v_j\) of \(P\), one between consecutive zeros of \(T\) in increasing order, and one simple negative root \(v_0\). Indeed the first zero of \(T\) is \(1-\cos(\pi/(2k))\ge1/(2k^2)>1/c\), by concavity of sine on \([0,\pi/2]\). Hence at those \(k\) zeros \(P\) has the successive signs of \(S\), starting positive. Furthermore \(P(0)=b-2k>0\), while
+\[
+ P(-x)\sim 2^{k-1}(b-1-c)x^k<0\qquad(x\to+\infty).
+\]
+For this last formula use \(T-(2-t)S=-S-U_{k-2}(1-t)\), interpreting \(U_{-1}=0\), and \(P=(1-ct)(T-(2-t)S)+(b-1)T\). At any of these roots \(TQ=1-ct\) by the inverse rotation. Thus \(Q(v_0)>0\) and \(Q(v_j)\) has sign \((-1)^{j+1}\) for \(1\le j<k\).
+
+Now express evaluation at \(v_0\) by Hermite interpolation from the value and first derivative at zero and the values at \(v_1,\ldots,v_{k-1}\). The first coefficient is
+\((1+v_0\sum 1/v_j)\prod(1-v_0/v_j)\), the derivative coefficient is \(v_0\prod(1-v_0/v_j)<0\), and the other coefficients have signs \((-1)^{j-1}\) by the Lagrange formula with an extra squared zero. The first coefficient is positive: the sum of all reciprocals of the roots of \(P\) is \(-P'(0)/P(0)\), and \(P'(0)>0\) as shown below. Empty products and sums have their usual meanings.
+
+In fact
+\[
+ P'(0)=k+2k(k^2-1)/3+2kc-bk^2-c
+       =k(2k-1)(k-1)/3 +(2k-1)s(s+1)-2s k^2>0 .
+\]
+Here \(S'(0)=-k(k^2-1)/3\), and \(s>k/\beta>2k\) implies \((2k-1)(s+1)>2k^2\). Therefore
+\(1+v_0\sum_{j\ge1}1/v_j=-v_0P'(0)/P(0)>0\).
+
+Multiply the interpolation formula for \(D\) by \(W(v_0)\). Its norm at the evaluation point is bounded below by \(\sqrt{1+v_0^2/a}=\sqrt{1-v_0/2}\,Q(v_0)\), while the norm of \(W(v_0)\) equals \(\sqrt{1-v_0/2}\) or is at most that if the first summand is empty. At positive nodes,
+\[
+   \|D(v_j)\|\le\frac{\sqrt{1+v_j^2/a}}{\sqrt{1-v_j/2}}=|Q(v_j)|.
+\]
+The bounds at zero agree with or strictly improve on the norms of \(Q(0),Q'(0)\). By the coefficient signs the triangle inequality is sharp for the scalar \(Q\), and the derivative term for \(D\) is strictly smaller. This contradicts the lower bound at \(v_0\), proving the claim.
+
+\section{Transfer from the two square problems}
+
+For each problem we exhibit \(R,D\) as above with \(R(0)=D(0)\) and \(2R'(0)=D'(0)\). It suffices to consider positive shifts, since a zero shift permits arbitrarily small positive ones.
+
+\claim{Problem 5.} Put \(x=1-X,\ y=1-Y\) in \([0,2]\). At order \(k+1\) any unweighted square factor has degree at most \(k\), since terms of degree \(2k+2\) could arise only in the unweighted SOS and thus must vanish. Absorb these squares into the linear generators by \(1=(x+(2-x))/2\). Average with the exchanged identity, putting the two lists of rows in a direct sum with scale \(1/\sqrt2\). Divide by the shift \(a\). The identity becomes
+\[
+  1+xy/a
+  =x\|p(x,y)\|^2+y\|p(y,x)\|^2
+    +(2-x)\|q(x,y)\|^2+(2-y)\|q(y,x)\|^2
+\]
+with polynomial vectors of degree at most \(k\). Set \(D(t)=2q(t,t)\) entirely in the first block, and \(R(t)=q(t,0)+q(0,t)\). The axis bound follows from
+\((2-t)\|q(t,0)\|^2+2\|q(0,t)\|^2\le1\)
+by weighted Cauchy--Schwarz. The diagonal inequalities follow by the sign of \(t\) on the omitted terms, giving (3).
+
+\claim{Problem 6, odd order \(2k+1\).} Put \(x=2(1-X^2),\,y=2(1-Y^2)\), and divide the certificate by its shift \(a_0\); now the left side is \(1+xy/a\) with \(a=4a_0\). Average over the two independent signs of \(X,Y\) to split each square by parity, and average over exchange. After stripping off the monomial of powers 0 or 1 representing the parity, the squares are squares of polynomials in \(x,y\). Put \(w(t)=1-t/2\). The normalized unweighted part is the sum
+\[
+ \|h(x,y)\|^2+w(x)w(y)\|j(x,y)\|^2
+   +w(x)\|p(x,y)\|^2+w(y)\|p(y,x)\|^2 ,
+\]
+with \(\deg h\le k,\ \deg j\le k-1,\ \deg p\le k\). All remaining terms have a multiplier \(x\) or \(y\) times a nonnegative constant, powers 0 or 1 of \(w(x),w(y)\), and a real polynomial square. Thus the unweighted expression equals 1 at zero, is at most 1 on the axes in \([0,2]\), is at most \(1+t^2/a\) on \(x=y=t\in(0,2)\), and at least that quantity for \(t<0\).
+
+Set
+\[
+ \begin{split}
+ D(t)&=(\sqrt2\,p(t,t);\ h(t,t),\,w(t)j(t,t)),\\
+ R(t)&=\left(
+   \frac{p(t,0)+p(0,t)}{\sqrt2};\
+   \frac{h(t,0)+h(0,t)}2,\
+   (1-t/4)\frac{j(t,0)+j(0,t)}2\right).
+ \end{split}
+\]
+The semicolon separates the two blocks. The axis and degree requirements hold. Indeed, for \(L(t)=\tfrac12(1+1/w(t))\), the squared norm of the first block of \(R(t)\) is bounded by \(L(t)\) times the axis contribution of the \(p\)-pair. For the \(h\)-block use convexity of squared norm and \(L(t)\ge1\). For the \(j\)-block use the same convexity and \((1-t/4)^2/w(t)\le L(t)\), all for \(0\le t<2\). Sum these bounds and average the two axis evaluations. The factor \(1-t/4\) ensures the exact derivative relation, and the extra degree is available for \(j\). The unweighted diagonal is exactly \(\|W(t)D(t)\|^2\). Thus (3) applies and \(4a_0\) has the claimed lower bound. This proves (1).
+
+
+\section{Even orders for Problem 6}
+
+Apply the sign and exchange averages of \sref{4} at order \(2k\) with \(k\ge2\). Write \(a=4a_0\) for four times the positive shift and \(w(t)=1-t/2\). The unweighted expression in that section now has degrees
+\(\deg h\le k,\ \deg j,\deg p\le k-1\).
+Take the ordinary polynomial vector of degree at most \(k\)
+\[
+        D(t)=( h(t,t),\ w(t)j(t,t),\ \sqrt2\, w(t)p(t,t) ).
+\]
+The last weight is \(w\), not \(\sqrt w\). Its square is no larger than \(w\) on \([0,2]\), and no smaller than \(w\) for \(t<0\). Thus \(\|D(0)\|=1\),
+\[
+       \|D(t)\|^2\le 1+t^2/a\quad(0<t\le2),\qquad
+       \|D(t)\|^2\ge 1+t^2/a\quad(t<0).
+\]
+
+For \(t=1-\cos\theta\) put \(\bar f(t)=(f(t,0)+f(0,t))/2\) and
+\[
+        R(\theta)=\big(\bar h(t),\ \cos(\theta/2)\bar j(t),
+                                  \ \sqrt2\, w(t)\bar p(t)\big).
+\]
+Its squared norm is bounded above by one by averaging the two axis inequalities: use convexity for \(h,j\) and, for \(p\), use
+\(
+ \tfrac12 w^2\|p(t,0)+p(0,t)\|^2\le w\|p(t,0)\|^2+\|p(0,t)\|^2.
+\)
+The frequencies of \(R\) are integral or half-integral of modulus at most \(k\). Applying the classical Bernstein inequality twice to each unit projection (rescale to integral frequencies) gives \(\|R''(0)\|\le k^2\). Direct differentiation gives \(D'(0)=2R''(0)\), so \(\|D'(0)\|\le2k^2\).
+
+Suppose \(a<1/[s_*^2(s_*^2-1)]\), and choose \(s>s_*\) with \(1/a=s^2(s^2-1)\). Set \(n=k-1\ge1\), \(T=T_n(1-t), S=U_{n-1}(1-t)\) and
+\[
+ Q=(1-s^2t)T+s t(2-t)S,\qquad
+ P=-(1-s^2t)S+sT .
+\]
+These polynomials have degrees at most \(k\) and \(n\) respectively, with
+\[
+  Q^2+t(2-t)P^2=1+t^2/a,\quad Q(0)=1,\quad Q'(0)=-(s-n)^2<-2k^2.
+\]
+The first zero of \(T\) exceeds \(1/s^2\), since it is at least \(1/(2n^2)\) and \(s>2n\). At the \(n\) zeros of \(T\) the signs of \(P\) alternate, starting positive. Also \(P(0)=s-n>0\), and \(P(-x)\sim 2^{n-1}(s-s^2)x^n<0\) as \(x\to+\infty\). Hence \(P\) has exactly one simple negative root \(v_0\) and \(n-1\) simple positive roots \(v_1,\ldots,v_{n-1}\) in the successive intervals between zeros of \(T\). Add \(v_n=2\), so all \(v_j\) are the roots of \(G=(2-t)P\). At these nodes \(TQ=1-s^2 t\), by the inverse rotation or direct endpoint evaluation. Thus \(Q(v_0)>0\) and \(Q(v_j)\) has sign \((-1)^{j-1}\) for \(1\le j\le n\). In addition,
+\[
+ P'(0)=n s(s-n)+n(n^2-1)/3,\qquad G'(0)=2P'(0)-P(0)>0.
+\]
+
+The same Hermite interpolation as in \sref{3}, at zero with its first derivative and at \(v_1,\ldots,v_n\), now has positive value coefficient at zero since \(G'(0)>0\), negative derivative coefficient, and signs \((-1)^{j-1}\) on the remaining nodes. Its triangle bound for \(\|D(v_0)\|\) therefore has all terms dominated by the aligned scalar ones for \(Q\), strictly so for the derivative. This contradicts \(\|D(v_0)\|\ge Q(v_0)\). Taking infima proves the even-order inequality in Theorem B, with zero shift excluded by adding a constant square.
+
+
+\section{Admissible rows at a corner}
+
+For the rest of the proof write \(d=2\beta^2\), so \(d^2=4\beta^4\). Set
+\[
+              x=(u+v)/2,\qquad y=(u-v)/2,\qquad t=x^2-y^2=uv .
+\]
+We construct a real Hilbert-valued vector \(V(u,v)\) satisfying
+\[
+                 \|V(u,v)\|^2=d^2+u^2v^2 .                           \tag{4}
+\]
+The rows can be grouped orthogonally into even-even, odd-even, and even-odd functions of \(u,v\); no odd-odd row occurs. In addition the complexified vector extends holomorphically to all of \(\mathbb C^2\), with
+\[
+ \|V(u,v)\|\le C(1+|u|+|v|)^{20}
+            \exp\big(\max(|\Im u|,|\Im v|)\big).                     \tag{5}
+\]
+The exponent 20 is deliberately generous. In \(x,y\) it suffices for each block to be either odd under simultaneous negation, or even under that negation and symmetric under interchange. In fact \(v\mapsto-v\) exchanges \(x,y\), while \(u\mapsto-u\) exchanges and negates them. An odd block \(F\) is split into \((F(x,y)\pm F(y,x))/2\) in separate summands. Their squared norms sum to the average of the original and exchanged squared norms. Since the target is swap invariant, doing this in all odd blocks leaves the total unchanged. The even symmetric blocks can be left alone. Also
+\[
+           |\Im x|+|\Im y|=\max(|\Im u|,|\Im v|).
+\]
+
+\section{Univariate ingredients}
+
+Write \(C(z)=\cos z,\ H(z)=\sin(z)/z\) (entire by continuation). Use the Legendre polynomials \(P_m\) with \(P_m(1)=1\) and the functions
+\[
+  \begin{gathered}
+  j_m(z)=\frac{1}{2i^m}\int_{-1}^1 P_m(s)e^{isz}\,ds,\\[2pt]
+  j_0=H,\quad j_1=(H-C)/z,\quad
+  j_{m+1}=(2m+1)j_m/z-j_{m-1}\quad(m\ge1).
+  \end{gathered}
+\]
+These are the spherical Bessel functions. The recurrence follows by integrating \((2m+1)P_m=P_{m+1}'-P_{m-1}'\); the boundary terms cancel. Their parity is \(m\) modulo 2. Define
+\[
+ \begin{array}{ll}
+ M=(1+CH)/2-H^2-5j_2^2-9j_4^2,&
+ N_0=(1-CH)/2-3j_1^2-7j_3^2,\\
+ E_0=M,\quad E_1=M+N_0+9j_4^2,&
+ O_0=N_0,\quad O_1=M+N_0 .
+ \end{array}
+\]
+Each \(E_i\) is a squared Hilbert norm of even entire rows, and each \(O_i\) of odd entire rows. All rows have norm at most \(C_0(1+|z|)^5 e^{|\Im z|}\). Here and below the squared norm identities refer to real inputs.
+
+For \(M\) use \(\cos(sz)\) in \(L^2([-1,1],ds/2)\) minus its orthogonal projection onto \(P_0,P_2,P_4\). Its original squared norm is \((1+CH)/2\); use \(\|P_m\|^2=1/(2m+1)\). For \(N_0\) use \(\sin(sz)\) and \(P_1,P_3\). For the remaining functions let
+\[
+  J_m(z)=1-\sum_{j=0}^{m-1}(2j+1)j_j(z)^2 .
+\]
+Then \(E_1=J_4,\ O_1=J_5\), and for \(m\ge1\)
+\[
+ J_m(z)=m\,j_m(z)^2+
+               2m(m+1)\int_0^1 j_m(sz)^2\,\frac{ds}{s}.              \tag{6}
+\]
+Indeed from the recurrence or differentiation one has \(j_m'=j_{m-1}-(m+1)j_m/z\) for \(m\ge1\) and \(j_0'=-j_1\). Thus \(J_m'=2m j_{m-1}j_m\) by telescoping (use \((2j+1)j_j'=j\,j_{j-1}-(j+1)j_{j+1}\)). Since \(J_m(0)=0\), integration gives (6). Rodrigues' formula and integration by parts give \(|j_m(sz)|\le C_m s^m |z|^m e^{s|\Im z|}\) for \(0\le s\le1\). This justifies the stated estimate and entire Hilbert-valued continuation even for the measure \(ds/s\), for example by locally uniform convergence in that space.
+
+\section{Explicit block identity}
+
+Use unnormalized lists (indices start at zero)
+\[
+    \mathbf e=(C-H,j_2,j_4),\qquad
+    \mathbf o=(z H,j_1,j_3),
+\]
+and abbreviate \(e_i(x)=\mathbf e_i(x)\), \(o_i(x)=\mathbf o_i(x)\). In this section these profile labels do not denote hierarchy errors. Put \(b=d/\sqrt2=3\sqrt2-4\), \(P(z)=j_1(z)/z\), with the removable value at zero, and set
+\[
+ \begin{aligned}
+ A&=d C(x)C(y)-\tfrac d2(x^2+y^2)H(x)H(y)+3t^2P(x)P(y),\\
+ B&=x\Big\{ b[H(x)C(y)+C(x)H(y)]
+             +3t[H(x)-(d+b)P(x)]P(y)\Big\}.
+ \end{aligned}
+\]
+For a list \(\mathbf r\) of length three, let \(W(\mathbf r)\) be the three entries
+\[
+          t(r_i(x)r_j(y)-r_j(x)r_i(y)),
+                       \qquad (i,j)=(1,0),(2,0),(2,1)
+\]
+in that order. Define columns
+\[
+ U=(A,W(\mathbf e)),\qquad V_1=W(\mathbf o)
+\]
+and define the eight-entry column \(Z\) as follows. Start with \(B,\ t o_0(x)(e_1(y)+e_2(y))\). For \(i=1,2\) in that order append the three entries
+\[
+    t(o_i(x)e_0(y)+(-1)^{i+1}o_0(x)e_1(y)),\quad
+    t o_i(x)e_1(y),\quad t o_i(x)e_2(y).
+\]
+Write \(S(F)=F(x,y)+F(y,x)\), \(H_D(z)=z^\top D z\) for the quadratic form of a matrix \(D\). The ten matrices in the appendix are also supplied in \texttt{gram.json}. Each list in that file denotes the lower triangle in row order; an entry \([a,b]\) means \(a+b\sqrt2\). Single-entry matrices are identified with scalars. Use the label map
+\[
+ \begin{array}{c|cccccc}
+ \text{matrix}&D_U&D_Z&D_V&F_i&G_i&c_{ij}\\
+ \text{label}&\text{main00}&\text{main10}&\text{main11}&\text{EO}i&\text{OE}i&\text{EO}ij
+ \end{array}
+\]
+with \(i,j=0,1\) and \(c_{00}\) omitted. Our finite assertion is that these matrices are positive definite and
+\[
+\begin{split}
+ d^2+t^2={}&H_{D_U}(U)+H_{D_V}(V_1)+S(H_{D_Z}(Z))\\
+ &+t^2 S\Bigg(\sum_{i=0}^1
+  \big[E_i(x) H_{F_i}((o_1(y),o_2(y)))+
+        O_i(x) H_{G_i}((e_1(y),e_2(y)))\big]
+\\
+ &\hspace{28mm}+\sum_{(i,j)\ne(0,0)} c_{ij} E_i(x)O_j(y)\Bigg).
+\end{split}                                                       \tag{7}
+\]
+Here the last sum is over the three listed pairs. There are \(67\) independent lower-triangle positions and \(26\) leading principal minors in all. An exact verification using only Python's standard library is provided in \texttt{check.py}. To verify independently, use the recurrences in \sref{7} and clear the powers of \(x,y\) after replacing standalone 1 in each univariate tail by \(C(z)^2+z^2H(z)^2\), and the left side by
+\((d^2+t^2)(C(x)^2+x^2H(x)^2)(C(y)^2+y^2H(y)^2)\).
+The result is a zero Laurent polynomial even treating \(x,y,C(x),C(y),H(x),H(y)\) as independent. This verifies the analytic identity away from the axes; continuation includes all points. Positive definiteness is checked by signs of successive symmetric-elimination pivots in \(\mathbb Q(\sqrt2)\). The verifier uses no floating-point arithmetic. A numerical Gram search was used only to locate an interior candidate; its reported eigenvalues or objective values are not used in the proof.
+
+The entries of \(U,V_1\) are even under simultaneous negation and symmetric. The rows of \(Z\) are odd under simultaneous negation. All tensor products encoded on the last line are odd under simultaneous negation, by \sref{7}. Indeed a product of two squared norms is the squared norm of their Hilbert tensor product, and a real positive matrix is a Gram matrix. This proves (4) after the splitting in \sref{6}. Bounds (5) follow from \sref{7}, the polynomial factors of degree at most four, and \(P(z)=O(e^{|\Im z|})\) by continuation on \(|z|\le1\) and the integral outside. This completes the explicit corner construction.
+
+\section{A quantitative polynomial transfer}
+
+For large integer \(N\) let
+\[
+  \rho=(\log N/N)^{1/3},\qquad
+  L=N(1-200\rho^2),\qquad n=\lfloor N(1-100\rho^2)\rfloor .
+\]
+Take angles \(\theta,\eta\), and set \(m=1\) for the quadratic module with quadratic generators and \(m=2\) for the one with linear generators. In either case
+\[
+ X=\cos(m\theta),\quad Y=\cos(m\eta),\qquad
+ u=mL\sin\theta,\quad v=mL\sin\eta.
+\]
+Use as analytic square factors \(V(u,v)/(mL^2)\). Their squared norm is, respectively,
+\[
+ (1-X^2)(1-Y^2)+d^2/L^4,\qquad
+ (1-X)(1-Y)+d^2/(4L^4).
+\]
+In both cases all factors retain the three specified parity types and are invariant separately under \(\theta\mapsto\pi-\theta,\ \eta\mapsto\pi-\eta\).
+
+Cut off their Fourier expansion to \(|j|+|k|\le mn\). The uniform norm of the discarded vector is \(O(N^{-60})\). Indeed on the product of the strips of imaginary width \(\rho\), (5) gives a bound \(C N^{20}\exp(m L\sinh\rho)\). Moving both contours with the signs appropriate to \(j,k\) bounds the coefficient norm by this quantity times \(e^{-\rho(|j|+|k|)}\). This estimate follows by scalar projections, uniformly over norm-one projections. Summation outside the diamond costs at most \(C N^3 e^{-mn\rho}\). Since \(\sinh\rho\le\rho+\rho^3\) for small positive \(\rho\),
+\(
+ mn\rho-mL\sinh\rho\ge m(99\log N-\rho).
+\)
+The asserted error follows. The cutoff respects reality, parity and the two extra symmetries, and has finite-dimensional real coefficient span. Thus its squared norm is an actual finite sum of squares.
+
+For \(m=1\) an even coordinate gives cosine modes and an odd one gives \(\sin\theta\) times polynomials in \(X\) by Chebyshev identities. Total frequencies \(\le n\) therefore give the prescribed certificate at budget \(2n\). For \(m=2\), the extra symmetry means that an even coordinate has only \(\cos(2j\theta)\), and an odd coordinate only \(\sin((2j+1)\theta)\), for \(j\ge0\). The latter is \(\sin\theta\) times a polynomial of degree \(j\) in \(X=\cos(2\theta)\), and \(\sin^2\theta=(1-X)/2\). Because at most one coordinate is odd, total frequencies \(\le 2n\) again yield ordinary single-generator certificates of total degree at most \(2n\).
+
+\section{Absorption of the last error}
+
+The difference \(R\) between the desired shifted polynomial and the squared norm after truncation is a real polynomial of degree at most \(2n\), with \(\|R\|_{\infty,[-1,1]^2}=O(N^{-60})\) by the real norm bound and \sref{9}. For either module, \(C(n+1)^2\|R\|_\infty+R\) has a certificate of degree at most \(2n+5\) for a universal constant \(C\), hence of degree \(\le2N\) for large \(N\).
+
+Here are details. Expand in the modes \(T_j(X)T_k(Y)\), \(j+k\le2n\). Each coefficient is bounded by \(4\|R\|_\infty\) by cosine orthogonality. Using
+\[
+    T_j=2T_{\lfloor j/2\rfloor}T_{\lceil j/2\rceil}-T_{j\bmod 2}
+\]
+in both coordinates expresses each mode as a linear combination of products \(A B\), where \(A,B\) are each products of single-coordinate Chebyshev polynomials of total degree at most \(n+2\). Allocate a residual \(T_0\) or \(T_1\) to just one factor. The absolute coefficient sum is at most 9. Both signs are absorbed using
+\[
+      1\pm AB=\tfrac12[(A\pm B)^2+(1-A^2)+(1-B^2)].
+\]
+For \(A=T_i(X)T_j(Y)\), telescope \(1-A^2\) into \(1-T_i(X)^2\) and \(T_i(X)^2(1-T_j(Y)^2)\). Each uses only a single generator by \(1-T_i(X)^2=(1-X^2)U_{i-1}(X)^2\), with zero term for \(i=0\). In the linear presentation replace \(1-X^2\) by
+\(
+ [(1-X)(1+X)^2+(1+X)(1-X)^2]/2
+\)
+and similarly for \(Y\), costing one extra degree. Summing proves the absorption assertion (extra positive constants are squares). Adding this certificate to the truncated one gives the required objective with shift \(d^2/(m^2L^4)+O(N^{-58})\). Expanding \(L^{-4}\) and using Theorem B proves Theorem A.
+
+\claim{One link between the unresolved equalities.}
+As noted for Problem 5 in \sref{4}, no unweighted factor can have degree \(k+1\) at order \(k+1\). All terms then have degree at most \(2k+1\). The substitution in \sref{1} therefore yields \(e_{2k+1}\le g_{k+1}/4\). In view of (1), an exact upper certificate at the proposed value for Problem 5 would also settle the corresponding odd order for Problem 6.
+
+\clearpage
+\section*{How to check the exact certificate}
+Only (7) needs a finite computation. There are two independent tasks.
+\begin{enumerate}
+\item For each matrix in Appendices A and B, test positive definiteness by exact elimination. In the field \(\mathbb Q(\sqrt2)\), signs of \(a+b\sqrt2\) with coefficients of opposite signs are decided by comparing \(a^2\) with \(2b^2\). For a leading pivot \(c>0\), replace the remaining block \(B\) by its Schur complement \(B-ww^\top/c\), where \(w\) is the off-diagonal part of the first column. All \(26\) pivots are strictly positive.
+\item Expand each quadratic form from the lower triangle by doubling the off-diagonal terms. Use \(j_0,j_1\) and the recurrence through \(j_4\), as in \sref{7}. With the substitution of \sref{8}, the difference of the two sides of (7) is a Laurent polynomial; multiplying by \(x^8y^8\) clears all negative powers. Every coefficient vanishes, without any evaluation of a transcendental function.
+\end{enumerate}
+The packaged Python verifier checks these two statements with rational pairs. A separate implementation using symbolic polynomials and leading principal minors is an additional check. Neither program is used for interpolation, the growth estimates, parity or the transfer of the degree budget.
+
+\section*{Research and verification note}
+The construction was developed with generative AI, including the mathematical argument, the numerical search for a Gram certificate, the checking code and the exposition. It grew out of a separate study of local frequency limits for quadratic modules; none of its theorems is assumed here. Independent AI-assisted checks of the proof notes included a second exact-arithmetic implementation. The finite identity in (7) can be checked separately from the analytic reasoning. These checks are not a proof-assistant formalization or external peer review.
+
+\begin{thebibliography}{BG}
+\small
+\bibitem[BK]{BK} L. Baldi and M. Ko\v{c}vara.
+\emph{Conjectures in Real Algebra and Polynomial Optimization through High Precision Semidefinite Programming}. \arx{2612.07255v1}, 2026. See \sref{3.2}, Problems 5 and 6.
+\bibitem[BS]{BS} L. Baldi and L. Slot.
+\emph{Degree bounds for Putinar's Positivstellensatz on the hypercube}.
+\href{https://doi.org/10.1137/23M1555430}{SIAM J. Appl. Algebra Geom.} 8 (2024), 1--25; \arx{2302.12558v3}.
+\bibitem[BG]{BG} A. Taveira Blomenhofer, S. Gribling, D. Henrion, M. Korda, P. Kumar, V. Magron, L. Slot, L. F. Vargas and J. Vera.
+\emph{Optimal degree bounds for sum-of-squares representations}. \arx{2610.24638v1}, 2026.
+\end{thebibliography}
+\clearpage\appendix
+\section{The exact matrices for (7)}
+An entry in the row labelled \(i,j\) is \(a+b\sqrt2\), using the two signed rational numbers shown. Indices within a matrix start at \(1\). Complete the upper triangle by symmetry. For example the first three entries of \(D_U\) specify positions \((1,1),(2,1),(2,2)\). The labels refer to \sref{8}, not to the indices of the individual functions in the profile lists.
+
+\smallskip
+\begin{center}
+\setlength{\tabcolsep}{2.65pt}
+\renewcommand{\arraystretch}{1.395}
+\fontsize{8pt}{10.5pt}\selectfont
+\begin{tabular}{@{}lcrr@{}}
+\textbf{Block}&\(\boldsymbol{i,j}\)&\(\boldsymbol{a}\)&\(\boldsymbol{b}\)\\[1pt]
+\hline
+\(D_U\)&\(1,1\)&\(1\)&\(0\)\\
+&\(2,1\)&\(0\)&\(0\)\\
+&\(2,2\)&\(7782202917200855762134/566745988319359634205\)&\(-534566527923435131473/75566131775914617894\)\\
+&\(3,1\)&\(0\)&\(0\)\\
+&\(3,2\)&\(-30221842567877152928413/22669839532774385368200\)&\(-166604051408986177807/251887105919715392980\)\\
+&\(3,3\)&\(1557748836134269577503/629717764799288482450\)&\(-84883438294384045791/125943552959857696490\)\\
+&\(4,1\)&\(0\)&\(0\)\\
+&\(4,2\)&\(418977097994665237598/113349197663871926841\)&\(-314547611818219190977/50377421183943078596\)\\
+&\(4,3\)&\(11604430156958903351873/3778306588795730894700\)&\(4627419683691921981/62971776479928848245\)\\
+&\(4,4\)&\(41/5\)&\(0\)\\
+\hline
+\(D_V\)&\(1,1\)&\(128422011509914268099/35983872274245056140\)&\(-4816019061043766724/8995968068561264035\)\\
+&\(2,1\)&\(-2776713020589138342157/539758084113675842100\)&\(276605168420615396409/89959680685612640350\)\\
+&\(2,2\)&\(676553565142194235052/134939521028418960525\)&\(70061010731170193519/269879042056837921050\)\\
+&\(3,1\)&\(3/10\)&\(0\)\\
+&\(3,2\)&\(-76/5\)&\(0\)\\
+&\(3,3\)&\(229/5\)&\(0\)\\
+\hline
+\(F_0\)&\(1,1\)&\(9845462529938335449/12851382955087520050\)&\(-2022157829344162961/8995968068561264035\)\\
+&\(2,1\)&\(-94473753134510183701/179919361371225280700\)&\(35676331323681415393/53975808411367584210\)\\
+&\(2,2\)&\(1/2\)&\(0\)\\
+\hline
+\(F_1\)&\(1,1\)&\(-39995505022776738362/44979840342806320175\)&\(2441975735912547507/3598387227424505614\)\\
+&\(2,1\)&\(498753487495771050493/107951616822735168420\)&\(-58653880516298788167/17991936137122528070\)\\
+&\(2,2\)&\(1/10\)&\(0\)\\
+\hline
+\(G_0\)&\(1,1\)&\(-3587245334794795620139/226698395327743853682\)&\(2486736093365992092169/188915329439786544735\)\\
+&\(2,1\)&\(19166774539965623666959/5667459883193596342050\)&\(28294479431461348597/75566131775914617894\)\\
+&\(2,2\)&\(29/5\)&\(0\)\\
+\hline
+\(G_1\)&\(1,1\)&\(1040123483129786766058/566745988319359634205\)&\(-45518800513308171121/37783065887957308947\)\\
+&\(2,1\)&\(532208476318285477513/1133491976638719268410\)&\(-28294479431461348597/75566131775914617894\)\\
+&\(2,2\)&\(-550200412455408005583/314858882399644241225\)&\(84883438294384045791/62971776479928848245\)\\
+\hline
+\(c_{01}\)&\(1,1\)&\(-183400137485136001861/944576647198932723675\)&\(28294479431461348597/188915329439786544735\)\\
+\hline
+\(c_{10}\)&\(1,1\)&\(-183400137485136001861/944576647198932723675\)&\(28294479431461348597/188915329439786544735\)\\
+\hline
+\(c_{11}\)&\(1,1\)&\(1311376922169204727397/1889153294397865447350\)&\(-28294479431461348597/188915329439786544735\)\\
+\hline
+\end{tabular}
+\end{center}
+\noindent\small The scalar blocks \(c_{01},c_{10},c_{11}\) count as one-by-one matrices. There is no \(c_{00}\) term. The eight-dimensional block is given on the following page.
+\clearpage\section{The eight-dimensional block for (7)}
+The same convention applies to \(D_Z\) below. Use the column order of \sref{8} in both copies of the symmetrized form. In particular the second copy exchanges \(x\) and \(y\) in every function but makes no further change to \(D_Z\).
+
+\smallskip
+\begin{center}
+\setlength{\tabcolsep}{2.65pt}
+\renewcommand{\arraystretch}{1.395}
+\fontsize{8pt}{10.5pt}\selectfont
+\begin{tabular}{@{}lcrr@{}}
+\textbf{Block}&\(\boldsymbol{i,j}\)&\(\boldsymbol{a}\)&\(\boldsymbol{b}\)\\[1pt]
+\hline
+\(D_Z\)&\(1,1\)&\(1\)&\(0\)\\
+&\(2,1\)&\(0\)&\(0\)\\
+&\(2,2\)&\(1557748836134269577503/629717764799288482450\)&\(-84883438294384045791/125943552959857696490\)\\
+&\(3,1\)&\(-92509792564782395899/539758084113675842100\)&\(-53542871509068332621/77108297730525120300\)\\
+&\(3,2\)&\(-1379852743255614687949/1511322635518292357880\)&\(491885212894793515677/1259435529598576964900\)\\
+&\(3,3\)&\(82983726569948822113/35983872274245056140\)&\(-5093860425109287287/8995968068561264035\)\\
+&\(4,1\)&\(-328994542415968137187/107951616822735168420\)&\(29616549721152166351/15421659546105024060\)\\
+&\(4,2\)&\(53/10\)&\(0\)\\
+&\(4,3\)&\(-1/10\)&\(0\)\\
+&\(4,4\)&\(649/10\)&\(0\)\\
+&\(5,1\)&\(0\)&\(0\)\\
+&\(5,2\)&\(-8113477651709110240999/1889153294397865447350\)&\(169719686050697293011/251887105919715392980\)\\
+&\(5,3\)&\(521159087210107475859/359838722742450561400\)&\(-24106214087586490203/35983872274245056140\)\\
+&\(5,4\)&\(-101/5\)&\(0\)\\
+&\(5,5\)&\(52/5\)&\(0\)\\
+&\(6,1\)&\(237734384592392839463/269879042056837921050\)&\(-51558290337171757171/77108297730525120300\)\\
+&\(6,2\)&\(1269843403151588039441/404818563085256881575\)&\(-67995449632277313049/179919361371225280700\)\\
+&\(6,3\)&\(-1100369175397540760233/179919361371225280700\)&\(740839770084940614817/179919361371225280700\)\\
+&\(6,4\)&\(101/5\)&\(0\)\\
+&\(6,5\)&\(-83/10\)&\(0\)\\
+&\(6,6\)&\(1169499761730645376457/269879042056837921050\)&\(320642275692132638203/134939521028418960525\)\\
+&\(7,1\)&\(-4/5\)&\(0\)\\
+&\(7,2\)&\(5413902922194334278271/323854850468205505260\)&\(-21644653175035865679/3598387227424505614\)\\
+&\(7,3\)&\(-8/5\)&\(0\)\\
+&\(7,4\)&\(127/5\)&\(0\)\\
+&\(7,5\)&\(-181/10\)&\(0\)\\
+&\(7,6\)&\(61/5\)&\(0\)\\
+&\(7,7\)&\(649/10\)&\(0\)\\
+&\(8,1\)&\(0\)&\(0\)\\
+&\(8,2\)&\(407233866034946957879/179919361371225280700\)&\(3690925946110033398/8995968068561264035\)\\
+&\(8,3\)&\(-4/5\)&\(0\)\\
+&\(8,4\)&\(1\)&\(0\)\\
+&\(8,5\)&\(-28/5\)&\(0\)\\
+&\(8,6\)&\(27/10\)&\(0\)\\
+&\(8,7\)&\(121/5\)&\(0\)\\
+&\(8,8\)&\(66/5\)&\(0\)\\
+\hline
+\end{tabular}
+\end{center}
+\noindent\small The tables are generated directly from the rational strings in \texttt{gram.json}. The SHA-256 digest of that file, in two consecutive parts, is
+\[
+ \begin{gathered}
+ \texttt{9ef61f1690e46955d877d87604ec82e6}\\[-1pt]
+ \texttt{2442165953bacc177a2abc99312f0121}.
+ \end{gathered}
+\]
+\end{document}
+

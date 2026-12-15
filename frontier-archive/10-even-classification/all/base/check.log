@@ -1,0 +1,49 @@
+A (582, 491, 2, 30) height 78764955595200
+0 rows 582 rank 9 height 46 max degree 29
+1 rows 554 rank 19 height 46 max degree 28
+2 rows 522 rank 31 height 46 max degree 27
+3 rows 505 rank 44 height 46 max degree 26
+4 rows 491 rank 59 height 46 max degree 25
+5 rows 479 rank 70 height 47 max degree 25
+6 rows 467 rank 83 height 47 max degree 25
+7 rows 453 rank 89 height 51 max degree 25
+8 rows 446 rank 94 height 62 max degree 24
+9 rows 421 rank 94 height 72 max degree 23
+10 rows 401 rank 94 height 94 max degree 23
+11 rows 389 rank 94 height 120 max degree 23
+12 rows 379 rank 94 height 138 max degree 23
+13 rows 345 rank 94 height 170 max degree 23
+14 rows 341 rank 94 height 227 max degree 23
+15 rows 318 rank 94 height 260 max degree 23
+16 rows 312 rank 94 height 365 max degree 23
+17 rows 286 rank 94 height 379 max degree 23
+18 rows 265 rank 94 height 415 max degree 23
+19 rows 262 rank 94 height 411 max degree 23
+20 rows 158 rank 94 height 347 max degree 23
+21 rows 142 rank 94 height 347 max degree 23
+22 rows 108 rank 94 height 347 max degree 23
+23 rows 95 rank 94 height 347 max degree 23
+24 rows 94 rank 94 height 347 max degree 23
+0 rows 94 rank 92 height 347 max degree 23
+1 rows 94 rank 92 height 383 max degree 23
+2 rows 94 rank 94 height 384 max degree 23
+0 rows 94 rank 90 height 384 max degree 46
+1 rows 94 rank 94 height 404 max degree 46
+A 9 positive principal determinants largest bits 1506
+B 18 positive principal determinants largest bits 2999
+Ao 6 positive principal determinants largest bits 996
+Bo 16 positive principal determinants largest bits 2614
+V0 6 positive principal determinants largest bits 988
+V1 9 positive principal determinants largest bits 1478
+U00 3 positive principal determinants largest bits 497
+W00 3 positive principal determinants largest bits 488
+U01 3 positive principal determinants largest bits 500
+W01 3 positive principal determinants largest bits 501
+C01 1 positive principal determinants largest bits 160
+U10 3 positive principal determinants largest bits 494
+W10 3 positive principal determinants largest bits 491
+U11 3 positive principal determinants largest bits 479
+W11 3 positive principal determinants largest bits 485
+C10 1 positive principal determinants largest bits 160
+C11 1 positive principal determinants largest bits 165
+PASS 91 leading principal minors

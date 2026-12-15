@@ -1,0 +1,588 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Polynomial degree bounds at boundary zeros},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}Polynomial degree bounds at boundary zeros\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\DeclareMathSizes{8}{8}{6}{5}
+\newcommand{\sos}{\operatorname{sosdeg}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\BHC}{\mathrm{BHC}}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\kk}{\kappa_{\BHC}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research note\enspace$\cdot$\enspace 15 December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries Polynomial degree bounds at boundary zeros\par}
+\vspace{4pt}
+\noindent{\large\color{second}A quantitative boundary Hessian theorem for quadratic modules\par}
+\vspace{11pt}
+
+\noindent\textbf{Abstract.}
+For a fixed Archimedean quadratic module, we bound the degree needed to certify
+a nonnegative polynomial by a power of its degree, its supremum on a fixed
+ambient box, and the reciprocals of two margins. The first controls the
+boundary Hessian condition at feasible zeros; the second measures quadratic
+growth away from the zero set. No separate bound on the number or separation
+of the zeros is needed. This proves Conjecture~1 of Baldi and Ko\v cvara
+\cite{BK}. The proof subtracts localized squares weighted by active constraints,
+then factors the remainder through a polynomial matrix that is uniformly
+positive on the feasible set. We also characterize the o-minimal structures
+for which the power bound in their Conjecture~3 holds for all definable
+families of bounded degree.
+
+\section{The quantitative statement}
+Fix real polynomials $g=(g_1,\dots,g_r)$ in $n\ge1$ variables. Put $g_0=1$,
+let $\Sigma$ denote the cone of sums of squares of real polynomials, and set
+\[
+ S=\{x:g_i(x)\ge0,\ 1\le i\le r\},\qquad
+ Q_\ell(g)=\left\{\sum_{i=0}^r g_i\sigma_i:
+ \sigma_i\in\Sigma,\ \deg(g_i\sigma_i)\le\ell\ \text{for every }i\right\}.
+\]
+Assume $S\ne\varnothing$ and $Q(g)=\bigcup_\ell Q_\ell(g)$ is Archimedean.
+Write $\sos_g f$ for the least such $\ell$ representing $f$, or $+\infty$
+if none exists. The degree cap applies to the \emph{entire} weighted term.
+We do not allow arbitrary products of distinct generators.
+
+Fix $R\ge1$ large enough that $R^2-1-|x|^2\in Q(g)$, and put
+$C=[-R,R]^n$. Norms are Euclidean for vectors and operator norms for matrices.
+For $f\ge0$ on $S$ let
+\[
+ Z=\{x\in S:f(x)=0\},\qquad
+ \Delta(x)=\begin{cases}
+ \dist(x,Z),&Z\ne\varnothing,\\
+ 1,&Z=\varnothing .
+ \end{cases}
+\]
+
+\claim{Theorem 1.}
+Suppose $\deg f\le d$ and $0<\tau,\Gamma\le1$. Assume
+\begin{equation}
+ f(x)\ge\Gamma\Delta(x)^2\qquad(x\in S).
+ \label{growth}
+\end{equation}
+At each $z\in Z$ suppose that some subset $J$ of the active indices
+$\{j:g_j(z)=0\}$ and some vector $\lambda\in\RR^J$ satisfy
+\begin{align}
+ A&=(\nabla g_j(z))_{j\in J},&
+ |Ac|&\ge\tau |c|\quad(c\in\RR^J),\notag\\
+ \nabla f(z)&=A\lambda,&
+ \lambda_j&\ge\tau\quad(j\in J),\label{local}\\
+ K&=\nabla^2\Big(f-\sum_{j\in J}\lambda_jg_j\Big)(z),&
+ u^\trans K u&\ge\tau |u|^2\quad (u\in\ker A^\trans).\notag
+\end{align}
+Here the gradients form the columns of $A$, and empty conditions are vacuous.
+Then there are $C_g,A_g\ge1$ depending only on the fixed presentation,
+including $R$, such that
+\begin{equation}
+ \sos_g f\ \le\ C_g\bigl(2+d+\sup_C|f|+\tau^{-1}+\Gamma^{-1}\bigr)^{A_g}.
+ \label{main}
+\end{equation}
+
+The margins in \eqref{local} are in absolute units. The subset $J$ may
+depend on $z$ and need not contain every active constraint. We require no
+bound on the slacks of inactive constraints. Section~\ref{original} gives
+the translation to normalized data and the exact quantifiers in \cite{BK}.
+
+\subsection{Relation to prior work}
+Marshall's boundary Hessian condition gives qualitative membership for
+nonnegative polynomials \cite[Theorem~1.3]{Mar}. The degree statement in
+\cite[Corollary~1.6]{Mar} allows a preordering and a correction modulo
+$(f^2)$; it does not bound the degree of the certificate considered here.
+Kriel and Schweighofer \cite[Theorem~31]{KS} give a uniform degree bound
+for separated zeros with disjoint balls of a prescribed radius contained
+in the feasible set, under coefficient and product-growth bounds. Such
+balls are not available at boundary zeros.
+
+Our strict positivity input is Baldi and Mourrain \cite[Theorem~1.7]{BM}.
+The choice of norm matters. The later study \cite{BMP} also discusses
+the boundary Hessian condition, following Proposition~3.5 in the arXiv
+text, in connection with the converse to a {\L}ojasiewicz estimate.
+Its general effective bound for strictly positive polynomials uses a
+Bernstein coefficient norm. We need the ambient supremum formulation of
+\cite{BM}, since the auxiliary degrees below are not fixed.
+
+\subsection{Keeping polynomial control}
+Let $B=2+d+\sup_C|f|+\tau^{-1}+\Gamma^{-1}$. Call a bound
+\emph{controlled} if it is at most $c_g B^{a_g}$, where constants may
+change at each of a fixed number of steps. A positive quantity is
+\emph{substantial} if its reciprocal is controlled. For polynomial arrays
+we control their dimensions, degrees and supremum norms on the entire
+box $C$. Entrywise bounds suffice at the cost of a dimension factor.
+By the one-variable Markov inequality on coordinate lines, all derivatives
+of fixed order of a controlled polynomial array are controlled. Taylor
+integrals evaluated on segments $z+t(x-z)$, $0\le t\le1$, preserve
+polynomiality and control by convexity of $C$. No iteration of a
+polynomial loss a variable number of times will be used.
+
+\claim{Strict scalar input.}
+If $p$ is controlled and $\min_S p>0$ is substantial, then
+$\sos_g p$ is controlled. Indeed, after substituting $x=RX$ and rescaling
+each nonzero generator by a fixed positive scalar, we have
+$1-|X|^2$ in the module and all generator norms on $[-1,1]^n$ at most
+$1/2$. Discard identically zero generators. For nonconstant $p$ and
+$n\ge2$, \cite[Theorem~1.7]{BM} gives a bound polynomial in $\deg p$
+and $\sup_C|p|/\min_S p$ for this fixed presentation. For $n=1$ first add
+a variable $u$ with generator $1-u^2$, using
+$R^2-x^2-u^2=(R^2-1-x^2)+(1-u^2)$ for the same normalization; set $u=0$
+afterwards. The extra term becomes a free sum of squares. Constants need
+no theorem. This also proves \eqref{main} when $Z$ is empty.
+
+\claim{Penalty estimate.}
+Let $H$ be symmetric with $\norm{H}\le M$, $H\succeq a I$ on a subspace
+$U$, and $P\succeq b\Pi_{U^\perp}$, where $\Pi$ is orthogonal projection
+and $a,b>0$. Then
+\begin{equation}
+ H+b^{-1}(M+2M^2/a+a)P\succeq(a/2)I.
+ \label{penalty}
+\end{equation}
+For $u\in U$, $v\in U^\perp$ use
+$2M|u||v|\le(a/2)|u|^2+(2M^2/a)|v|^2$.
+
+\section{Subtracting the boundary terms}
+Assume $Z\ne\varnothing$. We first produce a double zero with positive
+definite \emph{ambient} Hessian at each $z$, without depending on the
+shape of the feasible region near $z$.
+
+\subsection{A corrected square at each zero}
+Choose $J$ as in \eqref{local}, and write $a_j=\nabla g_j(z)$.
+We have $|\lambda|\le|\nabla f(z)|/\tau$, so a common controlled bound
+$M$ on $\norm K$ exists. By \eqref{penalty} with $U=\ker A^\trans$,
+\[
+ D=(M+2M^2/\tau+\tau)/\tau^2,\qquad
+ K+D AA^\trans\succeq(\tau/2)I .
+\]
+Indeed $AA^\trans\succeq\tau^2\Pi_{\im A}$. Set
+\begin{equation}
+ \ell_{zj}(x)=\sqrt{\lambda_j}-
+       \frac{D a_j^\trans(x-z)}{4\sqrt{\lambda_j}},\qquad
+ A_z=\sum_{j\in J}g_j\ell_{zj}^2,\qquad F_z=f-A_z.
+ \label{local-square}
+\end{equation}
+These polynomials are controlled, and $A_z\ge0$ on $S$. The value and
+gradient of $F_z$ vanish at $z$, and its Hessian is precisely
+$K+D AA^\trans$. In fact the mixed derivatives of $g_j\ell_{zj}^2$
+give $-D a_j a_j^\trans$ there, while $g_j(z)=0$ kills the remaining
+square-factor Hessian.
+
+By the uniform third derivative bound there is a substantial common
+radius $0<r_0\le1$ such that the Hessian of $F_z$ differs from its
+value at $z$ by at most $\tau/4$ in $C\cap\{|x-z|\le r_0\}$. Hence
+\begin{equation}
+ F_z(x)\ge(\tau/8)|x-z|^2 \quad(x\in C,\ |x-z|\le r_0).
+ \label{local-growth}
+\end{equation}
+Distinct zeros must be farther apart than $r_0$, since $A_z\ge0$ on
+$S$. Disjoint balls of radius $r_0/2$ in a fixed enlargement of $C$
+show that $s=\#Z$ is controlled. Neither this separation nor the local
+estimate uses \eqref{growth}.
+
+\subsection{Simultaneous selectors with prescribed first derivatives}
+A product of one factor per zero could have an uncontrolled norm. Instead
+we interpolate with a matrix close to the identity. Fix
+$K_0>\max(1,\operatorname{diam}(C)^2)$ and
+$D_C\ge\max(1,\operatorname{diam} C)$. Put
+\[
+ q=\left\lceil 4(s+1)K_0/r_0^2\right\rceil,\quad
+ B_y(x)=(1-|x-y|^2/K_0)^q,\quad M_0=(B_y(z))_{z,y\in Z}.
+\]
+The diagonal of $M_0$ is one and every off-diagonal entry is at most
+$1/(4s)$ by $(1-t)^q\le(1+qt)^{-1}$ for $0\le t\le1$.
+The Neumann series bounds the maximum absolute row sum of $M_0^{-1}$
+by $2$. Define
+\begin{equation}
+ w_z=\sum_y (M_0^{-1})_{zy} B_y,\qquad P_z=3w_z^2-2w_z^3 .
+ \label{selectors}
+\end{equation}
+By symmetry of $M_0$ we have $w_z(y)=P_z(y)=\mathbf1_{z=y}$.
+Every $\nabla P_z(y)$ vanishes, $\sup_C|w_z|\le2$ and
+$\sup_C|P_z|\le28$, with degrees controlled. Thus there are controlled
+$C_1,M_1\ge1$ such that, for all $y,z\in Z$ and $x\in C$,
+\[
+ |P_y(x)-P_y(z)|\le C_1|x-z|^2,\qquad |A_y(x)|\le M_1.
+\]
+
+\subsection{Patching the subtractions}
+Choose the substantial tolerance $\eta$ and controlled integer $L$ by
+\[
+ \eta=\min\left\{1,
+ \sqrt{\frac{\tau}{16sM_1 C_1^2 D_C^2}},
+ \sqrt{\frac{\Gamma r_0^2}{18sM_1\cdot28^2}}\right\},\qquad
+ L=\left\lceil\max\left\{K_0 C_1,\frac{9K_0}{r_0^2\eta}\right\}\right\rceil.
+\]
+Set
+\[
+ s_z=P_z(1-|x-z|^2/K_0)^L,\qquad h=f-\sum_z s_z^2 A_z.
+\]
+The damping factor is at most $\eta$ at distances at least $r_0/3$.
+Also $|s_z|\le1$ on $C$, by $|P_z(x)|\le1+C_1|x-z|^2$ and the reciprocal
+bound on the power. At $z$, $s_z=1+O(|x-z|^2)$ while all other selectors
+are $O(|x-z|^2)$. Since $A_z(z)=0$, the value, gradient and Hessian of $h$
+there agree with those of $F_z$.
+
+On $S$ within $r_0/3$ of $z$, the $z$ term costs at most $A_z$ and all
+other subtractions together cost at most
+$sM_1\eta^2 C_1^2 D_C^2 |x-z|^2$. Outside these neighborhoods, the total
+cost is at most $sM_1\eta^2\cdot28^2\le\Gamma r_0^2/18\le\Gamma\Delta^2/2$.
+Using \eqref{local-growth} we obtain
+\begin{equation}
+ h\ge\min(\tau/16,\Gamma/2)\Delta^2\quad\text{on }S,\qquad
+ \nabla^2 h(z)\succeq(\tau/2)I\quad (z\in Z).
+ \label{h}
+\end{equation}
+The polynomial $h$ is controlled and $f-h$ already has an explicit
+controlled-degree certificate in $Q(g)$.
+
+\section{A matrix factorization with no singular coefficients}
+We now replace many double zeros by a single strictly positive matrix
+problem, with polynomial control as the number of zeros varies. Use
+the undamped selectors from \eqref{selectors}. Form a column $v$ of
+length $m=1+ns$ with blocks
+\[
+ v_z=P_z(x)(x-z)\quad(z\in Z),\qquad v_0=1-\sum_{z\in Z}P_z(x).
+\]
+At $z$, $v$ vanishes, and $Dv(z)$ is the identity in block $z$ and zero
+elsewhere. With a controlled $C_2\ge1$ we have on $C$
+\begin{equation}
+ \frac{\Delta^2}{D_C^2+s}\ \le\ |v|^2\ \le\ C_2\Delta^2.
+ \label{v-bounds}
+\end{equation}
+The upper bound follows from the derivative estimate. For $\Delta>0$
+use $1\le|v_0|+\sum_z |v_z|/\Delta$ and Cauchy--Schwarz for the lower
+bound.
+
+\subsection{Exact division}
+We construct a controlled symmetric polynomial matrix $H$ satisfying
+\[
+ h=v^\trans H v,\qquad H_{zz}(z)=\tfrac12\nabla^2h(z).
+\]
+Take $H_{00}=h$, $H_{0z}=L_z^\trans$, $H_{z0}=L_z$, with
+\begin{align*}
+ L_z(x)&=\int_0^1\nabla h(z+t(x-z))\,dt,\\
+ H_{zz}(x)&=\int_0^1(1-t)\nabla^2h(z+t(x-z))\,dt .
+\end{align*}
+The double zero gives $(x-z)^\trans L_z=h$ and
+$(x-z)^\trans H_{zz}(x-z)=h$.
+
+For each unordered pair of different zeros choose an ordering $(z,y)$.
+Write $w=y-z$. Since $w^\trans L_z(y)=h(y)=0$, the skew matrix
+\[
+ U=\frac{L_z(y)w^\trans-w L_z(y)^\trans}{|w|^2}
+\]
+satisfies $Uw=L_z(y)$ and is controlled by the separation estimate.
+Now $W(x)=L_z(x)-U(x-z)$ vanishes at $y$, while
+$(x-z)^\trans W(x)=h(x)$. Thus
+\[
+ H_{zy}(x)=\int_0^1 DW(y+t(x-y))\,dt,\qquad H_{yz}=H_{zy}^\trans
+\]
+gives $(x-z)^\trans H_{zy}(x-y)=h$. Summing the block contributions
+yields exactly $h(v_0+\sum_zP_z)^2=h$. All the entries, degrees and
+dimensions are controlled.
+
+\subsection{Positive completion without changing the contraction}
+The preceding division only forces positivity in one block at each zero.
+To complete the matrix there, omit block $z$ from $v$ to get $v_{\neg z}$.
+Define
+\[
+ V_z(x)=\int_0^1 Dv_{\neg z}(z+t(x-z))\,dt,\qquad
+ T_z(x)\xi=P_z(x)\xi_{\neg z}-V_z(x)\xi_z .
+\]
+Since $v_{\neg z}=V_z(x)(x-z)$, we have $T_zv=0$ identically.
+Furthermore $V_z(z)=0$, so $T_z(z)^\trans T_z(z)$ is the orthogonal
+projection onto the complement of block $z$. Using
+$H_{zz}(z)\succeq(\tau/4)I$ and \eqref{penalty}, a common controlled
+$c\ge0$ gives
+\[
+ H_1=H+c\sum_z T_z^\trans T_z\succeq(\tau/8)I\qquad\text{at every zero}.
+\]
+A controlled derivative bound now gives a substantial radius
+$0<r_1\le1$ with $H_1\succeq(\tau/16)I$ for $x\in C$ with $\Delta\le r_1$.
+
+Elsewhere on $S$, \eqref{h} and \eqref{v-bounds} yield
+\[
+ |v|^2\ge\frac{r_1^2}{D_C^2+s},\qquad
+ \frac{v^\trans H_1v}{|v|^2}=\frac{h}{|v|^2}
+ \ge\frac{\min(\tau/16,\Gamma/2)}{C_2}.
+\]
+Apply \eqref{penalty} with $U=\operatorname{span}(v)$, using the two
+common substantial bounds and a controlled bound on $\norm{H_1}$.
+For a controlled $c'\ge0$ and a substantial $0<\delta\le1$ this gives
+\begin{equation}
+ R_*=H_1+c'(|v|^2I-vv^\trans)\succeq\delta I\quad\text{on }S,\qquad
+ v^\trans R_*v=h .
+ \label{completed}
+\end{equation}
+The final penalty is positive semidefinite even near $Z$. Crucially,
+no polynomial entry involves division by $|v|^2$, and $R_*$ remains
+controlled on $C$.
+
+\section{Returning to the scalar quadratic module}
+Choose a controlled $M_2\ge1$ with $\sup_C\norm{R_*}\le M_2$.
+On $[-M_2,M_2]$, take the Bernstein polynomial $p$ of degree
+$\ell=\lceil(32m M_2/\delta)^4\rceil$ approximating
+$\varphi(t)=\sqrt{\max(t-\delta/2,0)}$. Then
+\[
+ 0\le p\le\sqrt{M_2},\qquad |p-\varphi|\le\sqrt{M_2}\ell^{-1/4}.
+\]
+Indeed the Bernstein binomial variable rescaled to this interval has
+mean $t$ and variance at most $M_2^2/\ell$. Use the $1/2$-H\"older
+bound for $\varphi$ with constant one and Jensen's inequality.
+The clipping keeps $p$ bounded even over the negative part of the spectrum
+off $S$.
+
+By spectral calculus $p(R_*)$ is controlled on $C$, with degree at most
+$\ell\deg R_*$. For $B_0=R_*-p(R_*)^2$ we have on $S$
+\[
+ \norm{B_0-\delta I/2}\le 2M_2\ell^{-1/4}\le\delta/(16m).
+\]
+With indices now referring to scalar coordinates, define
+\[
+ b_i=(B_0)_{ii}-\frac{(m-1)\delta}{4m},\qquad
+ b_{ij}^{\pm}=\frac{\delta}{8m}\ \pm\ \frac{(B_0)_{ij}}2\quad(i<j).
+\]
+These polynomials are controlled on $C$ and each is at least
+$\delta/(16m)$ on $S$. Expanding and using \eqref{completed} gives
+\begin{equation}
+ h=|p(R_*)v|^2+\sum_i b_i v_i^2+
+          \sum_{i<j,\,\pm} b_{ij}^{\pm}(v_i\pm v_j)^2 .
+ \label{scalar}
+\end{equation}
+Apply the strict scalar input to each $b$, multiply its representation
+by the indicated polynomial square, and add back $\sum_z s_z^2 A_z$.
+All whole degrees are controlled, proving Theorem~1.\hfill$\square$
+
+\section{The original bound of Baldi and Ko\v cvara}\label{original}
+We now use the coefficient $1$-norm $F_1=\norm{f}_1$ and the conditioning
+$\kk(f;g)$ from \cite[\sref{2.1}]{BK}. At each feasible zero one maximizes,
+over admissible subsets $J$ of active constraints, the minimum of:
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item the least singular value of $A$;
+\item the least positive stationarity multiplier divided by $F_1$;
+\item the least eigenvalue of the Lagrangian Hessian restricted to
+$\ker A^\trans$, divided by $F_1$;
+\item the least slack $g_i(z)$ over inactive constraints.
+\end{itemize}
+Admissibility requires full column rank and strictly positive multipliers
+solving stationarity. The margin is the minimum of one and the resulting
+quantities over all feasible zeros; the conditioning is its reciprocal.
+An empty minimum is $+\infty$ and an empty admissible maximum is zero.
+
+\claim{Corollary 2 (Conjecture 1 of \cite{BK}).}
+Keep $g$ fixed as in Theorem~1. Suppose $f\ge0$ on $S$ satisfies the
+boundary Hessian condition, $\deg f\le d$, $F_1\le M$, $\#Z\le N$, distinct
+zeros are separated by at least $\rho>0$, and
+\[
+ f(x)\ge\gamma\prod_{z\in Z}|x-z|^2 \quad(x\in S),\qquad
+ \kk(f;g)\le\kappa
+\]
+with $\gamma>0$ and finite $\kappa$. One nondecreasing integer bound
+for $\sos_g f$ in $(d,M,N,\rho^{-1},\gamma^{-1},\kappa)$ is
+\begin{equation}
+ \left\lceil C_g
+ \left(3+d+R^d+\kappa+
+ \frac{M}{\gamma}\max(1,2/\rho)^{2\max(N-1,0)}\right)^{A_g}\right\rceil .
+ \label{bk}
+\end{equation}
+
+\begin{proof}
+The zero polynomial needs no argument. Otherwise pass to $f/F_1$,
+which does not change the degree of a certificate. Its supremum on
+$C$ is at most $R^d$. By the min-max definition just recalled, at
+each zero we can take $\tau=\kappa^{-1}$ in \eqref{local}. Of all
+distances to the zeros, all but a nearest one are at least $\rho/2$
+by the triangle inequality. Thus we may use
+\[
+ \Gamma=\min\{1,(\gamma/M)\min(1,\rho/2)^{2\max(N-1,0)}\}.
+\]
+This also works when $Z$ is empty, with the product equal to one.
+Now \eqref{main} gives \eqref{bk}.
+\end{proof}
+
+The bound in \eqref{bk} is polynomial in the continuous conditioning
+parameters for fixed $d,N$. It is not claimed polynomial in the pair
+$(d,N)$ in that normalization. Degree itself enters polynomially in
+the ambient-box formulation of Theorem~1.
+
+\section{A precise scope for the family question}
+In Conjecture~3 of \cite{BK}, the proposed control uses $\kk$ alone
+along a one-parameter family with $\kk\to\infty$. An unrestricted
+counterexample has already been posted by trureturing \cite{TT}.
+We determine when that assertion holds for an entire class of definable
+families. The distinction is that a local condition at the actual zeros
+need not see an arbitrarily deep near-zero elsewhere.
+
+Fix an o-minimal expansion $\mathcal R$ of the real ordered field,
+allowing real parameters. Recall that definable subsets of the line
+are finite unions of points and intervals. The structure is
+\emph{polynomially bounded} if every definable real function on a ray
+is eventually bounded in absolute value by a power of its argument.
+
+\claim{Theorem 3.} The following statements are equivalent.
+\begin{enumerate}
+\setlength\itemsep{3pt}
+\item[(i)] $\mathcal R$ is polynomially bounded.
+\item[(ii)] For every fixed Archimedean presentation $g$ with $S\ne\varnothing$,
+consider any family of nonzero $f_\varepsilon\ge0$ on $S$, of uniformly
+bounded polynomial degree, with $\mathcal R$-definable coefficients for
+$0<\varepsilon<\varepsilon_0$. If the boundary Hessian condition holds and
+the finite $\kappa(\varepsilon)=\kk(f_\varepsilon;g)$ tends to infinity
+as $\varepsilon\downarrow0$, there exists $a>0$ depending on the family
+such that
+\begin{equation}
+ \sos_g f_\varepsilon=O\big(\kappa(\varepsilon)^a\big).
+ \label{property}
+\end{equation}
+\item[(iii)] Statement (ii) holds just for degree at most six and
+$g=(1-x^2,1-y^2,z(1-z))$.
+\end{enumerate}
+
+\begin{proof}
+For (i)$\Rightarrow$(ii), normalize as in Corollary~2 and put
+\[
+ \Gamma(\varepsilon)=\min\left(1,\
+ \inf_{x\in S\setminus Z_\varepsilon}
+ \frac{f_\varepsilon(x)}
+ {\norm{f_\varepsilon}_1\,\Delta_\varepsilon(x)^2}\right),
+\]
+with empty infimum $+\infty$. This is positive: the local estimate
+\eqref{local-growth} uses no global $\Gamma$ and $A_z\ge0$ on $S$.
+Compactness handles the rest, including the case of no zeros.
+
+Both $\Gamma$ and $\kappa$ are definable. Infima, zero sets and distances
+are expressible by quantifiers; there are finitely many choices of
+active subsets with linear-algebra conditions. By o-minimal monotonicity
+\cite{vdD}, the diverging $\kappa$ is eventually continuous and strictly
+monotone, with a definable inverse $\varepsilon=\psi(t)$ on a tail.
+Polynomial boundedness gives $1/\Gamma(\psi(t))=O(t^b)$ for some $b$.
+Apply Theorem~1 to the normalized family, whose degrees and ambient-box
+norms are bounded.
+
+For (ii)$\Rightarrow$(iii) note that
+$3-x^2-y^2-z^2=(1-z)^2+g_1+g_2+2g_3$.
+
+For (iii)$\Rightarrow$(i), suppose (i) fails. Take $H(t)$ equal to
+one plus the absolute value of a definable witness to failure of polynomial
+boundedness. For each integer $m\ge1$, the set on which $H(t)>t^{m+1}$
+is definable and unbounded above, hence contains a ray. Thus
+$H(t)/t^m\to\infty$ for every $m$. Set $\delta=1/H(1/\varepsilon)$
+and use the box lift of \cite{TT}:
+\begin{equation}
+ F_{\varepsilon,\delta}
+ =\varepsilon(1-z)^2(x^2+y^2)+z(1-z)+
+       z^2\big((1-x^2)(1-y^2)+\delta\big).
+ \label{lift}
+\end{equation}
+It is nonnegative on $[-1,1]^2\times[0,1]$ and has just one zero, the
+origin. Only $g_3$ is active there. Its gradient is the third unit vector,
+its multiplier is one and the tangent Hessian of $F_{\varepsilon,\delta}-g_3$
+is $2\varepsilon I_2$. Both inactive slacks equal one. For
+$0<\varepsilon\le1/2$,
+\[
+ \norm{F_{\varepsilon,\delta}}_1=4+4\varepsilon+\delta,\qquad
+ \kk(F_{\varepsilon,\delta};g)=\frac{4+4\varepsilon+\delta}{2\varepsilon}
+ \asymp\varepsilon^{-1}.
+\]
+At $z=1$ any certificate restricts without degree increase to a certificate
+for $(1-x^2)(1-y^2)+\delta$ in the module of $g_1,g_2$.
+Already the lower bound $\Omega(\delta^{-1/8})$ of Baldi and Slot
+\cite[Theorem~4]{BS} contradicts \eqref{property} for every $a$.
+\end{proof}
+
+\claim{Sharp rates in the lifted example.}
+Write $d_F$ for the least certificate degree of \eqref{lift} and $d_Q$
+for that on its square face, both with whole-term degree caps.
+Restriction and multiplication of a square-face certificate by $z^2$
+give
+\[
+ d_Q\le d_F\le d_Q+2.
+\]
+Indeed $d_Q\ge4$ and the remaining terms are a free sum of squares of
+degree four and $g_3$ itself. The standard generators in
+\cite[Theorems~2.10 and 2.12, Example~2.11]{TB} are exactly
+$1-x^2,1-y^2$. In their notation, equations (1) and (6) use order $k$
+for whole degree $2k$, and here all whole summands have even degree.
+Their result gives $d_F=\Theta(\delta^{-1/4})$ as $\delta\downarrow0$,
+uniformly in $\varepsilon>0$. Consequently:
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item With $\delta=\varepsilon^m$ for an integer $m\ge1$ we have
+$d_F=\Theta(\kk^{m/4})$. Even among polynomial parameter families
+there is no single exponent valid for every family when the parameter
+degree is unrestricted.
+\item With $\delta=\exp(-1/\varepsilon)$ we have
+$d_F=\Theta(\exp(1/(4\varepsilon)))$. The coefficients are real analytic
+for $\varepsilon>0$ and extend smoothly to zero. Smoothness alone does
+not imply \eqref{property}.
+\end{itemize}
+Thus semialgebraic families of bounded polynomial degree obey the power
+bound, but the exponent may depend on the family. Neither the square
+rate nor the unrestricted counterexample is claimed as new here.
+
+\section*{Disclosure}
+This research manuscript and its separate internal mathematical checks
+were produced with OpenAI AI systems. These checks are not external
+peer review or proof-assistant verification. The proofs use no numerical
+experiments. No claim about a sharp general exponent in \eqref{main}
+or about computational running time is made.
+
+\begin{thebibliography}{BMP}
+\small\raggedright
+\bibitem[BK]{BK} L. Baldi and M. Ko\v cvara.
+\emph{Conjectures in real algebra and polynomial optimization through
+high precision semidefinite programming}. \arx{2612.07255v1}, 2026.
+\bibitem[BM]{BM} L. Baldi and B. Mourrain.
+\emph{On the effective Putinar's Positivstellensatz and moment
+approximation}. \arx{2111.11258v4}, 2023.
+\bibitem[BMP]{BMP} L. Baldi, B. Mourrain and A. Parusi\'nski.
+\emph{On {\L}ojasiewicz inequalities and the effective Putinar's
+Positivstellensatz}. Journal of Algebra 662 (2025), 741--767.
+\arx{2212.09551}. \href{https://doi.org/10.1016/j.jalgebra.2024.08.022}{doi:10.1016/j.jalgebra.2024.08.022}.
+\bibitem[BS]{BS} L. Baldi and L. Slot.
+\emph{Degree bounds for Putinar's Positivstellensatz on the hypercube}.
+\arx{2302.12558v3}.
+\bibitem[KS]{KS} T.-L. Kriel and M. Schweighofer.
+\emph{On the exactness of Lasserre relaxations and pure states over real
+closed fields}. \arx{1710.07521}.
+\bibitem[Mar]{Mar} M. Marshall.
+\emph{Representations of non-negative polynomials, degree bounds and
+applications to optimization}. Canadian Journal of Mathematics 61 (2009),
+205--221. \href{https://doi.org/10.4153/CJM-2009-010-4}{doi:10.4153/CJM-2009-010-4}.
+\bibitem[TB]{TB} A. Taveira Blomenhofer, S. Gribling, D. Henrion,
+M. Korda, P. Kumar, V. Magron, L. Slot, L. F. Vargas and J. Vera.
+\emph{Optimal degree bounds for sum-of-squares representations}.
+\arx{2610.24638v1}, 2026.
+\bibitem[TT]{TT} trureturing.
+\href{https://www.trureturing.org/research/baldi-kocvara-2026-conjecture-3/}
+{\emph{Baldi--Ko\v cvara Conjecture 3}, public problem dossier and box construction}.
+Accessed 15 December 2026.
+\bibitem[vdD]{vdD} L. van den Dries.
+\emph{Tame topology and o-minimal structures}. Cambridge University
+Press, 1998. \href{https://doi.org/10.1017/CBO9780511525919}{doi:10.1017/CBO9780511525919}.
+\end{thebibliography}
+\end{document}

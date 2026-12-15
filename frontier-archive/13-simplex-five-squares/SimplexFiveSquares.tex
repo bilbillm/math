@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Sharp certificates on a simplex},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}Sharp certificates on a simplex\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\DeclareMathSizes{8}{8}{6}{5}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research note\enspace$\cdot$\enspace 15 December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries Sharp certificates on a simplex:\\[3pt]five squares for the product of two coordinates\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+We determine the exact shift needed to certify \(xy\) in the ordinary Putinar quadratic module on the standard triangle at every total degree. The sharp certificate uses at most five weighted squares, independent of the degree. It comes from gluing two univariate extremizers using the second-order Taylor remainder of an odd power. The result answers the sharp-constant question at the end of Goel's Conjecture 5.2. In arbitrary dimension we give a ray lower bound for quadratic objectives with vanishing vertex values and prove equality for variance forms obtained from unit vectors whose convex hull contains zero. Conversely, a three-vertex obstruction forces a strict asymptotic gap. This classifies equality, both at every finite order and asymptotically, for graphs in which every nonisolated vertex lies in a maximum clique. No numerical calculation or external hierarchy-limit theorem is needed.
+\section{Statement}
+
+On \(\Delta_2=\{(x,y):x,y\ge0,\ 1-x-y\ge0\}\), let \(b_n\) be the infimum of shifts \(a\ge0\) with
+\[
+ xy+a=\sigma_0+x\sigma_1+y\sigma_2+(1-x-y)\sigma_3,
+\]
+where the \(\sigma_i\) are sums of real polynomial squares and \emph{every full term} has total degree at most \(n\). In particular, \(xy\) is not an allowed generator.
+
+\claim{Theorem 1.} For every integer \(k\ge1\),
+\[
+ \boxed{\displaystyle b_{2k+1}=b_{2k+2}=\frac1{64k^2(4k^2-1)} .}           \tag{1}
+\]
+The value is attained at degree \(2k+1\) using at most five weighted squares. Below degree 3 there is no finite feasible shift: at degree 2 the quadratic homogeneous part would have to be a sum of squares, whereas \(xy\) is indefinite. The values for \(x_1x_2\) are unchanged on any higher-dimensional standard simplex, by restriction to the appropriate face and, in the other direction, replacing the slack generator by the sum of the remaining barycentric generators.
+
+Thus \(n^4 b_n\longrightarrow 1/16\). Equivalently, for the least whole degree required,
+\[
+ \boxed{\displaystyle \lim_{\varepsilon\downarrow0}\varepsilon^{1/4}
+ D_{\rm Put}(xy+\varepsilon;\Delta_2)=\tfrac12.}                           \tag{2}
+\]
+Indeed positive shifts above threshold follow by adding a constant square, so one can sandwich between consecutive odd thresholds. For the unit-normalized \(4xy\) that limit is \(1/\sqrt2\).
+
+This answers the numerical \(c_2\) question at the end of Goel's Conjecture 5.2 \cite[p.~15]{Goel}. Goel's Theorem 1.1 gives the lower order with explicit constant \(1/8\), and \cite[Theorem 2.19]{BG} gives earlier degree-order estimates. Neither is cited as giving (1). The statement above concerns two coordinates. The asymptotics for the product of \emph{all} coordinates in higher dimension require an additional argument.
+
+Our lower argument adapts a comparison developed for two square presentations in a companion study of the examples of Baldi and Ko\v{c}vara \cite{BK}. Here the axial inequality has a simpler extremizer. The upper argument is different and entirely algebraic. The role of the Taylor remainder is to ensure that a univariate polynomial, initially nonnegative on the domain of interest, is nonnegative on the \emph{whole} real line.
+
+\section{The lower bound: two interpolations}
+
+Assume \(xy+a\) has a certificate of degree at most \(2k+2\), with \(a>0\). Its unweighted square rows have degree at most \(k\): only those rows could contribute in degree \(2k+2\), and a sum of their squared top forms can vanish only if each vanishes. Absorb each unweighted square using \(1=x+y+(1-x-y)\). Divide the identity by \(a\) and write it as
+\[
+ 1+xy/a=(1-x-y)\|U(x,y)\|^2+x\|V(x,y)\|^2+y\|W(x,y)\|^2,
+\]
+with vector polynomials of degree at most \(k\). With \(w(t)=1-t/2\), put
+\[
+ R(t)=\tfrac12(U(t/2,0)+U(0,t/2)),\qquad D(t)=U(t/4,t/4).
+\]
+Then \(R(0)=D(0)\) has norm 1, \(R'(0)=D'(0)\), and
+\[
+ \sqrt{w(t)}\|R(t)\|\le1\quad(0\le t<2).
+\]
+On the diagonal,
+\[
+ w(t)\|D(t)\|^2\le1+t^2/(16a)\quad(0<t<2),\qquad
+ w(t)\|D(t)\|^2\ge1+t^2/(16a)\quad(t<0).                  \tag{3}
+\]
+The latter sign reversal simply omits terms multiplied by \(t/4\).
+
+Write \(T=T_k(1-t)\), \(S=U_{k-1}(1-t)\) for Chebyshev polynomials of the first and second kind; the Chebyshev notation \(U_j\) is distinct from the vector \(U\). At \(t=1-\cos\theta\),
+\[
+ T-tS=\frac{\cos((k+1/2)\theta)}{\cos(\theta/2)} .
+\]
+At the increasing nodes \(t_j=1-\cos(2\pi j/(2k+1)),\ j=0,\ldots,k\), its values are \((-1)^j/\sqrt{w(t_j)}\). In interpolation of a derivative at 0 the coefficient for \(t_0\) is negative and those for \(t_j\), \(j>0\), have signs \((-1)^{j-1}\) by the Lagrange formula. Thus the triangle inequality for the interpolated vector derivative is sharp for this scalar comparison polynomial, and
+\[
+ \|D'(0)\|=\|R'(0)\|\le k(k+1).
+\]
+
+For a real parameter \(s\ge2k\) put \(b=1+2s,\ c=s(s+1)\) and
+\[
+ Q_s(t)=T(1-ct)+tS(b-ct),\qquad P_s(t)=-(2-t)S(1-ct)+T(b-ct).
+\]
+Both have degree \(\le k\) by cancellation of the highest terms; \(T^2+t(2-t)S^2=1\) gives
+\[
+ w(t)Q_s(t)^2+(t/2)P_s(t)^2=1+s^2(s^2-1)t^2,\quad
+ Q_s(0)=1,\quad Q_s'(0)=-(s-k)(s-k+1).                     \tag{4}
+\]
+If \(a\) were below (1), choose \(s>2k\) with \(s^2(s^2-1)=1/(16a)\). Write \(P=P_s,\ Q=Q_s\) temporarily.
+
+There is a root \(v_j\) of \(P\) between the \(j\)th and \((j+1)\)st zeros of \(T\) in increasing \(t\), for each \(1\le j<k\). Indeed the first zero is \(1-\cos(\pi/(2k))\ge1/(2k^2)>1/c\), using concavity of sine on \([0,\pi/2]\), so at these zeros \(P\) has the alternating signs of \(S\). There is also a root \(v_0<0\): \(P(0)=b-2k>0\), while \(P(-x)\sim 2^{k-1}(b-1-c)x^k<0\) as \(x\to+\infty\). For this last relation use \(T-(2-t)S=-S-U_{k-2}(1-t)\), with \(U_{-1}=0\). These are all roots and are simple by degree. At any such root \(TQ=1-ct\); hence \(Q(v_0)>0\), and \(\operatorname{sgn} Q(v_j)=(-1)^{j+1}\) for \(j\ge1\).
+
+Interpolate evaluation at \(v_0\) using the value and derivative at zero and the values at \(v_1,\ldots,v_{k-1}\). The two initial coefficients are
+\[
+ (1+v_0\sum_{j\ge1}1/v_j)\prod_{j\ge1}(1-v_0/v_j),\qquad
+ v_0\prod_{j\ge1}(1-v_0/v_j).
+\]
+The second is negative; the first is positive since \(1+v_0\sum_{j\ge1}1/v_j=-v_0P'(0)/P(0)\) and
+\[
+ P'(0)=k(2k-1)(k-1)/3+(2k-1)s(s+1)-2sk^2>0 .
+\]
+Here \(S'(0)=-k(k^2-1)/3\) and \(s>2k\). The coefficients of the remaining nodes have signs \((-1)^{j-1}\), by Lagrange interpolation with an extra double zero. These formulas cover \(k=1\) with empty lists. By (3) and (4), \(\|D(v_j)\|\le |Q(v_j)|\) for \(j>0\), whereas \(\|D(v_0)\|\ge Q(v_0)\). The triangle inequality in the interpolation is sharp for \(Q\); for \(D\) the derivative term is strictly smaller since \(\|D'(0)\|\le k(k+1)<|Q'(0)|\). This contradicts the bound at \(v_0\). Zero shift is also excluded since it permits all positive shifts.
+
+\section{Two extremal restrictions and a univariate remainder}
+
+From now on fix \(s=2k\) and \(a\) equal to the right side of (1). In the variable \(r\) set
+\[
+ \begin{aligned}
+ f&=T_k(1-2r)-2rU_{k-1}(1-2r), & Q&=Q_s(2r),\\
+ g&=T_k(1-2r)+2(1-r)U_{k-1}(1-2r), & P&=P_s(2r).
+ \end{aligned}
+\]
+They are the extremal profiles on the axes and the diagonal respectively:
+\[
+ (1-r)f^2+r g^2=1,\qquad
+ (1-r)Q^2+r P^2=1+r^2/(4a).                                \tag{5}
+\]
+Since \(Q(0)=f(0)=1,\ Q'(0)=f'(0)=-2k(k+1)\) and \(P(0)=g(0)=2k+1\), the quotients
+\[
+ W=(f-Q)/r^2,\qquad V=(g-P)/r
+\]
+are polynomials of degrees \(\le k-2,k-1\), with a negative degree bound meaning zero.
+
+\claim{Remainder lemma.} The key point is
+\[
+ L(r)=V^2+r(1-r)W^2\ge0\quad\text{for all real }r,           \tag{6}
+\]
+not just on the simplex. To prove this put \(n=2k+1\) and
+\[
+ B(z)=1+n(z-1)+\tbinom n2(z-1)^2,\qquad H(z)=(z^n-B(z))/(z-1)^3 .
+\]
+The polynomial \(H\) is nonnegative on the whole real line, by the integral Taylor remainder, since the third derivative of \(z^n\) is nonnegative there. For \(r=\sin^2\theta,\ z=e^{2\mathrm i\theta}\), elementary trigonometric identities yield
+\[
+ \begin{aligned}
+ \cos\theta\, f+\mathrm i\sin\theta\,g&=e^{\mathrm i n\theta},\\
+ \cos\theta\, Q+\mathrm i\sin\theta\,P
+ &=e^{-2\mathrm i k\theta}[(1-2cr)\cos\theta+\mathrm i(b-2cr)\sin\theta]
+ =e^{-\mathrm i n\theta}B(z).
+ \end{aligned}
+\]
+For the last equality \(c=s(s+1), b=1+2s, n=s+1\); multiplying the bracket by \(e^{\mathrm i\theta}\) gives \(1+(1+s)(z-1)+\tfrac12 s(s+1)(z-1)^2\). Taking the squared norm of the difference gives
+\[
+ r^3 L(r)=(1-r)(f-Q)^2+r(g-P)^2=(4r)^3 H(z)H(z^{-1}).
+\]
+Consequently \(L((2-z-z^{-1})/4)=64H(z)H(z^{-1})\) as Laurent polynomials by identity on the unit circle. For any real \(r\notin[0,1]\) the equation \(z+z^{-1}=2-4r\) has nonzero real solutions, so the right side is nonnegative. On \([0,1]\) use the definition. This proves (6).
+
+\section{Glue the restrictions with five squares}
+
+A nonnegative real univariate polynomial of degree at most \(2k-2\) is a sum of two real polynomial squares of degrees at most \(k-1\) (factor conjugate pairs, splitting even real multiplicities). Thus choose a two-vector \(A\) with \(\|A(r)\|^2=L(r)\). By a constant orthogonal transformation take \(A(0)=eV(0)\), where \(e=(1,0)\). Then \(J=(A-eV)/r\) is polynomial of degree at most \(k-2\).
+
+Set \(r=x+y,\ d=x-y\), and evaluate every profile below at \(r\). Define
+\[
+ F=Q+d^2W,\qquad G_\pm=eP\pm d A-d^2 J .
+\]
+The scalar and four vector components have degree at most \(k\). We claim
+\[
+ (1-r)F^2+x\|G_+\|^2+y\|G_-\|^2=1+xy/a .                   \tag{7}
+\]
+For \(r>0\) put \(u=d/r\). Then \(F=(1-u^2)Q+u^2 f\). The weighted mean of \(G_+,G_-\) with weights \(x/r,y/r\) is \(e[(1-u^2)P+u^2g]\), and their weighted variance is \((1-u^2)d^2L\). Therefore the left side equals
+\[
+ (1-u^2)[(1-r)Q^2+rP^2]+u^2[(1-r)f^2+rg^2]
+ +u^2(1-u^2)[r^3L-(1-r)(f-Q)^2-r(g-P)^2].
+\]
+The last bracket vanishes, and (5) gives \(1+(1-u^2)r^2/(4a)=1+xy/a\). The identity extends polynomially. Multiply by \(a\) to obtain the required certificate. This establishes (1) and (2).
+
+For example \(k=1\) gives the transparent identity
+\[
+ 1+192xy=(1-x-y)(1-4x-4y)^2+x(3-4x+12y)^2+y(3-4y+12x)^2 .
+\]
+\section{A universal ray lower bound}
+
+For a nonzero homogeneous quadratic \(q(x)\) in \(m\) variables, \(m\ge2\), assume that \(q\) is nonnegative on the nonnegative orthant and \(q(e_i)=0\) for all standard basis vectors. Thus
+\(q=\sum_{i<j}w_{ij}x_i x_j\) with \(w_{ij}\ge0\).
+Let \(M=\max\{q(p):p_i\ge0,\ \sum_i p_i=1\}\). On the standard simplex with coordinates \(x_i\) and slack \(1-\sum_i x_i\), using only individual generators, write \(E_n(q)\) for the infimum nonnegative shift at whole degree \(n\). For every \(k\ge1\),
+\[
+ E_{2k+1}(q)\ge E_{2k+2}(q)\ge 4M b_{2k+1},
+ \qquad b_{2k+1}=1/[64 k^2(4k^2-1)] .
+\]
+In fact it suffices that there be a maximizing probability vector \(p\) supported on indices with \(q(e_i)=0\).
+
+Indeed argue as in \sref{2}, with the same absorption of all unweighted squares, and \(U\) the normalized slack vector. Replace the two restrictions there by
+\[
+ R(t)=\sum_i p_i U(t e_i/2),\qquad D(t)=U(tp/2).
+\]
+They agree to first order at zero. The old axis estimate holds by convexity since the used rays have zero objective. On the new diagonal the quantity in (3) is replaced by \(1+M t^2/(4a)\); there is still a sign reversal at negative \(t\). This is exactly (3) with \(a/(4M)\) in place of \(a\), proving the assertion.
+
+\section{Exact equality for variance forms}
+
+\claim{Theorem 2.} Take unit vectors \(v_1,\ldots,v_m\) in a real Euclidean space, with 0 in their convex hull. Define
+\[
+ r=\sum_i x_i,\qquad Z=\sum_i x_i v_i,\qquad
+ q(x)=r^2-\|Z\|^2=\sum_{i<j}\|v_i-v_j\|^2 x_i x_j.
+\]
+Here \(M=1\). Then at every \(k\ge1\),
+\[
+ \boxed{E_{2k+1}(q)=E_{2k+2}(q)=4 b_{2k+1}.}
+\]
+The lower bound is \sref{5}. For the upper bound take \(a=b_{2k+1}\) and use \(f,g,Q,P,W,V,L,A,J,e\) evaluated at \(r\), exactly as in \sref{3}--\sref{4}. In particular
+\[
+ \begin{gathered}
+ (1-r)f^2+r g^2=1,\qquad (1-r)Q^2+rP^2=1+r^2/(4a),\\
+ r^3 L=(1-r)(f-Q)^2+r(g-P)^2,\qquad L=\|A\|^2.
+ \end{gathered}
+\]
+Set
+\[
+ F=Q+\|Z\|^2 W,\qquad G_i=eP+\langle v_i,Z\rangle A-\|Z\|^2 J,
+ \qquad H_i=(v_i\wedge Z)\otimes A.
+\]
+The exterior product is just the vector of all \(v_{ia}Z_b-v_{ib}Z_a\) for \(a<b\). Its squared norm is \(\|Z\|^2-\langle v_i,Z\rangle^2\). All rows have degree \(\le k\).
+
+At \(r>0\) use weights \(p_i'=x_i/r\) and put \(\tau=\|Z\|^2/r^2\). The mean of \((G_i,H_i)\) is \((e[(1-\tau)P+\tau g],0)\) since \(\sum_i p_i'(v_i\wedge Z)=0\), while \(F=(1-\tau)Q+\tau f\). The variance is
+\[
+ \sum_i p_i'\|(\langle v_i,Z\rangle A,H_i)\|^2
+     -\|(\|Z\|^2 A/r,0)\|^2=r^2\tau(1-\tau)L.
+\]
+The same mean-square expansion as for (7) now yields
+\[
+ (1-r) F^2+\sum_i x_i(\|G_i\|^2+\|H_i\|^2)=1+q(x)/(4a)
+\]
+as a polynomial identity. This is a sharp certificate using no products of generators.
+
+\section{Extensions and examples}
+
+\claim{Shorter vectors.} Allow \(\|v_i\|\le1\) in the expression \(q=r^2-\|Z\|^2\), assuming 0 is in the convex hull of those \(v_i\) having norm one. The same equality holds. The unit-vector expression as a sum of squared distances need not then hold. To prove the upper bound replace each \(v_i\) by the unit pair \((v_i,\pm\sqrt{1-\|v_i\|^2})\) and each coordinate by two copies of \(x_i/2\), preserving the slack. For the lower bound use the last formulation of \sref{5}.
+
+\claim{Graph examples.} The complete graph quadratic \(q_m=\sum_{i<j}x_ix_j\) has
+\[
+ E_{2k+1}(q_m)=E_{2k+2}(q_m)=\frac{2(m-1)}{m}b_{2k+1}.
+\]
+Indeed take the \(m\) unit directions of a regular centered simplex, pairwise squared distance \(2m/(m-1)\). Repeating equal vectors gives the same formula with \(m\) the number of nonempty parts for a complete multipartite graph. This is the minimum-shift problem, not the graph maximization problem of Motzkin and Straus.
+
+\claim{An algebraic test.} For quadratics with vanishing vertex values the spherical hypothesis has the following exact algebraic test: if \(M>0\) and \(q=x^\top C x\) with the canonical real symmetric matrix \(C\) of zero diagonal, then \(M{\bf1}{\bf1}^\top-C\succeq0\) if and only if \(q/M\) has the unit-vector representation of \sref{6} with 0 in the hull. Divide that matrix by \(M\), take a Gram factorization, and evaluate at a maximizing \(p\); the converse is immediate. Equivalently \(q\) is concave on the probability simplex \emph{and} has a maximizer stationary on its full affine span. Indeed the matrix is zero on the maximizing vector if stationary, and it is positive semidefinite on the zero-sum subspace by concavity, which proves full positivity by decomposing along \(p\). The matrix criterion does not cover arbitrary weighted graphs. No converse on equality in the ray lower bound is asserted here.
+
+\section{When the ray bound fails by a fixed proportion}
+
+Let \(q(x)=\sum_{i<j}w_{ij}x_ix_j\) with real nonnegative weights, not all zero, and let \(E_n(q)\) denote its least nonnegative Putinar shift on \(\{x\ge0:\sum x_i\le1\}\) at whole degree \(n\), using only the individual coordinates and the slack. As before put
+\[
+ M=\max_{p_i\ge0,\ \sum p_i=1}q(p),\qquad b_{2k+1}=b_{2k+2}=1/[64k^2(4k^2-1)].
+\]
+A vertex \(i\) is active if some maximizing probability vector has \(p_i>0\). The ray bound is \(E_n(q)\ge4M b_n\) for \(n\ge3\).
+
+\claim{Theorem 3 (obstruction).} Suppose that for three distinct vertices \(x,y,z\) one has
+\[
+ w_{xy}>0,\qquad w_{xz}=w_{yz}=0,\qquad z\text{ active}.
+\]
+Then
+\[
+ \boxed{\displaystyle\liminf_{n\to\infty}n^4 E_n(q)> M/4.}               \tag{8}
+\]
+If all three are active then also \(E_n(q)>4M b_n\) at \emph{each} \(n\ge3\).
+
+\claim{Corollary.} For the unweighted edge polynomial of any fixed finite simple graph with at least one edge in which every nonisolated vertex belongs to some maximum clique, equality in the ray bound is classified exactly. Delete isolated vertices. If what remains is complete multipartite, equality holds at every \(n\ge3\). Otherwise it fails at every such \(n\) and the asymptotic bound fails by a strictly positive proportion. This includes all triangle-free graphs with an edge, and all nonempty vertex-transitive graphs with an edge. No explicit size-independent gap is asserted.
+
+Indeed isolated vertices can be dropped by setting their coordinates to zero in one direction and summing the enlarged slack in the other. For a graph of clique number \(\omega\), the Motzkin--Straus value \cite{MS} is \(M=(1-1/\omega)/2\): for two nonadjacent vertices of positive mass, redistribute their combined mass to one endpoint without decreasing the objective (it is affine in this redistribution), then iterate until the support is a clique and apply Cauchy--Schwarz. The uniform vector on a maximum clique attains this value. Thus every retained vertex in the stated class is active. A graph is complete multipartite exactly when nonadjacency with equality added is transitive, that is, when no triple induces exactly one edge. The affirmative case follows from the regular-simplex construction in \sref{7}. The minima here are always zero. This does not address the SOS hierarchy for the \emph{maximization} formulation of the clique or stability number (compare, for example, Laurent and Vargas \cite{LV}).
+
+\section{Interpolation at near equality}
+
+Degree \(2k+2\) does not improve on \(2k+1\) by absorption as in the triangle proof. Set \(n=2k+1\). A certificate of positive shift \(a\) gives real polynomial vectors of degrees \(\le k\) with
+\[
+ 1+q(x)/a=(1-\sum_i x_i)\|U(x)\|^2+\sum_i x_i\|G_i(x)\|^2 .
+\]
+Write \(e=U(0)\), a unit vector. For an active vertex \(i\) use a maximizing probability vector \(p\) with \(p_i>0\), and
+\[
+ R_p(t)=\sum_l p_l U(te_l/2),\quad D_p(t)=U(tp/2),\quad
+ w(t)=1-t/2,\qquad A=k(k+1).
+\]
+Here \(e_l\) is the \(l\)th coordinate direction. The triangle proof's axis interpolation gives \(\|R_p'(0)\|=\|D_p'(0)\|\le A\); it also bounds the norm of each individual axis derivative by \(A\).
+
+For exact equality \(a=4M b_n\) set \(s=2k\). In the asymptotic case suppose (8) fails, so along a sequence of certificates \(n^4 a\to M/4\); take \(s>1\) satisfying \(s^2(s^2-1)=M/(4a)\). Thus \(s/k\to2\). In either case the negative-node interpolation from \sref{2} gives
+\[
+ \|D_p'(0)\|\ \ge\ (s-k)(s-k+1).                                   \tag{9}
+\]
+For clarity, in the asymptotic case the applied estimates need only hold for large \(k\). The positive node argument there needs \(s(s+1)>2k^2\), the negative root uses \(s>1\) and \(1+2s>2k\), and the derivative of \(P_s\) at zero is positive once \((2k-1)(s+1)>2k^2\). These hold at \(s=2k\) and for large \(k\) in the indicated limit. Replacing \(1/(16a)\) in the triangle comparison by \(M/(4a)\), any strict reverse of (9) would give the same strict triangle-inequality contradiction.
+
+Write \(t_j=1-\cos(2\pi j/n)\), \(0\le j\le k\). In the derivative formula at zero the coefficients have signs \(-1\) at zero and \((-1)^{j-1}\) elsewhere. The zeroth coefficient has absolute value \(\sum_{j>0}1/t_j\ge1/t_1\); for \(j>0\) the absolute value is
+\(\cos(\pi j/n)/\sin^2(\pi j/n)\), by using the nodal polynomial \(t[T_k(1-t)+(2-t)U_{k-1}(1-t)]\). The sum of the absolute coefficients times the corresponding bounds \(1/\sqrt{w(t_j)}\) is exactly \(A\), by the extremizer \(T_k(1-t)-t U_{k-1}(1-t)\).
+
+Apply this interpolation to \(R_p\), taking the inner product with \(R_p'(0)/\|R_p'(0)\|\). By (9) the deficit from the triangle inequality is \(o(A)\), or zero at exact equality. It is a sum of nonnegative deficits over the nodes and the individual axes, with weights \(p_l\) times the absolute coefficients. The zeroth term forces the unit direction to approach \(-e\), and each fixed \(j\ge1\) has coefficient of order \(A\). It follows for every active vertex \(i\) that
+\[
+ \sqrt{w(t_j)}\,\langle e,U(t_j e_i/2)\rangle\ \longrightarrow\ (-1)^j       \tag{10}
+\]
+for each fixed \(j\), or equals \((-1)^j\) at every node in the exact case. All convergence statements allow the row dimensions to change with the certificate.
+
+\section{A finite obstruction when all three vertices are active}
+
+First note that at a fixed degree a finite infimum is achieved. In the absorbed form use a fixed monomial basis and positive semidefinite Gram matrices. Integration over the simplex bounds their traces along a bounded sequence of shifts, since each generator is positive in the interior and its weighted moment matrix is positive definite. Pass to a convergent subsequence.
+
+Assume equality and restrict to the three named coordinates, now denoted \(x,y,z\). On any zero edge of the graph within this triple, e.g. the \(xz\) face, the slack row equals \(f(r)e\) and the two corresponding linear-generator rows are \(g(r)e_x',g(r)e_z'\), where \(r=x+z\), \(e_i'\) are fixed unit vectors in their own spaces, and \(f,g\) are the axis polynomials from \sref{3}. Indeed on both axes (10) and equality in the norm bound imply the exact vector values; interpolation gives \(U(r e_i)=f(r)e\). Thus every ray in this face has the same extremal derivative by linearity at zero. Its objective vanishes, so equality in the same axis interpolation gives \(U=f(r)e\) there. The leftover identity on a ray of proportions \(p,1-p\in(0,1)\) is \(p\|G_x\|^2+(1-p)\|G_z\|^2=g(r)^2\). The \(k\) distinct roots of \(g\) force divisibility of each component by \(g\) on that ray. Evaluation at zero, where \(g(0)=2k+1\), fixes the constant vectors independently of the ray.
+
+Thus with \(r=x+y+z\) on the triple the polynomial vectors have the form
+\[
+ U=f(r)e+xy A_0,\quad G_z=g(r)e_z'+xy B_0,\quad
+ G_x=g(r)e_x'+y C_0,\quad G_y=g(r)e_y'+x D_0 .
+\]
+Here \(A_0,B_0\) have degree at most \(k-2\), or are zero for \(k=1\). Subtract the axis identity, divide by \(xy\), and set \(x=y=0\). At each root of \(g(z)\) this leaves
+\[
+ w_{xy}/a=2(1-z)f(z)\langle e,A_0(0,0,z)\rangle .
+\]
+Since \((1-z)f(z)^2=1\) there, the degree-\(\le k-2\) scalar polynomial \(\langle e,A_0\rangle\) agrees with \(w_{xy}f/(2a)\) at \(k\) nodes. This is impossible: \(f-g=-2U_{k-1}(1-2z)\) has degree exactly \(k-1\) and is the remainder of \(f\) modulo \(g\). Here \(U_{k-1}\) denotes the Chebyshev polynomial, not the slack row.
+
+\section{A spectral obstruction requiring only one active vertex}
+
+Assume a sequence violating (8) as in \sref{9} and again restrict to the triple. On the radius-\(n\) sphere in coordinates \(X,Y,Z,T\) put \(x=X^2/n^2,\ y=Y^2/n^2,\ z=Z^2/n^2\). Use the vector
+\[
+ \Phi_n=(T U/n,\ X G_x/n,\ Y G_y/n,\ Z G_z/n).
+\]
+Its components have polynomial degree at most \(n\); in the positive-\(T\) chart we write \(\Phi_n\) as a function of \(P=(X,Y,Z)\). Its norm identity is
+\[
+ \|\Phi_n(P)\|^2=1+c_n X^2Y^2,\qquad c_n=w_{xy}/(n^4a)\to c=4w_{xy}/M>0 .
+\]
+No component is odd in both \(X\) and \(Y\). Write \(F_n=\langle e,\Phi_n\rangle\) using the slack component. In particular \(F_n\) is separately even in \(X,Y\). By (10),
+\(F_n(0,0,n\sin(\pi j/n))\to(-1)^j\) for each fixed positive integer \(j\).
+
+Here are the compactness details for this passage. On \(|P|\le n/3\), with \(X,Y\) in any fixed bounded set, the chart vectors have derivatives of every fixed order bounded uniformly in \(n,Z\), in Euclidean norm independently of row dimension. For a unit direction \(v\in\mathbb R^3\) the tangent lift is \(\widehat v=(v,-P\cdot v/T)\), \(m=\|\widehat v\|\le2\). The great circle through the lifted point with this velocity has first three coordinates
+\[
+ P(t)=P\cos(mt/n)+(n/m)v\sin(mt/n).
+\]
+On the full circle the restricted polynomial vector is trigonometric with angular frequencies in \([-m,m]\), bounded by \(C(1+|t|)^2\) from the norm identity since \(|X(t)|,|Y(t)|\) grow by at most \(|t|\) relative to the absolute starting coordinates. Convolution with a fixed Schwartz function of Fourier transform 1 on \([-2,2]\) bounds every derivative at \(t=0\). The chain rule gives the ordinary chart directional derivatives by induction, because \(P'(0)=v\) and the higher curve derivatives are bounded; polarization gives the mixed derivatives. In particular we may replace \(n\sin(\pi j/n)\) by \(\pi j\) for fixed \(j\).
+
+Choose integers \(J_n\to\infty\) with \(J_n/n\to0\) sufficiently slowly that (10) in this chart is uniform for \(1\le j\le J_n\), by a diagonal choice. Form
+\[
+ A_n(X,Y,Z)=J_n^{-1}\sum_{j=1}^{J_n}(-1)^j F_n(X,Y,Z+j\pi).
+\]
+Pass to a locally smooth subsequential limit \(A\) using the derivative bounds. Thus \(A(0)=1\), \(A\) is even in \(X,Y\), and \(|A|\le\sqrt{1+cX^2Y^2}\). Telescoping gives \(A(X,Y,Z+\pi)=-A(X,Y,Z)\).
+
+The distributional Fourier support of \(A\) is contained in the closed Euclidean unit ball (angular frequencies). Indeed, on any fixed line \(P+tv\) with \(|v|=1\) replace each translated summand by its great-circle restriction at \(P+j\pi e_Z\), with the same projected velocity \(v\). Uniformly over these translates \(m=1+o(1)\) since \(J_n=o(n)\); on compact \(t\)-sets the projected circle differs from the translated line by \(o(1)\) and stays in the positive chart. The first-derivative estimate shows the resulting averages still converge locally to \(A(P+tv)\). On the full line they are bounded by \(C_P(1+|t|)^2\). Testing against Schwartz functions with Fourier transform compactly supported outside \([-1,1]\) now gives line spectrum in \([-1,1]\). For any fixed direction integrate these line tests over the transverse plane by Fubini, equivalently testing a smooth compact frequency function supported in \(\{|\xi\cdot v|>1\}\) after partial inverse Fourier transformation. Intersect the resulting strips over all directions.
+
+\newpage
+\claim{Two spectral poles.} Antiperiodicity therefore leaves only the two poles \(\pm e_Z\). By the structure theorem for distributions supported at finitely many points, \(A\) is a sum of polynomials times \(e^{\pm \mathrm i Z}\); the uniform growth bound in \(Z\) removes positive powers of \(Z\) (evaluate at \(2\pi l\) and \(\pi/2+2\pi l\) for integers \(l\)). Evenness and at most linear growth in each of \(X,Y\) remove their powers too. In particular \(A(X,Y,0)=1\) everywhere.
+
+\claim{The parity contradiction.} Finally take the orthogonal direct sum
+\[
+ \Psi_n(X,Y)=J_n^{-1/2}\bigoplus_{j=1}^{J_n}
+       \big((-1)^j\Phi_n(X,Y,j\pi)-e\big)
+\]
+where \(e\) is embedded into the slack block. Its derivatives through order three are bounded on compact sets uniformly by the same bounds, and
+\[
+ \|\Psi_n(X,Y)\|^2=2+c_n X^2Y^2-2A_n(X,Y,0)\longrightarrow c X^2Y^2.
+\]
+Yet \(\partial_X\partial_Y\Psi_n(0,0)=0\) by the allowed parities. Consequently the norm of
+\(\Psi_n(t,t)-\Psi_n(0,t)-\Psi_n(t,0)+\Psi_n(0,0)\)
+is at most \(C t^3\) for \(0<t\le1\), by integrating the mixed derivative. The other three norms tend to zero, so \(\sqrt c\, t^2\le C t^3\) for every such \(t\), impossible. This proves (8).
+
+\section*{Disclosure}
+OpenAI AI systems developed this research draft and carried out separate mathematical checks. These do not constitute external peer review or a formalization in a proof assistant. The proof does not rely on the optional finite examples in the accompanying review archive.
+
+\begin{thebibliography}{BG}
+\small\raggedright
+\bibitem[G]{Goel} D.~Goel. \emph{Where Schm\"udgen Needs Degree 2, Putinar Can Need Unbounded Degree}. \href{https://hexagonmath.org/pdf/2612.00320v2}{Hexagon:2612.00320v2}, December 2026, pp.~14--15.
+\bibitem[BK]{BK} L. Baldi and M. Ko\v{c}vara.
+\emph{Conjectures in Real Algebra and Polynomial Optimization through High Precision Semidefinite Programming}. \arx{2612.07255v1}, 2026. See \sref{3.2}, Problems 5 and 6.
+\bibitem[BG]{BG} A. Taveira Blomenhofer, S. Gribling, D. Henrion, M. Korda, P. Kumar, V. Magron, L. Slot, L. F. Vargas and J. Vera.
+\emph{Optimal degree bounds for sum-of-squares representations}. \arx{2610.24638v1}, 2026.
+\bibitem[MS]{MS} T. S. Motzkin and E. G. Straus. \emph{Maxima for graphs and a new proof of a theorem of Tur\'an}. Canadian Journal of Mathematics 17 (1965), 533--540. \href{https://doi.org/10.4153/CJM-1965-053-6}{doi:10.4153/CJM-1965-053-6}.
+\bibitem[LV]{LV} M. Laurent and L. F. Vargas. \emph{Finite convergence of sum-of-squares hierarchies for the stability number of a graph}. \arx{2103.01574}, 2021.
+\end{thebibliography}
+\end{document}
+

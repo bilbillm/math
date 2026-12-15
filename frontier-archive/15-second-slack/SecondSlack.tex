@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={A second slack variable on the simplex},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}A second slack variable on the simplex\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\DeclareMathSizes{8}{8}{6}{5}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Research note\enspace$\cdot$\enspace 15 December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries A second slack variable and a uniform gap\\[3pt]at large clique number\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+For the minimum-shift problem on the simplex, we obtain a new obstruction by allowing an outside vertex to split the slack coordinate at every angle. If this vertex has a sufficiently heavy incident edge but no edges into a near-maximizing subgraph, the ray bound fails by a uniform positive proportion. Together with our finite filtering argument, this classifies equality for every degree at least three and every graph of sufficiently large clique number, without assumptions about membership in maximum cliques. The numerical threshold is deliberately very large: the result is structural, not a practical test for moderate clique numbers.
+
+\section{Statements}
+
+Let \(q=\sum_{i<j}w_{ij}x_ix_j\) with \(w_{ij}\ge0\), not all zero. Use the individual generators \(x_i\) and slack \(1-\sum x_i\) at whole degree \(n\) on the standard simplex. Write \(E_n\) for the infimum feasible nonnegative additive shift, \(M\) for the maximum of \(q\) on probability vectors, \(b_{2k+1}=b_{2k+2}=1/[64k^2(4k^2-1)]\). Write \(R_n=E_n/(4Mb_n)\). Our previous supplement \cite{UG}, abbreviated UG, established the uniform gap under a positive-mass condition for optimal probability vectors. Here we remove that condition in the large-clique regime.
+
+\claim{Theorem 1 (second slack).} Suppose a vertex \(z\) has a neighbor \(a\) with \(w_{za}\ge2M\). Suppose some set \(H\) of other vertices, all with \(w_{iz}=0\) for \(i\in H\), satisfies
+\[
+                   M_H=\max_{p\text{ a probability on }H}q(p)
+                        \ \ge\ (1-10^{-105})M .
+\]
+Then \(R_n\ge1+10^{-105}\) at every \(n\ge3\). There is no activity assumption on \(z\), \(a\), or the vertices of \(H\).
+
+\claim{Theorem 2 (large cliques).} In any unweighted simple graph with clique number \(\omega\ge10^{160}\), delete isolated vertices. If the remaining graph is complete multipartite, then \(R_n=1\) for all \(n\ge3\). Otherwise for all \(n\ge3\),
+\[
+                         R_n\ge 1+10^{-105} .                   \tag{1}
+\]
+In particular this does not require every nonisolated vertex to be in a maximum clique. The same lower bound applies at any clique number \(\omega\ge2\) if a nonisolated vertex \(z\) witnessing an induced one-edge triple as its third vertex sees all but at most \(10^{-51}\omega\) members of a maximum clique. The bound is not asserted for every unrestricted smaller clique number.
+
+\section{Useful comparison estimates}
+
+By the parity reduction it suffices to take \(n=2k+1\). For a normalized certificate of shift \(a_0=4M b_n T\), we have
+\[
+ 1+q(x)/a_0=(1-\sum_i x_i)\|U(x)\|^2+\sum_i x_i\|G_i(x)\|^2
+\]
+with rows of degree at most \(k\), \(T\ge1\), and \(e=U(0)\) unit. Let \(A=k(k+1)=(n^2-1)/4\).
+
+The UG \sref{2} comparison applies on any coordinate subset \(J\) with \(M_J>0\), using \(T_J=T M/M_J\). In fact for \emph{any} probability vector \(p\) on \(J\) with \(T'=TM/q(p)\le1.01\), one has
+\[
+ d_i=1+\langle e,\partial_i U(0)\rangle/(2A)\ge0,\qquad
+             \sum_{i\in J} p_i d_i\le12(T'-1).                       \tag{2}
+\]
+Indeed, the comparison there uses the axes and \(U(tp/2)\). The derivatives at zero match by linearity, and on the diagonal it suffices to replace \(M\) with \(q(p)\); thus the parameter in (3) below uses \(T'\). Equation (2) applies equally to other absorbed certificates on \(J\), with the corresponding unit vector and slack polynomial. The axis estimate gives \(\|\partial_i U(0)\|\le2A\) on every axis separately. The three-variable proof of UG \sref{3}--\sref{6} gives: if \(w_{xy}\ge2M,\ w_{xz}=w_{yz}=0\) and \(T\le1+10^{-6}\), then \(d_z>10^{-48}\). This last assertion concerns each witnessing triple, independently of activity: it is the contradiction in UG from (2) there under \(d_z\le10^{-48}\), with no use of how that inequality arose.
+
+For any probability vector \(v\), the negative-node comparison in UG \sref{2} also gives
+\[
+ \|\partial_v U(0)\|/(2A)\ge (s-k)(s-k+1)/A,\quad
+ s^2(s^2-1)=(2k)^2((2k)^2-1) q(v)/(MT),\quad s>1,                    \tag{3}
+\]
+provided \(s\ge1.56k\). Indeed the diagonal \(U(tv/2)\) has exactly the same upper and lower comparisons with \(q(v)\) replacing \(M\). The proof only needs \(s>1,\ b=1+2s>2k,\ s(s+1)>2k^2,\ (2k-1)(s+1)>2k^2\), all valid here. At \(v=(3e_z+e_a)/4\) and \(T\le1+10^{-6}\), \(q(v)/(MT)\ge(3/8)/(1+10^{-6})>0.78^4\). Since \(s\le2k\), the ratio on the right in the equation for \(s\) is at most \((s/(2k))^4\) after division by \((2k)^2((2k)^2-1)\). Thus \(s>1.56k\). The lower bound in (3) exceeds \(0.56^2\); the axis estimate on \(a\) then shows
+\[
+                        \|\partial_z U(0)\|/(2A)>0.08.               \tag{4}
+\]
+
+\section{Splitting the slack at every angle}
+
+To prove the second-slack theorem suppose \(T<1+10^{-105}\). Restrict to \(H\cup\{z\}\). The objective is independent of \(x_z\); for each real angle \(\alpha\) put
+\[
+         x_z=\sin^2\alpha\,(1-\sum_{i\in H}x_i),
+\]
+so the two slack contributions merge into the single polynomial vector
+\[
+           U_\alpha=(\cos\alpha\, U,\ \sin\alpha\,G_z)
+\]
+with the above substitution, of degree at most \(k\). Denote its unit initial vector by \(b(\alpha)=U_\alpha(0)\), and fix a maximizing probability \(p\) on \(H\), independent of \(\alpha\). Then (2) holds with
+\[
+                   12(T_H-1)\le D,\qquad D=10^{-100}.
+\]
+For \(i\in H\), define a vector spherical polynomial, shown with three real arguments,
+\[
+ P_i(S,Z,Y)= S\, U(Z^2 e_z+Y^2 e_i),\qquad S^2+Z^2+Y^2=1 .
+\]
+It has degree \(\le n\) and norm \(\le1\) on the unit sphere since the objective vanishes on this face. Its norm Lipschitz bound for chord distance on the sphere is \(2n\): restrict to a great circle, apply Bernstein's inequality and compare arc and chord.
+
+Let
+\[
+ C_\alpha(\theta)=\sum_i p_i P_i(\cos\alpha\cos\theta,\sin\alpha\cos\theta,\sin\theta),
+ \qquad c(\alpha)=C_\alpha(0)=\cos\alpha\,U(\sin^2\alpha\,e_z) .
+\]
+Write \(\theta_j=\pi j/n\). The axis node identity (3) of UG applied to the new slack vector \(U_\alpha\) and averaged with weights \(p_i\) gives
+\[
+ \|(-1)^j C_\alpha(\theta_j)-c(\alpha)\|
+                    \le \sqrt{2AD}\le n\sqrt D,                       \tag{5}
+\]
+for every integer \(j\). Indeed the full averaged vector at a node, using \(\cos\theta_j\, U_\alpha(\sin^2\theta_j\,e_i)\), has norm at most one. Its signed scalar deficit against \(b(\alpha)\) is at most \(AD\sin^2\theta_j\), by the node identity and nonnegativity; at \(j=0\) it is zero. Take the first block of the signed vector difference. Evenness and antiperiodicity extend the estimate to all \(j\).
+
+In addition, for the nonnegative Fejér weights of UG \sref{3}, denoted here by
+\[
+   \lambda_j=\left|\sum_{\ell=0}^h e^{\mathrm i\ell\theta_j}\right|^2/[2n(h+1)],
+   \qquad 0\le j<2n,\quad 0\le h<n,
+\]
+application of the averaged scalar deficit bound (4) of UG to the same full slack vector gives
+\[
+ \left\|\sum_j \lambda_j(-1)^j C_\alpha(\theta_j)-c(\alpha)\right\|
+                  \le 2\sqrt{nD/(h+1)} .                              \tag{6}
+\]
+The weights sum to one. These two bounds hold uniformly for all \(\alpha\).
+
+\section{Suppression of the extra slack direction}
+
+For \(3\le n\le10^{16}\) consider the even trigonometric polynomial
+\(C_\alpha(\theta)-\cos(n\theta)c(\alpha)\) of degree at most \(n\). Its samples at \(2n\) equally spaced points have norm at most \(n\sqrt D\) by (5). All cosine coefficients have norm at most \(2n\sqrt D\): use discrete orthogonality, noting that only cosines occur even at the top frequency. Its derivative at \(\theta=\pi/2\) therefore has norm at most \(2n^3\sqrt D\). But \(C_\alpha'(\pi/2)=-\cos\alpha\sum_i p_i U(e_i)\). Compare with \(\alpha=0\) and divide by \(n\), using \(|\sin(n\pi/2)|=1\), to get
+\[
+                    \|c(\alpha)-\cos\alpha\,e\|\le4n^2\sqrt D .
+\]
+This difference is a trigonometric polynomial in \(\alpha\) of degree at most \(n\), with second derivative at zero equal to \(2\partial_z U(0)\). A second application of Bernstein's inequality proves \(\|\partial_z U(0)\|/(2A)<0.01\), contradicting (4).
+
+For \(n\ge10^{16}\) put \(\eta=10^{-10},\ h=\lfloor\eta n\rfloor\), and \(t=1/10\), \(\alpha=t/n\). We compare the circular arcs above to \emph{fixed \(Z\)} arcs:
+\[
+ Q(u)=\sum_i p_i\sum_j \lambda_j(-1)^j
+             P_i\big(\sqrt{1-u^2}\cos\theta_j,\ u,\ \sqrt{1-u^2}\sin\theta_j\big).
+\]
+Then
+\[
+                  \|Q(\sin\alpha)-c(\alpha)\|
+        \le2\sqrt{nD/(h+1)}+2t/(h+1)+t^2/n .                         \tag{7}
+\]
+Indeed when comparing the two expressions at a given node, reduce \(\theta_j\) to its representative modulo \(\pi\) with nonnegative cosine. This changes both vector summands at most by a common sign because \(P_i\) is odd in \(S\) and even in the other coordinates. The respective sphere arguments then have the same \(S\); their distance is bounded by
+\(\alpha(1-|\cos\theta_j|)+\alpha^2/2\). Use the \(2n\) Lipschitz bound, (6), and
+\(\sum_j\lambda_j(1-|\cos\theta_j|)\le1-\sum_j\lambda_j\cos\theta_j=1/(h+1)\), by orthogonality.
+
+The high-frequency filter forces transverse flatness:
+\[
+                    \|Q(\sin\alpha)-Q(0)\|\le19\eta t^2.             \tag{8}
+\]
+To check this directly, the same monomial test as in UG \sref{5} shows \(Q(u)=(1-u^2)^{(n-h')/2}P(u)\), with \(h'\) the greatest even integer \(\le h\) and \(P\) even polynomial of degree \(\le h'\). A term \(Z^{2i}Y^{2j}S\) contributes only at angular frequencies of magnitude at most \(2j+1\), which must be at least \(n-h'\). Also \(\|Q\|\le1\). With \(a=\sqrt{h/n}\), the degree-\(\le3h\) polynomial \(G(u)=(1-u^2/a^2)^h P(u)\) is bounded by one on \([-a,a]\) by \((1-u^2/a^2)^h\le(1-u^2)^n\). The even trigonometric polynomial \(G(a\sin s)\) has second derivative bounded by \(9h^2\). At \(u=\sin\alpha,\ s=\arcsin(u/a)\le2t/\sqrt{nh}\), this gives
+\(\|G(u)-G(0)\|\le18(h/n)t^2\). Moreover the nonnegative factor multiplying \(Q(u)\) in \(G(u)\) is at least \(1-nu^2\), so the norm costs at most \(t^2/n\) to remove it. This proves (8).
+
+By (6) at \(\alpha=0\) we have \(\|Q(0)-e\|\le2\sqrt{nD/(h+1)}\). Equations (7)--(8), \(h+1\ge10^6\), and \(1-\cos\alpha\le\alpha^2/2\) therefore imply
+\[
+             \|c(\alpha)-\cos\alpha\,e\|<10^{-4}.
+\]
+As a function of its angle the difference is even of degree at most \(n\), bounded in norm by two and vanishing at zero. Bernstein and Taylor give
+\[
+ t^2\|\partial_z U(0)\|/n^2
+             \le10^{-4}+t^4/12 .
+\]
+Since \(2A=(n^2-1)/2\), this again contradicts (4), concluding the second-slack proof.
+
+\section{From the two obstructions to classification}
+
+For a graph of clique number \(\omega\), \(2M=1-1/\omega\) by Motzkin--Straus \cite{MS}. The complete multipartite case follows from the unit-vector sharpness construction of \cite[\sref{7}]{FS}. Isolated vertices do not affect either threshold. Otherwise the retained graph contains an induced one-edge triple with edge \(xy\), third vertex \(z\); in particular \(z\) has a neighbor. Suppose a certificate satisfies \(T<1+10^{-105}\). Choose a maximum clique \(C\), and let \(d\) be the number of its members adjacent to \(z\), \(h=\omega-d\).
+
+In the small-\(h\) case \(h\le10^{-51}\omega\), put \(t=10^{-51}\) and let
+\[
+                p=(1-t)\,u_C+t e_z,
+\]
+where \(u_C\) is uniform on \(C\). This also works if \(z\in C\). The mixed term counts the \(d=\omega-h\) neighbors of \(z\) in \(C\), so
+\[
+ \frac{q(p)}M=(1-t)^2+2\frac{\omega-h}{\omega-1}\,t(1-t)
+       \ \ge\ 1-t^2-4\cdot10^{-51}t=1-5\cdot10^{-102}.
+\]
+It follows that \(T'-1\le6\cdot10^{-102}\). Since \(p_z\ge t\), (2) gives
+\[
+              d_z\le12(T'-1)/t\le72\cdot10^{-51}<10^{-48}.
+\]
+This contradicts the three-coordinate obstruction in UG applied to the induced one-edge triple \(x,y,z\). This branch does not use the size threshold.
+
+In the complementary case \(h>10^{-51}\omega\) and \(\omega\ge10^{160}\), we have \(h>10^{109}\). In particular \(z\notin C\). The \(h\) nonneighbors of \(z\) in \(C\) form a clique \(H\) with
+\(M_H/M=(1-1/h)/(1-1/\omega)\ge1-10^{-105}\).
+Any edge incident to \(z\) qualifies for the second-slack theorem. This forces \(T\ge1+10^{-105}\), a contradiction at the stated clique sizes. This proves (1).
+
+\section*{Disclosure}
+OpenAI AI systems developed this supplement and performed separate internal mathematical checks. It has not been externally peer-reviewed or formalized in Lean.
+
+\begin{thebibliography}{UG}
+\small\raggedright
+\bibitem[UG]{UG} \emph{A uniform Fourier obstruction for Putinar certificates on the simplex}. Private research note, 15 December 2026. Supplied in the review archive.
+\bibitem[FS]{FS} \emph{Sharp certificates on a simplex: five squares for the product of two coordinates}. Companion note, 15 December 2026. Supplied in the review archive.
+\bibitem[MS]{MS} T. S. Motzkin and E. G. Straus. \emph{Maxima for graphs and a new proof of a theorem of Tur\'an}. Canadian Journal of Mathematics 17 (1965), 533--540. \href{https://doi.org/10.4153/CJM-1965-053-6}{doi:10.4153/CJM-1965-053-6}.
+\end{thebibliography}
+\end{document}

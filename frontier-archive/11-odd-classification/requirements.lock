@@ -1,0 +1,35 @@
+# CPython 3.12 • binary wheels only; see README.md.
+# numpy-2.3.5-cp312-cp312-macosx_10_13_x86_64.whl
+# numpy-2.3.5-cp312-cp312-macosx_11_0_arm64.whl
+# numpy-2.3.5-cp312-cp312-macosx_14_0_arm64.whl
+# numpy-2.3.5-cp312-cp312-macosx_14_0_x86_64.whl
+# numpy-2.3.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+# numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+# numpy-2.3.5-cp312-cp312-musllinux_1_2_aarch64.whl
+# numpy-2.3.5-cp312-cp312-musllinux_1_2_x86_64.whl
+# numpy-2.3.5-cp312-cp312-win32.whl
+# numpy-2.3.5-cp312-cp312-win_amd64.whl
+# numpy-2.3.5-cp312-cp312-win_arm64.whl
+numpy==2.3.5 --hash=sha256:74ae7b798248fe62021dbf3c914245ad45d1a6b0cb4a29ecb4b31d0bfbc4cc3e \
+    --hash=sha256:ee3888d9ff7c14604052b2ca5535a30216aa0a58e948cdd3eeb8d3415f638769 \
+    --hash=sha256:612a95a17655e213502f60cfb9bf9408efdc9eb1d5f50535cc6eb365d11b42b5 \
+    --hash=sha256:3101e5177d114a593d79dd79658650fe28b5a0d8abeb8ce6f437c0e6df5be1a4 \
+    --hash=sha256:8b973c57ff8e184109db042c842423ff4f60446239bd585a5131cc47f06f789d \
+    --hash=sha256:0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28 \
+    --hash=sha256:51c1e14eb1e154ebd80e860722f9e6ed6ec89714ad2db2d3aa33c31d7c12179b \
+    --hash=sha256:b46b4ec24f7293f23adcd2d146960559aaf8020213de8ad1909dba6c013bf89c \
+    --hash=sha256:3997b5b3c9a771e157f9aae01dd579ee35ad7109be18db0e85dbdbe1de06e952 \
+    --hash=sha256:86945f2ee6d10cdfd67bcb4069c1662dd711f7e2a4343db5cecec06b87cf31aa \
+    --hash=sha256:f28620fe26bee16243be2b7b874da327312240a7cdc38b769a697578d2100013
+# python_flint-0.9.0-cp310-abi3-macosx_10_9_x86_64.whl
+# python_flint-0.9.0-cp310-abi3-macosx_11_0_arm64.whl
+# python_flint-0.9.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+# python_flint-0.9.0-cp310-abi3-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+# python_flint-0.9.0-cp310-abi3-win_amd64.whl
+# python_flint-0.9.0-cp310-abi3-win_arm64.whl
+python-flint==0.9.0 --hash=sha256:be6f010e4c2dbe8994250e2ca218ff1e301ee143c03e712bab812ff9e6b4fc46 \
+    --hash=sha256:025fd4e77f2cbbf40f63b9cd7571aad3803deb57aecd72e7c397480fe84921a0 \
+    --hash=sha256:376b88cacd30612479e839ffdba887599d3f9c8c0e214852bf80bb2b194e4d76 \
+    --hash=sha256:0e681705564a22367def0e026185af43783fd466839493baf7bc21c9e506bf15 \
+    --hash=sha256:8f1059536b7393e48b1444894c3b54ce1b961e4aa4a356e19217b26690f20db0 \
+    --hash=sha256:4d78476bce46d28e3655ac5521c2af29a1928ac320aa7e6ace88ebe46fb136e2

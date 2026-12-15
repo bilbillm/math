@@ -1,0 +1,113 @@
+A (582, 491, 2, 30) height 78764955595200
+0 rows 582 rank 9 height 46 max degree 29
+1 rows 554 rank 19 height 46 max degree 28
+2 rows 522 rank 31 height 46 max degree 27
+3 rows 505 rank 44 height 46 max degree 26
+4 rows 491 rank 59 height 46 max degree 25
+5 rows 479 rank 70 height 47 max degree 25
+6 rows 467 rank 83 height 47 max degree 25
+7 rows 453 rank 89 height 51 max degree 25
+8 rows 446 rank 94 height 62 max degree 24
+9 rows 421 rank 94 height 72 max degree 23
+10 rows 401 rank 94 height 94 max degree 23
+11 rows 389 rank 94 height 120 max degree 23
+12 rows 379 rank 94 height 138 max degree 23
+13 rows 345 rank 94 height 170 max degree 23
+14 rows 341 rank 94 height 227 max degree 23
+15 rows 318 rank 94 height 260 max degree 23
+16 rows 312 rank 94 height 365 max degree 23
+17 rows 286 rank 94 height 379 max degree 23
+18 rows 265 rank 94 height 415 max degree 23
+19 rows 262 rank 94 height 411 max degree 23
+20 rows 158 rank 94 height 347 max degree 23
+21 rows 142 rank 94 height 347 max degree 23
+22 rows 108 rank 94 height 347 max degree 23
+23 rows 95 rank 94 height 347 max degree 23
+24 rows 94 rank 94 height 347 max degree 23
+step 0 rows 94 rank 9 height 46
+step 1 rows 94 rank 16 height 48
+step 2 rows 94 rank 29 height 48
+step 3 rows 94 rank 38 height 50
+step 4 rows 94 rank 58 height 49
+step 5 rows 94 rank 71 height 50
+step 6 rows 94 rank 83 height 50
+step 7 rows 94 rank 89 height 55
+step 8 rows 94 rank 94 height 59
+step 0 rows 94 rank 89 height 59
+step 1 rows 94 rank 93 height 59
+step 2 rows 94 rank 94 height 59
+step 0 rows 94 rank 91 height 59
+step 1 rows 94 rank 94 height 59
+step 0 rows 94 rank 91 height 59
+step 1 rows 94 rank 94 height 59
+scaled shapes (94, 491, 2, 34) (94, 491, 2, 65)
+scaled norm bounds 39713 121512964746427948 82458730836027
+M degree 20
+R 23098731523802994763899216461946241 2658455991569831745807614120560689152
+S 428765606029248868807206288438254829742 5708990770823839524233143877797980545530986496
+controls through 0 / 4 minors 2184
+controls through 1 / 4 minors 4368
+controls through 2 / 4 minors 6552
+controls through 3 / 4 minors 8736
+PASS all k >= 64
+PASS finite k = 4 rows 11 positive minors 91
+PASS finite k = 5 rows 94 positive minors 91
+PASS finite k = 6 rows 94 positive minors 91
+PASS finite k = 7 rows 94 positive minors 91
+PASS finite k = 8 rows 94 positive minors 91
+PASS finite k = 9 rows 94 positive minors 91
+PASS finite k = 10 rows 94 positive minors 91
+PASS finite k = 11 rows 94 positive minors 91
+PASS finite k = 12 rows 94 positive minors 91
+PASS finite k = 13 rows 94 positive minors 91
+PASS finite k = 14 rows 94 positive minors 91
+PASS finite k = 15 rows 94 positive minors 91
+PASS finite k = 16 rows 94 positive minors 91
+PASS finite k = 17 rows 94 positive minors 91
+PASS finite k = 18 rows 94 positive minors 91
+PASS finite k = 19 rows 94 positive minors 91
+PASS finite k = 20 rows 94 positive minors 91
+PASS finite k = 21 rows 94 positive minors 91
+PASS finite k = 22 rows 94 positive minors 91
+PASS finite k = 23 rows 94 positive minors 91
+PASS finite k = 24 rows 94 positive minors 91
+PASS finite k = 25 rows 94 positive minors 91
+PASS finite k = 26 rows 94 positive minors 91
+PASS finite k = 27 rows 94 positive minors 91
+PASS finite k = 28 rows 94 positive minors 91
+PASS finite k = 29 rows 94 positive minors 91
+PASS finite k = 30 rows 94 positive minors 91
+PASS finite k = 31 rows 94 positive minors 91
+PASS finite k = 32 rows 94 positive minors 91
+PASS finite k = 33 rows 94 positive minors 91
+PASS finite k = 34 rows 94 positive minors 91
+PASS finite k = 35 rows 94 positive minors 91
+PASS finite k = 36 rows 94 positive minors 91
+PASS finite k = 37 rows 94 positive minors 91
+PASS finite k = 38 rows 94 positive minors 91
+PASS finite k = 39 rows 94 positive minors 91
+PASS finite k = 40 rows 94 positive minors 91
+PASS finite k = 41 rows 94 positive minors 91
+PASS finite k = 42 rows 94 positive minors 91
+PASS finite k = 43 rows 94 positive minors 91
+PASS finite k = 44 rows 94 positive minors 91
+PASS finite k = 45 rows 94 positive minors 91
+PASS finite k = 46 rows 94 positive minors 91
+PASS finite k = 47 rows 94 positive minors 91
+PASS finite k = 48 rows 94 positive minors 91
+PASS finite k = 49 rows 94 positive minors 91
+PASS finite k = 50 rows 94 positive minors 91
+PASS finite k = 51 rows 94 positive minors 91
+PASS finite k = 52 rows 94 positive minors 91
+PASS finite k = 53 rows 94 positive minors 91
+PASS finite k = 54 rows 94 positive minors 91
+PASS finite k = 55 rows 94 positive minors 91
+PASS finite k = 56 rows 94 positive minors 91
+PASS finite k = 57 rows 94 positive minors 91
+PASS finite k = 58 rows 94 positive minors 91
+PASS finite k = 59 rows 94 positive minors 91
+PASS finite k = 60 rows 94 positive minors 91
+PASS finite k = 61 rows 94 positive minors 91
+PASS finite k = 62 rows 94 positive minors 91
+PASS finite k = 63 rows 94 positive minors 91
+PASS all even N >= 8

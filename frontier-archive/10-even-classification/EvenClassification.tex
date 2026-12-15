@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{16,57,79}
+\definecolor{second}{RGB}{61,92,105}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={The even orders of a box relaxation},
+ pdfsubject={Polynomial optimization and approximation theory}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\baselinestretch}{1.016}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.5ex \@minus -.1ex}{1.1ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\def\ps@local{\def\@oddhead{\small\color{second}The even orders of a box relaxation\hfil\thepage}\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{local}
+\newcommand{\claim}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sref}[1]{\S\kern.1em#1}
+\DeclareMathSizes{8}{8}{6}{5}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{second}\textbf{Polynomial optimization}\hfill Supplement\enspace$\cdot$\enspace 15 December 2026}\par\vspace{5pt}
+{\color{ink}\hrule height .8pt}
+\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries The even orders of a box relaxation:\\[3pt]an exact formula and two exceptions\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+We determine the even orders at which the expression proposed by Baldi and Ko\v{c}vara for their Problem 6 holds. It is exact at order two and at every even order from eight on. Rational moment witnesses give strict discrepancies at orders four and six. For the main upper bound, an angular lift and discrete Chebyshev tails reduce an unbounded set of polynomial degrees to 17 Gram blocks of fixed size. A polynomial curve with a certified right correction treats the entire tail of orders in one interval. Hermite interpolation supplies the matching lower bound.
+\section{Statement}
+
+Put \(g_X=1-X^2,\ g_Y=1-Y^2\). The objective \(g_Xg_Y\) has minimum zero on \([-1,1]^2\). At hierarchy order \(N\), define \(e_N\) as the infimum of the shifts \(a\ge0\) admitting an identity
+\[
+     g_Xg_Y+a=\sigma_0+g_X\sigma_X+g_Y\sigma_Y ,
+\]
+where each \(\sigma\) is a finite sum of real polynomial squares and each \emph{whole term} has degree at most \(2N\). This is the ordinary quadratic module: there is no multiplier \(g_Xg_Y\). Thus \(e_N\) is the negative of the relaxation value, not the true minimum.
+
+\claim{Theorem.} For an integer \(k\ge1\), let
+\[
+  N=2k,\qquad s=k(1+\sqrt2)-1,\qquad a_N=\frac1{4s^2(s^2-1)}.
+\]
+Then
+\[
+ \boxed{\displaystyle e_N=a_N\quad\Longleftrightarrow\quad N=2\ \text{or}\ N\ge8 \qquad (N\ \text{even}).}
+\]
+More precisely, \(e_2=1/8\), \(e_4\ge1/700>a_4\) and \(e_6\ge17/100000>a_6\). We do not compute the exact optima at the two exceptional orders.
+
+\claim{Scope.}
+Expression \(a_N\) comes from \cite[\sref{3.2}, Problem 6, (10)]{BK}, where \(\omega=N\). Table 7 begins at order 3 and reports numerical agreement along the even branch from order 8. Earlier degree and rate results include \cite{BS,BG}. The question here is exact equality at finite orders. Odd orders and the linear-generator presentation in Problem 5 are separate questions.
+\section{A finite trigonometric lift}
+
+Let \(D(z)=1-z^2,\ t=z-w\). We need a polynomial identity
+\[
+  1+s^2(s^2-1)t^2
+  =\|A(z,w)\|^2+D(z)D(w)\|V(z,w)\|^2
+   +D(z)\|B(z,w)\|^2+D(w)\|B(w,z)\|^2 .                         \tag{1}
+\]
+The vector entries of \(A,V\) are symmetric of bidegrees at most \((k,k)\), \((k-1,k-1)\), respectively. Those of \(B\) have bidegree at most \((k-1,k)\), without a symmetry requirement.
+
+Indeed put \(X=\cos\theta,\ Y=\cos\phi,\ z=\cos(\theta+\phi),\ w=\cos(\theta-\phi)\). The left side of (1) is \(1+4s^2(s^2-1)g_Xg_Y\). Use the rows \(A\) and \(\sin(\theta+\phi)\sin(\theta-\phi)V\) directly; each is even separately in the two angles. For the other two families take the sum and difference of \(\sin(\theta+\phi)B(z,w)\) and \(\sin(\theta-\phi)B(w,z)\), divided by \(\sqrt2\). Each resulting row is odd in one angle only. All rows have frequencies \((a+b,a-b)\) with \(|a|,|b|\le k\), so total frequency at most \(2k\). Expanding in cosines and sines gives ordinary polynomial rows of total degree at most \(2k\), or a single \(\sin\theta\) or \(\sin\phi\) times such a polynomial of degree at most \(2k-1\). After division by \(4s^2(s^2-1)\), (1) gives the claim at order \(2k\).
+
+\section{Exact discrete tail factors}
+
+For integers \(\ell=k,k-1\), first assume \(k\ge7\); the lower lattice sizes are treated in \sref{5}. Let \(T_j,U_j\) be the usual Chebyshev polynomials of the first and second kind, respectively. Write \(H=U_{\ell-1}/\ell\), \(d_i=(\ell^2-i^2)^{1/2}\), and, on \(-1<z<1\),
+\[
+  j_m=D^{m/2}H^{(m)}/\prod_{i=1}^m d_i\quad (0\le m<\ell).
+\]
+Thus the even \(j_m\)'s are polynomials of degree at most \(\ell-1\), and the odd \(j_m\)'s are \(\sqrt D\) times polynomials of degree at most \(\ell-2\). We need
+\[
+ \sum_m(2m+1)j_m^2=1,\qquad
+ \sum_m(-1)^m(2m+1)j_m^2=T_\ell H/z .                       \tag{2}
+\]
+The apparent singularity is removable. In fact \(DH''-3zH'+(\ell^2-1)H=0\), hence
+\(DH^{(m+1)}=(2m+1)zH^{(m)}-d_m^2 H^{(m-1)}\) for \(m\ge1\). With \(z=\cos\theta\) and the signed sine in place of \(\sqrt D\), this gives
+\[
+ (2m+1)\partial_\theta j_m=m d_m j_{m-1}-(m+1)d_{m+1}j_{m+1}
+\]
+with absent terms omitted at both ends. Therefore \((\sqrt{2m+1}\,j_m)_m\) is the orbit of the first coordinate vector under a one-parameter orthogonal group. Its norm and its inner product at \(\theta,-\theta\) give (2), since \(H(\cos 2\theta)=T_\ell(z)H(z)/z\).
+
+Define
+\[
+ M_\ell=(1+T_\ell H/z)/2-H^2-5j_2^2-9j_4^2,\qquad
+ N_\ell=(1-T_\ell H/z)/2-3j_1^2-7j_3^2 .
+\]
+By (2), these are, respectively, a sum of squares of polynomial rows of degree \(\le\ell-1\) and \(D\) times a sum of squares of degree-\(\le\ell-2\) rows. The same descriptions hold for \(J_{4,\ell}\) and \(J_{5,\ell}\), respectively, where \(J_{m,\ell}=1-\sum_{i<m}(2i+1)j_i^2\). To check the latter assertion, (2) gives divisibility by \(D^m\) and the recurrence gives
+\[
+ J'_{m,\ell}=-2m d_m j_m j_{m-1}/\sqrt D
+          =m(j_m^2)'-2m(m+1)zj_m^2/D .
+\]
+These are polynomial identities. Integrate from \(z\) to 1: \(J_{m,\ell}=m j_m(z)^2+2m(m+1)\int_z^1 u j_m(u)^2/D(u)\,du\). For \(z>1\) both terms have sign \((-1)^m\) or vanish; for \(0\le z\le1\) use (2). By evenness and continuity \(J_{m,\ell}/D^m\ge0\) on all of \(\mathbb R\). A nonnegative univariate real polynomial is a sum of squares of rows of at most half its degree. Restoring the powers of \(D\) proves the assertion.
+
+\section{The fixed-size identity system}
+
+Here is a specification of the exact coefficient array in the accompanying checker. All indices in its lists begin at 0. Write \(\lambda=1+\sqrt2\), \(h=1/k\), \(T=T_k(z),\ S=U_{k-1}(z)\). Use the same letters with an argument \(w\) for the other variable. The notation \(\widehat f\) for a univariate expression denotes \((-1)^k f(-z)\). We construct (1) multiplied by \(c^2h^4\), where
+\[
+ j_+=1-2h+3(\sqrt2-1)h^2,\quad j_-=1-2h,\quad c=4(1-h)j_+j_- .
+\]
+All row lists below generate quadratic forms in free real positive definite Gram matrices. We seek \textbf{one} solution, not a parameterization of the full cone.
+
+Set \(R=T-zS=-U_{k-2}\), \(F=(T-hS)/(z-1)-S\),
+\[
+ P=(\lambda^2-\lambda h)R+\lambda^2F,\qquad
+ Q=-2(\lambda^2-\lambda h)R-(2+\sqrt2)hF,
+ \qquad L=\tfrac h{2(1-h)}((1-h)S+zS-T).
+\]
+The quotient is polynomial since \(T(1)-hS(1)=0\), and \(F=[R+(1-h)S]/(z-1)\). Thus \(P,Q\) have degree at most \(k-2\) and \(L\) at most \(k-1\). For two univariate expressions use \(f\otimes g=f(z)g(w)\). The distinguished rows of the first two lists are
+\[
+\begin{aligned}
+ a&=ch^2[T\otimes T-(1-zw)S\otimes S]\\
+ &\quad+3h^2(\sqrt2-1)^2 t^2
+     [j_-(P+\widehat P)^{\otimes2}+j_+(P-\widehat P)^{\otimes2}],\\
+ b&=ch^2(S\otimes T+T\otimes S-t S\otimes S)/\sqrt2
+      -ct(Q\otimes L+\widehat Q\otimes\widehat L)/2 .
+\end{aligned}                                                     \tag{3}
+\]
+They have precisely the allowed upper degree bounds (in \(b\) combine \(T-zS\)); \(a\) is symmetric. The choice of (3) was motivated by matching the extremal one-variable comparison on the boundary. Only the displayed formulas and the checked identity are used.
+
+For \(i=0,1\), set \(\ell=k-i,\ q_i=1-ih,\ f_{mi}=q_i^2-m^2h^2,\ C_{mi}=q_i^2\prod_{j=1}^m f_{ji}\). In each group of three use the \(j_m\)'s of this \(\ell\). Concatenate in order \(i=0,1\) the lists
+\[
+ E_i=(q_i(T_{\ell-1}-H),\sqrt{C_{2i}}j_2,\sqrt{C_{4i}}j_4),\quad
+ O_i=(U_{\ell-2},\sqrt{C_{1i}}j_1/\sqrt D,\sqrt{C_{3i}}j_3/\sqrt D).
+\]
+Here subscripts on \(C_{mi}\) denote the pair \((m,i)\). Denote the concatenated lists by \(E,O\), each entry retaining tag \(i\). Define
+\[
+ \begin{aligned}
+ U_0^*&=2C_{40}C_{41}(M_k+(1-h)M_{k-1}),\quad U_1^*=C_{30}J_{4,k},\\
+ W_0^*&=2C_{30}C_{31}(N_k+(1-h)N_{k-1}),\quad W_1^*=C_{40}J_{5,k}.
+ \end{aligned}
+\]
+The stars distinguish the \(U_i^*\)'s from Chebyshev polynomials. The \(U_i^*\)'s are unweighted sums of squares; the \(W_i^*\)'s carry one \(D\), with degree budgets as in \sref{3}.
+
+For a list \(Z\), let \(\wedge_p Z\) be the entries \(t(Z_i\otimes Z_j-Z_j\otimes Z_i)\) in lexicographic order of \(i>j\) with tag xor \(p\). Let \(R_p\) be the list of \(t O_i\otimes E_j\) in lexicographic order with tag xor \(p\). Let \(\mathcal S\) denote \textbf{sum} with the swap \(z\leftrightarrow w\), and \(G(Z)\) a new Gram form in list \(Z\). The following are the blocks, with independent Gram variables for each:
+
+\begin{itemize}
+\item A: \(G([a]+\wedge_1 E)\), deleting the last entry of the list. B: \(\mathcal S[D(z)G([b]+R_1)]\), first replacing entry 1 by entry 1 minus \((1-h)\) times entry 10, then deleting entry 10.
+\item Ao: \(G(\wedge_0 E)\). Bo: \(\mathcal S[D(z)G(R_0)]\), deleting the original entries 0 and 9.
+\item V0,V1: \(D(z)D(w)G(\wedge_p O)\), \(p=0,1\).
+\item For \(i=0,1\) and each \(p=0,1\), U\(ip\): \(\mathcal S[t^2U_i^*(z)D(w)G(O_p(w))]\), W\(ip\): \(\mathcal S[t^2 W_i^*(z)G(E_p(w))]\). Then for \(j=0,1\) except \((i,j)=(0,0)\), C\(ij\): \(\mathcal S[t^2 U_i^*(z)W_j^*(w)]\) times a positive scalar.
+
+\end{itemize}
+Each of the last three types is a sum of paired B-type terms by multiplying independent square rows from \sref{3}. The factor \(t\) adds at most one to each degree. All wedge rows are symmetric, so every term has the form in (1).
+
+\subsection{Exact finite coefficient model}
+
+The polynomial identities are imposed with \textbf{more} equations than substituting the true Chebyshev functions would require. Treat \((T,S)\) as formal variables at each point. Replace the constant 1 representing a squared norm by \(T^2+DS^2\), separately in each coordinate. Work in homogeneous degree two per pair, and write \(S=1\) in the code. Thus \(T,V\) there mean the two independent remaining coordinates. For \(\ell=k-1\) the pair is \(zT+DS,zS-T\); this preserves \(T^2+DS^2\). In this convention \(\widehat P,\widehat Q\) are obtained by negating the expression at \((-z,-T,S)\), likewise for \(L\). To remove square roots use
+\[
+ R_0'=S_\ell,\quad R_1'=zh S_\ell-q_i T_\ell,\qquad
+ R_{m+1}'=(2m+1)hz R_m'- f_{mi}D R_{m-1}',\quad
+ j_m=\frac{h R_m'}{\sqrt{C_{mi}} D^{m/2}},
+\]
+where \(S_\ell=U_{\ell-1}\); the last equality follows from the recurrence of \sref{3}. The two \(1/z\) terms in either combined tail cancel by
+\((T S+T_{k-1}U_{k-2})/z=2zTS+DS^2-T^2\).
+Clear denominators by multiplying the whole identity by \(D(z)^4D(w)^4\). Thus every coefficient is in \(\mathbb Z[\sqrt2][h]\). Equality of these homogeneous polynomials implies the desired ordinary identity, including all exceptional points by polynomial continuation.
+
+Use the 490 lower-triangular entries of the 17 Gram blocks in the stated order (row by row; off-diagonal coefficients doubled), and one scalar multiplying the target with sign \textbf{negative}. Two additional equations say the two distinguished Gram diagonal entries are the negative of this scalar. The coefficient matrix \(A(h)\) has size \(582\times491\): 580 representative coefficient rows using symmetry, and the two extra rows. Its degree in \(h\) is at most 29.
+
+\section{Compression and profile changes}
+
+Here is the finite check that replaces a numerical limiting argument. For a polynomial matrix over \(\mathbb Q(\sqrt2)\), do the following row operations, called compression in the code.
+
+\begin{enumerate}
+\item Delete zero rows; remove common powers of the parameter and nonzero integer contents from individual rows.
+\item At parameter zero choose independent rows and eliminate the constant term of every other row using them. Repeat until the constant terms of all surviving rows are independent.
+
+\end{enumerate}
+Every step is equivalent at every nonzero parameter, not merely asymptotically. In the implementation a prime is used to \textbf{choose} the pivot rows and columns. Independence follows by reduction, and every cancellation is made over the exact number field, including an assertion checking all constant terms. A pair \(a+b\sqrt2\) is represented by two integers after clearing denominators. Integer matrix products use unbounded integers or an explicit safe bit bound for the signed 64-bit path. The first compression terminates after 24 eliminations, with exactly 94 rows.
+
+Thus \(\operatorname{rank}A(h)\le94\) for every \(h\ne0\). To keep coefficients small we select 94 \emph{original} rows by a modular evaluation at 1234, and compress these alone. The numerical value 1234 does not enter a rank inference at any other parameter.
+
+We next change the row lists, i.e. apply congruences to the unknown matrices in the coefficient system. For \(h>0\) all are invertible.
+ 
+\begin{itemize}
+\item Multiply entries A[1], B[1], V1[0] and entry 0 of each of the eight U/W blocks by \(h\); compress.
+\item In B and Bo use the four pivot-vector pairs specified by \texttt{changes} in the code. Within each block, for each pair \((p,X)\), replace each nonpivot profile \(f_i\) by \(f_i-X_i f_p\) (sum the corrections for multiple pairs). The pivot profiles are unchanged, and the coefficient vectors restrict to the identity on the pivots.
+\item For \(F_1(h)\) multiply the four pivot profiles by \(h\), then compress in \(h\). Alternatively, for \(F_2(u)\) set \(h=u^2\), multiply the four pivot profiles by \(u\), then compress in \(u\).
+\end{itemize}
+
+For off-diagonal coordinates the congruence includes the ratio of new and old multiplicities (two off the diagonal and one on it). The smaller systems impose only selected equations. We use them \emph{only after proving rank 94 at the parameter in question}. Their kernels then agree with the full transformed kernel. At \(k=4\) we bypass this selection entirely.
+
+\subsection{Lattice sizes below seven}
+The construction in \sref{4} remains polynomial. More explicitly, if \(S_\ell=U_{\ell-1}\), its unnormalized recurrence gives
+\[
+ R_m'=h^m D^m S_\ell^{(m)},\qquad
+ \sqrt{C_{mi}}\,j_m=h^{m+1}D^{m/2}S_\ell^{(m)}\qquad(m<\ell)
+\]
+by differentiation of the Chebyshev equation. For \(m\ge\ell\) the right sides vanish; use zero for these profile entries, not a division by a vanishing normalization. In the cleared formulas for \(M_\ell\) every square involving \(R_m'\) either vanishes or carries the missing zero factor if \(\ell\le4\); the same holds for \(N_\ell\) if \(\ell\le3\). For \(k=4\), all four starred tails are zero: the full squared-norm sum (2) ends at \(m=3\), \(J_{4,4}=0\), and the cleared \(J_5\) term is zero. For \(k=5\) only \(U_1^*=C_{30}\,9j_4^2\) can be nonzero; the odd tails are already exhausted and \(J_{5,5}=0\). For \(k=6\) both lattices support \(m\le4\), \(J_{5,6}\) is defined, and the previous proof applies verbatim. These statements are after Chebyshev substitution. No polynomial value at a zero of \(D\) is determined by division: the cleared identities imply the polynomial ones by continuation.
+
+\section{Finite cases of the upper bound}
+
+For \(5\le k\le63\) use \(F_1(1/k)\), clearing powers of \(k\). The data \texttt{small.json} give a length-491 integer seed \(x\) and a list \(I\) of 94 pivot columns for each \(k\). For the resulting matrix \(H\), the square minor \(P=H_{:,I}\) is nonsingular by reduction modulo \(10^9+7\), using a verified square root of 2 in the prime field. Project the seed by
+\[
+               x_*=x-\iota_I P^{-1}Hx ,
+\]
+where \(\iota_I\) inserts the correction at the selected columns. The exact checker verifies \(Hx_*=0\), a negative last coordinate and the strict positivity of all 91 leading principal determinants of the 17 blocks. This uses fraction-free elimination over \(\mathbb Z[\sqrt2]\) after clearing a common positive denominator. The rank argument of \sref{5} permits us to use the full coefficient system.
+
+The reduced family need not have full rank at every specialization. For \(k=4\) use all original 582 equations, with the same profile changes as for \(F_1\) and denominator clearing, but now substitute the actual Chebyshev polynomials. The formal monomial indexed by \((i,j,a,b)\) is replaced by
+\[
+ z^i w^j\,T_4(z)^a U_3(z)^{2-a}\,T_4(w)^b U_3(w)^{2-b},
+ \quad T_4(z)=1-8z^2+8z^4,\quad U_3(z)=8z^3-4z .
+\]
+Add its swap precisely if \((i,a)\ne(j,b)\), because the array retained one representative of each orbit. The last two normalization equations are kept unchanged by this substitution. Coefficient collection can again retain just one representative of each swap orbit. The seed is projected using 11 independent rows; all resulting coefficients are rechecked, so no rank upper bound is needed for this case. The same 91 inequalities and the last sign hold. Every determinant test here is an exact sign test in \(\mathbb Q(\sqrt2)\), not a threshold on floating-point eigenvalues.
+
+\section{One certificate on the infinite tail}
+
+For \(k\ge64\) put \(u=1/\sqrt{k}\) and \(v=16u-1\). Thus \(-1<v\le1\). We certify the entire real interval \([-1,1]\). The following conditioning is convenient. Multiply each equation \(i\) of \(F_2(u)\) by the positive \(2^{e_i}\) recorded in the data. Apply a diagonal profile scaling by 30, except for the distinguished first profile in each of A and B, which receives factor 1. Thus each Gram column receives the product of its two factors, and the final scalar receives factor 1. Denote the resulting matrix by \(M(v)\).
+
+In what follows \(\|Z\|_\Sigma\) means the sum of Frobenius norms of its Chebyshev coefficient matrices; for vectors these are Euclidean norms. This dominates the uniform pointwise operator or vector norm on \([-1,1]\). It is also submultiplicative by \(2T_iT_j=T_{i+j}+T_{|i-j|}\). No dimension-independent hidden constants are used.
+
+\subsection{A dyadic enclosure}
+
+The coefficient array of \(F_2\) has 65 powers (0 through 64, including zero padding). Its integer coefficients \(a,b\) for \(a+b\sqrt2\) have absolute values \(<2^{59}\); \(-48\le e_i\le0\) and all column factors are at most 900. Use the elementary expansion
+\[
+ ((1+v)/16)^j=2^{-5j}\left[\binom{2j}j+
+                       2\sum_{\ell=1}^j \binom{2j}{j+\ell} T_\ell(v)\right].
+\]
+All weights are nonnegative and their sum is \(8^{-j}\). Replace \(\sqrt2\) by \(\lfloor2^{208}\sqrt2\rfloor/2^{208}\) and round the final Chebyshev coefficients of \(M\) to multiples of \(2^{-72}\), with nearest rounding. Call the result \(\widehat M\). In any entry of any coefficient, the first error is at most \(900\cdot 2^{59}\cdot 2^{-208}\sum_{j=0}^{64}8^{-j}<2^{-73}\); the second error is at most \(2^{-73}\). Therefore
+\[
+           \|M-\widehat M\|_\Sigma
+           \le 65\sqrt{94\cdot491}\,2^{-72}<2^{-58}.
+\]
+The checker implements this conversion with integer arithmetic, dropping only trailing zero coefficients of the rounded result.
+
+\subsection{The two tests}
+
+The file \texttt{curve.npz} supplies integer arrays interpreted in the Chebyshev basis as follows:
+\begin{itemize}
+\item \texttt{ex}: the row exponents \(e_i\);
+\item \texttt{W}: \(2^{12}W\), where \(W\) is a constant \(491\times94\) matrix;
+\item \texttt{B}: coefficients of \(2^{36}B(v)\), a \(94\times94\) matrix polynomial of degree at most 12;
+\item \texttt{X}: coefficients of \(2^{42}x(v)\), a length-491 vector polynomial of degree at most 23.
+
+\end{itemize}
+The first test is the following list of rational inequalities, certified using exact products and upper integer square roots:
+\[
+\begin{aligned}
+ \|W\|_\Sigma&<10,\quad\|B\|_\Sigma<2^{22},\quad\|x\|_\Sigma<64,\\
+ \|I-B\widehat M W\|_\Sigma&<1/4,\qquad
+ \|B\widehat M x\|_\Sigma<2^{-20}.
+\end{aligned}                                                     \tag{4}
+\]
+In the checker each Chebyshev convolution returns twice the product; the divisor for the first residual is \(2^{72+12+36+1}\), for the second \(2^{72+42+36+2}\). Together with \sref{7.1} this gives the pointwise bounds
+\[
+       \|I-BMW\|_{\mathrm{op}}<1/2,\qquad \|BMx\|_2<2^{-19}.
+\]
+
+The second test certifies positive margins for \(x\). On each of the four intervals \(v=(2i-4+2t)/4,\ 0\le t\le1,\ i=0,1,2,3\), convert \(x\) to degree-23 Bernstein coefficients. For a power \(t^m\), the coefficient at index \(j\) is \(\binom jm/\binom{23}m\) if \(m\le j\), otherwise zero. In each of the \(4\cdot24\) resulting vectors the last coordinate is strictly less than \(-2^{-11}\). Each Gram block minus \(2^{-11}I\) is positive definite, as verified by \(4\cdot24\cdot91=8736\) positive leading determinants after clearing positive integer denominators. Bernstein weights are nonnegative and sum to one, so these same strict margins hold throughout the interval. This is not a test at 96 sample points.
+
+\subsection{Correction}
+
+At each \(v\), \(BMW\) is invertible with inverse norm \(<2\). In particular \(M\) has row rank 94 and the square matrix \(B\) is invertible. Set
+\[
+             x^\sharp=x-W(BMW)^{-1}BMx .
+\]
+Then \(BMx^\sharp=0\), hence \(Mx^\sharp=0\) exactly. Moreover
+\(\|x^\sharp-x\|_2<20\cdot2^{-19}\).
+In a symmetric matrix reconstructed from its lower-triangle entries, the perturbation in operator norm is at most \(\sqrt2\) times this vector bound, less than \(2^{-11}\). The last scalar changes by less than this margin as well. Consequently all Gram blocks remain positive definite and the normalization has the correct sign. As \(u>0\), we can undo all congruences and use \sref{2}. This completes the upper proof for the infinite tail and hence for all stated even orders.
+
+\section{The converse bound by a one-sided comparison}
+
+Let \(\lambda=1+\sqrt2\), \(s_*=k\lambda-1\), \(k\ge2\). Put \(x=2(1-X^2),\, y=2(1-Y^2)\) and divide the certificate by a positive shift \(a_0\); the left side is \(1+xy/a\) for \(a=4a_0\). Splitting each square by the independent signs of \(X,Y\), and averaging also over exchange, yields an unweighted part
+\[
+  \|h(x,y)\|^2+w(x)w(y)\|j(x,y)\|^2+w(x)\|p(x,y)\|^2+w(y)\|p(y,x)\|^2 ,
+\]
+where \(w(t)=1-t/2\) and \(\deg h\le k,\ \deg j,\deg p\le k-1\). Indeed, after removing one factor of each odd variable, a row is a polynomial in \(x,y\). Each remaining weighted square has a multiplier \(x\) or \(y\) times powers 0 or 1 of \(w(x),w(y)\) and a nonnegative constant. Thus on the two coordinate axes in \([0,2]^2\) the unweighted part is at most 1, and at the origin it is 1.
+Take the ordinary polynomial vector of degree at most \(k\)
+\[
+        D(t)=( h(t,t),\ w(t)j(t,t),\ \sqrt2\, w(t)p(t,t) ).
+\]
+The last weight is \(w\), not \(\sqrt w\). Its square is no larger than \(w\) on \([0,2]\), and no smaller than \(w\) for \(t<0\). Thus \(\|D(0)\|=1\),
+\[
+       \|D(t)\|^2\le 1+t^2/a\quad(0<t\le2),\qquad
+       \|D(t)\|^2\ge 1+t^2/a\quad(t<0).
+\]
+
+For \(t=1-\cos\theta\) put \(\bar f(t)=(f(t,0)+f(0,t))/2\) and
+\[
+        R(\theta)=\Big(\bar h(t),\ \cos(\theta/2)\bar j(t),
+                                  \ \frac{w(t)p(t,0)+p(0,t)}{\sqrt2}\Big).
+\]
+Its squared norm is bounded above by one by averaging the two axis inequalities: use convexity for \(h,j\) and, for \(p\), use
+\(
+ \tfrac12\|w p(t,0)+p(0,t)\|^2\le w\|p(t,0)\|^2+\|p(0,t)\|^2.
+\)
+The frequencies of \(R\) are integral or half-integral of modulus at most \(k\). Applying the classical Bernstein inequality twice to each unit projection (rescale to integral frequencies) gives \(\|R''(0)\|\le k^2\). Direct differentiation gives \(D'(0)=2R''(0)\), so \(\|D'(0)\|\le2k^2\). In the last component this uses the weight on the first summand only: both derivatives after the indicated scaling equal \(\sqrt2[(\partial_1+\partial_2)p(0,0)-p(0,0)/2]\).
+
+Suppose \(a<1/[s_*^2(s_*^2-1)]\), and choose \(s>s_*\) with \(1/a=s^2(s^2-1)\). Set \(n=k-1\ge1\), \(T=T_n(1-t), S=U_{n-1}(1-t)\) and
+\[
+ Q=(1-s^2t)T+s t(2-t)S,\qquad
+ P=-(1-s^2t)S+sT .
+\]
+These polynomials have degrees at most \(k\) and \(n\) respectively, with
+\[
+  Q^2+t(2-t)P^2=1+t^2/a,\quad Q(0)=1,\quad Q'(0)=-(s-n)^2<-2k^2.
+\]
+The first zero of \(T\) exceeds \(1/s^2\), since it is at least \(1/(2n^2)\) and \(s>2n\). At the \(n\) zeros of \(T\) the signs of \(P\) alternate, starting positive. Also \(P(0)=s-n>0\), and \(P(-x)\sim 2^{n-1}(s-s^2)x^n<0\) as \(x\to+\infty\). Hence \(P\) has exactly one simple negative root \(v_0\) and \(n-1\) simple positive roots \(v_1,\ldots,v_{n-1}\) in the successive intervals between zeros of \(T\). Add \(v_n=2\), so all \(v_j\) are the roots of \(G=(2-t)P\). At these nodes \(TQ=1-s^2 t\), by the inverse rotation or direct endpoint evaluation. Thus \(Q(v_0)>0\) and \(Q(v_j)\) has sign \((-1)^{j-1}\) for \(1\le j\le n\). In addition,
+\[
+ P'(0)=n s(s-n)+n(n^2-1)/3,\qquad G'(0)=2P'(0)-P(0)>0.
+\]
+
+Express evaluation at \(v_0\) by Hermite interpolation from \(0\) with its first derivative and the values at \(v_1,\ldots,v_n\); the available degree is \(n+1=k\). The coefficient of the value at zero is
+\[
+ \left(1+v_0\sum_{j=1}^n\frac1{v_j}\right)\prod_{j=1}^n(1-v_0/v_j)>0,
+\]
+since the parenthesis is \(-v_0G'(0)/G(0)\). The derivative coefficient is \(v_0\prod_{j=1}^n(1-v_0/v_j)<0\); the remaining signs are \((-1)^{j-1}\) by the Lagrange formula with an extra squared zero. At each positive node \(\|D(v_j)\|\le |Q(v_j)|\). The triangle bound on \(\|D(v_0)\|\) is therefore dominated by the aligned scalar one for \(Q\), strictly so for the derivative. This contradicts \(\|D(v_0)\|\ge Q(v_0)\). Taking infima gives \(a_0\ge1/[4s_*^2(s_*^2-1)]\); a zero shift would permit arbitrarily small positive shifts. This proves the matching lower bound for \(k\ge2\).
+
+\section{The initial even orders}
+
+Use \(u=1-X^2,\ v=1-Y^2\) in this section.
+\subsection{Order two}
+
+
+Use the identity
+\[
+ uv+\tfrac18=\tfrac12(3/2-X^2-Y^2)^2+\tfrac12X^2u+\tfrac12Y^2v .
+\]
+For the converse, set \(L(1)=1\), \(L(X^2)=L(Y^2)=L(X^4)=L(Y^4)=3/4\), \(L(X^2Y^2)=3/8\), and annul monomials with an odd exponent. The moment matrix on \(1,X^2,Y^2\) has Schur complement \(\tfrac3{16}\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)\) at its upper-left entry. Other parity blocks on \(X,Y,XY\) are nonnegative scalars. The localizing matrix for \(u\) on \(1,X,Y\) is diagonal with entries \(1/4,0,3/8\); use symmetry for \(v\). Thus \(0\le L(uv+a)=-1/8+a\) on any admissible certificate.
+
+\subsection{Strict discrepancies at orders four and six}
+
+
+Specify a symmetric linear functional by annihilating monomials odd in either \(X\) or \(Y\), and giving \(M_{ij}=D L(u^i v^j)=M_{ji}\) for \(0\le i\le j,\ i+j\le N\). This is a basis prescription since \(u,v\) are invertible affine changes of \(X^2,Y^2\). List the entries in order of increasing \(i+j\), then increasing \(i\), and take \(D=M_{00}\).
+
+The columns below group the moments by total degree:
+\[
+\begin{array}{c|r|r}
+ i+j & N=4 & N=6\\\hline
+ 0 & 70000 &100000000\\
+ 1 & 11101&9968133\\
+ 2 & 6768,\ -100 & 5544121,\ -17000\\
+ 3 & 5175,\ 44 &4151589,\ 3366\\
+ 4 &4369,\ 28,\ 16 &3450246,\ 1672,\ 1505\\
+ 5 & &3015296,\ 1292,\ 1123\\
+ 6 & &2712498,\ 1143,\ 963,\ 897
+\end{array}
+\]
+For \(m,a,b\in\{0,1\}\), index a matrix by nonnegative pairs \((i,j)\) with \(i+j\le\lfloor(N-m-a-b)/2\rfloor\). Its \(((i,j),(p,q))\) entry is
+\[
+  \sum_{\alpha=0}^a\sum_{\gamma=0}^b
+   (-1)^{\alpha+\gamma} M_{i+p+m+\alpha,\ j+q+\gamma}.
+\]
+These eight matrices are positive definite: the attached elementary integer checker verifies all 25 and 49 leading principal determinants, respectively, by fraction-free elimination. Indeed each entry is \(D L(u^m(1-u)^a(1-v)^b u^{i+p}v^{j+q})\). Splitting a square row into four parities under the independent sign changes, its parity pieces have the form \(X^aY^b p(u,v)\), and mixed products vanish under \(L\). Thus the matrices certify nonnegativity of \(L\) on all degree-admissible squares for \(m=0\), and on all \(u\) times admissible squares for \(m=1\). The \(v\)-case holds by symmetry. No duality assumption is required.
+
+It follows from \(0\le L(uv+c)=M_{11}/D+c\) that \(e_N\ge-M_{11}/D\). Finally \(1/a_4=416+272\sqrt2>700\) and \(1/a_6=3000+2064\sqrt2>100000/17\), both immediate from \(\sqrt2>7/5\). This proves the claims. \hfill\(\square\)
+
+\section*{Verification and disclosure}
+The supplement includes the coefficient builder, exact checker, curve data, per-order seeds and a separate standard-Python verifier for the two rational moment tables. With an isolated CPython 3.12 environment, NumPy 2.3.5 and python-flint 0.9.0, run \texttt{python -I -B verify.py} from the extracted directory. The proofs of the angular lift, tail decompositions, interpolation and the correction estimates are given above. The computations verify the specified finite algebraic assertions. No SDP solver is needed to replay them.
+
+This work was developed with generative AI, including the proof, numerical searches, exact checking code and exposition. It incorporates the previously checked lower comparison and the fixed-size reduction for eventual equality. Two independent AI-assisted reviews included fresh executions of the upper and exceptional-order checks. These checks are not external peer review or a proof-assistant formalization.
+
+\begin{thebibliography}{BG}
+\small
+\bibitem[BK]{BK} L. Baldi and M. Ko\v{c}vara.
+\emph{Conjectures in Real Algebra and Polynomial Optimization through High Precision Semidefinite Programming}. \arx{2612.07255v1}, 2026. See \sref{3.2}, Problems 5 and 6.
+\bibitem[BS]{BS} L. Baldi and L. Slot.
+\emph{Degree bounds for Putinar's Positivstellensatz on the hypercube}.
+\href{https://doi.org/10.1137/23M1555430}{SIAM J. Appl. Algebra Geom.} 8 (2024), 1--25; \arx{2302.12558v3}.
+\bibitem[BG]{BG} A. Taveira Blomenhofer, S. Gribling, D. Henrion, M. Korda, P. Kumar, V. Magron, L. Slot, L. F. Vargas and J. Vera.
+\emph{Optimal degree bounds for sum-of-squares representations}. \arx{2610.24638v1}, 2026.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={几组比例共用一张证明预算}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{9pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\thispagestyle{empty}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 几组比例，共用一张证明预算}
+
+\large
+一组比例可以是「三份加起来等于 1」，另一组可以是「四份加起来等于 1」。
+每组单独看都像一块三角形或更高维的几何图形；现在同时考虑多组，
+一道题可以把来自两组的比例相乘。比如，给两个人各分一份采购经费，每份再拆成三种开支；
+一道数学题可以同时用到两个人的开支比例。
+
+想用一种受限的方式证明这个公式不为负：可以加平方，也可以加「一个比例乘平方」，
+但不准直接用两个比例的乘积当作平方的外壳。还要限制一整项的总次数。
+这就像每个部门共用同一本账，每组不能单独给自己一份完整额度。
+
+\section*{我们算出的规律}
+对一批固定复杂度的题，记 $E_N$ 为「允许次数 $N$ 时，最难题所需的余量」。
+本文证明 $N^4E_N$ 会趋向一个精确定义的数字。这涵盖任意固定数量的比例组，
+不是只涵盖一个三角形或只涵盖普通方盒。
+
+如果这个数字为正，次数翻倍，余量最终就大约缩成原来的十六分之一。
+如果这个数字为零，我们还能证明余量比 $1/N^4$ 至少多快一个正的幂次。
+判定这两种情况有一个确切的数学测试；它不一定快，也不是直接把所有正常数算成小数。
+
+\newpage
+\thispagestyle{empty}
+{\color{ink}\LARGE\bfseries 证明中最难的一笔：别把两张预算相乘}
+
+每组有自己可写出的近似。直接把两份证明乘起来，通常会把
+「一个比例乘平方」变成「两个比例乘平方」，破坏题目的规则。
+
+新办法先把每组用到的多项式拆成两个大约半次数的因子，
+再让来自其他组的部分只作为真正的平方参与。
+最后用一个望远镜式的加减，把所有剩余误差吃掉。整个过程中不会偷偷换许可证。
+所需追加的次数只依赖组数，不会随着原本的次数一起长。
+
+\section*{同一个乘法题，换个分组会不一样}
+假设就看 $xy$。如果两份来自同一个三角形，首项常数是 $1/16$。
+如果来自各自独立的组，让每组只剩两个比例后得到的是方形问题，首项常数是
+$4(\sqrt2-1)^4$。两数不同，不是算法波动，而是两种证明规则允许的近似不同。
+这两个特例的精确结果来自前面的稿件，这篇用它们校准新的统一公式。
+
+\noindent\color{accent}\rule{\textwidth}{.5pt}\par\smallskip\color{black}
+\normalsize
+本稿是 AI 协作数学研究，经过两轮独立内部纸笔复核。
+没有整篇 Lean 形式化，也没有期刊同行评审。结论是固定的单纯形直积，
+不以此声称已经覆盖任意多面体或任意约束表示。
+\end{document}

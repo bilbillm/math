@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Quartic limits on products of simplices}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Quartic limits on products of simplices}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\definecolor{ink}{HTML}{102D3D}
+\definecolor{accent}{HTML}{346473}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\vol}{vol}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{accent}\textbf{Polynomial optimization}\hfill Research manuscript \enspace$\cdot$\enspace December 2026}
+
+\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink} Quartic limits on products of simplices}
+
+\smallskip
+\noindent\textbf{Abstract.}
+We prove an exact quartic limit for the Putinar certificate error on an arbitrary fixed Cartesian product of standard simplices, for bounded semialgebraic families of bounded degree. Certificates use individual barycentric generators and one total-degree budget. The limiting frequency body is the unit ball of the sum of the Euclidean norms of the frequency blocks, with projections that retain selected local parities. The limit is zero exactly when all the retained quartic models are polynomial sums of squares with these parities; then the error improves by a positive power. A bounded perturbation can be absorbed with only a fixed additive degree cost. This latter fact uses half-degree interpolation by spherical zonal kernels and multiplication of squares, not multiplication of generators.
+
+\section{Statement and local models}
+Fix positive integers $b,d_1,\dots,d_b$, let $\Delta_{d_j}$ be the standard simplex with $d_j+1$ barycentric coordinates, and set $X=\prod_{j=1}^b\Delta_{d_j}$. The cone $\Q_N$ consists of sums of squares plus individual barycentric generators times sums of squares, of total degree at most $N$ for each whole term across the blocks. Work in the affine coordinate ring of $X$. Let $\F$ be a nonempty bounded semialgebraic family of fixed bounded degree, with $\min_X f=0$ for every $f\in\F$, and set
+\[
+ E_N=\sup_{f\in\F}\inf\{c\ge0:f+c\in\Q_N\}.
+\]
+Write $M=\prod_{j=1}^b S^{d_j}$ and lift $f$ by squaring the coordinates in each sphere block. At $z=(z_j)\in M$, choose an orthonormal frame $E_j$ for each tangent block. The product tangent chart and its frequency body are
+\begin{equation}\label{chart}
+ (\Psi_z(w))_j=z_j\sqrt{1-\|w_j\|^2}+E_jw_j,\qquad
+ K=\{\xi:\ \textstyle\sum_j\|\xi_j\|_2\le1\}.
+\end{equation}
+Fix an arbitrary subset $I$ of the ambient axes whose coordinates vanish at $z$, and take them as distinguished tangent axes. The chart is equivariant under their independent reflections. A row allowed on $I$ is even in all axes in $I$ or odd in exactly one of them and even in the others.
+
+Here are the tagged models, stated to fix the normalization and specify the dependence on the tangent frame. Follow Part S, \S2 of \cite{PQ}, using the product chart. If $J_j$ denotes the Taylor polynomial of the lifted objective through degree $j$, take any of the uniformly bounded factorizations
+\[
+ J_3(w)+A\|w\|^4=\|c+Lw+Q(w)\|^2
+\]
+from the cubic completion of Zhao and Gan \cite[Lemma~10.6]{ZG}. Average over the distinguished signs and keep only the allowed blocks. The deleted rows are homogeneous quadratics, so the residual $R=J_4-\|c+Lw+Q(w)\|^2$ is homogeneous quartic. Diagonalize $L$ by the orthogonal row and tangent changes that preserve the tags. In the resulting coordinates use $U$ for the isometry back to the original tangent blocks and retain $U$ as part of the data. Rotate the undistinguished variables freely, but only permute distinguished axes with their tags. Allow all such choices.
+
+Set $C=r^{-2}c$, $\lambda_i=r^{-1}L_{ii}$, with padded rows, and $\lambda_i$ sorted with labels carried along. For every high/low split, let $b_i=\lambda_i^{-1}$ for the positive high entries. Separately for each discrete pattern take the closure of the tuples
+\[
+  (r,b_i,C,\lambda_{\rm lo},Q,R,U),\qquad 0<r\le1,
+\]
+and keep the fiber at $r=0$ and all $b_i=0$, at finite values of the other data. In the high and low variables $(u,y)$ define
+\[
+ B(u,y)=C_{\rm hi}+Q_{\rm hi}(u,y),\qquad
+ P(y)=\|C_{\rm lo}+\mathrm{diag}(\lambda_{\rm lo})y+Q_{\rm lo}(0,y)\|^2+R(0,y).
+\]
+Here $C_{\rm lo},Q_{\rm lo}$ include the padded rows. At the retained model the scaled squared norm on the compressed coordinates $(t,y)$ is $\|t+B(0,y)\|^2+P(y)$. Let $I_{\rm lo}$ be the distinguished low axes and $J_U=\pi_y(U^{\mathsf T}K)$. Write $\mathcal E_{J_U,I_{\rm lo}}(P)$ for the infimum of constant shifts $c'\ge0$ such that $P+c'$ is the squared norm of a real Hilbert-valued function, with rows allowed on $I_{\rm lo}$, whose Fourier support is in $J_U$. Use angular frequencies and the reproducing-convolution convention in \cite[\S2]{LL}. In dimension zero the cost is zero.
+
+\begin{theorem}\label{main}
+Under the stated assumptions,
+\[
+ \lim_{N\to\infty} N^4 E_N
+   =\sup_{(P,I_{\rm lo},U)}\mathcal E_{J_U,I_{\rm lo}}(P)<\infty .
+\]
+The limit is zero if and only if every retained $P$ has a polynomial sum of squares with the permitted characters, in which case $E_N=O(N^{-4-\epsilon})$ for some $\epsilon>0$. For algebraic semialgebraic inputs, the zero/positive distinction is decidable by quantifier elimination.
+\end{theorem}
+
+For $b=1$ this is the simplex theorem of \cite{PQ}. If all blocks are intervals, their sphere variables are angular and $K$ is the $\ell^1$ ball. Doubling the angles matches the frequency units in the quadratic-generator cube convention (and produces the usual factor $16$ when the degree parameter is halved). It does not equate the two cones: a single odd sphere character becomes half-integer frequency after angle doubling. Our generators in this case are still the two linear coordinates of each interval. The general theorem does not compute the positive variational value.
+
+\section{Global absorption near the degree cutoff}
+\begin{lemma}\label{absorb}
+For fixed block dimensions there are constants $C,A$ such that every real polynomial $R$ of total degree at most $n\ge1$ on $X$ satisfies
+\[
+ Cn^A\|R\|_X\pm R\in \Q_{n+b+1}.
+\]
+\end{lemma}
+\begin{proof}
+On one block, push forward the uniform sphere probability measure by squaring. A degree-filtration orthonormal basis comes from the all-even spherical harmonics of degrees $2\ell$, which become polynomials of degree at most $\ell$ in the simplex coordinates. Indeed the harmonic projections commute with coordinate reflections, and the even polynomial part through degree $2\ell$ is a polynomial in the squares. The product orthonormal basis for total degree $n$ therefore comprises the tensors with $\sum_j\ell_j\le n$. If $\|R\|_X\le1$, its coefficients have absolute value at most one, and there are polynomially many tensors for fixed dimensions.
+
+For a normalized spherical harmonic $Y$ of level $2\ell$, the reproducing zonal kernel at $t$ is $D_\ell Z_{2\ell}(\langle X,t\rangle)$, with $D_\ell$ the harmonic dimension, $Z_{2\ell}(1)=1$, $|Z_{2\ell}|\le1$, and $\|Y\|_\infty\le\sqrt{D_\ell}$ by the addition kernel. The simple roots of the Gegenbauer polynomial $Z_{2\ell}$ lie in $(-1,1)$; on a circle use Chebyshev. Alternating roots give $Z_{2\ell}=fg$ with separately degree-$\ell$ factors. Equal absolute leading coefficients and the interlacing estimate of \cite[Part R, \S2, eq.~(2)]{PQ} bound both sup norms by a fixed power of $\ell+1$.
+
+Average the product over coordinate reflections, pairing matching characters. Each half in a character $\alpha$ equals $X^\alpha u_\alpha(X^2)$ with $\alpha$ a zero-one vector, and $\deg u_\alpha\le\lfloor(\ell-|\alpha|)/2\rfloor$. Its character projection is sup bounded by the original half. To bound $u_\alpha$ itself, move from a maximum of its absolute value a fraction $c(\ell+1)^{-3}$ towards the barycenter. The elementary derivative bound in \cite[Part R, \S2]{PQ} along this segment leaves half the original absolute value, while each coordinate at the moved point is $\ge c_d(\ell+1)^{-3}$. Dividing the character monomial thus costs only a fixed power of $\ell+1$. Now split the common barycentric monomial $x^\alpha$ as evenly as possible between the two halves. This gives a sum of boundedly many products of two separately degree-$\lceil\ell/2\rceil$ simplex polynomials, each polynomially bounded in sup norm. All the bounds are uniform in $t$. Reproduce the original even $Y$ by integrating this averaged kernel against $Y(t)$.
+
+For a basis tensor do this in every block. The reproducing integral is a finite convex combination of the polynomial integrands, by Carath\'eodory applied to their continuous coefficient map, with kernel weights and $Y(t)$ included in that map. Each integrand is a fixed finite sum of terms scalar times $FG$, where $F=\prod F_j$, $G=\prod G_j$, and both block halves have degree at most $\lceil\ell_j/2\rceil$. All scalar coefficients and half sup norms are polynomial in $n$.
+
+For the $F_j$ choose polynomially bounded constants $M_j$ so that $M_j-F_j^2$ belongs to its own block module at degree $2\deg F_j+1$, by \cite[Part R]{PQ}. The telescoping identity
+\[
+ \prod_jM_j-\prod_jF_j^2
+  =\sum_i (M_i-F_i^2)\prod_{j<i}F_j^2\prod_{j>i}M_j
+\]
+uses only square multipliers from other blocks, not their generators. Its cap is $2\sum_j\deg F_j+1\le n+b+1$. Treat $G$ in the same way, then complete $(F\pm G)^2$ to absorb $\pm FG$ at that cap. Scale by the absolute scalar coefficients, integrate using the finite convex combinations above, sum over the tensors, and rescale. This proves the claim.
+\end{proof}
+
+\section{Preliminary upper bound and the parity lift}
+A preliminary uniform $O(N^{-4})$ bound follows by taking the product of the polynomial retractions in \cite[Part S, \S1]{PQ} from the box to the simplex in every block, and applying the uniform cube bound of \cite[Theorem~2.10]{Blo}. Each retraction has fixed degree, preserves the objective bound and fixes the simplex. After restriction, each box generator is a constant multiple of $x_i(1-x_i)$, where $x_i$ is in one block and $1-x_i$ is the sum of its other coordinates. The identity
+\[
+ x_i(1-x_i)=x_i(1-x_i)^2+(1-x_i)x_i^2
+\]
+keeps the module on individual generators and costs at most one degree apart from the fixed conversion of conventions. This retraction is not used to infer a sharp constant.
+
+Membership after lifting to $M$ means a sum of squares of sphere-product factors, each of total degree at most $N$, even in all coordinates or odd in exactly one ambient coordinate across all blocks. Project a representative of each factor to its character: it is $X^\alpha q(X^2)$ with $\alpha=0$ or a unit vector and $|\alpha|+2\deg q\le N$. This proves both directions since squaring is onto $X$. All finite jets of \eqref{chart} are semialgebraic in the base data, and uniform Taylor bounds hold on a fixed small chart. Consequently the compactification, norm limit, equivariance, dilation closure and semialgebraic projection of \cite[Part S, \S2]{PQ} work with exactly the displayed product data. The frame $U$ is semialgebraic and bounded; $U^{\mathsf T}K$ is invariant under independent distinguished sign changes, and all its inradii and circumradii are uniformly controlled. In particular every retained $P$ is nonnegative.
+
+\section{Lower bound: the spectrum of a product geodesic}
+Fix a retained tag and choose approaching data with $r=1/N$ for all large $N$ by the one-parameter semialgebraic projection of \cite[Part S, \S3]{PQ}. Choose a subsequence realizing $\liminf N^4 E_N=a<\infty$. On the chosen objective choose the permitted global factor vectors and scale by $N^2$. In the chart use the parameter $p=(t,y)$ at $UD_Np/N$, with $D_N$ diagonal of high entries $b_i$ and low entries one. The norms squared tend on compact sets to $\|t+B(0,y)\|^2+P(y)+a$.
+
+For a direction $v$, in block $j$ write $u_j=(UD_Np)_j$, $e_j=(UD_Nv)_j$. Start the sphere geodesic at $\Psi_{z_j}(u_j/N)$ with velocity $d\Psi_{z_j}(u_j/N)(e_j)/N$. Put $\ell_j=\|d\Psi_{z_j}(u_j/N)(e_j)\|$. Its scaled tangent projection is exactly
+\begin{equation}\label{geod}
+ u_j\cos(\ell_j\tau/N)+e_j(N/\ell_j)\sin(\ell_j\tau/N),
+\end{equation}
+with the continuous zero-speed interpretation. Before applying $D_N^{-1}U^{\mathsf T}$ the deviation from the desired straight line is $O((1+|\tau|)^3/N^2)$, and $\|D_N^{-1}\|=O(N)$, so the compressed parameter error is $O((1+|\tau|)^3/N)$. The $\ell_j$ are uniformly bounded on compact parameter sets and tend to $\|(U_\infty D_\infty v)_j\|$.
+
+A factor of total degree $N$ on the product geodesic has exponential frequencies of magnitude at most $\max_j\ell_j$, since the per-block degrees sum to at most $N$ and the speed frequency in block $j$ is $\ell_j/N$. The compactness bound for the line convolutions of \cite[\S11]{LL} is uniform: for $|\tau|\le N^\epsilon$ with small fixed $\epsilon$, \eqref{geod}, the stored coefficient bounds and Taylor control give polynomial growth in $1+|\tau|$ of the scaled vector norm. Outside this range absorb the global $O(N^2)$ bound by a fixed power of $1+|\tau|$. Exact initial tangent matching gives the derivative bounds and equicontinuity in $p$ from the reproducing line convolutions. Passing to Gram limits character by character, the limiting line band is the support function of $D_\infty U_\infty^{\mathsf T}K$, since
+\[
+ h_K(\zeta)=\max_j\|\zeta_j\|_2 .
+\]
+Thus the full support is the zero high block times the stated low projection, by the line-convolution characterization of \cite[\S2]{LL}. The limiting vector is affine in $t$, as in \cite[Part S, \S3]{PQ}. Substitute $t=-B(0,y)$: multiplication by a polynomial does not enlarge Fourier support, and the graph respects the low distinguished signs (the distinguished high rows vanish at $u=0$; the other high rows are even in the low distinguished coordinates). The remaining squared norm is $P(y)+a$. This proves the lower bound and finiteness.
+
+\section{Upper bound: recovery within the total-degree budget}
+For a smooth cutoff at scale $h=N^{-1+\epsilon}$, derivative bounds $O_j(h^{-j})$ and a fixed polynomial bound on its magnitude, expand in product spherical harmonics. Truncation at \emph{sum} of the block harmonic degrees $\le\delta N$ for any fixed $\delta>0$ has superpolynomially small uniform error. Indeed the product Laplacian eigenvalue is $\sum_j\ell_j(\ell_j+d_j-1)\gtrsim(\sum_j\ell_j)^2$; iterated integration by parts dominates the polynomial growth from harmonic dimensions and the addition kernel, since $Nh$ grows by a fixed power. This works also for the slow rows and positive square-root remainders in \cite{PQ}.
+
+Next consider the local band-limited vectors of spectrum in a strict dilation of $K$. The convolution representation of \cite[\S4C]{LL} uses a slightly larger strict multiplier, and after truncating the value variable at $N^2$ gives a superposition of plane waves $e^{iN\sum_j\langle\omega_j,X_j\rangle}$ with polynomial bound on the total vector-coefficient norm and superpolynomially small local truncation error. Identify the frequency components with the ambient tangent vectors of the original blocks. On each block the factor depends on one normalized linear coordinate. Chebyshev expansion of the exponential has superpolynomial tail beyond degree $\lceil N(\|\omega_j\|+\gamma)\rceil$ with any fixed $\gamma>0$ by circle Fourier integration by parts on the nonstationary tail. Choose $\gamma$ so its sum uses only part of the spare degree in $\sum_j\|\omega_j\|$; the product degrees then sum to at most a strict fraction of $N$. Use a separate fixed fraction for the cutoff. Integration, realification and parity averaging preserve this degree and the estimates. The rotated frame merely changes the strict frequency body from $U^{\mathsf T}K$ back to $K$.
+
+To finish, take the sign-compatible bounded-overlap patches of \cite[Part S, \S4]{PQ} on the product orthant. Normalizing the blocks separately projects the tiny distinguished coordinates to their zero stratum: the two points in the tangent chart differ only along those coordinate axes by $O(T)$, with $T=N^{-1+2\epsilon}$. Evenness on this straight segment gives the tiny-value estimate of \cite[Part S, \S5, eq.~(B)]{PQ} unchanged. The Łojasiewicz distance estimate and singular-value separation are unchanged: the added frame belongs to bounded semialgebraic data and the uniform derivative bounds hold on each chart. Choose the positive exponents in the same order as \cite[Part S, \S\S4--6]{PQ}, including $\theta H>100$ and sufficiently small $\epsilon$ after $H$.
+
+The oblique frequency correction of \cite[Part C, \S\S5--6]{PQ} needs only central symmetry, independent distinguished reflections and strict margins in the rotated body. Averaging the distinguished signs allows omitting any subset of distinguished coordinates from a frequency. Composing those signs with central symmetry reflects all undistinguished axes together, allowing omission of their entire block by convex averaging. These are all the projections used in the cosine windows, complement squares and transfer; no separate reflection of a mixed free axis is required. The sections, divisions and modulations in those estimates have uniform margins because the bodies have uniform inner radii. Thus the same high rows, error bounds and offset construction apply. With the two polynomial approximations above the resulting rows fit a common strict fraction of $N$. Sum the sign-translated local certificates and project onto the allowed global parities as in \cite[Part S, \S4]{PQ}. The residual is superpolynomially small in uniform norm and in the same strict fraction of the degree budget as a polynomial in the original coordinates, because squaring rows doubles degree but converting the even ambient coordinates to simplex coordinates halves it. Lemma~\ref{absorb} absorbs it inside the spare degree. This proves the sharp upper bound.
+
+If the cost supremum is zero, its dilation-closed tags give squared representations at arbitrarily small bandwidths with fixed quadratic growth for each model. The Gram and convolution limit of \cite[\S9]{LL} in each character block then gives polynomial rows of degree at most two. Conversely such polynomial rows have zero cost. In the polynomial recovery branch \cite[Part S, \S6]{PQ} the scaled offset is $N^{-\epsilon}$; all the replacements above retain the same positive-power bound. Membership in the permitted polynomial SOS cone is a finite Gram matrix test; quantifying over the semialgebraic tag closures and eliminating quantifiers decides the alternative. This concludes the proof of Theorem~\ref{main}.
+
+\section{Calibration and comparison}
+For a product of a coordinate from each of two blocks, restrict to a chosen edge in each simplex. Conversely replace each remaining edge coordinate by the sum of the unused barycentric coordinates of its own block. This shows equality with the linear-generator square error at every cutoff. In $[0,1]$ coordinates the objective is one quarter of the objective in \cite{Square}; with whole degree $N$, the leading constant is $4(\sqrt2-1)^4$. For two distinct coordinates in one block of dimension at least two, restriction to a triangle and the corresponding affine slack substitution give the triangle error at every cutoff, with whole-degree constant $1/16$ by \cite{Triangle}. These are calibrations from the earlier examples, not new finite-order computations.
+
+Magron \cite[\S3.2, Thm.~10; \S3.3, Thm.~11 and Cor.~12]{Magron} proves rate bounds on product spheres and general set products; the general $O(t^{-2})$ result uses a Schm\"udgen preordering. It does not give the equal total-degree limit or parity-constrained model classifier for the individual-generator simplex products here. The generic finite convergence on products of spheres of Halaseh--Magron--Skomra \cite[Theorem~1.1]{HMS} concerns equality-ideal certificates and does not apply to arbitrary bounded parity-restricted families. We use \cite{Blo} for the coarse uniform bound and standard spherical harmonic theory for the Gegenbauer reproducing kernels. General bulk limits for unweighted polynomial reproducing kernels on convex bodies, as in Huang \cite[Theorem~19.2]{Huang}, do not identify the positivity-certificate error or the allowed parity blocks used here. 
+
+\paragraph{Verification and AI disclosure.}
+OpenAI AI systems contributed to the mathematical development, drafting and separate internal proof checks. Two such checks examined the product geodesic, half-degree absorption, recovery and use of the earlier estimates. This is a mathematical manuscript, not Lean validation or external peer review. The accompanying example calculations do not verify the general proof.
+
+\begin{thebibliography}{9}
+\bibitem{LL} \emph{Local limits and a quartic dichotomy for sums of squares}, Frontier manuscript 04. \href{https://github.com/bilbillm/math/tree/main/frontier-archive/04-local-limits}{Manuscript and source}.
+\bibitem{PQ} \emph{Quartic limits and power gaps for Putinar certificates}, Frontier manuscript 08. \href{https://github.com/bilbillm/math/tree/main/frontier-archive/08-putinar-limits}{Manuscript and source}.
+\bibitem{Square} \emph{Linear certificates on the square: a sharp formula at every order}, Frontier manuscript 12. \href{https://github.com/bilbillm/math/tree/main/frontier-archive/12-linear-square}{Manuscript and source}.
+\bibitem{Triangle} \emph{Sharp certificates on a simplex: five squares for the product of two coordinates}, Frontier manuscript 13. \href{https://github.com/bilbillm/math/tree/main/frontier-archive/13-simplex-five-squares}{Manuscript and source}.
+\bibitem{Blo} A.~Taveira Blomenhofer et al., \emph{Optimal degree bounds for sum-of-squares representations}, \href{https://arxiv.org/html/2610.24638v1}{arXiv:2610.24638v1}, 2026.
+\bibitem{ZG} Y.~Zhao and T.~Gan, \emph{Sharp degree bounds for Putinar certificates in terms of the positivity margin via analytic sums of squares}, \href{https://arxiv.org/html/2610.26976v2}{arXiv:2610.26976v2}, 2026.
+\bibitem{Magron} V.~Magron, \emph{Convergence rates for polynomial optimization on set products}, \href{https://arxiv.org/html/2505.18580v4}{arXiv:2505.18580v4}; \href{https://doi.org/10.1137/25M1773416}{SIAM J. Appl. Algebra Geom.}, 2026.
+\bibitem{HMS} R.~Halaseh, V.~Magron, and M.~Skomra, \emph{Finite convergence of the moment-SOS hierarchy on the product of spheres}, \href{https://arxiv.org/abs/2512.11119v2}{arXiv:2512.11119v2}.
+\bibitem{Huang} X.~Huang, \emph{Polynomial spaces are locally Paley--Wiener: spectral geometry and sampling redundancy}, \href{https://arxiv.org/html/2611.25844v4}{arXiv:2611.25844v4}, 2026.
+\end{thebibliography}
+\end{document}

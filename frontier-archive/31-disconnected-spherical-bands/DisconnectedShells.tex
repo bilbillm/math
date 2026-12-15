@@ -1,0 +1,667 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{Exact polynomial bulk universality on disconnected spherical bands}
+\author{AI-assisted research manuscript}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed finite union of real spherical shells we prove a full local
+limit for the total-degree polynomial kernel at every interior point.
+The spectral body is obtained by slicing the angular sectors through a
+one-variable weighted equilibrium density. An algebraic resolvent identity
+controls the density as its support changes; comparison between rational
+angular ratios gives uniform convergence through zero-density sectors.
+A global variational formula for the Siciak function gives the same
+frequency body via its directional derivative. For separated bands,
+even the limiting tangential bandwidth can exceed that in the solid ball,
+unlike the known one-shell case.
+\end{abstract}
+\section{Statements}
+
+Let \(d\ge2\),
+\(\Sigma=\bigcup_{j=1}^{g}[a_j,b_j]\subset(0,1]\), with all intervals
+nondegenerate, mutually disjoint and ordered, and \(b_g=1\).
+Let \(\Omega=\{x\in\mathbb R^d: |x|^2\in\Sigma\}\).
+All polynomial degrees on \(\Omega\) are ordinary total degrees.
+For \(0\le\lambda<1\), let \(\sigma_\lambda\) be the positive measure
+on \(\Sigma\) of mass \(1-\lambda\) minimizing
+\[
+ I(\sigma)-2\lambda\int_{\Sigma}\log t\,d\sigma(t).
+\]
+Here \(I(\sigma)=\iint\log(1/|s-t|)\,d\sigma(s)d\sigma(t)\). Put
+\(U^\sigma(z)=\int\log(1/|z-t|)d\sigma(t)\), and let \(F_\lambda\)
+be the Euler--Lagrange constant for
+\(U^{\sigma_\lambda}-\lambda\log t\).
+Set \(\sigma_1=0,F_1=0\).
+The measures have continuous densities
+\(d_\lambda(t)=\sigma_\lambda'(t)\) on the open intervals of
+\(\Sigma\), jointly in \(t,\lambda\in[0,1]\).
+
+\begin{theorem} Fix \(x\in\Omega^\circ\), \(r=|x|,\ t_0=r^2,\ e=x/r\).
+For vectors \(\xi=\xi_R e+\xi_T\) write \(s=|\xi_T|\).
+There is a threshold \(0<\lambda_*<1\) with \(d_\lambda(t_0)>0\)
+exactly for \(0\le\lambda<\lambda_*\); define the compact body
+\begin{equation}
+ \mathcal A_x=\{\xi:\ r|\xi_T|\le\lambda_*,\
+                  |\xi_R|\le \pi r\,d_{r|\xi_T|}(t_0)\}.      
+\end{equation}
+It is convex, with a nonincreasing concave radial half-width as a
+function of \(s\) on \([0,\lambda_*/r]\).
+For any finite positive measure \(\mu\) with the \(L^2\) sup-norm
+Bernstein--Markov property on \(\Omega\), and density \(w\) continuous
+and positive at \(x\) on a neighbourhood of \(x\), the degree-\(n\)
+evaluation kernel (degree \(\le n\)) satisfies, locally uniformly
+for \(u,v\in\mathbb C^d\),
+\begin{equation}
+ \lim_{n\to\infty}n^{-d}K_n^\mu(x+u/n,x+v/n)
+   =\frac1{(2\pi)^d w(x)}\int_{\mathcal A_x}e^{i(u-v)\cdot\xi}\,d\xi.              
+\end{equation}
+This also gives the full local Paley--Wiener space with precise
+limiting norm \(w(x)\|f\|_{L^2(\mathbb R^d)}^2\). In contrast to a
+single shell, the tangent bandwidth can strictly exceed the solid
+ball's tangent cap one and cannot in general be described by a
+solid-ball frequency ellipsoid with only two radial tips added.
+
+The same one-dimensional data determine the global logarithmic
+Siciak function. Write \(q(z)=z\cdot z\) (bilinear square),
+\(T(z)=\|z\|_{\mathbb C^d}^2\), and for \(z\ne0\) put
+\[
+ S(z)=\tfrac12\log\!\left(T(z)+\sqrt{T(z)^2-|q(z)|^2}\right).
+\]
+Then
+\begin{equation}
+ V_\Omega(z)=\max_{0\le\lambda\le1}
+    \left\{\tfrac12(F_\lambda-U^{\sigma_\lambda}(q(z)))+\lambda S(z)\right\}.      
+\end{equation}
+At \(z=0\) take only the term \(\lambda=0\) as finite.
+In particular, \(\lim_{\varepsilon\downarrow0}
+ \varepsilon^{-1} V_\Omega(x+i\varepsilon v)=h_{\mathcal A_x}(v)\),
+the support function of exactly the band in (2).
+There is no assertion here for arbitrary nonconvex sets, arbitrary
+closed (possibly fractal) radial supports, or sampling.
+\end{theorem}
+
+\section{The loop identity and continuous scaled radial densities}
+
+Fix a parameter \(0\le\lambda<1\).
+The ordinary fixed-probability external field for
+\(\rho_\lambda=\sigma_\lambda/(1-\lambda)\) is
+\(Q_\lambda(t)=-\lambda(1-\lambda)^{-1}\log t\).
+This is continuous on the compact interval union.
+Existence, uniqueness, finite energy and the Euler--Lagrange
+inequality/equality are the ordinary logarithmic energy results.
+The probability measures vary weakly continuously for
+\(0\le\lambda<1\): on each compact subinterval of parameter space
+the external field varies uniformly, so any subsequential weak
+limit is a minimizer by energy lower semicontinuity and fixed test
+measures. The minimum values converge by the same argument;
+subtracting the external terms also gives convergence of the
+energies. Thus \(F_\lambda\) is continuous there by integrating
+the equilibrium equality. The scaled measures converge weakly
+to zero as \(\lambda\uparrow1\).
+Also \(F_\lambda\to0\). Indeed put \(m=1-\lambda\). For small \(m\),
+a uniform trial mass \(m\) on \([1-m,1]\subset\Sigma\) has
+\(I=O(m^2(1+|\log m|))\) and external term \(O(m^2)\).
+All terms in the energy are nonnegative since \(\Sigma\subset[0,1]\).
+The integral of the equilibrium equality gives
+\(0\le m F_\lambda
+ =I(\sigma_\lambda)-\lambda\int\log t\,d\sigma_\lambda\),
+which is no larger than the minimum energy (where the coefficient
+is \(-2\lambda\)); hence \(F_\lambda=O(m(1+|\log m|))\).
+
+Write \(D(z)=\prod_j(z-a_j)(z-b_j)\), and set
+\(\Phi_\lambda(z)=\int(z-t)^{-1}\,d\sigma_\lambda(t)+\lambda/z\).
+The crucial elementary identity is
+\begin{equation}
+         z^2 D(z)\Phi_\lambda(z)^2=P_\lambda(z)                
+\end{equation}
+for a real polynomial \(P_\lambda\) of degree at most \(2g\),
+with coefficients continuous in \(0\le\lambda\le1\).
+In particular \(P_1=D\).
+To prove it use a differentiable transport \(t\mapsto t+\epsilon f(t)\)
+preserving each interval, for a smooth real \(f\) vanishing
+at every endpoint. Differentiating the minimization at \(\epsilon=0\)
+in both directions gives
+\[
+ \iint \frac{f(x)-f(y)}{x-y}\,d\sigma_\lambda(x)d\sigma_\lambda(y)
+                  =-2\lambda\int f(t)/t\,d\sigma_\lambda(t).
+\]
+The quotient is bounded by \(\|f'\|\), infimum is attained,
+and finite energy precludes atoms, so differentiation under
+the integrals is justified by the bounded difference quotient
+and the uniform distance from zero. Apply this to the real and
+imaginary parts of \(f(t)=D(t)/(z-t)\) for nonreal \(z\).
+Putting \(C(z)=\int(z-t)^{-1}\,d\sigma_\lambda(t)\) and
+\(B(z,t)=(D(z)-D(t))/(z-t)\), the left hand side is
+\(D(z)C(z)^2-H(z)\), where \(H\) is the integral of the
+polynomial difference quotient of \(B\).
+The right hand side is
+\[
+    -\frac{2\lambda}{z}
+      \left(D(z)C(z)+\int D(t)/t\,d\sigma_\lambda(t)
+                       -\int B(z,t)\,d\sigma_\lambda(t)\right).
+\]
+Adding the \(\lambda^2 D(z)/z^2\) term completes the square
+and after multiplication by \(z^2\) yields a polynomial in \(z\)
+with continuous coefficients. Since \(\Phi_\lambda(z)=O(1/z)\)
+at infinity, its degree is at most \(2g\).
+This also gives continuity at \(\lambda=1\) and \(P_1=D\) directly.
+Formula (4) is the usual type of algebraic resolvent identity,
+here obtained directly for mass \(1-\lambda\) with both free and
+pinned endpoints and with fixed finite interval constraints.
+
+The imaginary part of \(\Phi_\lambda\) in the upper half plane
+is nonpositive. For real \(t\in\Sigma^\circ\), the limit of
+\(-\Im\Phi_\lambda(t+iy)\) as \(y\downarrow0\) is therefore
+\[
+ \sqrt{\max\{0,-P_\lambda(t)/(t^2D(t))\}},
+\]
+because for a square \(B\) its square root's imaginary magnitude
+is \(\sqrt{(|B|-\Re B)/2}\). This convergence is jointly uniform
+on compact subintervals of \(\Sigma^\circ\) and
+\(\lambda\in[0,1]\). Stieltjes inversion (equivalently its
+Poisson integral approximate identity) now proves absolute
+continuity and
+\begin{equation}
+          d_\lambda(t)=\frac1\pi
+                \sqrt{\max\{0,-P_\lambda(t)/(t^2 D(t))\}} .    
+\end{equation}
+This yields the needed continuity even when entire support
+components emerge, disappear or meet a fixed wall.
+The unweighted density \(d_0(t)\) is strictly positive on
+\(\Sigma^\circ\): the ordinary interval-union Green function
+is positive harmonic in the upper half plane and zero on
+these intervals, so its inward normal derivative there is
+strictly positive by the harmonic Hopf lemma. That derivative
+is \(\pi d_0(t)\) by Stieltjes inversion. Alternatively this
+follows from the ordinary gap-polynomial formula. At every
+fixed \(t_0\in\Sigma^\circ\), \(d_\lambda(t_0)=0\) throughout
+a neighbourhood of \(\lambda=1\) since \(P_1=D\).
+
+The same identity yields a useful uniform potential fact.
+Away from \(0\) and the hard endpoints, \(|\Phi_\lambda|\)
+is bounded uniformly near the real line. Near each hard
+endpoint it is bounded by \(C|z-a_j|^{-1/2}\) or
+\(C|z-b_j|^{-1/2}\). This follows directly by taking
+absolute values in (4), since \(D\) has distinct zeros.
+An analytic primitive of \(\Phi_\lambda/2\) in the upper
+half plane has real part
+\begin{equation}
+ G_\lambda(t)=\tfrac12\big(F_\lambda-U^{\sigma_\lambda}(t)
+                                      +\lambda\log|t|\big). 
+\end{equation}
+First on positive real neighbourhoods take its continuous boundary
+value from above. Monotone convergence of the logarithmic
+potential in vertical lines gives its exact boundary value
+(the unbounded log can be shifted by one common constant on
+the compact domain). The inverse-square-root bounds give a
+joint uniform Hölder bound at hard endpoints by integration
+along paths in the upper half plane, and the local bounded
+gradient elsewhere gives a Lipschitz bound, both uniformly
+in \(\lambda\). Thus the potentials in (3) are jointly
+continuous even at the fixed endpoints; all of \(\Sigma\)
+is away from the pole 0. The equilibrium inequality on
+\(\Sigma\) and equality on the support therefore hold
+pointwise, as the standard quasi-everywhere assertions
+extend by continuity on intervals and on the support.
+Finally, near any \(t_0\in\Sigma^\circ\), uniformly in
+\(\lambda\in[0,1]\), as \(y\to0,\ t\to t_0\),
+\begin{equation}
+  G_\lambda(t+iy)=G_\lambda(t)
+                    +\tfrac{\pi}{2}d_\lambda(t_0)|y|+o(|y|), 
+\end{equation}
+and \(G_\lambda(t)\) is Lipschitz in real \(t\) there
+with common constant. Indeed the vertical derivative is
+\(-\Im\Phi_\lambda/2\) and use the uniform boundary value
+proved above. The formula for negative \(y\) follows from
+complex conjugation.
+
+\section{Kernel convergence across all angular ratios}
+
+Let \(w_0(t)=\tfrac12 t^{(d-2)/2}\) on \(\Sigma\);
+\(dx=w_0(t)dt\,d\sigma(\omega)\) in \(x=\sqrt t\,\omega\), with
+unnormalized sphere surface measure \(d\sigma\). In the fixed radial
+\(L^2(w_0(t)dt)\), the sector of angular degree \(\ell\le n\) has
+radial space \(U_{n,\ell}=t^{\ell/2}\mathcal P_{\lfloor(n-\ell)/2\rfloor}\).
+Its kernel \(J_{n,\ell}\), conjugated by \(\sqrt{w_0}\), is
+exactly the weighted one-variable kernel \(\mathcal J_{n,\ell}\)
+for the varying density \(t^\ell w_0(t)\) on \(\Sigma\).
+Put \(L_\lambda=d_\lambda(t_0)/2\).
+We will show that whenever \(\ell/n\to\lambda\),
+\begin{equation}
+ \lim_n n^{-1}\mathcal J_{n,\ell}(t_0+p/n,t_0+q/n)
+   =\frac1{2\pi}\int_{-\pi L_\lambda}^{\pi L_\lambda}
+                         e^{i\eta(p-q)}\,d\eta,                
+\end{equation}
+uniformly for real \(p,q\) in compact sets. This argument deliberately
+avoids assuming a uniform varying-potential theorem at a transition.
+
+For each parity \(\epsilon=\ell\bmod2\), write
+\(\ell=2j+\epsilon\), \(2m+\epsilon\) for the largest number
+\(\le n\) of that parity. Then the radial space is
+\(U^\epsilon_{m,j}=t^{j+\epsilon/2}\mathcal P_{m-j}\).
+For a fixed rational \(\lambda=h/k<1\) with \(L_\lambda>0\)
+use \(m=kM,j=hM\) and \(N=(k-h)M+1\), the basis cardinality.
+The density \(t^{2hM+\epsilon}w_0(t)\) is
+\(w_0(t)t^{\epsilon-2h/(k-h)}(t^{h/(k-h)})^{2N}\).
+It has a fixed continuous bounded positive prefactor on
+the finite interval union (which is away from zero), a fixed
+continuous base \(W=t^{h/(k-h)}\), continuous external derivative
+and positive continuous equilibrium density near the given point.
+The fixed-base Theorem 1.1 and (6.1) of Levin--Lubinsky
+then give the sine kernel and diagonal asymptotics for
+\(N\). Since \(N/n\to(1-\lambda)/2\), their probability
+density normalization becomes precisely \(L_\lambda\) in (8).
+This holds for both parities.
+
+For fixed parity, \(U^\epsilon_{m',j'}\subset U^\epsilon_{m,j}\)
+whenever \(m'\le m,\ j'\ge j\), by moving the power
+\(t^{j'-j}\) into the polynomial. Let \(\lambda_*\)
+be the first zero of the continuous \(L_\lambda\);
+by Section 2 it is strictly between zero and one.
+For a limiting angular fraction \(\lambda<\lambda_*\), sandwich
+between rationals \(\lambda_-<\lambda<\lambda_+\) in this
+positive region; use the nearest multiple of the fixed
+denominator above \(m\) for the upper comparison \(j_-\le j\),
+and the nearest below \(m\) for the lower comparison \(j_+\ge j\).
+If \(\lambda=0\), take \(j_-=0,m_-=m\).
+Both ray orders differ by \(O(1)\) from \(2m+\epsilon\);
+the shifts \(p,q\) rescale by \(1+o(1)\).
+The kernel difference of nested subspaces is positive
+semidefinite (also after conjugation by \(\sqrt{w_0}\));
+its off-diagonal value is bounded by the geometric mean of
+the two diagonal differences. Hence the two ray limits
+give convergence, letting their rationals tend to \(\lambda\)
+and using continuity.
+For any \(\lambda\ge\lambda_*\), an upper comparison
+with fixed rational \(\lambda_-<\lambda_*\) and
+\(\lambda_-\uparrow\lambda_*\) gives zero on the diagonal
+and then off diagonal. If there were any \(\lambda>\lambda_*\)
+with positive density, continuity would give a rational
+one, contradicting the fixed-ray diagonal formula there.
+So \(L_\lambda=0\) exactly on \([\lambda_*,1]\), and the
+zero comparison proves the claimed (8).
+A subsequence of ratios and shifts shows that the error
+in (8) with \(\lambda=\ell/n\) is uniform over all \(0\le\ell\le n\)
+and all compact shift sets. In particular \(\mathcal J_{n,\ell}/n\)
+is uniformly bounded despite any topology changes in the
+weighted radial support.
+\section{Assemble the spatial kernel for Lebesgue measure}
+
+On the unit sphere let \(Z_\ell\) be the evaluation kernel for the
+spherical harmonics of exact degree \(\ell\) with unnormalized
+surface measure. The usual harmonic decomposition of polynomials
+gives the exact identity
+\begin{equation}
+ K_n^{dx}(\sqrt t\,\omega,\sqrt s\,\eta)
+          =\sum_{\ell=0}^n Z_\ell(\omega,\eta)J_{n,\ell}(t,s).  
+\end{equation}
+In particular all degrees of the same angular type separate
+with the single shared total-degree constraint, rather than
+independent angular and radial cutoffs. Write
+\(\Sigma_j=|S^j|\) for sphere areas and
+\(Z_\ell(\omega,\omega)=h_\ell/\Sigma_{d-1}\), where
+\(h_\ell=\dim \mathcal H_\ell(S^{d-1})\).
+For \(\ell/n\to\lambda>0\),
+\begin{equation}
+ \frac{Z_\ell(\omega(x+u/n),\omega(x+v/n))}{n^{d-2}}
+ \longrightarrow
+ \frac{2\lambda^{d-2}}{(d-2)!\,\Sigma_{d-1}\Sigma_{d-2}}
+       \int_{S^{d-2}}e^{i\lambda\vartheta\cdot(u_T-v_T)/r}\,d\sigma(\vartheta).
+\end{equation}
+Here \(h_\ell\sim2\ell^{d-2}/(d-2)!\). The angle between
+the two directions is
+\(|u_T-v_T|/(nr)+O(n^{-2})\) in the sense of
+uniform \(o(1/n)\) shifts (norm Lipschitz handles ties).
+The normalized zonal harmonic is the normalized Gegenbauer
+polynomial at its cosine, so the classical Mehler--Heine limit
+gives the tangent sphere average. Alternatively, for \(d\ge3\)
+use the Laplace representation as the average
+\((\cos\varphi+i\sin\varphi\,(\vartheta\cdot e_1))^\ell\)
+on \(S^{d-2}\) and take the limit by bounded convergence.
+For \(d=2,\ell\ge1\), it is \(\cos(\ell\varphi)\) and
+\(h_\ell=2\), so (8) has the same formula with \(S^0\).
+Always \(|Z_\ell|\le h_\ell/\Sigma_{d-1}\le C(1+\ell)^{d-2}\)
+on the real sphere.
+
+For points \(x+u/n,x+v/n\), radial arguments satisfy
+\(t=t_0+2ru_R/n+O(n^{-2})\) and similarly for \(v\).
+Substitute (8) into the angular sum, then set \(\xi_R=2r\eta\).
+Dividing by \(n\), the radial factor tends to
+\begin{equation}
+ \frac{1}{2\pi r^{d-1}}
+      \int_{-2r\pi L_\lambda}^{\,2r\pi L_\lambda}
+                       e^{i\xi_R(u_R-v_R)}d\xi_R.             
+\end{equation}
+The \(w_0\) normalization is essential: \(1/(2r w_0(t_0))=r^{1-d}\).
+The Fourier band in (11) has half width \(2r\pi L_\lambda\)
+from (1) for \(0\le\lambda\le\lambda_*\), and vanishes for
+\(\lambda\ge\lambda_*\). Combine (10),(11) in the Riemann sum in
+\(\lambda=\ell/n\); modes \(\ell<\varepsilon n\) have
+normalized contribution bounded by \(C\varepsilon^{d-1}+o(1)\)
+using (8) and the zonal bound. The estimates in (10) are
+uniform away from \(\ell/n=0\) by the representation or along
+every convergent subsequence. In the remainder use polar
+coordinates \(\xi_T=(\lambda/r)\vartheta\), with Jacobian
+\(r^{-(d-1)}\lambda^{d-2}d\lambda\,d\sigma(\vartheta)\).
+The constants satisfy
+\(2/[(d-2)!\Sigma_{d-1}\Sigma_{d-2}]=(2\pi)^{-(d-1)}\)
+by the gamma duplication formula. It follows that the
+Lebesgue limit is exactly (2) with \(w(x)=1\) for real
+bounded \(u,v\), uniformly on compacta.
+
+For complex arguments, the kernels are locally bounded after
+division by \(n^d\): compare evaluations on a small real box
+around \(x\), which is in the union. Each separate variable has
+degree at most \(n\). The ordinary interior product evaluation
+estimate on this box is \(|p|\le C n^{d/2}\|p\|_{L^2}\)
+on a smaller box (use the univariate Legendre or standard
+bulk diagonal bound). Bernstein--Walsh for the corresponding
+smaller coordinate intervals bounds its complex continuation at
+\(x+u/n\) by the same order uniformly on complex compacta.
+Cauchy--Schwarz gives the asserted kernel bound. By normality
+and holomorphic uniqueness from a real open box, the limit
+extends locally uniformly to the complex domain.
+
+\section{Transfer to the stated measure and the local Hilbert model}
+
+Lebesgue measure on the shell union has the BM property. To see it
+directly, let \(S=\sup_{D_a}|p|\) at a maximum \((r,\omega)\).
+On the radial segment of the component containing the maximum the degree is \(\le n\), so
+Markov bounds the radial derivative by \(C n^2 S\).
+On every great circle at fixed radius the restriction is a
+trigonometric polynomial of degree \(\le n\), so Bernstein
+bounds the angular derivative by \(nS\). A radial interval of
+length \(c n^{-2}\) inward from the maximum and an angular cap
+of radius \(c n^{-1}\) therefore have values of modulus at least
+\(S/2\) and volume at least \(c' n^{-(d+1)}\). This gives a
+polynomial sup-to-norm bound.
+
+For general \(\mu\) fix \(\varepsilon>0\) and a small
+neighbourhood \(B(x,\delta)\) on which \(w/w(x)\) is
+between \(1-\varepsilon\) and \(1+\varepsilon\).
+For any polynomial \(p_n\) in a bounded rescaled norm for either
+\(\mu\) or \(w(x)\,dx\), multiply by
+\(Q_{m_n}(z)=(1-(z-x)\cdot(z-x)/C_0)^{m_n}\) with
+\(C_0>\operatorname{diam}(D_a)^2\). This is at most one on
+the shell and decreases as \(e^{-c_\delta m_n}\) outside the ball.
+Choose \(m_n=o(n)\), \(m_n\to\infty\), beating both BM losses
+(even by an extra factor \(n^{-2}\)). Then switching from one
+measure to the other costs at most the density comparison factor
+on the local norm and \(o(1)\) in rescaled squared norm on the
+exterior. Also \(Q_{m_n}(x+u/n)\to1\) on complex compact sets.
+For lower degree recovery one can start from degrees \(n-2m_n\);
+choose \(m_n\) from the maximum of BM constants up to degree
+\(n\), so it controls every such degree. For the upper comparison
+allow degree \(n+2m_n\). For the Lebesgue model the asymptotic for
+each such degree follows from the \(n\)-order result because the
+degree ratio tends to one and the kernel limit is locally uniform.
+For any fixed finite linear combination of evaluations, apply
+the two comparisons to unit maximizing polynomials in each
+norm and let \(\varepsilon\downarrow0\): the squared dual
+norm for \(n^d\|p\|_\mu^2\) converges to that of the stated model.
+The perturbation in values from multiplication by \(Q_{m_n}\)
+is \(o(1)\) on rescaled norm bounded sets by the local complex
+evaluation estimate (again a box and \(w\) bounded below).
+Polarization and normality give (2).
+
+As usual the kernel convergence is equivalent to the
+compactness/recovery interpretation here. The local evaluation
+bound gives normality for bounded rescaled norms. For any
+subsequential limit, the limiting finite evaluation inequalities
+bound its dual pairing with the span of kernel sections, and
+hence put it in the stated RKHS with no increase of norm.
+Conversely approximate any model function by such finite sums
+of sections, recover each finite sum by the corresponding
+polynomial kernel sections, and take a diagonal exhaustion of
+compacta. Their squared norms converge by (2), so the recovery
+preserves norm. The model norm is \(w(x)\|f\|_{L^2(\mathbb R^d)}^2\)
+on the Fourier band \(\mathcal A_x\), by the standard Fourier inversion
+convention used in (2).
+
+
+\section{Exact global extremal formula and concavity}
+
+We prove (3) without a convex-domain theorem. For nonreal \(t=q(z)\)
+write \(z=\sqrt t\,\omega\), \(\omega\cdot\omega=1\). Real and
+imaginary parts of \(\omega\) are orthogonal with squared norms
+differing by one; write
+\(\omega=u\cosh s+i v\sinh s\), \(s\ge0\), real orthonormal
+\(u,v\) (arbitrary perpendicular \(v\) if \(s=0\)).
+A degree-\(\ell\) spherical harmonic \(Y\) satisfies
+\(|Y(\omega)|\le\|Y\|_{S^{d-1}}e^{\ell s}\) by restricting
+to the great circle through \(u,v\) and the trigonometric
+Bernstein--Walsh bound. The linear form
+\((u-i v)\cdot\omega=e^s\) has real sphere sup-norm at most one.
+Also \(S(z)=\tfrac12\log|t|+s\) by \(\|\omega\|^2=\cosh(2s)\).
+
+For \(\deg p\le N\ge1\), assume
+\(x^{\ell/2}|p(x)|\le1\) on \(\Sigma\), and set
+\(m=\ell+2N,\lambda=\ell/m\). The function
+\[
+ m^{-1}\log|p(t)|
+       +\tfrac12 U^{\sigma_\lambda}(t)-\tfrac12F_\lambda
+\]
+is nonpositive on the weighted support by the Euler--Lagrange
+equality, subharmonic off the support, and bounded above at
+infinity since \(N/m=(1-\lambda)/2\). The maximum principle
+(including the removable bounded-above point at infinity)
+therefore proves
+\(|t|^{\ell/2}|p(t)|\le e^{mG_\lambda(t)}\)
+with (6). The case \(N=0\) is \(|t|^{\ell/2}\) because
+\(1\in\Sigma\), consistent with \(\lambda=1\) in (6).
+
+The upper logarithmic bound is attained in the limit on each
+fixed rational ray \(0\le\lambda<1\) at \(t\notin\mathbb R\).
+Take \(N,\ell\) along that ray and monic \(p_N\) with zeros in
+the weighted support whose empirical probability measure tends
+weakly to \(\rho_\lambda=\sigma_\lambda/(1-\lambda)\).
+For nonreal \(t\) the asymptotic logarithmic value divided by \(N\)
+is \(-U^{\rho_\lambda}(t)\). Uniformly on \(\Sigma\),
+\(N^{-1}\log|p_N(x)|-Q_\lambda(x)\le
+-F_\lambda/(1-\lambda)+o(1)\). To check uniformity, pass to a
+subsequence of maximizing locations \(x_N\to x\). The coupled
+measures \(\delta_{x_N}\otimes(N^{-1}\sum\delta_{\rm zero})\)
+converge weakly; apply the upper semicontinuous bounded-above
+test \(\log|x-y|-Q_\lambda(x)\) (allowing \(-\infty\)).
+The limiting upper bound is the Euler--Lagrange inequality.
+Normalize \(p_N\) by its weighted sup norm. This gives the
+matching lower logarithmic evaluation. In particular (6) is the
+radial fixed-ratio extremal growth, with the \(n\)-degree budget
+on the original polynomial.
+
+For the full Siciak upper bound, project any shell-bounded
+polynomial of degree \(n\) to the orthonormal angular basis.
+Each radial coefficient is \(r^\ell p_{\ell,j}(r^2)\);
+its sup on the radial set is at most \(\sqrt{|S^{d-1}|}\)
+times the input sup by Cauchy--Schwarz. Each spherical
+basis function has real sup-norm at most
+\(\sqrt{h_\ell/|S^{d-1}|}\). The preceding radial and angular
+bounds therefore give every term at \(z\) by a polynomial factor
+times the exponential of \(m [G_\lambda(t)+\lambda s]\), with
+\(m=\ell+2\lfloor(n-\ell)/2\rfloor\le n\). Their number is
+polynomial in \(n+1\), and the maximum over \(\lambda\)
+is nonnegative by the \(\lambda=0\) interval term. Hence the
+sum obeys the bound with degree \(n\) and polynomial prefactor.
+Apply to arbitrarily high powers of the polynomial and take
+roots to remove the prefactor. Conversely for a rational ray
+take the normalized radial recovery just proved, multiplied by
+the angular linear form to power \(\ell\), as polynomials
+\(((u-i v)\cdot z')^\ell p_N(q(z'))\) of degree \(m\).
+Their real shell sup is at most one, and the limiting evaluation
+at \(z\) gives \(G_\lambda(t)+\lambda s\). The angular linear
+form alone covers \(\lambda=1\). By continuity of the
+weighted potentials and constants in the parameter, take all
+\(\lambda\in[0,1]\) in the maximum. This proves (3) at nonreal
+\(q(z)\). For the upper bound everywhere use continuity of each
+individual polynomial and of the right side of (3); the
+supremum on a compact parameter set is continuous at \(z\ne0\)
+by Section 2 and the formula for \(S(z)\). At \(z=0\) one
+has \(S(z)\to-\infty\), so only \(\lambda\to0\) can maximize,
+and the same continuity holds with the stated convention.
+For the lower bound also on the real \(q(z)\) locus, the
+right side is finite continuous and zero on \(\Omega\).
+The upper bound now implies \(V_\Omega^*\le\) that same
+continuous function, and equality holds on the dense set where
+\(q(z)\) is nonreal, so \(V_\Omega^*\) equals it everywhere.
+This in fact implies \(V_\Omega=V_\Omega^*\) here:
+\(V_\Omega^*\) is plurisubharmonic in the logarithmic growth
+class and vanishes on \(\Omega\), so it is admissible in the
+standard Siciak--Zaharjuta psh characterization of the
+unregularized extremal function. The resulting continuous formula also shows that \(\Omega\) is
+\(L\)-regular. This establishes the exact global formula.
+
+For fixed nonreal \(t\), \(\lambda\mapsto G_\lambda(t)\) is
+concave and nonincreasing. For concavity take two rational
+rays and rational proportions of the total degree. Products
+of normalized radial polynomials multiply weighted values
+and stay unit bounded at the combined ray:
+\((x^{\ell_1/2}p(x))(x^{\ell_2/2}q(x))
+ =x^{(\ell_1+\ell_2)/2}(pq)(x)\).
+Take lengths in common multiples so proportions and parity
+are exact. Use the matching lower growth on the two rays
+and the upper growth on the combined ray, then continuity
+to extend to irrational parameters and weight proportions.
+This works also when one ray is \(\lambda=1\) using its
+degree-zero radial factor. For monotonicity, take rational
+rays of the same even total order \(2m\) with integer
+\(\ell/2=j\) and use \(U^\epsilon_{m,j'}\subset U^\epsilon_{m,j}\)
+when \(j'\ge j\). Their real sup norms refer to the same
+function \(t^{\ell/2}p(t)\) and hence the same unit ball after
+inclusion. Complex absolute evaluations preserve this
+inclusion (for even \(\ell\), these functions are ordinary
+polynomials), so the extremal growth cannot increase.
+All results extend locally to real positive \(t\) by the
+joint continuity already proved.
+
+On \(\Sigma\), \(G_\lambda(t)\le0\). At \(t_0\), it is zero
+for every \(\lambda<\lambda_*\) since the density is positive,
+and at the threshold by continuity. If it were zero
+at some \(\lambda>\lambda_*\), monotonicity would make
+it zero on \([0,\lambda]\). Taking any
+\(\lambda'\in(\lambda_*,\lambda)\) and applying the
+concavity inequality to \(G_{\lambda'}(t_0+i\eta)\)
+as a convex combination of \(G_0,G_\lambda\), divide by
+\(\eta\downarrow0\) and use (7). The left derivative is
+zero but the right one is strictly positive from \(d_0>0\),
+a contradiction. Thus the contact set with zero potential
+is exactly \([0,\lambda_*]\). The same use of concavity and
+monotonicity, now restricted to this contact interval and
+using (7), proves that \(d_\lambda(t_0)\) is concave and
+nonincreasing there. As a radial profile in the tangential
+vector this defines a convex band in (1): concavity and
+monotone decrease composed with the tangential norm yield
+a concave function, and its negative gives the lower bound.
+
+Finally \(q(x+i\varepsilon v)=t_0+2i\varepsilon r v_R+
+O(\varepsilon^2)\), and the angular \(s\) above is
+\(\varepsilon |v_T|/r+O(\varepsilon^2)\) (take imaginary
+part after dividing by \(\sqrt{q}\)). By (7), uniformly in
+\(\lambda\),
+\[
+ G_\lambda(q(x+i\varepsilon v))+\lambda s
+ =G_\lambda(t_0)+\varepsilon
+       [\pi r d_\lambda(t_0)|v_R|+\lambda|v_T|/r]+o(\varepsilon).
+\]
+Here the real displacement in \(q\) costs \(O(\varepsilon^2)\)
+by the common Lipschitz bound. If \(v_R=0\), the same assertion
+holds with zero first radial term. When maximizing over
+\(\lambda\), every limit of maximizing parameters must
+belong to the contact set: otherwise the strict negative
+zeroth term dominates an \(O(\varepsilon)\) change.
+The contact zeroth term is zero, so the derivative of the
+maximum is the maximum of the displayed linear coefficient
+over the contact set. This is exactly \(h_{\mathcal A_x}(v)\).
+
+\section{A genuine disconnected effect}
+
+Take \(\Sigma_\delta=[1/4,9/16]\cup[1-\delta,1]\) and
+\(r=5/8,\lambda=3/4\). As \(\delta\downarrow0\), its weighted
+equilibrium probability measures converge weakly to those
+for the inner interval alone. Indeed, energies are bounded
+above by any fixed inner test measure and the external field
+is bounded across all supports. By lower semicontinuity any
+limit has finite energy and lives on the inner interval
+together with the point 1. Finite energy rules out mass at
+that point, so uniqueness on the inner interval identifies
+the limit. In the algebraic identity (4), as \(\delta\to0\)
+the endpoint polynomial tends to
+\((z-1)^2(z-1/4)(z-9/16)\), and its moment-based coefficients
+converge. Evaluate at \(t_0=25/64\), strictly inside the
+inner interval and away from 1. Dividing by the limiting
+endpoint polynomial there leaves the algebraic identity for
+the inner measure, since the imaginary-boundary formula uses
+its squared Cauchy transform, independent of inserting
+an extra factor \((z-1)^2\). Hence its scaled density there
+is the limit of the densities for \(\Sigma_\delta\).
+
+For the inner interval alone rescale its right endpoint to
+one. A direct calculation for the fixed single interval
+\([A,1]\) and probability weight \(Q_\lambda\) gives density
+\[
+ \left(1+c-\frac{c\sqrt B}{t}\right)
+       \frac{\mathbf 1_{(B,1)}(t)}
+            {\pi\sqrt{(t-B)(1-t)}},\qquad
+ c=\frac{\lambda}{1-\lambda},\quad B=\max(A,\lambda^2).
+\]
+For example compute the Cauchy transform as the difference
+of \(1+c\) times the arcsine law and \(c\) times the
+balayage of 0 to \([B,1]\); the variational inequality in
+the soft left gap follows since its potential derivative is
+\(-[1+c-c\sqrt B/t]/\sqrt{(t-B)(t-1)}<0\) for the branch
+of the transform negative to the left. The density is
+strictly positive at the rescaled \(t_0=(5/6)^2\) because
+\(3/4<5/6\) and \(A=(1/4)/(9/16)=4/9\).
+Consequently \(d_{3/4}(t_0)>0\) for all sufficiently small
+\(\delta>0\), and (1) contains a point with purely tangential
+frequency of length \((3/4)/(5/8)=6/5\).
+The solid ball and the single-shell convex hull with radial
+tips both have tangent cap 1, so this disconnected effect
+cannot be recovered by the single-shell formula with only
+the global outer radius.
+
+\section{Prior work boundary}
+
+Spherical harmonics, the annular Zernike radial decomposition,
+weighted logarithmic equilibrium, rational algebraic resolvent
+methods and the one-variable sine law are prior ingredients,
+not claims of this note. See annular polynomial bases
+[doi:10.1137/23M160846X] and
+[doi:10.1007/s10208-024-09671-w, §4.4], Levin--Lubinsky,
+\emph{Adv. Math.} 219 (2008), 743--779,
+\href{https://lubinsky.math.gatech.edu/Research%20papers/UniverVaryingWeights2008MayRevised2.pdf}{author copy},
+Theorem 1.1 and (6.1), and the analytic equilibrium methods of
+Deift--Kriecherbauer--McLaughlin (J. Approx. Theory 95 (1998),
+388--475); the loop calculation (4) is provided to make
+the required parameter uniformity self-contained.
+
+For one shell a coordinatewise square map sends the domain
+to a convex simplex frustum. Splitting parity and applying
+Huang arXiv:2611.25844v4 Thm 19.2 on that frustum gives the
+same bulk kernel; Ma‘u arXiv:1908.07118v3 Thm 12.4,
+Prop. 9.3, and Prop. 5.1(2) give the max of the simplex
+and one strip extremal terms, and pull back to the
+single-shell example. Thus that case is a direct consequence of
+prior full results and is not claimed as novelty. For multiple
+separated shells the image is a disconnected union of frustums,
+not convex; Huang's theorem does not apply through that same
+map. The new scope considered is uniform angular fraction
+across topology changes, exact microscopic evaluation kernels
+and the Baran band for arbitrary fixed finite radial interval
+unions with these measure hypotheses. Directional searches did
+not find that disconnected theorem, but they are not a
+priority guarantee. No statement transfers sampling density
+or cubature automatically.
+
+\paragraph{Verification.} OpenAI AI systems assisted in proof development,
+exposition and two separate internal mathematical checks. This paper is
+not Lean-formalized or externally peer reviewed. A frozen mathematical
+proof is retained with the review copy.
+
+\end{document}
+

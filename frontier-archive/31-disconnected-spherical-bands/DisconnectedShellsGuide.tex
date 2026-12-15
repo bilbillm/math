@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={两圈断开的圆环，会不会互相影响}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{10pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\thispagestyle{empty}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 两圈断开的圆环，会不会互相影响}
+
+\large
+画两个同心圆环，中间留一段空白。假设有一支探针，用多项式做成，
+训练时两个圆环上的点都算数。我们拿它去看内环的一个小点：
+它最擅长分辨什么方向？把外环留下，和只给它看内环，有什么区别？
+
+走动有两种很自然的方向。一种是往圆心靠近或远离，叫径向；
+另一种是沿着圆边转弯，叫切向。可以把多项式的次数看成一份统一预算：
+沿圆边振荡得越快，留给径向做细致区分的余量通常就越少。
+哪些搭配真正做得到，就组成了这个点的\textbf{频率图}。
+
+\section*{为什么两圈会互相牵制}
+你可以想象把很多小电荷沿半径排开。它们想离彼此远一点，
+又被一种随半径变化的力量牵着走。预算分给圆周越多，这股力越强。
+半径有空档时，电荷可能占据两个区间，也可能把一整个区间空出来。
+这份最稳定的排列决定每种圆周频率下还能怎样分辨径向。
+
+论文不只挑一两种预算计算。它把整套预算全部拼起来，证明哪怕电荷
+分布中途改了形状，最终的局部探针公式仍可算清。
+
+\newpage\thispagestyle{empty}
+{\color{ink}\LARGE\bfseries 一个可以记住的差别}
+
+拿外边界半径为 1 的实心圆作对照，把它能分辨的最高纯切向频率记成 1。
+若只是挖掉中间一圈，得到单个圆环，这个切向上限仍是 1；
+以前的定理已经可以推出来。
+
+若改成\textbf{内外两圈，中间断开}，上限就不一定还是 1。
+论文给了一个例子：在半径 \(5/8\) 处，一圈内环加一圈足够薄的外环，
+纯切向频率能达到 \(6/5\)，比实心圆的对照高。它不是说所有方向都
+能提高这个比例，也不是说两个圆环可以各算各的。这是两个几何形状
+在同一个局部位置，能支持的波的方向确实不同。
+
+\section*{这篇做到哪一步}
+它处理任意固定数量的分离球壳、不只二维；给出整个两点探针极限，
+不是只有单点读数。适用的权重还须满足论文列明的局部与全域条件。
+这里只看球壳内部，不是球壳边缘的缩放，也不是任意非凸形状的解法。
+
+\noindent\color{accent}\rule{\textwidth}{.5pt}\par\smallskip\color{black}
+\normalsize
+本稿是 AI 协作研究，证明经过两次独立内部数学核查。
+单个圆环的先例已注明；未做整篇 Lean 形式化或外部同行评审。
+\end{document}
+

@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.02in,vmargin=.94in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,fontspec,microtype}
+\usepackage[pdfauthor={},pdftitle={The microscopic crystal in optimally weighted polynomial sampling},colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setlength{\emergencystretch}{2.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\AtBeginDocument{\let\oldhref\href}
+\title{The microscopic crystal in optimally weighted\\ polynomial sampling}
+\author{AI-assisted research manuscript}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the local geometry of \emph{any} positive polynomial sampling array that is asymptotically isometric and uses the optimal leading number of nodes on the unit ball in dimensions \(2,8,24\). Viewed about a randomly placed interior center at scale \(1/n\), all subsequential joint limits of counts and weights are affinely deformed triangular, \(E_8\), or Leech lattices, with one forced weight per site and no merged or disappearing nodes in the limit. The optimal node counts and macroscopic distribution already follow from Huang's packing bounds and the sharp auxiliary functions. We use Cohen--Cohn--Viazovska's known unweighted stealth equality mechanisms and a marked stationary defect identity to extract the crystal from arbitrary positive weights. The convergence is local in probability; the orientation and phase need not have a common global limit. A fixed smooth coordinate grid cannot supply even a positive fraction of the interior nodes, even after arbitrary phase shifts and perturbations smaller than the local spacing.
+\end{abstract}
+\smallskip
+\section{Statements and conventions}\label{statements-and-conventions}
+
+Use cycle frequencies, \(\widehat f(\xi)=\int f(u)e^{-2\pi i u\cdot\xi}\,du\), and let \(PW(S)\) be the \(L^2(du)\) space with Fourier support in \(S\). Write \(\eta_C=\sum_{z\in C}\delta_z\) for the simple count on a locally finite set \(C\). A positive measure \(\sigma=\sum_{z\in C}a_z\delta_z\), \(a_z>0\), is Parseval for \(S\) when \(\int |f|^2\,d\sigma=\int |f|^2\,du\) for all \(f\in PW(S)\), with canonical continuous representatives. A law of such measures is stationary if invariant under every translation. Its site intensity \(I=\mathbb E\eta_C([0,1)^d)\) is an unweighted expected count, not a weighted mass, lower Beurling density of each realization, or ergodicity assumption.
+
+Use the following reference bands and sampling lattices:
+\[
+\begin{array}{c|c|c|c}
+d & S_* & \Lambda_* & I_*\\ \hline
+2&B_1&\tfrac1{\sqrt3}\,[\mathbb Z(1,0)+\mathbb Z(1/2,\sqrt3/2)]&2\sqrt3\\
+8&B_{1/\sqrt2}&E_8\text{ in even unimodular normalization}&1\\
+24&B_1&\Lambda_{24}\text{ in even unimodular normalization}&1 .
+\end{array}
+\]
+
+\textbf{Theorem A (weighted equality input).} A stationary law of positive discrete Parseval measures for \(S_*\) has site intensity at least \(I_*\). If it has intensity \(I_*\), it is concentrated on
+\[
+\big\{ I_*^{-1}\eta_{O\Lambda_*+v}: O\in {\rm O}(d),\ v\in\mathbb R^d\big\}.
+\]
+Conversely, these configurations are Parseval and any stationary probability law on them has intensity \(I_*\). No deterministic pointwise rigidity is claimed for a configuration only known to have optimal lower Beurling density. The unweighted shape classification in dimensions 8 and 24 is due to Cohen, Cohn and Viazovska (CCV), and in dimension 2 follows from their general theorem and the September 2026 sharp planar packing certificate. Here the role of Theorem A is to pass from arbitrary positive weights to those unweighted equality cases; the exact marked defect identity below also holds for general convex bands.
+
+\textbf{Theorem B (microscopic crystal).} Set \(E=\overline B_1^d\), \(d\in\{2,8,24\}\). Let \(\mu\) be finite positive with support \(E\), \(L^2\) Bernstein--Markov for real total-degree polynomials (equivalently for complex ones, up to a fixed factor), and \(d\mu=w\,dx\) on \({\rm int}\,E\) with \(w>0\) continuous there. A possible boundary component of \(\mu\) is allowed. Let finite distinct nodes \(C_n\subset E\) and weights \(\omega_{n,z}>0\) be asymptotically isometric: operator error \(o(1)\) in the weighted squared norm on all polynomials of total degree at most \(n\). Along any degree sequence on which
+\[
+\frac{|C_n|}{\binom{n+d}{d}}\longrightarrow R_d:=\frac{I_*}{|S_*|}
+=\begin{cases}2\sqrt3/\pi&d=2,\\384/\pi^4&d=8,\\12!/\pi^{12}&d=24,\end{cases}
+\tag{1}
+\]
+the following holds. Write \(r_*\) for the band radius in the table,
+\[
+T_x=(2\pi r_*)^{-1}(I_d-xx^{\mathsf T})^{-1/2},\qquad I_x=|\det T_x|\,I_*.
+\]
+For \(x\) random with any continuous probability density \(\varphi\) compactly supported in the interior, set
+\[
+\eta_{n,x}=\sum_{z\in C_n}\delta_{n(z-x)},\qquad
+\sigma_{n,x}=\frac{n^d}{w(x)}\sum_{z\in C_n}\omega_{n,z}\delta_{n(z-x)}.
+\tag{2}
+\]
+The joint laws of \((x,\eta_{n,x},\sigma_{n,x})\) are tight (vague topology on the measure factors), and every accumulation law is concentrated on
+\[
+ \left(x,\ \eta_{T_x^{-\mathsf T}(O\Lambda_*+v)},\
+ I_x^{-1}\eta_{T_x^{-\mathsf T}(O\Lambda_*+v)}\right).
+\tag{3}
+\]
+In particular the distance to this family on the compact set of allowed base points tends to zero in probability, for any metric inducing the product topology. The proof does not yield a single global orientation, a deterministic limit at every center, a rate, or exact finite-degree cubature. The ratios (1), attainment by asymptotically isometric arrays, and the macroscopic distribution were already implied by Huang v4 Theorem 15.1 and the sharp packing functions; they are not the contributions asserted here.
+
+\section{The stationary defect identity (general convex band)}\label{the-stationary-defect-identity-general-convex-band}
+
+Let \(S\) be a full-dimensional compact convex body, \(F\) real even Schwartz with \(F(0)>0,\widehat F(0)>0,\widehat F\ge0\) and \(F\le0\) off \(\operatorname{int}(S-S)\). For an exact Parseval law of discrete measures with finite site intensity \(I\), let \(Q=[0,1)^d\). We show
+\[
+\begin{split}
+F(0)-\widehat F(0)/I
+={}& \widehat F(0)\mathbb E\sum_{z\in C\cap Q}(a_z-I^{-1})^2\\
+ &+\mathbb E\sum_{z\in C\cap Q}\sum_{y\in C\setminus\{z\}}
+ a_z a_y\widehat F(y-z)\\
+ &+\int_{\mathbb R^d\setminus\operatorname{int}(S-S)}(-F)\,d\widehat\gamma .
+\end{split}
+\tag{4}
+\]
+Here the weighted pair correlation is
+\[
+ \gamma(\psi)=\mathbb E\int_{Q}\int\psi(y-z)\,d\sigma(y)\,d\sigma(z).
+\]
+In particular all three terms on the right are nonnegative. Formula (4) bounds mark variance and forbidden-pair energy for nonminimal intensities as well.
+
+First, pick any nonzero \(h\in PW(S)\) of smooth compactly supported interior Fourier data with \(h(0)\ne0\). Testing its translations gives a uniform bound on the mass of unit cubes for every Parseval \(\sigma\). This bounds the pair measure locally and polynomially at infinity, and nonzero exact norm and Tonelli show \(\mathbb E\sigma=du\) by stationarity: writing \(\mathbb E\sigma=c\,du\), use \(\mathbb E\int |h|^2d\sigma=\|h\|_2^2\) to get \(c=1\). In particular \(I>0\) since all weighted mass is on the counted sites. Stationarity in first-position/displacement coordinates makes the expected pair measure \(dz\,\gamma(dv)\), \(v=y-z\); for each compactly supported continuous test of \(v\), its integral over \(z\) is a (signed) translation-invariant Radon measure and is a constant multiple of \(dz\), with constant determined by \(Q\). The normalized expectation of \(\sigma|_{Q_L}*\widetilde{\sigma|_{Q_L}}\), \(Q_L=[-L/2,L/2)^d\), is thus \(\gamma(dv)|Q_L\cap(Q_L-v)|/L^d\). Here tilde is reflection; if the pairs appear in the other displacement order, the intersection formula and exchange of the ordered coordinates give the same measure. Each Fourier transform is the nonnegative function \(L^{-d}\mathbb E|\widehat{\sigma|_{Q_L}}|^2\). The autocorrelations converge in tempered distributions to \(\gamma\) by cube mass bound and Schwartz domination. Thus \(\widehat\gamma\) is a positive tempered Radon measure.
+
+For each realization the exact Parseval identity gives
+\[
+ \widehat\sigma=\delta_0\quad\text{on }\operatorname{int}(S-S).
+\tag{5}
+\]
+Indeed, polarize and use products \(f\overline g\) with smooth Fourier data inside \(S\). Every point of \(\operatorname{int}(S-S)\) is \(v-w\) with \(v,w\in\operatorname{int}S\). A test supported sufficiently close to \(v-w\) is approximated in \(C_c^\infty\) by translating the first transform close to \(v\) and convolving with an approximate identity at \(-w\) from the reflected conjugate second transform. A partition of unity and symmetry of \(S-S\) give (5). This is Huang v4 (153), reproduced to identify the signs. For \(\zeta\in C_c^\infty(\operatorname{int}(S-S))\), (5) says \(\sigma*\check\zeta\equiv\zeta(0)\), by Fourier multiplication and distributional inversion. Consequently
+\[
+ \widehat\gamma(\zeta)
+ =\mathbb E\int_Q(\sigma*\check\zeta)(z)\,d\sigma(z)
+ =\zeta(0).
+\]
+All integrals are absolutely convergent from the uniform mass bound and Schwartz decay. Since \(\widehat\gamma\) is positive, positive central mass \(\delta_0\) and outer sign of \(F\) give
+\[
+ \gamma(\widehat F) =
+ F(0)+\int_{\mathbb R^d\setminus\operatorname{int}(S-S)} F\,d\widehat\gamma.
+\]
+Expanding the diagonal of the left and using
+\(\mathbb E\sum_{z\in C\cap Q}(a_z-I^{-1})^2
+ =\mathbb E\sum_{z\in C\cap Q}a_z^2-I^{-1}\)
+proves (4). This last identity uses \(\mathbb E\sigma(Q)=1\) and \(\mathbb E\eta_C(Q)=I\). At equality \(I=\widehat F(0)/F(0)\), the mark variances and every pair term vanish almost surely, by applying the nonnegative conclusion in every integer translate of \(Q\), countably many, and using \(a_z>0\).
+
+\section{Classifying the equality sets}\label{classifying-the-equality-sets}
+
+\textbf{Inputs and scaling.} In dimension 2 let \(f\) be the planar certificate of \href{https://mathcommunity.github.io/oai-math-revised/papers/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/paper.pdf\#page=23}{OpenAI, Theorem 1.1 and equations (5.4)--(5.5)}. Put \(F(\xi)=f(\xi/2)\). Then \(F(0)=2/\sqrt3\), \(\widehat F(0)=4\), \(F\le0\) for \(|\xi|\ge2\), and the nonzero zeros of \(\widehat F\) are among \(\{u:3|u|^2\in\mathbb Z_{>0}\}\): indeed \(\widehat F(u)=4\widehat f(2u)\) and the squared zero radii of \(\widehat f\) are \(4\mathcal N/3\subset(4/3)\mathbb Z_{>0}\). Their Corollary 5.2 uses the physical zero set to classify periodic circle packings. The unweighted planar stealth bound and equality case is a direct companion consequence of CCV Theorem 3.1 and these exact Fourier zeros. In dimension 8 take \href{https://arxiv.org/html/1603.04246v2\#S5}{Viazovska, v2 Theorems 3--4 and formula (70)}, with \(F(0)=\widehat F(0)=1\), \(F\le0\) for \(|\xi|\ge\sqrt2\), and Fourier zeros only at squared radii \(2j\), \(j\ge1\). In dimension 24 take \href{https://arxiv.org/html/1603.06518v4\#S4}{Cohn--Kumar--Miller--Radchenko--Viazovska, latest v4 §4, (4.2)--(4.5) and its Appendix A}. Here \(F(0)=\widehat F(0)=1\), \(F\le0\) for \(|\xi|\ge2\). For \(r>\sqrt2\) formula (4.2) is a strictly positive Laplace integral times \(\sin^2(\pi r^2/2)\) using strict Appendix A inequalities. For \(0<r<\sqrt2\) the exact explicit positive term (line following (4.4)) and positive residual after (4.5) show strict positivity. At \(r=\sqrt2\) the positive leading double-pole term has positive finite limit after multiplication by \(\sin^2(\pi r^2/2)\), while the residual stays bounded there. Thus only the squared radii \(2j,\ j\ge2\), can vanish. In particular the value at \(r=\sqrt2\) is \(1/156\), as already recorded in CCV's proof of Theorem 1.1. This is global strictness on the Fourier side, not just the sign at the sampling gap.
+
+The familiar reciprocal-lattice sampling identity follows by Fourier-series Parseval when different copies of the band by the frequency lattice have disjoint interiors; equivalently \(\widehat{(I_*^{-1}\eta_{\Lambda_*})}\) equals \(\delta_0\) in the open difference band, and use density of smooth interior transforms to pass to all \(PW(S_*)\). The reciprocal shortest spacings are \(2,\sqrt2,2\), respectively, and the normalized weights are inverse intensities. Translating by a uniform shift modulo a fundamental cell gives an attaining stationary law. The converse for every stationary law on these orbits follows either by stationarity and uniform window discrepancy of the orbit, or directly using the common weight \(I_*^{-1}\) and \(\mathbb E\sigma=du\).
+
+The unweighted support argument below is included to make the dependence on the planar and higher-dimensional inputs transparent. In dimension 8 and 24 it follows the integer-span method of CCV Lemma 3.3 and Cohn--Elkies §8; CCV also explicitly describes the stationary orientation mixtures at the end of §3. Consider one of the full-probability equality configurations from (4). The total mass of its Parseval measure satisfies \(\sigma(Q_L)=L^d+O_S((L+1)^{d-1})\), in particular it has density one. To see this explicitly, \(H=|h|^2/\|h\|_2^2\) above is Schwartz, nonnegative, of integral one, and \(H*\sigma\equiv1\) (using a reflected translate of \(h\), or simply choose even \(h\) in the current centered bands). Integrating in \(Q_L\) gives \(L^d=\int H(v)\sigma(Q_L-v)\,dv\). A tiling by unit cubes and the uniform cube mass bound control \(|\sigma(Q_L-v)-\sigma(Q_L)|\) by \(C_S(L+1)^{d-1}(1+|v|)\) for \(L\ge1\): if \(|v|\le L\), the symmetric difference is covered by \(O_d((L+1)^{d-1}(1+|v|))\) unit cubes in finitely many slabs; if \(|v|>L\), use the bound \(O_d((L+1)^d)\). Integrate against \(H\). Thus the site density along expanding cubes is \(I_*\) in each equality realization, not merely in expectation. In all cases the separation obtained from the zero constraints gives that \(C\) affinely spans \(\mathbb R^d\): a separated subset of a proper affine subspace has \(O((L+1)^{d-1})\) points in \(Q_L\), by disjoint balls in that subspace.
+
+Translate an arbitrary point to zero and, in the planar case only, scale the nodes by \(\sqrt3\). Denote the resulting set \(C'\) and put \(L=\mathbb Z\text{-span}(C')\). Its rank is \(d\), not assumed from the outset. Choose independent \(b_1,\dots,b_d\in C'\); the even squared distance constraints (integer squared distances in the scaled plane) imply \(2z\cdot b_i\in\mathbb Z\) for all \(z\in C'\) by polarization; in dimensions 8,24 they imply \(z\cdot b_i\in\mathbb Z\). Thus all of \(L\) is contained in a full-rank discrete lattice (the inverse image of \(\mathbb Z^d\) under those pairing maps) and contains \(d\) independent vectors. Therefore it is a full-rank lattice. Any integer linear combination has integer squared norm in the planar case by the same dot-product rule, and even integral squared norm in 8 and 24; in those latter cases every Gram entry is integral.
+
+In the plane \(L\) has shortest vector at least 1 and hence covolume at least \(\sqrt3/2\): extend a shortest primitive vector \(a\) to a basis \((a,b)\) and subtract an integer multiple of \(a\) to make \(|a\cdot b|\le |a|^2/2\). Then \(|a|\ge1\), \(|b|\ge|a|\), and the squared covolume is at least \(3|a|^4/4\), with equality only for both unit lengths and \(|a\cdot b|=1/2\). The scaled site density is \(I_*/3=2/\sqrt3\), so containment forces covolume at most \(\sqrt3/2\), hence equality. In 8,24 the Gram determinant is a positive integer, while covolume is at most 1 by containment and density one. It is exactly 1. In 24 it is not enough to claim immediately that \(L\) has no length-\(\sqrt2\) vectors from the generating set: instead \(C'\) has full lattice density in \(L\), so for each fixed \(v\in L\), both \(C'\cap Q_R\) and \((C'-v)\cap Q_R\) have cardinality \(R^d+o(R^d)\) inside \(L\cap Q_R\) of cardinality \(R^d+O_L(R^{d-1})\). Translation by a fixed vector affects the normalized count by \(o(1)\) (lattice slab bound). They intersect, so \(v\in C'-C'\). Thus every nonzero \(v\) has squared norm at least 4 in dimension 24; the same argument is legitimate but unnecessary for minimum squared norm 2 in 8. These lattices are densest periodic packings by the known optimizers and equality of covolumes, hence orthogonal images of \(E_8\), respectively the Leech lattice, by the known periodic uniqueness in the cited primary functions' papers. Equivalently use even unimodular and rootless classification.
+
+Undo scaling and translation. The determined full lattice, with weights \(I_*^{-1}\), is an exact Parseval sampling measure; so is its subset \(C\). Their difference is a nonnegative measure with zero squared sampling norm on every \(PW(S_*)\) test. For any omitted site choose a translate of the smooth band-limited evaluation test nonzero there. Positivity would make the difference strictly positive, a contradiction. This gives the full lattice, not just agreement up to a zero-density set.
+
+The affine version used below: if \(S=TS_*\), maps \(u\mapsto T^{\mathsf T}u\) on positions and \(\sigma\mapsto |\det T|(T^{\mathsf T})_*\sigma\) on weighted measures transform Parseval laws for \(S\) to ones for \(S_*\). This follows by defining \(g(v)=f(T^{-\mathsf T}v)\), for which \(\|g\|_2^2=|\det T|\|f\|_2^2\) and \(\operatorname{supp}\widehat g\subset S_*\). Stationarity transforms under invertible linear maps; intensity in \(u\) coordinates is multiplied by \(|\det T|\) relative to \(v\). This proves Theorem A and its affine analogues.
+
+\section{Microscopic limiting laws of polynomial arrays}\label{microscopic-limiting-laws-of-polynomial-arrays}
+
+\textbf{Analytic prior.} In Huang v4, \href{https://arxiv.org/html/2611.25844v4}{Theorem 1.1, the moving-center recovery at the end of §2.4, Theorem 6.2, and §§15--16}, the solid ball's angular frequency body at \(x\) is \((I_d-xx^\mathsf T)^{-1/2}B_1\); divide by \(2\pi\) for \(S_x=T_xS_*\). Let \(K_n^\mu\) be the polynomial reproducing kernel. On compact interior neighborhoods the limit \(n^{-d}K_n^\mu(x+u/n,x+v/n)\) is compact-uniform, \(w(x)^{-1}\int_{S_x}e^{2\pi i(u-v)\cdot \xi}\,d\xi\), strictly positive for small \(|u-v|\). Huang's Theorem 15.1 (149), combined with the known sharp matching LP and lattice packing constants as above, implies the precise prior macroscopic distribution
+\[
+ n^{-d}\sum_{z\in C_n}\delta_z \ \rightharpoonup\ I_x\,dx .
+\tag{6}
+\]
+In fact \(n^{-d}\binom{n+d}{d}\to1/d!\), \(\nu_E=d!|S_x|\,dx\), zero boundary mass, and \(I_x=R_d|S_x|\), so the normalizations agree. This deduction uses the lower measure bound and equality of limiting total counts, not weak convergence of just a chosen constructive sequence.
+
+We give the moving-center tangent step explicitly to keep tightness and boundary losses distinct. Along any deterministic \(x_n\to x\) in a compact interior set, if the weighted measures (2) tend vaguely to \(\sigma\), then \(\sigma\) is Parseval for \(S_x\). The diagonal and near-diagonal kernel limits tested with \(p=K_n^\mu(\cdot,z)\) in the upper polynomial inequality show uniformly bounded rescaled weighted mass on all unit balls with scaled centers \(|u|\le \rho n\) for some fixed \(\rho>0\) (cover by a bounded number of sufficiently small balls); \(p=1\) bounds the total rescaled weighted mass by \(O(n^d)\). For any \(f\) with smooth transform compactly supported in \(\operatorname{int}S_x\), the prior moving-center ridge--Chebyshev recovery following Theorem 2.6 supplies degree \(n\) polynomials \(P_n\) with
+\[
+\begin{gathered}
+P_n(x_n+u/n)\to f(u)\quad\text{locally uniformly},\qquad
+n^d\|P_n\|_\mu^2/w(x_n)\to\|f\|_2^2,\\
+|P_n(x_n+u/n)|\le C_M[(1+|u|)^{-M}+n^{-M}].
+\end{gathered}
+\]
+on \(n(E-x_n)\) for each \(M\). The ridge directions and smooth amplitude may be frozen at \(x\) (transform compactly inside the band), with the phase centered at \(x_n\), as in the moving-center paragraph of Huang v4. Uniformity of the tail follows from these fixed directions and uniform separation of the reflected Chebyshev phase branches as \(x_n\to x\); this is explicitly the use of (18) there. For fixed \(R\), vague convergence handles the interior of radius \(R\) by a continuous cutoff. For \(R<|u|\le \rho n/2\), summing over unit cubes bounds the squared sampled tail by \(O(R^{d-2M})\), and for \(|u|>\rho n/2\) the total mass bound gives \(O(n^{d-2M})\). The \(n^{-M}\) term on the whole space uses the same total bound. Thus \(n\to\infty\) then \(R\to\infty\) passes the entire weighted norm to \(\sigma\). On smooth interior data this gives Parseval; dense Fourier data and continuity of evaluations (uniform convergence from the finite volume band) give it on all \(PW(S_x)\), exactly as in the prior Theorem 6.2. No assumption on uniform lower bounds of individual node weights is used.
+
+\textbf{Tightness and marks.} For \(\varphi\) as in the statement and any continuous nonnegative compactly supported \(\psi\), Fubini and \(|C_n|=O(n^d)\) bound \(\mathbb E\eta_{n,x}(\psi)\) by \(\|\varphi\|_\infty n^{-d}|C_n|\int\psi\). Use a countable compact exhaustion and increasing mass thresholds in Markov's inequality to get tightness of the vague counting laws; the weighted laws are tight by the weighted unit ball bound just proved, uniformly for the centers in the support of \(\varphi\). The space of locally finite integer-valued Radon counting measures is closed for vague convergence (coalescing sites can carry integer multiplicities). Individual atom bounds also hold uniformly on every fixed scaled window: the polynomial upper inequality implies \(\omega_{n,z}K_n^\mu(z,z)\le1+o(1)\) (insert the normalized kernel at \(z\)); use the positive lower diagonal limit and \(w(x)\) bounded below to get \(\sigma_{n,x}\le C\,\eta_{n,x}\) on that window for large \(n\). Thus any limit has \(\sigma\) supported on the locally finite atoms of \(\eta\), with simple count \(\eta_{\operatorname{supp}\sigma}\le\eta\), even if multiplicities would appear or weights would tend to zero at some sites. To formulate almost-sure constraints for a weak limit, take Skorokhod's representation on the Polish space of the base point and the two positive Radon measures with vague topology; then apply the deterministic sequential kernel argument just given almost surely. This yields Parseval for the conditional band \(S_x\) under any joint limit.
+
+\textbf{Conditional stationarity.} For a fixed translation vector \(v\), let \(\tau_v\) subtract \(v\) from all positions. Exactly
+\[
+ \eta_{n,x+v/n}=\tau_v\eta_{n,x},\qquad
+ \sigma_{n,x+v/n}=\frac{w(x)}{w(x+v/n)}\tau_v\sigma_{n,x}.
+\]
+Translate the center by \(v/n\) in the law: its density changes in \(L^1\) by \(o(1)\), the base position changes by \(o(1)\), and this mark multiplier tends to \(1\) uniformly on compact interior neighborhoods. To pass a bounded continuous joint test, restrict to tight compact sets and use continuity of scaling and translation in vague topology; the terms off those sets are uniformly small. The resulting joint limit is invariant under simultaneous \(\tau_v\) on both measures with the base fixed. Disintegrate over the base; use rational translation vectors and a countable measure-determining class so all those identities hold a.e. simultaneously, then continuity of translations gives all real \(v\).
+
+\textbf{Intensity saturation.} For continuous nonnegative \(\chi(x)\), \(\psi(u)\) with \(\psi\) compactly supported, change variables \(x=z-u/n\) at each node to get from (6)
+\[
+\mathbb E[\chi(x)\eta_{n,x}(\psi)]
+=\int\psi(u)\, n^{-d}\sum_{z\in C_n}(\chi\varphi)(z-u/n)\,du
+\longrightarrow \left(\int\chi\varphi I_x\,dx\right)\int\psi(u)\,du .
+\]
+Here extend \(\chi\varphi\) continuously by zero, use its uniform continuity on compact sets, and the \(O(n^d)\) count. Truncation of the nonnegative continuous joint test gives the corresponding inequality \(\le\) for the limiting expectation (no assumption of uniform integrability yet). Disintegrating and applying countable positive test families yields \(\mathbb E[\eta\mid x]\le I_x\,du\) almost everywhere. In particular the simple support count of \(\sigma\) has finite conditional intensity at most \(I_x\). By conditional stationarity, Parseval and Theorem A's affine version, that intensity is at least \(I_x\). Equality holds with the intensity of \(\eta\) as well. Their difference is a nonnegative counting measure of zero mean, hence vanishes almost surely: there are no unused or multiple atoms in the joint law. Classification of each conditional \(\sigma\) gives (3). The displayed family on the compact allowed base is compact: choose representatives of the shifts \(v\) in the orthogonal images of a fixed compact fundamental cell, use compactness of the orthogonal group and continuity of \(T_x\), and use the uniform local finiteness to pass the lattice sums vaguely. This compactness and tightness prove the asserted convergence in probability of the distance to the family. It does not imply a unique distribution of the orientation field.
+
+\section{Obstruction to smooth coordinate grids}\label{obstruction-to-smooth-coordinate-grids}
+
+\textbf{Theorem C (smooth-coordinate obstruction).} Take the measure, degree, positive node arrays \(C_n\) and sharp cost hypothesis of Theorem B in dimension \(d\in\{2,8,24\}\). Let \(U\) be an open interior patch, \(J\Subset U\) compact, and \(F:U\to\mathbb R^d\) be a \(C^3\) map with invertible differential at every point of \(U\); global injectivity is unnecessary. Let \(B\in{\rm GL}(d,\mathbb R)\) and set \(L=B\mathbb Z^d\). For arbitrary shifts \(t_n\in\mathbb R^d\), arbitrary \(\delta_n\downarrow 0\) (indeed any nonnegative \(\delta_n\to0\)), put
+\[
+ G_n=\{z\in C_n\cap J:\ \operatorname{dist}(nF(z),L+t_n)\le\delta_n\}.
+\]
+Then \(|G_n|=o(n^d)\), hence it is \(o(|C_n|)\). Equivalently
+\[
+ \lim_{\delta\downarrow0}\limsup_n\frac1{n^d}
+ \sup_{t\in\mathbb R^d}
+ \#\{z\in C_n\cap J:\operatorname{dist}(nF(z),L+t)\le\delta\}=0.
+ \tag{7}
+\]
+Any finite union of such grids or arbitrary subgrids has the same obstruction, since each contributes \(o(n^d)\). It is allowed to vary the map and lattice with \(n\), if \(F_n\to F\) in \(C^1\) on compact subsets of \(U\) and \(B_n\to B\in{\rm GL}(d,\mathbb R)\), with \(F\) satisfying the stated \(C^3\) nondegeneracy. This does not preclude using a growing number of shrinking patches, using grids when more tests than the sharp bound are allowed, or making order \(1/n\) changes that do not shrink in microscopic units. This is a geometric restriction at optimal cost, not a lower bound on exact cubature.
+
+\subsection{Curvature excludes commensurability almost everywhere}\label{curvature-excludes-commensurability-almost-everywhere}
+
+Use the reference lattice \(\Lambda_*=B_*\mathbb Z^d\) from Theorem B. The crystal found at the interior point \(x\) has translation lattice \(T_x^{-\mathsf T}O\Lambda_*\) for some \(O\in{\rm O}(d)\), whereas the chart grid has tangent translation lattice \((DF(x))^{-1} B\mathbb Z^d\). After applying \(T_x^\mathsf T\), the latter's basis is
+\[
+ A(x)=T_x^\mathsf T(DF(x))^{-1}B.
+\]
+If the two lattices are commensurate (their intersection has full rank), integer basis coordinates in a common full-rank sublattice imply \(A(x)=O B_* M\) for an invertible rational matrix \(M\): if columns of the common lattice equal both \(A(x)N\) and \(O B_*N'\) for integer matrices \(N,N'\) with nonzero determinant, take \(M=N'N^{-1}\). Thus \(x\) belongs to one of the countably many sets
+\[
+T_xT_x^\mathsf T=(DF(x))^\mathsf T H_M DF(x),
+\qquad
+H_M=B^{-\mathsf T} M^\mathsf T B_*^\mathsf T B_* M B^{-1}.
+\tag{8}
+\]
+The matrix \(H_M\) is constant positive definite, so the right side is the metric on \(U\) pulled back by a local diffeomorphism from a flat metric on \(\mathbb R^d\). The left side is \((2\pi r_*)^{-2}(I_d-xx^\mathsf T)^{-1}\), which is exactly that constant times the round metric induced by the hemisphere chart \(x\mapsto (x,\sqrt{1-\|x\|^2})\): its derivative matrix gives \(I_d+xx^\mathsf T/(1-\|x\|^2)=(I_d-xx^\mathsf T)^{-1}\). Hence every sectional curvature of the left metric is the positive number \((2\pi r_*)^2\). We use curvature of the \emph{metric across base points}, not curvature of the boundary of a single ellipsoidal frequency band.
+
+For each fixed \(M\), the set where (8) holds has Lebesgue measure zero. If of positive measure, take a density point lying in \(U\). A real \(C^2\) function zero on a set with this density has both first and second derivatives zero there: any nonzero leading homogeneous term in its Taylor expansion, of order at most two, is bounded away from zero on a positive-volume truncated cone in each sufficiently small ball after scaling; this prevents density one. Continuity also forces the constant term to vanish. Apply componentwise to the difference of the two \(C^2\) metrics. Their 2-jets then agree, so their Riemann curvature tensors at this point agree (coordinate formula is in the metric, its inverse and its first two derivatives). One metric is flat since \(F\) is a \(C^3\) local diffeomorphism, the other has positive curvature, a contradiction for \(d\ge2\). The countable union over \(M\) remains null. Thus for almost every \(x\), the crystal and the tangent chart grid are not commensurate for \textbf{any} orientation \(O\). An intersection of any two translates of those two lattices is then empty or contained in an affine subspace of dimension at most \(d-1\), namely one translate of the span of their actual intersection lattice. Its point count in a cube of side \(R\) is \(O_x((R+1)^{d-1})\) uniformly in the translations and orientation: separation is at least the shortest nonzero spacing of the chart lattice, and disjoint balls in the lower-dimensional affine subspace give the bound.
+
+\subsection{Positive fractions would survive as stationary common sites}\label{positive-fractions-would-survive-as-stationary-common-sites}
+
+Suppose \(|G_n|\ge c n^d\) on a subsequence. Choose a continuous probability density \(\varphi\) supported on a compact subset of \(U\) and bounded below on a neighborhood of \(J\). For the random center \(x\) of Theorem B, add to the unmarked and weighted arrays the labeled count
+\[
+ \zeta_{n,x}=\sum_{z\in G_n}\delta_{n(z-x)}.
+\]
+Since \(\zeta_{n,x}\le\eta_{n,x}\), tightness of all three and the base follows as in Theorem B. In any joint limiting law one has \(\zeta\le\eta\), the latter the affine crystal. The label limit is jointly conditionally stationary with \(\eta,\sigma\): apply the very same moving-base comparison with the exact identity \(\zeta_{n,x+v/n}=\tau_v\zeta_{n,x}\), since \(G_n\) is independent of the observer \(x\). This needs no translation symmetry of \(G_n\) or of the charts. The conditional count intensity is finite by \(\zeta\le\eta\).
+
+For deterministic \(x_n\to x\) and any vaguely convergent sequence of these labeled counts, the limit is supported on one translate of \((DF(x))^{-1}L\). Indeed pass, if needed, to a further subsequence to get the single phase limit of \(B_n^{-1}(t_n-nF_n(x_n))\) modulo \(\mathbb Z^d\), which is compact. On each bounded rescaled window Taylor yields
+\(n(F_n(x_n+u/n)-F_n(x_n))\to DF(x)u\)
+uniformly in \(u\), by local uniform convergence of the derivatives to the continuous \(DF\). The \(\delta_n\)-condition then puts every limit atom in that same affine lattice, for all windows with one limiting phase. More explicitly any open neighborhood compactly disjoint from the limit affine lattice eventually has no labeled node inside it, so it has zero limit mass. This holds for the fixed-grid case by setting \(F_n=F,B_n=B\); Skorokhod representation (as in Theorem B) gives it almost surely in each joint limiting law. By §5.1, almost every allowed base point has an intersection count \(O_x((R+1)^{d-1})\) under every realization of that conditional law. Conditional stationarity implies the expected count in a cube of side \(R\) is its conditional intensity times \(R^d\). Send \(R\to\infty\): conditional intensity is zero. Thus \(\zeta=0\) almost surely.
+
+This conclusion cannot hide a positive escaping fraction in rarer and rarer clusters. Fix a nonnegative \(\psi\in C_c(\mathbb R^d)\) with \(\int\psi>0\). The scaled count variables \(X_n=\eta_{n,x}(\psi)\) converge in law along the chosen joint subsequence to \(X=\eta(\psi)\). Their means converge by the Fubini/macro-count calculation in Theorem B to \((\int\varphi I_x)(\int\psi)\), which equals \(\mathbb E X\) by exact conditional intensity saturation. Thus \(X_n\) are uniformly integrable: for each finite \(K\), expectations of the bounded continuous truncations \(X_n\wedge K\) converge, so \(\limsup_n\mathbb E[(X_n-K)_+]=\mathbb E[(X-K)_+]\to0\), and one absorbs the finitely many initial terms. The label counts \(\zeta_{n,x}(\psi)\le X_n\) are also uniformly integrable and would therefore have expectation tending to zero. But Fubini and the positive lower bound for \(\varphi\) on the fixed neighborhood give
+\[
+\mathbb E\zeta_{n,x}(\psi)
+= n^{-d}\sum_{z\in G_n}\int\psi(u)\varphi(z-u/n)\,du
+\ \ge c' n^{-d}|G_n|\int\psi
+\]
+for all sufficiently large \(n\), a contradiction. This proves the sequence form. If (7) failed, choose a sequence of tolerances tending to zero and successively larger degrees with shifts and counts bounded below, contradicting the sequence form; the converse follows by monotonicity as well.
+
+\subsection{Prior geometric and sampling inputs}\label{prior-geometric-and-sampling-inputs}
+
+The prior analytic machinery and numerical optimal costs are Huang v4 §§6 and 15--16, plus the sharp 2/8/24-dimensional Fourier packing functions and the stationary shape antecedents described in the main paper. Huang v4 Corollary 13.1 observes that a piecewise patch construction does not require an integrated global phase map, and Appendix B constructs explicit phase coordinates for a different domain, the hexagon. His ``smooth boundary curvature'' result in §8 concerns a different obstruction (failure of Riesz bases for the individual curved frequency bodies and cost \(M_n/N_n\) near one), not matching a smooth fixed chart at the optimal higher ratio in this paper. \href{https://arxiv.org/pdf/1703.08392v2\#page=7}{Piazzon, arXiv:1703.08392v2, Remark 3 and Proposition 1.1} previously identified the ball's Baran metric with the round hemisphere. The metric formula itself is not new. The addition here is the commensurability obstruction for a positive fraction of arbitrary labeled sites and the tightness/mean argument needed for its polynomial consequence. Related polar, rectangular and disk polynomial meshes with larger ratios do not contradict the optimality hypothesis. Directed public literature search located no same-scope chart obstruction; not a blanket priority claim.
+
+\section{Prior work, comparisons, limitations}\label{prior-work-comparisons-limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://arxiv.org/html/2611.25844v4}{Huang 2611.25844v4, (149), §§6,15.3 and 16} already gives the local sampling theorem, gap identity (153), Fourier packings as node-count tests, exact numerical ratios in dimensions 8,24, and macroscopic distribution when a count is sharp. Substituting the September 2026 sharp planar certificate into his unchanged upper/lower formula already gives the planar ratio. Theorem B invokes these results and uses only the local geometry conclusion as its contribution.
+\item
+  \href{https://arxiv.org/html/2612.22017v1\#S4.SS1}{Huang 2612.22017v1, Proposition 2.2, §3.3 and §4.1} already gives stationary optimization, the isometric packing LP, and the expected Fourier-energy diagonal counting method. At exact isometry the proof above uses uncut stationary pair correlation and \textbf{retains its equality defects}. We did not find the resulting global pattern/mark classification or the polynomial coupling in that paper. The named 2D example is not a claim of a new count bound.
+\item
+  \href{https://arxiv.org/html/2609.03121v1\#S3}{Cohen--Cohn--Viazovska, arXiv:2609.03121v1, Theorems 1.1 and 3.1, Lemma 3.3, end of §3} already gives the flipped LP, both exact unweighted complementary-support conditions, the complete \(E_8\)/Leech equality classification, and its stationary orientation-mixture form. Combining Theorem 3.1 with the Sept.~23 planar Fourier certificate gives the corresponding planar unweighted conclusion. These are the prior ingredients, not new shape classifications. The independent new features are the positive weight equality reduction in (4) and Theorem B for full optimal polynomial arrays, with jointly forced count and weights in typical interior neighborhoods.
+\item
+  \href{https://arxiv.org/abs/math/0110009}{Cohn--Elkies 2003, §8} precedes the integral-lattice equality argument for ordinary packing; Viazovska and CKMRV provide the exact functions and periodic uniqueness, and the 2026 planar certificate similarly recovers ordinary periodic packing uniqueness. This manuscript is about positive point-sampling weights and typical polynomial neighborhoods. A spectral sampling identity is used both to retrieve the exact masses and to rule out any missing lattice sites.
+\item
+  \href{https://arxiv.org/html/2607.25616v1\#S8}{Björklund 2607.25616v1, Theorem 8.1 and §8.1} gives exact sampling from a Bartlett gap for stationary uniformly separated simple processes, and a Landau volume lower bound; the normalized identities are closely related to (5). The general stealthy constructions are not assumed crystalline. \href{https://hexagonmath.org/pdf/2612.00652v4}{Goel 2612.00652v4, Theorem 2(2)} already shows deterministic single-lattice rigidity at a sharp adjacent interval gap in dimension one. These are not the multivariate optimizers characterized here. No blanket priority guarantee is intended.
+\item
+  The proof concerns stationary sharp laws and typical interior observer centers chosen independently of the nodes for positive asymptotically isometric arrays. It says nothing about negative weights, \(\kappa>1\) fixed away from 1, arrays only close in weak macroscopic distribution, or every individual center/degree. It does not solve the exact cubature ratio or construct a single global smooth triangular chart on the disk. The analytical and packing inputs are credited mathematical results, not a Lean or external peer-review claim.
+\end{itemize}
+
+\smallskip
+\noindent\textbf{Verification and disclosure.} The research, writing and two independent internal mathematical checks used OpenAI systems. This is a paper proof, not a whole-theorem Lean formalization or a peer-reviewed publication.
+\end{document}

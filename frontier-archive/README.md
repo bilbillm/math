@@ -1,8 +1,8 @@
 # 数学前沿研究稿 · Frontier manuscripts
 
-这里按编号汇集 36 份英文稿：3 份已在本仓库的公开稿，33 份论文与补充稿。不是 36 道互相独立的题：若干编号是同一问题的加强、另一种证明或不同阶的完整分类。每份都链接 PDF 和 TeX，可从论文内找到原问题和前人的结果。
+这里按编号汇集 37 份英文稿：3 份已在本仓库的公开稿，34 份论文与补充稿。不是 37 道互相独立的题：若干编号是同一问题的加强、另一种证明或不同阶的完整分类。每份都链接 PDF 和 TeX，可从论文内找到原问题和前人的结果。
 
-This collection contains 36 manuscripts and supplements: three existing repository papers and thirty-three papers supplied in this directory. The count is by manuscript, not independent solved problems. The research, drafting, and internal mathematical checks were AI-assisted with OpenAI systems. None of these internal checks is journal peer review. The table labels what Lean or each exact checker actually covers. No new blanket reuse license is added by this archive; see the original terms for third-party software and cited material.
+This collection contains 37 manuscripts and supplements: three existing repository papers and thirty-four papers supplied in this directory. The count is by manuscript, not independent solved problems. The research, drafting, and internal mathematical checks were AI-assisted with OpenAI systems. None of these internal checks is journal peer review. The table labels what Lean or each exact checker actually covers. No new blanket reuse license is added by this archive; see the original terms for third-party software and cited material.
 
 **Read first.** No. 09 preserves the reviewed manuscript and must be read with its [correction to §5](09-bk-corner-limits/EvenAxisCorrection.pdf). No. 10 already includes that correction. The correction is not counted as a separate manuscript.
 
@@ -44,6 +44,7 @@ This collection contains 36 manuscripts and supplements: three existing reposito
 | 34 | [Uniform-norm limits and the Bernstein gradient body](34-nonconvex-bernstein-body/) · [PDF](34-nonconvex-bernstein-body/BernsteinBody.pdf) · [TeX](34-nonconvex-bernstein-body/BernsteinBody.tex) | Sup-norm local model and actual gradient reachability on real L-regular compacts. Supplement to No. 33, distinguishing the known convex and univariate implications. | Paper proof; two internal checks. |
 | 35 | [Global density–stability curve for polynomial sampling](35-global-sampling-curve/) · [PDF](35-global-sampling-curve/GlobalSamplingCurve.pdf) · [TeX](35-global-sampling-curve/GlobalSamplingCurve.tex) | Exact optimal asymptotic node ratio at each finite limiting conditioning cap, with the attaining distribution, using Huang's prior local optimum. | Paper proof; two internal checks; no Lean theorem. |
 | 36 | [Periodic approximation of the optimal sampling curve](36-periodic-sampling-curve/) · [PDF](36-periodic-sampling-curve/PeriodicSamplingCurve.pdf) · [TeX](36-periodic-sampling-curve/PeriodicSamplingCurve.tex) | Finite-prototype positive periodic sampling approaches optimal unrestricted density and any specified finite limiting condition cap together; exact two-limit torus formula. | Paper proof; two internal checks; no Lean theorem. |
+| 37 | [The microscopic crystal in optimal polynomial sampling](37-ball-sampling-crystallization/) · [PDF](37-ball-sampling-crystallization/BallCrystallization.pdf) · [TeX](37-ball-sampling-crystallization/BallCrystallization.tex) | Weighted local crystallization on solid balls in dimensions 2, 8 and 24 at the known optimum; no fixed smooth chart can supply a positive fraction of those interior nodes. | Paper proof; two internal checks; no Lean theorem. |
 
 **Unnumbered verification supplement:** [No. 33 binomial mask in Lean](extras/33-polynomial-mask-lean/). Six finite algebraic inequalities and identities only; the analytical theorems in Nos. 33–35 are not formalized by this bundle.
 

@@ -1,0 +1,11 @@
+# The microscopic crystal in optimally weighted polynomial sampling
+
+[English paper (PDF)](BallCrystallization.pdf) · [LaTeX](BallCrystallization.tex) · [中文导读](BallCrystallizationGuide.pdf) · [Archive index](../README.md)
+
+Consider positive polynomial sampling on the solid unit ball, in dimensions 2, 8, or 24, with squared-norm distortion tending to zero and the optimal leading count. About a randomly placed interior center, each joint microscopic limit of positions and weights is the corresponding affine triangular, E8, or Leech lattice with one forced common weight per site. No common orientation, deterministic convergence at every center, finite-degree exact cubature, or quantitative rate is claimed.
+
+A smooth fixed coordinate chart cannot supply a positive fraction of such nodes, even if one changes the lattice shift at every degree, selects arbitrary subgrids, and allows discrepancies that are smaller than the microscopic spacing by a factor tending to zero. This excludes the stated fixed-chart designs, not meshes assembled on shrinking patches or designs with more nodes.
+
+The optimal counts and macroscopic distribution follow from [Huang v4, Theorem 15.1 and §§15–16](https://arxiv.org/html/2611.25844v4#S16), and the sharp packing functions. The flipped LP and the 8- and 24-dimensional unweighted rigidity are due to [Cohen–Cohn–Viazovska, Theorems 1.1, 3.1 and Lemma 3.3](https://arxiv.org/html/2609.03121v1#S3). Their general theorem and the [September 23 planar Fourier certificate](https://mathcommunity.github.io/oai-math-revised/papers/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/paper.pdf#page=23) imply the planar unweighted result; the half-sphere Baran metric was identified by [Piazzon, Remark 3 and Proposition 1.1](https://arxiv.org/pdf/1703.08392v2#page=7). This paper keeps arbitrary positive marks in the equality analysis, transfers microscopic rigidity to finite polynomial arrays, and deduces the fixed-chart obstruction.
+
+AI-assisted paper proofs independently checked twice internally. Not a Lean proof or external peer-reviewed publication. Run `sha256sum -c SHA256SUMS` here for file integrity. Build the two TeX files twice with XeLaTeX and shell escape disabled in a separate directory. The guide uses Noto CJK SC.

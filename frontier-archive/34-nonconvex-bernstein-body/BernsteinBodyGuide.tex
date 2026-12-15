@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={多项式能造出哪些坡度}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{10pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{plain}
+\begin{document}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 多项式能造出哪些坡度？}
+
+\large
+想象在地图上画一座用多项式表示的小山。规定整张地图上的高度都在
+\(-1\) 和 \(1\) 之间，允许的多项式最高是 \(n\) 次。现在选地图里的一个点，
+只看那里朝哪个方向最陡、到底能有多陡。
+
+把一个多项式的「坡度」画成一根箭头，再用 \(n\) 和中心高度做归一化。
+这样，拿更高次的多项式并不会直接让箭头变得无穷长。把所有能画出的
+箭头叠起来，问：\textbf{次数越放越大时，它们能填出什么形状？}
+
+\section*{以前知道上限，这次让每根箭头都能造出来}
+Baran 给出的不等式告诉我们：箭头都落在一张特定的图里。
+论文 33 用全地图的多项式行为确定了这张局部「频率图」。
+这篇补篇反过来证明：只要你在图内点一个位置，就能用一串真多项式
+让归一化坡度靠近它。不是只找到几根最快的箭头，也不是把箭头之间的空白
+用连线硬填上。
+
+\section*{为什么正弦波能给出一根箭头？}
+在一维，\(\sin(3u)\) 在 \(u=0\) 的高度是零，斜率是 \(3\)，
+而它在任何地方的高度都不会超过 \(1\)。二维也一样：
+\(\sin(3u+2v)\) 在原点的坡度箭头是 \((3,2)\)。
+如果频率图包含 \((3,2)\)，定理就给出能在显微镜下越来越像这道正弦波的
+多项式，而且它们在整个原地图上的高度仍压在 \([-1,1]\) 里。
+既保得住整张地图的高度上限，又能逼近那根指定的坡度箭头，
+就是这个证明的关键。
+
+这里的“显微镜”不是换一张地图。它是只在原点附近看 \(1/n\) 大小的
+窗口，并把这个窗口放大。把多项式画到地图外，没有同样的高度保证。
+
+\newpage
+{\color{ink}\LARGE\bfseries 一个小例子，和这篇的真正新增范围}
+
+\section*{一维上可以直接算}
+在区间 \([-1,1]\) 的中点，经典例子是
+\(T_m(t)=\cos(m\arccos t)\)。它其实是一个 \(m\) 次多项式，
+在区间里始终不超过高度 \(1\)。\(m\) 为奇数时，
+它在中点高度是零，斜率大小刚好为 \(m\)。
+把它当成最高允许 \(n\) 次的多项式，归一化斜率就是 \(\pm m/n\)。
+选不同的奇数 \(m\le n\)，这些斜率会填满 \([-1,1]\)。
+
+在更高维，坡度不是只有正负两个方向，而且地图可能有洞或分成几块。
+不能只截一小块地图看，也不能指望总有同样简单的一条余弦公式。
+论文 33 提供了非凸地图的频率图，这篇则把图上任意位置变成一串
+真正可用的多项式坡度。
+
+\section*{前人已经做到哪里？}
+一维的一般紧集，Totik 在 2001 年已得到对应的最优斜率结果。
+对于凸区域，\href{https://arxiv.org/html/2611.25844v4}{Huang 的第四版论文}
+已经给出足以推出本补篇凸情形的结果；他的另一条定理直接给出
+中心对称凸区域更强的近似。
+本补篇新增的是多维的非凸范围，允许不连通，但区域仍需满足论文所说的
+\(L\)-正则性，观察点要在里面。
+
+\section*{怎么看 Baran 的猜想？}
+\href{https://www.renyi.hu/~revesz/anpolonmath.pdf\#page=10}{Révész 记载的 Baran 猜想}
+问的是：把所有次数的坡度箭头放在一起，取凸包，体积是不是某个已知的
+平衡密度给出的数？现在不仅能对上这个体积，还知道高次数的实际箭头
+越来越接近整张图。这不等于每个固定次数都能精确生成每根箭头。
+
+\small
+核验状态：AI 协助推导，两次独立纸笔复核。没有整篇 Lean 形式化，
+也没有外部同行评审。这个补篇和论文 33 的结果相关，但不是第二项
+独立的顶刊级主张。
+\end{document}
+

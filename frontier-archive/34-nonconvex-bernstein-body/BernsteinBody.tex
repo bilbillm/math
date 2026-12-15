@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.1in,vmargin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{Uniform-norm local polynomial limits and\\the Bernstein gradient body}
+\author{AI-assisted research manuscript, supplement to No.\,33}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a real \(L\)-regular compact set with nonempty interior, we identify the
+microscopic limits of the uniform-norm unit balls of polynomial spaces
+with any fixed lower convex degree body. These limits are precisely the
+unit ball of bounded bandlimited entire functions whose frequency
+support is contained in the dual Baran body at the chosen point.
+In total degree this gives asymptotic attainability of the whole
+normalized gradient body, and hence the volume relation formulated by
+Baran. The additional reach is multivariate, possibly nonconvex
+supports. The convex case is already derivable from Huang's v4
+results, and the one-dimensional gradient conclusion has a separate
+classical antecedent.
+\end{abstract}
+
+\section{Setting and main statements}
+Let \(K\subset\mathbb R^d\) be compact with nonempty interior and
+\(L\)-regular, meaning that the usual regularized total-degree
+Siciak extremal \(V_K^*\) is zero on \(K\). Fix \(x\in K^\circ\).
+Let \(P\subset\mathbb R_+^d\) be a compact convex coordinatewise lower
+body with \(c\Sigma_d\subset P\subset C\Sigma_d\) for some
+\(0<c\le C<\infty\), where
+\(\Sigma_d=\{\gamma\in\mathbb R_+^d:\sum_j\gamma_j\le1\}\).
+Write \(\Pi_n(P)=\operatorname{span}\{z^\alpha:\alpha\in nP\cap
+\mathbb Z_+^d\}\) and use the generalized extremal \(V=V_{P,K}^*\).
+By the real-support bulk theorem \cite{bulk}, the ordinary one-sided
+limit \(F_x(v)=\lim_{t\downarrow0}V(x+itv)/t\) is a norm, its dual
+body is \(A_x=\{\xi:\xi\cdot v\le F_x(v)\text{ for all }v\}\), and
+\[
+ nV(x+(u+iv)/n)\longrightarrow h_{A_x}(v)
+\]
+locally uniformly for real \(u,v\). The same theorem supplies the
+exact \(L^2\) recovery used below. The body \(A_x\) is built from
+the extremal function of the entire \(K\).
+
+Let \(\mathcal B^\infty(A_x)\) consist of bounded continuous functions
+on \(\mathbb R^d\) whose distributional Fourier transforms are supported
+in \(A_x\), with their canonical entire extensions. We use the frequency
+convention \(e^{iu\cdot\xi}\).
+
+\begin{theorem}[Uniform norm local model]\label{t:sup}
+For every \(f\in\mathcal B^\infty(A_x)\) there are
+\(p_n\in\Pi_n(P)\) with
+\begin{equation}\tag{1}
+ p_n(x+\cdot/n)\longrightarrow f
+ \quad\text{locally uniformly on }\mathbb C^d,\qquad
+ \|p_n\|_K\longrightarrow\|f\|_\infty.
+\end{equation}
+If \(\|f\|_\infty\le1\), one can require \(\|p_n\|_K\le1\) for every
+\(n\). Real-valued \(f\) on real arguments admits real-coefficient
+recovery. Conversely, every microscopic limit of a uniformly
+sup-norm bounded sequence belongs to \(\mathcal B^\infty(A_x)\)
+and has norm at most the liminf of the polynomial norms.
+\end{theorem}
+
+\begin{theorem}[Gradient reachability]\label{t:grad}
+For \(n\ge1\), let \(G_n(P,K,x)\) consist of the actual vectors
+\[
+ \frac{\nabla p(x)}{n\sqrt{\|p\|_K^2-p(x)^2}},
+ \qquad 0\ne p\in\Pi_n(P)\text{ with real coefficients},
+\]
+with \(0/0=0\). Then \(G_n(P,K,x)\subset A_x\), and its closure
+converges to \(A_x\) in Hausdorff distance as \(n\to\infty\).
+In total degree, the volume of the convex hull of
+\(\bigcup_{n\ge1}G_n(\Sigma_d,K,x)\) equals the equilibrium-density
+value \(\lambda_K(x)/d!\) in Baran's unnormalized convention.
+\end{theorem}
+
+The convergence fixes one interior point \(x\). It is not approximation
+uniformly over \(\mathbb R^d\) by global polynomials, and does not
+give equality of the finite-degree gradient sets with \(A_x\).
+\subsection*{Converse in Theorem \ref{t:sup}}
+The converse follows directly from Bernstein--Walsh, the
+classical Paley--Wiener--Schwartz theorem and the base note's
+local complex growth limit. Indeed for real and imaginary
+microscopic shifts, \(nV(x+(u+iv)/n)\to h_{A_x}(v)\);
+local box comparison gives local normality. For a sequence
+converging on compacta, pass to a subsequence of its sup
+norms realizing the liminf to obtain the entire bound.
+The distributional support assertion does not require
+an ambient \(L^2\) bound.
+
+\section{Recovery with a small degree budget and no sup-norm loss}
+
+We first recover a real or complex Schwartz function \(F\)
+with smooth Fourier density compactly supported strictly
+inside \(A_x\). Scale it so \(\|F\|_\infty\le1\).
+Fix small \(\delta>0\) so its support is inside
+\((1-2\delta)\operatorname{int} A_x\). The base theorem gives
+ordinary full \(L^2\) local recovery in orders
+\(N_n=\lfloor(1-2\delta)n\rfloor\), applied to
+\(F(\cdot/(1-2\delta))\) with scaled frequency support
+in \(\operatorname{int}A_x\) and converted back to
+the \(1/n\) shift. Use one BM measure equal to Lebesgue
+on a real neighbourhood of \(x\); its existence for
+any \(K\) under consideration follows from the explicit
+outer Fekete plus local Lebesgue construction in the
+base note. Thus \(q_n\in\Pi_{N_n}(P)\),
+\(q_n(x+\cdot/n)\to F\) on compacta and
+\(n^{d/2}\|q_n\|_\mu=O(1)\).
+The interior real box evaluation estimate gives a
+uniform sup bound in a fixed real neighbourhood of \(x\).
+BM gives \(e^{o(n)}\) on \(K\) itself. Multiply by the
+ordinary real quadratic damping polynomial
+\((1-a(z-x)\cdot(z-x))^{m_n}\) with \(a>0\) small,
+\(m_n=o(n)\) beating the global BM loss. This makes
+\(q_n\) uniformly globally bounded, preserves its local
+limit, and costs \(o(n)\) in \(P\)-order. Denote the
+damped sequence by \(Q_n\).
+
+We now use an explicitly rapidly decaying polynomial
+cutoff with only \(\delta n\) extra degree order.
+Choose \(L\) large so \(|t_j-x_j|/L\le1/2\) on \(K\).
+For \(s=(t_j-x_j)/L\), write \(\theta=\arccos(s)\)
+and take the polynomial
+\[
+ C_a(s)=
+ \frac{\sum_{\ell\in\mathbb Z} \varphi(\ell/a)
+                   \cos(\ell\pi/2)\cos(\ell\theta)}
+      {\sum_{\ell\in\mathbb Z}\varphi(\ell/a)\cos^2(\ell\pi/2)}
+\]
+with even nonnegative smooth \(\varphi\) supported strictly
+inside \((-1,1)\), positive at zero and integral one.
+It is degree at most \(a\), real, and equals one at zero.
+The Poisson summation identity in the two cosine phases
+\(\theta-\pi/2,\theta+\pi/2\) gives uniformly on \([-1/2,1/2]\)
+\(|C_a(s)|\le C_M(1+a|s|)^{-M}\) for all \(M>0\):
+the latter phase stays uniformly away from \(2\pi\mathbb Z\)
+and the normalized denominator is \(a/2+o(a)\).
+With \(a=\lfloor c\delta n/d\rfloor\), let \(D_n(t)\)
+be the product in the \(d\) separate coordinates.
+Its total degree is at most \(c\delta n\), so it costs
+at most \(\lceil\delta n\rceil\) in the \(P\)-order.
+On the \(1/n\) scale it has limit \(\psi_\delta(u)\),
+a product of Fourier transforms of \(\varphi\) at linear
+arguments proportional to \(\delta u_j\) (by the main
+phase Riemann sum). Therefore
+\(\psi_\delta(0)=1,\ |\psi_\delta(u)|\le1\) for real \(u\),
+and as \(\delta\downarrow0\) it tends to one on compacta.
+The same bounds for real \(s\) give
+\begin{equation}
+|Q_n(t)D_n(t)|\le C_{\delta,M}(1+n|t-x|)^{-M}\quad(t\in K).
+                                                               \tag{2}
+\end{equation}
+For any fixed \(\delta>0\), the degree of the product is
+\(\le n\) for all large \(n\).
+For \(|n(t-x)|\le R_0\) the real local limit is
+\(F(u)\psi_\delta(u)\) with modulus at most one.
+For \(|n(t-x)|>R_0\), (2) is uniformly small by taking
+\(R_0\) large at fixed \(\delta\). Thus the resulting unit
+sup normalization has \(\limsup\|Q_nD_n\|_K\le1\).
+Division by \(\max(1,\|Q_nD_n\|_K)\) changes the local limit
+by a factor tending to one, and makes each polynomial
+exactly admissible for the unit norm ball. Bernstein--Walsh
+and normality upgrade the real local limit to a complex one.
+As \(\delta\downarrow0\), the recovered limits tend locally
+to \(F\), also complex locally (either the entire Fourier
+description of \(\psi_\delta\), or local analytic
+normality). A diagonal choice gives the all-degree recovery
+for each strict-band \(F\) with no norm increase.
+
+For a general bounded \(f\) with Fourier support in \(A_x\),
+normalizing to \(\|f\|_\infty=1\) when nonzero, take
+\[
+        F_\epsilon(u)=f((1-\epsilon)u)\vartheta(\epsilon u),
+\]
+where \(\vartheta(0)=1\) and \(\vartheta\) is the Fourier
+transform of a nonnegative even smooth probability bump
+with support in \(\tfrac12 A_x\). Then
+\(\|F_\epsilon\|_\infty\le\|f\|_\infty\),
+and its Fourier support is in strictly
+\((1-\epsilon/2)A_x\) (the convolution of a compact
+distribution with a smooth compactly supported function).
+It is Schwartz: all derivatives of \(f\) are uniformly
+bounded on the real subspace by convolving it with a
+Schwartz Fourier multiplier equal to one on \(A_x\).
+These functions tend to \(f\) locally, also on complex
+compacta. The previous recovery and another diagonal
+choice give (1)'s upper norm bound for all \(n\).
+Its lower bound follows by evaluating at any fixed real
+microscopic location and taking the supremum over them.
+For real-valued input, use the real part of the \(L^2\)
+recovery in the sense of real coefficient conjugation;
+all damping and cutoff polynomials are real coefficients,
+and their bounds are unchanged. This proves the full
+uniform-norm result.
+
+\section{Sharp normalized gradient reachability}
+
+Temporarily abbreviate \(G_n=G_n(P,K,x)\). A vector's denominator vanishes only at a maximum modulus point; its numerator then vanishes because \(x\) is interior. Then
+\begin{equation}
+d_{\rm H}(\overline{G_n},A_x)
+                                      \longrightarrow0 .     \tag{3}
+\end{equation}
+In particular \(\overline{\bigcup_n G_n}=A_x\), not
+only equality of the convex hull volumes.
+
+The upper inclusion is the ordinary Baran inequality
+(the one-sided derivative version), and here also follows
+quickly by composition. For real \(p\) of sup norm one,
+\(V_{[-1,1]}(p(z))\le n V_{P,K}(z)\), because composing
+with a bounded ordinary univariate polynomial of degree
+\(m\) produces a bounded polynomial in \(\Pi_{mn}(P)\);
+take the one-variable extremal supremum. If \(|p(x)|<1\),
+use \(p(x+it v)=p(x)+it\nabla p(x)\cdot v+O(t^2)\)
+in the standard interior interval formula and divide by
+\(t\downarrow0\). This gives
+\(|\nabla p(x)\cdot v|/[n\sqrt{1-p(x)^2}]\le F_x(v)\)
+for every \(v\), which is exactly inclusion in \(A_x\).
+
+For the reverse reachability, take any nonzero
+\(\xi\in A_x\) and apply (1) to the real pure sine
+\(f(u)=\sin(\xi\cdot u)\); its distributional spectrum
+\(\{\xi,-\xi\}\) lies in \(A_x\). Its real sup norm is
+one (attained at a finite fixed real \(u\)), \(f(0)=0\),
+and its gradient is \(\xi\) at 0. The real polynomials
+satisfy \(\|p_n\|_K\to1\), \(p_n(x)\to0\) and
+\(n^{-1}\nabla p_n(x)\to\xi\) by holomorphic convergence.
+Their normalized gradients therefore converge to \(\xi\)
+through the full integer sequence of degree bounds.
+For zero take a constant polynomial. Finite nets in the
+compact body and the upper inclusion yield Hausdorff
+convergence (3).
+
+
+\section{What was already known}
+
+Use \(P=\Sigma_d\) in the volume statement. The local equilibrium
+density in Baran's convention is
+\(\lambda_K(x)=d!\,|A_x|\), with the continuous representative on
+\(K^\circ\) supplied by \cite{bulk,baran95}. A convex subset whose
+closure is \(A_x\) contains the interior of \(A_x\), and thus has the
+same volume. The definition in \cite[Definition 2 and Conjecture B]{revesz}
+is the union over degrees and its convex hull. This is distinct from
+the fixed-degree exactness questions in the same article.
+
+The one-sided gradient inequality and the symmetric convex volume
+case are due to Baran \cite{baran94,baran95}. For arbitrary convex
+bodies, Theorems \ref{t:sup}--\ref{t:grad} are corollaries already
+derivable from Huang v4 \cite[Theorem 19.2 and proof of Theorem 20.1]{huang},
+though we have not found them stated there in this form. Indeed use
+his strict-band \(L^2\) recovery and quadratic Bernstein--Markov damping
+as above, and replace \(D_n\) with his degree-slack Fejér mask from
+that proof. Its \(O((1+n|t-x|)^{-2})\) bound at fixed degree slack and
+unit real sup bound suffice for the same inside/outside comparison.
+Huang's Theorem 6.1, equation (61), already gives stronger direct
+uniform recovery for strict-band Schwartz functions on centrally
+symmetric convex bodies in total degree. The new reach here is over
+real \(L\)-regular multivariate compacts, including nonconvex or
+disconnected supports; the proof uses the nonconvex recovery
+already established in \cite{bulk}.
+
+For \(d=1\), Totik's sharp compact-set Bernstein inequality and
+sharpness construction \cite[Theorems 3.2--3.3]{totik}
+already give the normalized gradient interval. To see the whole
+interval, take the sharpness sequence at degrees \(m\) with
+\(m/n\to s\in[0,1]\), but normalize by \(n\). The univariate
+gradient claim is not new. The arbitrary-degree ridge and degree-one
+triangle results of Milev and Naidenov \cite{milev} concern
+restricted classes of polynomials, and finite-degree exactness
+in those classes is a different assertion.
+
+\section*{Verification and scope}
+AI-assisted manuscript and proof, checked twice by independent
+internal mathematical reviewers. No complete Lean formalization
+or external peer review. No claim for irregular or lower-dimensional
+supports.
+
+\begin{thebibliography}{9}
+\bibitem{bulk}
+\emph{Local Paley--Wiener limits beyond convexity}, Frontier Archive
+No.\,33 (2026), \href{https://github.com/bilbillm/math/tree/347a57c51f6b44490f617bbba9e52248e87d4a35/frontier-archive/33-regular-nonconvex-bulk}{frozen public manuscript}.
+
+\bibitem{baran94}
+M. Baran, \emph{Bernstein type theorems for compact sets in
+\(\mathbb R^n\) revisited}, J. Approx. Theory \textbf{79} (1994), 190--198.
+
+\bibitem{baran95}
+M. Baran, \emph{Complex equilibrium measure and Bernstein type
+theorems for compact sets in \(\mathbb R^n\)}, Proc. Amer. Math. Soc.
+\textbf{123} (1995), 485--494.
+
+\bibitem{huang}
+X. Huang, \emph{Polynomial spaces are locally Paley--Wiener:
+spectral geometry and sampling redundancy},
+\href{https://arxiv.org/html/2611.25844v4}{arXiv:2611.25844v4} (2026).
+
+\bibitem{milev}
+L. Milev and N. Naidenov, \emph{Some exact Bernstein--Szeg\H{o}
+inequalities on the standard triangle}, Math. Inequal. Appl.
+\textbf{20} (2017), 815--824.
+\href{https://doi.org/10.7153/mia-20-51}{doi:10.7153/mia-20-51}.
+
+\bibitem{revesz}
+Sz. Gy. R\'ev\'esz, \emph{A comparative analysis of Bernstein type estimates
+for the derivative of multivariate polynomials}, Ann. Polon. Math.
+\textbf{88} (2006), 229--245.
+\href{https://www.renyi.hu/~revesz/anpolonmath.pdf\#page=10}{Author copy}.
+
+\bibitem{totik}
+V. Totik, \emph{Polynomial inverse images and polynomial inequalities},
+Acta Math. \textbf{187} (2001), 139--160.
+\href{https://doi.org/10.1007/BF02392833}{doi:10.1007/BF02392833}.
+\end{thebibliography}
+\end{document}
+

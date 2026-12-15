@@ -1,0 +1,528 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{1.8em}
+\title{Equivariant Paley--Wiener limits for real polynomial spaces}
+\author{AI-assisted research manuscript}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Compact orthogonal symmetries reduce the microscopic polynomial
+kernel to the normal space of the orbit. We prove the exact
+codimension normalization and norm recovery on convex bodies, with
+stabilizer equivariance at arbitrary orbit types. Characters growing
+linearly with degree impose a macroscopic tangent frequency: the
+normal band is then an affine slice of the ambient frequency body.
+For abelian symmetry of a centrally symmetric body its tangential
+boundary slices have zero normal volume, giving the same result at
+all momentum levels. The proof uses averaged localized polynomial
+packets and a uniform orbit estimate.
+\end{abstract}
+\section{Main statements}
+
+Let \(E\subset\mathbb R^D\) be a compact full-dimensional convex body
+preserved by a compact Lie group \(G\subseteq O(D)\).
+Let \(\mu\) be a finite \(G\)-invariant positive Borel measure on \(E\)
+with the total-degree \(L^2\) Bernstein--Markov property for the
+sup norm on \(E\). Fix \(x\in E^\circ\); assume \(\mu\) has a density
+in a neighbourhood of its orbit \(M=Gx\), tending uniformly to
+\(w_0>0\) as the distance to \(M\) tends to zero there (an
+essential uniform limit suffices). This holds, for example, for a
+\(G\)-invariant density continuous and positive at \(x\).
+Let \(H=G_x\), \(T=T_xM\), \(N=T^\perp\), \(m=\dim M\),
+\(k=D-m\) and \(V=\operatorname{vol}_m(M)\) for the ambient
+induced Riemannian volume (counting measure if \(m=0\)).
+Haar measures on compact groups are probability measures.
+Let \(A=A_{E,x}\) be the ambient Baran frequency body, with support
+function \(\lim_{t\downarrow0} V_E(x+itv)/t\), as in Huang v4,
+Prop. 19.1 and Thm. 19.2. In particular \(A\) is a centrally
+symmetric compact convex body with nonempty interior, and is
+\(H\)-invariant. In complex evaluations below the projections
+\(\pi_T,\pi_N\) are extended complex linearly.
+
+\textbf{Theorem 1 (character sectors).} Let \(\chi_n:G\to S^1\) be
+unitary characters, with
+\(\chi_n(\exp X)=\exp(i\alpha_n(X))\) for the real Lie
+algebra covector \(\alpha_n\). Suppose
+\(\alpha_n/n\to\alpha\) and \(\chi_n|_H=\chi_*\) eventually.
+Let \(J:\mathfrak g\to T\) be \(JX=Xx\).
+Then \(\alpha|_{\ker J}=0\). Write \(b\in T\) for the unique
+vector with \(b\cdot JX=\alpha(X)\), and set
+\begin{equation}
+             B=\{\eta\in N:\ b+\eta\in A\}.                     
+\end{equation}
+Assume either \((b+N)\cap\operatorname{int} A\ne\varnothing\),
+or \(B\) has zero \(k\)-dimensional Lebesgue measure.
+Let \(K_{n,\chi_n}\) be the sesquilinear evaluation kernel
+of the complex-coefficient polynomials of degree \(\le n\) with
+\(p(gy)=\chi_n(g)p(y)\), using \(\mu\).
+Then locally uniformly for \(u,v\in\mathbb C^D\),
+\begin{equation}
+ \lim_n n^{-k}K_{n,\chi_n}(x+u/n,x+v/n)
+ =\frac{e^{i b\cdot(u_T-\bar v_T)}}{(2\pi)^k w_0 V}
+    \int_B\int_H \chi_*(h)\,
+              e^{i(\,u_N-h\bar v_N\,)\cdot\eta}\,dh\,d\eta.       
+\end{equation}
+A zero-volume \(B\) gives the zero kernel. The full norm model
+is \(e^{i b\cdot u_T}f(u_N)\) with \(f\in\operatorname{PW}(B)\),
+\(f(hz)=\chi_*(h)f(z)\) and squared norm
+\(w_0 V\int_N|f|^2\).
+This includes the invariant-polynomial quotient for any \(G\)
+by taking \(\chi_n=1,b=0\); the slice then always meets
+\(\operatorname{int}A\). If the restricted characters
+\(\chi_n|_H\) escape every fixed character of \(H\), the same
+normalization gives the zero kernel even without the slice
+hypothesis.
+
+**Theorem 2 (all momenta for an abelian group on a symmetric
+body).** If \(E=-E\) and \(G\) is abelian, the slice hypothesis
+of Theorem 1 is automatic. More exactly, if
+\(b\in\partial(\pi_T A)\), its normal slice has zero
+\(k\)-dimensional volume. Thus in particular no generic-momentum
+restriction is necessary for a rotational torus on a real centrally
+symmetric convex body. A general noncentral body, or nonabelian
+group at moving characters, is not claimed at a boundary-only
+positive-volume slice.
+
+A fixed finite-dimensional unitary representation has the same
+unshifted conclusion for vector-valued equivariant polynomials;
+Section 6 gives the exact operator-valued formula.
+
+\section{Local evaluation estimate with orbit codimension}
+
+We first record a standard elementary polynomial cutoff at a real
+point \(y\), uniformly for \(y\) in a fixed compact subset of
+the interior. For any degree scale \(a\) tending to infinity,
+take one coordinate \(t_j\), set \(s=(t_j-y_j)/L\) with \(L\)
+so large that \(|s|\le1/2\) on \(E\), set \(\theta=\arccos s\)
+and \(\theta_0=\pi/2\). Choose an even nonnegative smooth
+function \(\varphi\) supported in \((-1,1)\) and positive at zero.
+Use the one-coordinate polynomial proportional to
+\[
+ a^{-1}\sum_{\ell\in\mathbb Z} \varphi(\ell/a)
+                        \cos(\ell\theta_0)\cos(\ell\theta).
+\]
+Normalize to value one at \(s=0\); the unnormalized value there
+tends to \(\tfrac12\int\varphi>0\). The two cosine product
+phases are \(\theta-\theta_0\) and \(\theta+\theta_0\);
+the latter stays a fixed distance from \(2\pi\mathbb Z\).
+Poisson summation (or repeated discrete summation by parts)
+gives for every \(L'>0\) the bound
+\(C_{L'}(1+a|s|)^{-L'}\) on \([-1/2,1/2]\).
+Multiply the cutoffs in all \(D\) coordinates. This gives
+\(C_{a,y}(t)\) of degree \(\le D a\), equal to one at \(y\),
+with \(|C_{a,y}(t)|\le C_{L'}(1+a|t-y|)^{-L'}\).
+Also \(C_{a,x}(x+\cdot/n)\) tends locally on the real
+microscopic coordinates to a bounded Schwartz function \(\psi\)
+when \(a/n\) has a fixed positive limit (by the main
+phase Riemann sum), with \(\psi(0)=1\).
+When this limit is proportional to a small parameter \(\delta\),
+write it as \(\psi_\delta\); the normalization gives a common
+bound and \(\psi_\delta(u)\to1\) locally as \(\delta\to0\).
+
+Use the usual unweighted box evaluation inequality for
+\(p C_{n,y}\) on a uniform small real cube about \(y\) inside
+the positive density tube. This polynomial has degree \(O(n)\);
+the box inequality follows, for example, by the product
+Legendre estimate in the interior. Since the cutoff equals one
+at the centre, for every fixed large \(L'\) this gives
+\begin{equation}
+ |p(y)|^2\le C n^D\int_{E}
+    |p(t)|^2(1+n|t-y|)^{-L'}\,d\mu(t),                          
+\end{equation}
+uniformly for \(y\) close to \(M\) on the real side.
+Here the unweighted box measure is compared to \(\mu\)
+inside the chosen tube, and the positive integral may be
+extended to all \(E\).
+
+A uniform orbit estimate for \(y\) near \(x\) is
+\begin{equation}
+         \int_G {\mathbf 1}_{\{|gy-t|<a\}}\,dg\le C a^m         
+\end{equation}
+for \(t\in\mathbb R^D\), \(0<a\le1\). When \(m=0\)
+it is immediate. Otherwise choose a complement \(L\) to
+\(\mathfrak h\) in \(\mathfrak g\), of dimension \(m\).
+Use a local group chart \(\exp(X)h\) for \(X\in L\) small
+and \(h\) in a local chart of \(H\), whose existence follows
+from the inverse function theorem in the Lie algebra.
+For \(y\) near \(x\), \(hy\) stays near \(x\). The derivative
+of the map \(X\mapsto\pi_T\exp(X)hy\) is close uniformly to
+the invertible map \(J|_L\). By taking a small convex chart
+in \(L\), its difference quotients are uniformly
+bi-Lipschitz, so the \(X\)'s mapping into an \(a\)-ball
+have Lebesgue measure \(O(a^m)\), uniformly in \(h\).
+The chart Haar density is bounded, and finitely many
+left translates of such an identity chart cover \(G\).
+A left translation changes the target \(t\) by an isometry
+and does not change the bound. This proves (4). Compactness
+covers points near other orbit representatives as needed.
+
+By dyadic summation, (4) implies
+\(\int_G(1+n|gy-t|)^{-L'}dg\le C n^{-m}\)
+if \(L'>m\). If \(p\) is a character polynomial, then
+\(|p(gy)|=|p(y)|\). Average (3) over \(g\), use the orbit
+estimate under the integral, and obtain
+\begin{equation}
+     |p(y)|^2\le C n^{D-m}\|p\|_\mu^2                          
+\end{equation}
+in a fixed real neighbourhood of \(x\). This argument
+also applies to \(\|p(y)\|^2\) for a fixed unitary vector
+representation by applying (3) to components and summing.
+It uses orbit \textbf{dimension at \(x\)}, not the principal orbit
+dimension, even if some nearby \(y\)'s have larger orbits.
+
+\section{Compactness, tangent momentum and norm lower bound}
+
+For \(n^k\|p_n\|_\mu^2\le1\) in the relevant character spaces,
+(5) bounds the real supremum on a fixed small neighbourhood
+of \(x\). The BM property gives the global sup bound
+\(e^{o(n)}\). Multiply by
+\((1-c(z-x)\cdot(z-x))^{s_n}\) for small fixed \(c>0\)
+and \(s_n=o(n)\) beating this global loss: this factor is
+bounded by one on \(E\) and decays geometrically in \(s_n\)
+outside the real neighbourhood. It tends to one on complex
+microscopic compacta, and the product has uniformly bounded
+global sup and degree \(n+o(n)\). Huang v4 Proposition 19.1
+and the real-translation estimate (169) give, for fixed \(u,v\),
+\[
+ n V_E(x+(u+iv)/n)\to h_A(v)
+\]
+and local bounds uniform on compacta. Bernstein--Walsh now
+gives local normality and every limit \(F\) obeys
+\(|F(u+iv)|\le C e^{h_A(v)}\) for all real \(u,v\), with
+one constant. The Paley--Wiener--Schwartz theorem gives the
+distributional Fourier support \(\operatorname{supp}\widehat F\subset A\).
+No ambient \(L^2\) norm for \(F\) is assumed in this step.
+
+Since \(H\) fixes \(x\), its Lie algebra is \(\ker J\), and
+the stabilized character differential on it is fixed;
+therefore \(\alpha\) annihilates \(\ker J\).
+Moreover \(\alpha\) is Ad-invariant (each \(\alpha_n\) is),
+so \(b\) is \(H\)-fixed: \(J\) intertwines the adjoint action
+of \(H\) with its orthogonal action on \(T\).
+Thus \(B\) is \(H\)-invariant. For every \(X\in\mathfrak g\),
+\[
+ \exp(X/n)(x+u/n)=x+(u+JX)/n+O(n^{-2}).
+\]
+By equivariance, the local limit satisfies
+\(F(u+JX)=e^{i\alpha(X)}F(u)\).
+It follows that \(F(u)=e^{i b\cdot u_T} f(u_N)\);
+the relation first holds for real \(u\) and then for
+complex \(u\) by analyticity. Stabilizer equivariance
+gives \(f(hz)=\chi_*(h)f(z)\). Fourier support of \(F\)
+is that of the normal transform shifted by \(b\) and
+supported on the affine normal plane, so
+\(\operatorname{supp}\widehat f\subset B\).
+
+The tubular map of the compact embedded orbit \(M\) is
+\((y,\zeta)\mapsto y+\zeta\), \(\zeta\in N_yM\) small,
+with Jacobian tending to one uniformly as \(\zeta\to0\).
+All \(N_yM\) are translates \(gN\) by orthogonal maps.
+Use \(\zeta=g u/n\), \(u\in N\), on a fixed bounded
+normal window, and \(|p_n(g(x+u/n))|=|p_n(x+u/n)|\).
+The density tends to \(w_0\), the scaled Jacobian
+is \(n^{-k}(1+o(1))\), and integration over \(M\) contributes
+\(V\). Fatou and increasing windows give
+\begin{equation}
+        w_0 V\,\|f\|_{L^2(N)}^2
+           \le \liminf_n n^k\|p_n\|_\mu^2.                    
+\end{equation}
+This also applies to zero-dimensional orbits
+(a disjoint finite union of ordinary small balls).
+Thus the normal function is in the exact \(L^2\) band.
+If the slice has zero \(k\)-volume the only possible
+limit is zero, proving that case by local normality and
+finite evaluation extremality.
+
+If the restricted characters escape every fixed one
+instead, any nonzero subsequential \(F(u)\) yields
+\(p_n(x+hu/n)/p_n(x+u/n)=\chi_n(h)\) uniformly for
+\(h\in H\) along that subsequence, by convergence on
+the compact orbit of \(u\). Distinct unitary characters
+are orthogonal in Haar \(L^2(H)\), so the restricted
+characters would be eventually equal on that subsequence,
+a contradiction. The same argument gives the zero
+kernel by extremality.
+
+\section{Recover the normal band with its norm}
+
+Suppose \((b+N)\cap\operatorname{int}A\ne\varnothing\).
+The relative interior of \(B\) in \(N\) is exactly
+\(\{\eta:b+\eta\in\operatorname{int}A\}\): if a point is
+on the boundary of \(A\), a supporting hyperplane either
+restricts its neighbourhood in \(b+N\), or contains that
+whole plane, the latter contradicting an interior
+intersection. Consequently a compact smooth Fourier test
+strictly inside \(B\) has positive ambient margin when
+extended a little into the tangential frequency directions.
+Such tests are dense in \(L^2(B)\) and can be projected
+by the \(H\) character average.
+
+Fix a corresponding Schwartz normal function
+\(f\in\operatorname{PW}(B)\) with \(f(hz)=\chi_*(h)f(z)\).
+Choose an ambient Schwartz function \(F_0\) whose ordinary
+Fourier density is compactly supported strictly inside
+\(A\) and such that
+\begin{equation}
+             \int_T e^{-i b\cdot t} F_0(t+v)\,dt=f(v),
+             \qquad v\in N .                                  
+\end{equation}
+For example extend the Fourier density of \(f\) as its product
+with a smooth tangential frequency bump centred at \(b\)
+taking the required value there in the Fourier convention.
+A bump of sufficiently small radius uses the margin.
+If desired this construction commutes with \(H\) by using
+an \(H\)-invariant tangential bump (the fixed vector is \(b\)).
+
+For arbitrary convex \(E\), the ambient exact-norm recovery
+of Huang v4 Thm. 19.2 for Lebesgue measure lets us first recover
+\(F_0\) in degrees \(\lfloor(1-2\delta)n\rfloor\),
+with \(n^{D/2}\|Q_n\|_{L^2(dx)}\) bounded, for every sufficiently
+small fixed \(\delta>0\). Explicitly use the target
+\(F_0(\cdot/(1-2\delta))\) at that order, whose frequency support is
+still strictly inside \(A\); convert its scaling back to \(1/n\).
+Lebesgue measure on a convex body has BM (also part of this ambient
+input); the ordinary local box estimates bound \(Q_n\) uniformly
+near \(x\). Use the quadratic damping from Section 3, now with
+Lebesgue BM, to make \(Q_n\) uniformly bounded on all \(E\)
+without changing its local limit, at degree cost \(o(n)\).
+Multiply by the packet \(C_{a,x}\) from Section 2 with
+\(a=\lfloor\delta n/D\rfloor\). Let \(R_n\) denote the
+result. It has degree at most \(n\), converges locally in
+the real microscopic variables to \(F_0\psi_\delta\),
+and for every \(L'>0\)
+\begin{equation}
+               |R_n(y)|\le C_{\delta,L'}(1+n|y-x|)^{-L'}
+                    \quad(y\in E).                            
+\end{equation}
+The separation between the strict ambient frequency margin
+and this additional localization step avoids assuming a global
+pointwise decay of the noncentral convex recovery in Huang.
+For a centrally symmetric body one could instead directly
+use Huang's wave-packet construction, Lemma 2.5.
+
+Now average with the moving character:
+\begin{equation}
+        p_n(y)=n^m V\int_G\chi_n(g) R_n(g^{-1}y)\,dg .           
+\end{equation}
+It is a polynomial of degree at most \(n\) of that character
+by Haar invariance. Haar disintegration over \(G/H=M\) is
+\(V^{-1}d\mathrm{vol}_M(y)\,dh\) in a local section.
+For the orbit chart near \(x\), choose a linear right inverse
+\(L:T\to\mathfrak g\) of \(J\), set
+\(y(t)=\exp(Lt)x=x+t+O(|t|^2)\), and use this
+exponential as the section. Under \(t\mapsto t/n\) its
+volume Jacobian tends to one; the character phase there
+tends to \(e^{i\alpha(Lt)}=e^{ib\cdot t}\).
+For the representative \(g=\exp(Lt/n)h\), the point fed to
+\(R_n\) in \(p_n(x+u/n)\) is
+\(x+h^{-1}(u-t)/n+O(n^{-2})\) for bounded \(u,t\).
+The uniform decay (8) lets one pass to the full tangent
+integral: outside a fixed orbit chart it contributes
+\(O(n^{m-L'})\), and inside the rescaled chart the integrand
+is bounded by \(C(1+|t|)^{-L'}\) for bounded \(u\).
+Thus (9) has real local limit
+\begin{equation}
+ e^{ib\cdot u_T} f_\delta(u_N),\qquad
+ f_\delta(v)=\int_H\chi_*(h)\int_T
+    e^{-ib\cdot t}(F_0\psi_\delta)(t+h^{-1}v)\,dt\,dh .         
+\end{equation}
+In making the change of variable \(t\) one uses that \(H\)
+preserves the splitting, acts orthogonally on \(T\), and fixes \(b\).
+By (7), Schwartz domination and \(\psi_\delta\to1\),
+\(f_\delta\to f\) in \(L^2(N)\) and at real evaluations as
+\(\delta\downarrow0\). The Fourier support for fixed small
+\(\delta\) is in \(B\), also clear by applying the Fourier
+convolution rule to \(F_0\psi_\delta\) with its strict
+ambient margin, then taking the slice.
+
+For exact norm of each recovery sequence, first combine
+(8) and the orbit tube estimate (4) at \(x\), spending half
+the decay on distance to \(M\) and half on integration:
+\[
+ |p_n(y)|\le C_{\delta,L'}(1+n\operatorname{dist}(y,M))^{-L'} .
+\]
+Thus outside a fixed tube the rescaled norm is negligible,
+and in the tube the uniform bound after normal scaling
+is integrable on each normal fibre. Equivariance gives
+constant squared modulus across fibre representatives and
+the density is uniformly close to \(w_0\) at the orbit.
+Dominated convergence using (10) in the tubular coordinates
+therefore yields
+\begin{equation}
+          \lim_{n\to\infty} n^k\|p_n\|_\mu^2
+                         = w_0 V\,\|f_\delta\|_{L^2(N)}^2.    
+\end{equation}
+The same reasoning gives equicontinuity on real compact
+windows through the local convergence of packets.
+By the compactness in Section 3, real local convergence of
+these bounded norm sequences also upgrades to complex
+local convergence. Let \(\delta\downarrow0\) and approximate
+generic band functions by the dense tests. A diagonal choice
+then gives full recovery with exact limiting norm, or use
+(11) as-is for the lower bound on each dual evaluation norm.
+
+Compactness with (6) gives the upper limit for the squared
+dual norm of each finite linear combination of complex
+evaluations; (11) and density give the lower limit.
+Polarization gives convergence of each kernel value, and
+from the uniform evaluation bounds and normality it is
+locally uniform in both (holomorphic and antiholomorphic)
+arguments. In the normal band the full kernel is
+\((2\pi)^{-k}\int_B e^{i(u_N-\bar v_N)\cdot\eta}d\eta\).
+The \(H\)-equivariant subspace is the orthogonal projection
+\(f(v)\mapsto\int_H\chi_*(h) f(h^{-1}v)dh\).
+Apply this projection to the kernel, and include \(w_0 V\)
+and the tangent modulation to get precisely (2).
+
+\section{Boundary momenta for abelian symmetry on a symmetric body}
+
+Suppose \(E=-E\) and \(G\) is abelian. If \(b\) belongs to
+the relative interior of \(\pi_T A\), the affine slice
+meets \(\operatorname{int} A\). Indeed projection maps the
+interior of a full-dimensional convex body onto the relative
+interior of its projection. If \(b\) is exterior the slice
+is empty. Now take \(b\) on the boundary and \(m>0\).
+Choose a supporting direction \(v\in T\setminus\{0\}\)
+with \(v\cdot b=h_A(v)=c>0\); write \(v=Xx\).
+For centrally symmetric convex \(E\), the Lundin--Baran
+ridge representation gives
+\[
+ A=\operatorname{conv}\left\{
+       y/\sqrt{1-(y\cdot x)^2}:y\in E^*\right\}.
+\]
+The generating set is compact since \(x\in E^\circ\).
+A maximizing ridge \(\xi=y/\sqrt{1-(y\cdot x)^2}\)
+at \(v\) remains a candidate after replacing \(y\) by
+\(\exp(tX)y\) (the polar is \(G\)-invariant).
+Differentiate its support expression at \(t=0\).
+Writing \(c=\xi\cdot Xx\), the derivative must vanish.
+Since \(X^*=-X\), this gives the exact additional linear
+constraint on the maximizing ridges
+\begin{equation}
+                   \xi\cdot (X^2x+c^2 x)=0.                 
+\end{equation}
+Indeed for \(A_0=1-(y\cdot x)^2\), derivative of the
+numerator \(y\cdot v\) is \(-y\cdot X^2x\) and derivative
+of \(A_0\) is \(2(y\cdot x)(y\cdot v)\); substitution of
+\(y=\sqrt{A_0}\xi\) yields (12). All points in the
+exposed face satisfy (12), by convex combinations of the
+maximizing ridges.
+
+The vector \(X^2x+c^2x\) is in \(N\): \(x\) is normal
+and \(\langle X^2x,Yx\rangle=0\) for every \(Y\in\mathfrak g\)
+because the skew operators \(X,Y\) commute, making \(X^2Y\)
+skew. It is nonzero. Otherwise the orbit of \(x\) under
+\(\exp(tX)\) is a circle of frequency \(c>0\) and
+\[
+ \sup_t|y\cdot \exp(tX)x|
+      =\sqrt{(y\cdot x)^2+(y\cdot v)^2/c^2}
+      \le \rho<1\qquad(y\in E^*),
+\]
+with the common \(\rho=\|x\|_E<1\) by symmetry, interior
+and \(G\)-invariance. Consequently every candidate ridge
+satisfies
+\[
+ \frac{|y\cdot v|}{\sqrt{1-(y\cdot x)^2}}
+       \le c\sqrt{\frac{\rho^2-(y\cdot x)^2}{1-(y\cdot x)^2}}
+       \le c\rho<c ,
+\]
+contradicting the definition of \(c\). Thus (12) is a
+nontrivial normal constraint. On the affine slice \(b+N\)
+the full slice is already in the exposed face, and
+(12) cuts it by a proper hyperplane in \(N\). This proves
+the asserted zero volume. If \(m=0\), the only projected
+point is the relative interior of the zero-dimensional
+projection, and the slice trivially meets the interior.
+
+\section{Fixed unitary representations and examples}
+
+Let \(\tau:G\to U(\mathcal V)\) be a fixed finite-dimensional
+unitary representation. On \(\mathcal V\)-valued polynomials
+impose \(P(gy)=\tau(g)P(y)\) with the usual integrated
+Hermitian norm. The same proof with \(\tau(g)\) in (9)
+instead of \(\chi_n(g)\), vector-valued \(F_0\) in (7), and
+tangent phase zero yields the kernel in
+\(\operatorname{End}(\mathcal V)\)
+\[
+ \frac1{(2\pi)^k w_0 V}\int_{A\cap N}\int_H
+             e^{i(u_N-h\bar v_N)\cdot\eta}\,\tau(h)\,dh\,d\eta .
+\]
+Indeed \(\tau(\exp X/n)\to I\) for the tangent limit,
+\(\tau(g)\) is unitary for evaluation/norm bounds, and
+\(\tau(\exp(Lt/n)h)\to\tau(h)\) in recovery.
+The kernel is for the equivariant map space as stated,
+not the isotypic-projection kernel with its conventional
+representation dimension factor. The formula remains valid
+at all orbit types, with codimension of that orbit.
+
+For the unit ball in \(\mathbb R^D\), rotate the first two
+coordinates by \(G=S^1\), and let \(x=(r,0,\ldots,0)\),
+\(0<r<1\), with trivial stabilizer. A character
+\(e^{i\ell_n\theta}\), \(\ell_n/n\to a\), fixes tangent
+frequency \(a/r\). The ordinary ball co-ball is
+\((1-r^2)\xi_1^2+\xi_2^2+\cdots+\xi_D^2\le1\); thus the
+normal ellipsoid's radius factor is \(\sqrt{1-(a/r)^2}\)
+if \(|a|<r\), and the scaled sector kernel vanishes for
+\(|a|\ge r\). The orbit factor is \(V=2\pi r\).
+This matches the classical disk Jacobi decomposition and
+calibrates all factors, but is not claimed as a new special
+case. For other invariant convex bodies the normal band need
+not be ellipsoidal, and the stabilizer projection handles
+singular strata without a change to the proof. For finite
+groups \(m=0\), \(V\) is the number of orbit points;
+formula (2) is the finite orbit kernel projection. Positive
+ambient density is essential here; it does not replace the
+Dunkl calculation for vanishing discriminant densities.
+
+\section{Relation to earlier results and scope}
+
+We use Huang \href{https://arxiv.org/html/2611.25844v4}{arXiv:2611.25844v4},
+Prop. 19.1 and Thm. 19.2, for the already-known ambient
+convex-body limit, including bodies without central
+symmetry; the Lundin--Baran representation and
+Bernstein--Walsh, Paley--Wiener, and compact Lie
+group tubular coordinates are classical. Haar projection
+and its phase are of course standard. The specific new
+step is a codimension-normalized recovery and sharp orbit
+localization for real polynomial subspaces, also with
+macroscopic character weights and a generally nonsmooth
+convex ambient spectral body, plus (12) for all boundary
+momenta in the symmetric abelian case.
+
+Nearby reductions are established in other settings. At macroscopic
+weights \(\alpha/h\), Dryden--Guillemin--Sena-Dias
+\href{https://arxiv.org/html/1401.8285v1}{Theorem~5.1}
+already proves a semiclassical moment-reduced smooth spectral trace
+for torus-invariant differential operators, not a pointwise real
+polynomial kernel on the scale \(1/n\).
+Ramacher \href{https://arxiv.org/abs/1512.02193}{arXiv:1512.02193}
+and \href{https://arxiv.org/abs/1001.1515}{arXiv:1001.1515}
+derive equivariant local/singular Weyl laws for elliptic
+pseudodifferential spectral projectors; Ramacher's torus addendum
+\href{https://arxiv.org/html/1809.03687v1}{Theorems~4.2 and 6.1}
+controls nearly linear isotypic growth at the zero momentum level in
+that setting. The moment-map constraint is the momentum analogue of our
+normal affine slice, but not the present order-\(1/n\) band recovery.
+Galasso \href{https://arxiv.org/html/2611.30311v1}{Theorem~1.1}
+obtains fixed-type singular equivariant Szeg\H{o} limits with
+K\"ahler normal models at scale \(1/\sqrt n\), rather than the
+Paley--Wiener polynomial models here. Those are not the total-degree polynomial
+spaces on a real convex body, and the present proof
+does not assert either theorem is subsumed. There is no
+claim here for growing nonabelian irreducible types,
+arbitrary nonconvex physical bodies, negative multiplicity
+or hard-edge densities, uniformity of the orbit exponent
+across moving base orbits beyond bounded microscopic
+shifts, or any sampling claim. Targeted latest-version
+searches did not find the same polynomial-sector result;
+that is not a priority guarantee.
+
+\paragraph{Verification.}
+OpenAI AI systems assisted with development, exposition and two independent
+internal mathematical reviews. This is a paper proof, not a full Lean
+formalization or external peer review.
+\end{document}
+

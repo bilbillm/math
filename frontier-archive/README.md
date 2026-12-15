@@ -1,8 +1,8 @@
 # 数学前沿研究稿 · Frontier manuscripts
 
-这里按编号汇集 31 份英文稿：3 份已在本仓库的公开稿，28 份论文与补充稿。不是 31 道互相独立的题：若干编号是同一问题的加强、另一种证明或不同阶的完整分类。每份都链接 PDF 和 TeX，可从论文内找到原问题和前人的结果。
+这里按编号汇集 33 份英文稿：3 份已在本仓库的公开稿，30 份论文与补充稿。不是 33 道互相独立的题：若干编号是同一问题的加强、另一种证明或不同阶的完整分类。每份都链接 PDF 和 TeX，可从论文内找到原问题和前人的结果。
 
-This collection contains 31 manuscripts and supplements: three existing repository papers and twenty-eight papers supplied in this directory. The count is by manuscript, not independent solved problems. The research, drafting, and internal mathematical checks were AI-assisted with OpenAI systems. None of these internal checks is journal peer review. The table labels what Lean or each exact checker actually covers. No new blanket reuse license is added by this archive; see the original terms for third-party software and cited material.
+This collection contains 33 manuscripts and supplements: three existing repository papers and thirty papers supplied in this directory. The count is by manuscript, not independent solved problems. The research, drafting, and internal mathematical checks were AI-assisted with OpenAI systems. None of these internal checks is journal peer review. The table labels what Lean or each exact checker actually covers. No new blanket reuse license is added by this archive; see the original terms for third-party software and cited material.
 
 **Read first.** No. 09 preserves the reviewed manuscript and must be read with its [correction to §5](09-bk-corner-limits/EvenAxisCorrection.pdf). No. 10 already includes that correction. The correction is not counted as a separate manuscript.
 
@@ -39,6 +39,8 @@ This collection contains 31 manuscripts and supplements: three existing reposito
 | 29 | [Two microscopic scales for the polynomial hyperbolic cross](29-hyperbolic-cross/) · [PDF](29-hyperbolic-cross/HyperbolicCross.pdf) · [TeX](29-hyperbolic-cross/HyperbolicCross.tex) | Logarithmic simplex-volume law with comparable local multipliers; separate critical oscillatory limit for product reference measures. | Paper proof; optional exact counting examples. |
 | 30 | [Dunkl limits at all root strata](30-dunkl-root-strata/) · [PDF](30-dunkl-root-strata/DunklQuotient.pdf) · [TeX](30-dunkl-root-strata/DunklQuotient.tex) | Full mixed collision/endpoint kernels for local Vandermonde–Jacobi lifts, including positive densities in coefficient coordinates. | Paper proof; optional exact finite examples. |
 | 31 | [Exact polynomial bulk universality on disconnected spherical bands](31-disconnected-spherical-bands/) · [PDF](31-disconnected-spherical-bands/DisconnectedShells.pdf) · [TeX](31-disconnected-spherical-bands/DisconnectedShells.tex) | Full interior kernel and global variational Siciak formula for finite separated radial bands. Single-shell antecedent credited. | Paper proof; two internal checks. |
+| 32 | [Equivariant Paley–Wiener limits](32-equivariant-polynomial-bands/) · [PDF](32-equivariant-polynomial-bands/EquivariantBands.pdf) · [TeX](32-equivariant-polynomial-bands/EquivariantBands.tex) | Normal affine frequency slices with orbit codimension, including growing character charges and the stated symmetric abelian cutoff. | Paper proof; two internal checks. |
+| 33 | [Local Paley–Wiener limits beyond convexity](33-regular-nonconvex-bulk/) · [PDF](33-regular-nonconvex-bulk/RegularNonconvexBulk.pdf) · [TeX](33-regular-nonconvex-bulk/RegularNonconvexBulk.tex) | Full interior kernel and exact norm recovery on all real L-regular compacts under the stated measure and degree-body conditions; local part of Huang Further Problem 2. | Paper proof; two internal checks. |
 
 ## Reading paths
 

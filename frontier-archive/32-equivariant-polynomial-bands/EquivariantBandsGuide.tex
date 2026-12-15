@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={绕一圈，哪些方向还需要分辨}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{10pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\thispagestyle{empty}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 绕一圈，哪些方向还需要分辨？}
+
+\large
+想象一支放在圆盘上的探针。它的材料是多项式，能分辨多近的两个点，
+取决于所允许的最高次数。现在提出一个要求：把探针和测量点绕着圆心
+转动，读数不变。这样一来，同一个圆周上的位置都被当成同一个位置；
+探针真正还需要分辨的，只剩离圆心有多远。
+
+这篇研究问的是：如果不是一条圆周，而是一整套对称变换，
+那一块「不必再区分」的方向究竟怎样从探针中删去？
+答案要看你站在哪里。同一个圆盘，在圆心转一下，圆心压根没动；
+站在圆周上转一下，身边就有一整条会被并在一起的路。
+因此公式跟着这个点实际能转出多少方向走，不把圆心和一般点混算。
+
+\section*{还可以不要求读数完全不变}
+比如沿圆周转一圈，让读数恰好配合某个规定的波动节奏。
+如果规定的节奏跟多项式的次数一起变快，就等于先从这批工具
+里拿走一份预算，专门留给转动方向。剩下可以使用的频率，
+是在原来的立体频率图上按那个节奏\textbf{切出来的一张截面}。
+
+\newpage\thispagestyle{empty}
+{\color{ink}\LARGE\bfseries 有时切得到，有时已经越界}
+
+拿半径为 1 的圆盘当例子。在离圆心 \(r\) 的地方观察。
+若给转动方向分配的速度是 \(a\)，当 \(|a|<r\) 时，
+原来的一段径向频率仍能用，但会变短；
+到了 \(|a|\ge r\)，在论文的那把归一化尺子下，那一部分读数变成零。
+
+这不是只在圆盘上把已知公式重算一遍。论文先处理任意固定的
+凸形区域与一套正交对称动作。它证明怎样沿轨道平均很局部的
+多项式探针，怎么保住截下来的整个极限；
+对于中心对称形状的旋转环群，还证明切到边界本身不会留下
+一块有体积的截面。若形状不中心对称，确有一类边界情况本稿没声称处理。
+
+\section*{哪一页是前人的，哪一页是这里的}
+总体的凸区域频率图已有前人定理。其他领域上也早有按
+「对称动作频率」分组的谱理论。这篇接上的是
+\textbf{实多项式的整张局部核}，包括固定点、不同轨道和
+接近次数量级的相位。它不等于证明了任何给定的取样规则最省点。
+
+\noindent\color{accent}\rule{\textwidth}{.5pt}\par\smallskip\color{black}
+\normalsize
+本稿是 AI 协作研究，经两次独立内部数学核查，
+未做整篇 Lean 形式化或外部同行评审。
+\end{document}
+

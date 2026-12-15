@@ -1,0 +1,489 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{Local Paley--Wiener limits beyond convexity}
+\author{AI-assisted research manuscript}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove bulk universality for polynomial spaces on arbitrary real
+\(L\)-regular compact supports, without convexity or connectedness.
+For any fixed lower convex degree body and Bernstein--Markov measure
+with positive continuous local density, the full microscopic evaluation
+kernel is the Fourier transform of the dual Baran ball, and every
+function in the resulting Paley--Wiener space is recovered with its
+exact norm. The main step is a local polynomial translation with
+exponentially flat plateaux and arbitrarily small relative degree
+overhead. It yields both the ordinary directional Baran norm and
+pointwise diagonal asymptotics from weak Bergman-measure convergence.
+The relevant extremal function remains that of the entire support.
+\end{abstract}
+\section{Statements and known inputs}
+
+Let \(K\subset\mathbb R^d\subset\mathbb C^d\) be compact with nonempty
+interior, and \(L\)-regular, meaning its usual total-degree extremal
+function \(V_K^*\) is zero on all of \(K\). In particular
+\[
+ \omega(\delta):=\sup_{\operatorname{dist}(z,K)\le\delta}V_K^*(z)
+                         \longrightarrow 0 \quad(\delta\downarrow0)
+\]
+by upper semicontinuity and compactness. Let \(P\subset\mathbb R_+^d\)
+be a fixed compact convex coordinatewise lower body with nonempty
+interior, with \(c\Sigma_d\subset P\subset C\Sigma_d\) for
+\(0<c\le C<\infty\), \(\Sigma_d=\{u_i\ge0,\sum_i u_i\le1\}\).
+Write \(\Pi_n(P)=\mathrm{span}\{z^\alpha:\alpha\in nP\cap\mathbb Z_+^d\}\).
+It is translation invariant, invariant under coefficient conjugation,
+and \(\Pi_n(P)\Pi_m(P)\subset\Pi_{n+m}(P)\).
+For total degree take \(P=\Sigma_d\).
+
+Write \(V=V_{P,K}^*\) for the generalized Siciak extremal function.
+Polynomial comparison gives \(cV_K^*\le V\le C V_K^*\); in particular
+\(V=0\) on \(K\). We use the standard generalized Siciak envelope and
+Bernstein--Walsh theorem for these degree bodies: for \(\Pi_n(P)\),
+\(|p(z)|\le\|p\|_K e^{nV(z)}\), and \(V\) agrees pointwise with the
+logarithmic polynomial supremum here. For the last point the
+plurisubharmonic \(V^*\) itself is admissible in the \(P\)-growth
+envelope since it vanishes on \(K\); generalized Siciak equality
+for that envelope gives the assertion (or use Bayraktar--Bloom--Levenberg,
+Prop. 2.3 and (2.5)). These statements do not require \(K\) to be convex.
+
+\begin{theorem} The ordinary one-sided limit
+\begin{equation}
+ F_x(v)=\lim_{t\downarrow0}\frac{V(x+itv)}t,\qquad x\in K^\circ,
+\end{equation}
+exists, is a norm in \(v\), and is jointly continuous in \((x,v)\).
+Let \(A_x=\{\xi:\xi\cdot v\le F_x(v)\ \forall v\}\) be its compact
+dual body. For every finite positive measure \(\mu\) supported
+on \(K\) with the sup-norm \(L^2(\mu)\) Bernstein--Markov property
+for \(\Pi_n(P)\), assume \(d\mu=w\,dx\) on an open subset
+\(U\subset K^\circ\), with \(w>0\) continuous there.
+Using the sesquilinear evaluation kernel \(K_n^\mu\) for
+\(\Pi_n(P)\), uniformly for \(x\) on compact subsets of \(U\)
+and \(u,v\) on complex compact sets,
+\begin{equation}
+ n^{-d}K_n^\mu(x+u/n,x+v/n)
+ \longrightarrow
+     \frac1{(2\pi)^d w(x)}\int_{A_x}e^{i(u-\overline v)\cdot\xi}\,d\xi .          
+\end{equation}
+In particular the rescaled polynomial spaces have exactly the full
+Paley--Wiener limit with norm \(w(x)\|f\|_{L^2(\mathbb R^d)}^2\):
+both subsequential compactness with no norm increase and
+exact-norm recovery hold. All hypotheses about \(\mu\) off \(U\)
+are just finiteness, support and BM, with no global density assumed.
+The conclusion does not describe boundary scales.
+\end{theorem}
+
+Known inputs: the Bergman-measure convergence for *general compact
+supports* of Bayraktar--Bloom--Levenberg (Prop. 2.5, Cor. 6.3,
+\href{https://arxiv.org/pdf/1612.04677v1}{arXiv:1612.04677v1}, published in \href{https://doi.org/10.1070/SM8893}{Sb. Math. 209 (2018), 352--384}),
+the local Baran formula (\href{https://doi.org/10.2307/2160906}{1995},
+Propositions 1.10--1.11 and Lemma 1.12, quoted as Proposition~4.4 in
+\href{https://arxiv.org/pdf/0705.1095v1#page=20}{Burns--Levenberg--Ma‘u--Révész}), and the classical Paley--Wiener theorem.
+Huang v4, Prop. 19.1 and Thm. 19.2, already proves (1)--(2)
+on \textbf{all convex} real bodies and is the model for
+the last saturation step. We prove the replacement for his
+global geometric contraction below. That replacement works
+around any interior point of \(K\), although the frequency body
+is formed using the \textbf{global} extremal function of the original
+\(K\), not the extremal function of the local ball.
+
+\section{Polynomial plateau localization and two translations}
+
+Fix a real centre \(x_0\in K^\circ\), and concentric real
+balls with nested radii \(0<r_1<r_2<r_3\) so that the closed
+outer ball lies in \(K^\circ\). For norm applications choose
+it inside \(U\). Take \(R\) large so
+\(s(t)=R^{-2}(t-x_0)\cdot(t-x_0)\in[0,1]\) for all real \(t\in K\).
+Pick \(a_0,b_0\) with \(r_1^2/R^2<a_0<b_0<r_2^2/R^2\)
+and a fixed \(\tau\in(a_0,b_0)\).
+For \(m\ge1\) use the binomial polynomial
+\[
+ B_m(s)=\sum_{j=0}^{\lfloor m\tau\rfloor}
+                      \binom mj s^j(1-s)^{m-j},\qquad
+ R_m(z)=B_m(s(z)).
+\]
+It has total degree at most \(2m\), is between zero and one on
+real \(K\), and for constants \(C_1,\gamma>0\),
+\begin{equation}
+ |R_m(t)|\le C_1 e^{-\gamma m}\ \ (t\in K\setminus B(x_0,r_2)),
+ \qquad |R_m(z)-1|\le C_1 e^{-\gamma m}\ \ (z\in W),             
+\end{equation}
+for one fixed complex neighbourhood \(W\) of the closed inner
+real ball. To prove the real estimate use the elementary binomial
+large-deviation estimate (e.g. the exponential Markov inequality)
+with parameter \(\ge b_0\). For the complex estimate write
+\(T=|s|+|1-s|\), \(p=|s|/T\). The absolute value of the omitted
+sum is at most \(T^m\Pr(\operatorname{Bin}(m,p)>m\tau)\).
+Near the compact real interval \([0,r_1^2/R^2]\) we have
+\(p\le a_0<\tau\) and \(T\le1+\varepsilon\).
+Take the complex neighbourhood small enough that \(\log(1+\varepsilon)\)
+is less than half the fixed binomial decay exponent. This proves (3).
+No derivative estimate for the cutoff is needed.
+
+For small real \(a\) with \(|a|<r_3-r_2\), translate
+a polynomial by \(a\) and \textbf{retain only the part inside the mask}:
+\begin{equation}
+                           q(z)=R_m(z)p(z+a).                  
+\end{equation}
+On real \(K\cap B(x_0,r_2)\), \(z+a\in B(x_0,r_3)\subset K\),
+so if \(\|p\|_K\le1\), \(|q(z)|\le1\).
+Outside this safe ball \(p(z+a)\) may grow, but its modulus
+is at most \(\exp(n C\omega(|a|))\) by global BW if
+\(p\in\Pi_n(P)\). Choose
+\[
+              m=\left\lceil n C\omega(|a|)/\gamma
+                               + \sqrt n+\gamma^{-1}\log(1+C_1)\right\rceil.
+\]
+Then \(\|q\|_K\le1\) also on the exterior, by (3).
+The product and inclusion properties give
+\(q\in\Pi_{n+\lceil2m/c\rceil}(P)\).
+At any fixed \(z\in W\), apply BW to \(q\) and divide by
+the near-one value of \(R_m(z)\). Optimizing over unit-sup
+\(p\) and taking their powers, or taking the large-degree
+extremal limit, gives
+\begin{equation}
+   V(z+a)\le(1+\eta(|a|))V(z),\qquad
+                   \eta(\delta)=2 C\omega(\delta)/(c\gamma).   
+\end{equation}
+Here \(n\to\infty\) at fixed \(a\) is taken before \(|a|\to0\);
+this order gives the multiplicative bound with no additive
+error in \(V\). Shrink \(W\) and the allowed shifts once
+so both \(z,z+a\) remain in the original \(W\); using \(-a\)
+gives the reverse bound. All constants may be uniform for
+basepoints in a fixed compact subset of \(K^\circ\), by
+taking the same radii and common large \(R\). The bound
+controls complex points in this fixed small neighbourhood,
+even though (4) preserves membership in \(K\) only within
+the safe real ball. It does not assume and does not prove a
+global inclusion for \(K+a\) or a local-to-global equality
+of extremal functions.
+
+For the \(L^2\) version, suppose the outer ball lies in \(U\),
+let \(B_n\ge1\) be BM constants, and fix \(\delta\) small.
+For all \(|a|\le\delta\) use the common integer \(m_n\)
+as above with \(\omega(\delta)\) instead of \(\omega(|a|)\)
+and add \(\gamma^{-1}\log B_n\) inside the ceiling.
+Since \(\log B_n=o(n)\), the degree overhead has limsup
+at most \(\eta(\delta)n\) in proportion.
+For any \(p\in\Pi_n(P)\), BM and (3) bound the
+squared norm off the safe ball by
+\(O(e^{-2\gamma\sqrt n})\|p\|_\mu^2\). Inside the safe
+ball change real variables \(y=z+a\): the Jacobian is one,
+\(|R_{m_n}|\le1\), and
+\(w(z)/w(z+a)\le1+\epsilon(\delta)\) with
+\(\epsilon(\delta)\to0\). The comparison uses
+continuity, the positive minimum on the compact outer
+ball, and the fact that \(y\) stays in that ball.
+Thus
+\begin{equation}
+ \|q\|_\mu^2\le(1+\epsilon(\delta)+o(1))\|p\|_\mu^2.             
+\end{equation}
+On the inner ball the values of \(q\) differ from those of
+the translated \(p\) only by the near-unit multiplier in (3).
+This proves the precise missing \(L^2\) transport.
+\(\epsilon(\delta)\) and all \(o(1)\)'s can be made uniform
+locally in the given density-open set. In particular, this
+does not require the Lebesgue measure on all of \(K\) to be BM:
+the same \(\mu\) is used on both sides of the comparison.
+
+\section{Directional derivative and the Baran body}
+
+On compact interior neighbourhoods, comparison with a real
+box contained in \(K\) and a real box containing \(K\)
+gives \(0\le V(y+i\eta)\le L|\eta|\) for real \(y\)
+and sufficiently small \(\eta\), and a positive linear
+lower bound, locally uniform. These are the ordinary product
+box Green functions under the two degree comparisons
+at the start; only the interior positive-sized inscribed
+box and global boundedness are used.
+
+We now use the same subharmonic elementary rectangle and
+strip method as Huang v4 Prop. 19.1 but with (5).
+For \(|v|=1\), put \(W_0(s,h)=V(x+(s+ih)v)\).
+It is subharmonic in the complex variable \(s+ih\).
+For \(T>0\) small and \(b=\sqrt T\), (5) bounds its top on
+\(\{|s|\le b,h=T\}\) by \((1+\eta(b))W_0(0,T)\).
+The bottom is zero and the sides are bounded by \(Lh\).
+A harmonic majorant on that rectangle is
+\[
+ \frac{h}{T}(1+\eta(b))W_0(0,T)
+       +\frac{L}{b^2}h\left(s^2+\frac{T^2-h^2}{3}\right).
+\]
+Each side condition follows from nonnegativity of the
+added term and, on the vertical sides, its contribution
+at least \(Lh\). The maximum principle applies also to
+upper semicontinuous \(V\). At \(s=0\) divide by \(h\)
+and take \(\limsup_{h\downarrow0}\), then let \(T\downarrow0\)
+along a liminf sequence. The error \(LT^2/(3b^2)\to0\)
+and the factor \(1+\eta(b)\to1\), proving existence of (1).
+The linear comparisons give finite upper and positive lower
+bounds and positive homogeneity follows by changing \(t\).
+Conjugation symmetry gives evenness.
+
+For convexity in \(v\), take \(v,w\) real and apply
+the strip maximum principle to
+\[
+  t^{-1} V\big(x+itv+t(s+ih)(w-v)\big),
+      \quad |s|\le L_0,\quad 0\le h\le1 .
+\]
+On each horizontal side (5) with real shift
+\(t s(w-v)\) shows uniform convergence, for fixed \(L_0\),
+to \(F_x(v)\) or \(F_x(w)\) respectively.
+The local box bound controls both vertical sides by a
+constant depending on \(v,w\) but not on \(L_0\),
+for \(t\) small depending on \(L_0\). Add to the affine
+interpolation of horizontal bounds a positive multiple
+of \((s^2+h(1-h))/L_0^2\), which is harmonic and
+dominates the excess on the vertical sides. At \(s=0\)
+first let \(t\to0\), then \(L_0\to\infty\).
+This proves the convexity inequality.
+A finite even convex positively homogeneous function
+with the stated lower bound is a norm. Taking limits
+in (5) near real basepoints compares \(F_{x+a}\)
+and \(F_x\) by factors \(1+\eta(|a|)\) reciprocally.
+The norm estimates and this comparison give joint
+continuity of \(F_x(v)\). It follows also that for every
+\(x_n\to x\) in the interior and every fixed
+\(\zeta=u+iv\in\mathbb C^d\),
+\begin{equation}
+                 n V(x_n+\zeta/n)\longrightarrow F_x(v).     
+\end{equation}
+Indeed (5) with shift \(x_n-x+u/n\) compares this
+to the definition at \(x\). A local bound uniform in
+complex compact \(\zeta\) follows already from the box upper
+bound. This proof thus does not need a uniform rate
+for (7) in directions.
+
+\section{Pointwise diagonal from weak convergence with degree slack}
+
+Write \(D_n(x)=n^{-d}K_n^\mu(x,x)\). On compact subsets of
+\(U\), \(D_n\) is uniformly bounded by the unweighted
+product Legendre evaluation bound on a small interior box:
+polynomials in \(\Pi_n(P)\) have coordinate degree at most
+\(Cn\), and \(w\) is bounded below on the chosen box.
+Bayraktar--Bloom--Levenberg Corollary 6.3 applies to the
+compact support with its BM measure and zero external weight.
+With \(dd^c=(i/\pi)\partial\bar\partial\) and
+\(\#(nP\cap\mathbb Z^d)/n^d\to\operatorname{vol}P\), it gives
+\begin{equation}
+        D_n\,d\mu \ \rightharpoonup\
+                      \mathcal M=(dd^c V)^d/d! .              
+\end{equation}
+For clarity the literature's trace measure divided by the
+dimension tends to the probability equilibrium measure
+\((dd^cV)^d/(d!\operatorname{vol}P)\). The uniform local
+upper bound on \(D_n\) implies that on \(U\),
+\(\mathcal M=g\,d\mu\) for a locally bounded nonnegative \(g\).
+This is a consequence of weak convergence and comparison
+against compactly supported tests; no regularity of the
+physical boundary is used.
+
+We can now identify this coefficient before using pointwise
+diagonal convergence. Proposition 2.5 of the same work shows
+\((dd^cV)^d\) is supported on \(K\). In a complex tube over a
+small real ball lying in \(U\), the nonnegative psh \(V\)
+vanishes exactly on the real slice: positivity off it
+follows from the containing-box lower estimate. On the real
+slice its MA measure is absolutely continuous by (8) and
+the local bound. The directional derivative (1) is a
+continuous norm by Section 3. Thus every hypothesis of
+Baran's local formula (as stated in Burns--Levenberg--Ma'u--Révész,
+Prop. 4.4) holds there, although \(K\) need not be convex.
+In the stated \(dd^c\) normalization it yields
+\[
+         \mathcal M|_U=q(x)\,dx,\qquad
+         q(x)=|A_x|/(2\pi)^d .
+\]
+Equivalently the unnormalized Baran convention has local
+density \(d!\,|A_x|\) and total mass \((2\pi)^d d!\operatorname{vol}P\)
+for \((dd^c V)^d\); rescale by \((2\pi)^{-d}\) and divide by \(d!\).
+In particular set \(g=q/w\) as the strictly positive continuous
+representative on \(U\) (volume continuity follows from
+norm continuity with common positive inradius on compacta).
+
+We explain why (8) and the \(L^2\) transport are enough for
+the *pointwise* conclusion, despite the relative degree overhead.
+Given compactly contained local ball centres, let \(\delta>0\)
+be small. For \(|x-y|\le\delta\) in the inner region of their
+common cutoff neighbourhood, set \(a=x-y\) in (4),(6).
+At \(y\) the multiplier is \(1+o(1)\); applying the
+evaluation inequality for the target, then taking the supremum
+over \(p\) of unit \(\mu\)-norm, gives
+\[
+       K_n^\mu(x,x)
+       \le (1+\epsilon(\delta)+o(1)) K_{j_n}^\mu(y,y),
+       \qquad j_n=n+\lceil2m_n/c\rceil .
+\]
+The bound holds uniformly as the points vary locally.
+Choose any \(\rho(\delta)>\eta(\delta)\) tending to zero
+with \(\delta\), put \(s_n=\lceil(1+\rho)n\rceil\), and use
+monotonicity in degree to replace \(j_n\) by \(s_n\)
+for all large \(n\). Let \(t_n=\lfloor (n-1)/(1+\rho)\rfloor\)
+so \(s_{t_n}\le n\).
+Applying the ratio comparison in both directions, at degrees
+\(n\) and \(t_n\), yields
+\begin{equation}
+         c_\delta^{-1}D_{t_n}(y)\ \le D_n(x)
+                              \le c_\delta D_{s_n}(y)         
+\end{equation}
+for a constant \(c_\delta\to1\) (slightly enlarge
+\((1+\epsilon(\delta))(1+\rho(\delta))^d\) to absorb rounding).
+This uses no comparison of \(K_{n+o(n)}\) with \(K_n\)
+at the same point beyond monotonicity.
+
+For fixed \(x\), integrate (9) over a small real ball
+around \(x\) of radius at most \(\delta\), divide by its
+positive \(\mu\)-mass, and apply (8) along the two
+degree subsequences. Its boundary is null for \(\mu\)
+and \(\mathcal M\). Let its radius and \(\delta\) tend
+to zero, using continuity of \(g\) to get \(D_n(x)\to g(x)\).
+For local uniformity take any \(x_n\to x\in U\);
+for each fixed small \(\delta\) use a fixed sufficiently
+small ball about \(x\) for \(y\) in (9) for all large \(n\).
+The same limit gives \(D_n(x_n)\to g(x)\), which proves
+uniformity on interior compact subsets. This diagonal upgrade
+uses degree \textbf{slack before} passing to the weak limit and
+only then shrinks the averaging ball. It is not an appeal
+to a convex-case diagonal theorem.
+
+\section{Complete kernel and exact norm}
+
+Let \(x_n\to x\in U\) and take \(p_n\in\Pi_n(P)\) with
+\(n^d\|p_n\|_\mu^2/w(x_n)\) bounded. A local fixed real
+box estimate gives a uniform sup bound around \(x\);
+BM gives global sup \(e^{o(n)}\). As in Huang,
+multiply for this estimate by
+\((1-c_0(z-x_n)\cdot(z-x_n))^{l_n}\), with \(c_0\) small
+fixed, \(l_n=o(n)\) beating BM and tending to infinity.
+This real damping is at most one on \(K\), suppresses the
+exterior of the fixed small neighbourhood, and tends to
+one on complex microscopic compacta. The damped sequence
+has uniformly bounded global sup and lies in
+\(\Pi_{n+\lceil2l_n/c\rceil}(P)\). Bernstein--Walsh,
+the local box bound and (7) give normality of the rescaled
+polynomials. Every subsequential limit \(f\) obeys
+\(|f(u+iv)|\le C_0 e^{F_x(v)}\), with one constant for all
+\(u,v\). On any fixed real rescaled box the measures have
+densities \(w(x_n+u/n)\to w(x)\), and the bound and Fatou
+give \(\|f\|_2^2\) at most the liminf of the rescaled squared
+norm. Thus \(f\in PW(A_x)\) by Paley--Wiener.
+
+For \(v_n\to v\) complex, choose the Christoffel minimizer
+with \(p_n(x_n+v_n/n)=1\). First for *real* \(v_n\), the
+verified diagonal gives rescaled squared norm tending to
+\(1/q(x)\); therefore any subsequential limit satisfies
+\(f(v)=1\) and \(\|f\|_2^2\le1/q(x)\).
+Cauchy--Schwarz in Fourier space has equality only for
+\[
+            f(u)=|A_x|^{-1}\int_{A_x}e^{i(u-v)\cdot\xi}\,d\xi.
+\]
+This uniquely identifies the normalized column for real
+points, and multiplying by the diagonal yields (2)
+there, locally uniformly by the same varying-sequence
+argument. For complex pairs the kernels, rescaled by
+\(n^{-d}\), are locally bounded by the interior real box
+evaluation bound followed by coordinatewise
+Bernstein--Walsh for that smaller real box at complex
+microscopic arguments, and Cauchy--Schwarz for the two
+evaluations. Normality in \(u,\overline v\) and uniqueness
+from real products give the complex statement and uniformity
+along varying \(x_n\). No diagonal convergence at complex
+points is presumed at the saturation step.
+The span of the limiting real kernel translates is dense
+in \(PW(A_x)\); finite combinations are recovered by finite
+combinations of polynomial kernel columns with norm
+convergence from (2) and the reproducing identity.
+A diagonal approximation recovers each \(f\) on exhausting
+compacta and preserves norm. This closes the theorem.
+
+\section{Scope and stress tests}
+
+\begin{itemize}
+\item Finite or countably many separate closed real balls
+  may be united, with all accumulation points in a
+  fixed regular closed ball in the union. Every point
+  then lies in a regular compact subset of the union;
+  monotonicity of \(V_K^*\) makes the compact union
+  \(L\)-regular. There may be infinitely many components
+  and arbitrarily small gaps. The cutoff never needs to
+  resolve each gap, only to be supported in the interior
+  ball used for the comparison. Their global effects are
+  retained in \(V_K\), not discarded in favor of one
+  component or the local ball.
+\item An isolated point appended to a regular body away from it
+  is not covered in general: that point can be irregular,
+  so there need not be a modulus \(\omega(\delta)\to0\)
+  uniformly on the translated support. The argument does
+  not use only regularity of the observation point as a
+  substitute for the assumed global regularity.
+\item The BM plus local density hypothesis is nonvacuous at
+  every interior point even for irregular-shaped closed
+  boundaries. For example choose a real ball \(B(x,2r)\subset
+  K^\circ\). Put Lebesgue measure on that ball and add
+  \(\sum_{n\ge1} e^{-\sqrt n}\nu_n\), with \(\nu_n\) uniform
+  counting measures on ordinary degree-\(n\) Fekete points
+  of \(K\setminus B(x,r)\). The latter set contains a real
+  annulus, so the Fekete interpolation systems have full
+  rank. Their Lagrange polynomials have sup at most one
+  on that set, yielding a polynomial times \(e^{\sqrt n/2}\)
+  sup-to-norm bound there. On \(B(x,r)\) an interior
+  estimate in the larger ball gives a polynomial bound.
+  This constructs a BM measure that is exactly Lebesgue
+  on \(B(x,r)\). It is not necessary that Lebesgue on all of
+  a general \(K\) have BM.
+\item If one operates on arbitrary nonhomothetic truncations
+  (for example a hyperbolic cross), the cutoff's degree
+  budget and (8) do not apply as written. The lower convex
+  body assumption is used both for products and for the
+  weak trace theorem. The arbitrary nonconvexity here is
+  the *physical support*, not the index geometry.
+\item Real \(L\)-regular compact sets are nonpluripolar
+  under the interior assumption; the theorem does not
+  extend to a support without \(d\)-dimensional interior,
+  points on a lower-dimensional component, or singular
+  local weights by this proof. Nor does it address
+  external weights varying exponentially in \(n\).
+
+\end{itemize}
+
+\section{Prior boundary and attribution}
+
+Huang \href{https://arxiv.org/html/2611.25844v4}{arXiv:2611.25844v4},
+submitted 19 November/revised 6 December 2026, proves
+the key ambient theorem on every real \textbf{convex} body
+in Prop. 19.1, Thm. 19.2 and §19.3. His full prior
+degree-body and noncentral results are credited, as are
+his exact Hilbert-space saturation method, sup-norm damping,
+and the subharmonic rectangle/strip ideas used here.
+His \href{https://arxiv.org/html/2611.25844v4\#S21.SS0.SSS0.Px2}{Further Problem~2}
+leaves the local bulk question beyond convex domains and separately
+asks about sampling. The present physical-support extension
+is supplied by (3)--(6) and the degree-slack upgrade (9);
+it neither reproves the convex result as new work nor
+claims the sampling part. Prior local bulk results of
+Kroó--Lubinsky apply to specified supports such as a
+ball and simplex and motivate local norm comparison; see \href{https://doi.org/10.4153/CJM-2012-016-x}{Canad. J. Math. 65 (2013), 600--620}.
+Lasserre \href{https://arxiv.org/abs/2301.11072}{arXiv:2301.11072}
+uses a modified average evaluation functional to recover
+the density; that is not this original point-evaluation
+kernel. Baran's local density identity and the generalized
+Bergman measure are quoted as theorems and no novelty
+claim is made for them. The directional derivative's
+ordinary limit and norm here are shown by the actual
+localized translation, not assumed from the local formula.
+Targeted latest-version searches for the same real
+nonconvex result found no match before this freeze; not a
+guarantee of priority.
+
+\paragraph{Verification and scope.}
+OpenAI AI systems assisted in proof development, exposition, and
+two separate hostile internal checks of the frozen theorem proof.
+This is not a full Lean formalization or external peer review.
+The paper establishes the local bulk part of the cited open direction;
+it does not establish general nonconvex sampling or cubature results.
+\end{document}
+

@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={形状不凸，局部公式还管用吗}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\definecolor{light}{HTML}{EDF4F5}
+\setlength{\parskip}{10pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{plain}
+\begin{document}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 形状不凸，局部公式还管用吗？}
+
+\large
+画一块区域，然后拿 \(1,x,y,x^2,xy,y^2,\ldots\) 这些工具做一支
+数学探针。次数越高，探针就越能分辨靠得很近的两个位置。
+数学家想知道：\textbf{次数涨到很大，沿着那个点放大之后，探针的整个读数像什么？}
+
+在一个凸形区域里，两个点拉直线不会跑出区域。圆盘、方盒都是
+这样的。Huang 最新的论文已经证明：所有凸形区域内部，都能用
+一张「频率图」写下放大后的探针。接着他问：要是区域有凹口、有洞，
+甚至断成几块，公式还管用吗？
+
+\section*{回答是：只要满足这几条，不需要凸}
+新证明允许区域不凸、不连通，也不要求边界光滑。
+我们看的是区域中间的点，不是边界；还需要一个关于整个区域的
+温和条件，以及探针用来加权的数据满足论文所说的局部正密度
+和全局控制。满足这些条件时，不只知道探针在原地的读数，
+\textbf{连它拿去比较附近任意两个位置的整张表也能算。}
+
+\colorbox{light}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{同一套公式，不等于所有形状给出同一张图。这个图是由\textbf{完整区域}定出来的。远处另一块地，也能改变脚下这个点放大后的读数。}}
+
+\newpage
+{\color{ink}\LARGE\bfseries 一块「挡光板」，把证明从凸形里放出来}
+
+旧办法靠把整块区域稍微缩小、挪一点。凸形还能保证缩完落在里面；
+遇到凹进去的墙，或另一块独立的小岛，整块搬动就可能露出去。
+
+新办法不搬整块区域。只在观测点旁的一小块里挪多项式，
+然后给它配一块用多项式做的挡光板：里面几乎透明，远处几乎全黑。
+远处本来容易长得很快，但挡光板暗得更快。挪得越小，
+挡光板占用的次数比例就越小。于是不用改变整块地形，
+照样能比较两个邻近位置的探针，也能算出它往复方向走时增长多快。
+
+\section*{一个用一维数轴就能看明白的例子}
+只给探针右边的线段 \([1,2]\)，在 \(1.5\) 处观察。
+再把左边的线段 \([-2,-1]\) 加回来，仍在 \(1.5\) 处观察；
+脚下的线段长得完全一样，但这个点放大后，能辨认的最高频率
+会从 \(2\) 变到 \(6/\sqrt{35}\)，约 \(1.01\)。
+这个一维算例可以由经典区间公式得到，本稿没有重报它为新发现。
+它只是直观说明：\textbf{用全图定频率，只在局部看结果}。
+二维里可以是两个分离的圆形片，也可以是一个有洞的区域；
+原理不要求它们之间有桥。
+
+\newpage
+{\color{ink}\LARGE\bfseries 读论文前的五张词卡}
+
+\normalsize
+\textbf{探针核（kernel）}：
+同一批多项式工具下，两个位置能互相借到多少信息。
+论文给的是两点一起移动时的整条曲线，而不是仅一个点的读数。
+
+\textbf{局部频率、Paley--Wiener}：
+在哪些方向可以留下多快的波。把允许的波叠在一起，
+就得到这个点放大后能做出来的所有探针形状。
+
+\textbf{极值函数、Baran 量}：
+多项式在整片区域上不超过 1 时，往外走，允许它涨得多快。
+从观测点向复方向迈一丁点，这个量的增长速度给出了频率图。
+它虽然在一个点测量，约束却来自整片区域。
+
+\textbf{\(L\)-正则}：
+从整片区域任意一处离开一丁点，高次数多项式允许的
+指数涨速不会突然跳一档。这个条件不是「边界必须光滑」；
+但往一个区域外凭空加孤立点，就不能自动声称仍满足条件。
+
+\textbf{Bernstein--Markov（BM）与局部正密度}：
+前者限制峰值不能比整体大小额外多出一个固定的指数倍率；
+后者说观测点附近的权重连续，而且不是零。它们是论文的
+测量条件，不是额外的形状限制。
+
+\noindent\color{accent}\rule{\textwidth}{.5pt}\par\smallskip\color{black}
+{\small
+这是对 Huang \href{https://arxiv.org/html/2611.25844v4\#S21.SS0.SSS0.Px2}
+{开放问题 2} 的\textbf{局部频谱部分}的回答，不等于解决非凸区域的最省采样、
+积分选点、边界放大或任意异常区域。论文是 AI 协作成果，
+已做两次独立内部数学核查，尚未外部同行评审，并非完整 Lean 形式化。}
+\end{document}
+

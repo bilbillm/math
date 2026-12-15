@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={证明要留多少余量，最难的角说了算}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{9pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\thispagestyle{empty}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 唯一的数字，由最难的角决定}
+
+\large
+在三角形里把 1 份东西分成 \(x,y,z\) 三份。我们要证明
+\(xyz\) 乘一个权重 \(F\) 再加一点余量非负，但只准用平方和每份比例乘平方。
+因为次数有限，所需的余量不能随便小。
+
+上一篇知道，不加权时「猜一个角」还不足以算准每一阶。这篇改问：
+\textbf{如果只看次数很大时的第一项，而且权重 \(F\) 可以改，谁决定最低余量？}
+
+\[
+ \text{最低余量}\ \sim\
+ \frac{\max\{\text{三个顶点的权重}\}}{16n^4}
+ \qquad\text{（余量本身按同一个常数加时）}.
+\]
+例如把目标从 \(xyz\) 改成 \(xyz(1+2x)\)，三个顶点的权重变成 \(3,1,1\)。
+第一项就从 \(1/(16n^4)\) 变成 \(3/(16n^4)\)。这不是把整个三角形的权重做平均。
+
+\section*{把三角形换成更多份，也可以算}
+如果有四份或更多份，总和还是 1。乘积里面挑任意几份相乘，然后看哪些位置
+恰好让其中两份为零。在这些面上，算「剩下那些份的乘积乘权重」，最大的值再除以 16。
+如果补进去的余量本身也随位置变，就同时除以这个补偿函数在那里取的值。
+
+难处是上界：知道哪个角让题目难，不等于会写出一张通用证书。
+证明先把乘积拆成许多带平方的部分，把真正困难的部分压到这些面附近；
+再把变动的权重逼近成一个平方，误差压得比 \(1/n^4\) 更小。
+
+\newpage
+\thispagestyle{empty}
+{\color{ink}\LARGE\bfseries 另一条结果：端点刚好为零，会怎样？}
+
+前一篇的根公式要求权重两端都为正。这篇沿着那个问题多走了一步：
+
+\begin{itemize}
+ \item 权重在 \(h=1\) 消失两次或更多次时，次数足够大，根公式仍给精确分界。
+ \item 只消失一次时，上一种构造就会在外部试点出现负值，所以那种拼法不再管用。不能由此认定所有别的拼法也不行。
+ \item 对一类三角形目标，可以用前一页的「取最大值」看出，另一个角比原来那个角更难。此时原来的根不仅拼不出证书，而且确实低估了需要的余量。
+\end{itemize}
+
+这三件事有不同强度：第一条说精确公式，第二条说方法失效，第三条只在明确条件下说候选答案真的不行。论文把三者分开。
+
+\section*{取舍}
+三角形和高维乘积的首项，现在都有可以直接代进去的公式。它不等于算出了每个次数的最小余量。特别是「只消失一次」的普通情形，这篇没有给出全部有限阶答案。
+
+\noindent\color{accent}\rule{\textwidth}{.5pt}\par\smallskip\color{black}
+\normalsize
+这是 AI 协作数学证明稿。带权乘积与端点补充分别做了两轮独立内部数学复核。
+全文是纸笔证明，不是 Lean 形式化，也不是期刊同行评审。
+\end{document}

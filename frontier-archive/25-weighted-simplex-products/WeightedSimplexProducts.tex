@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=blue!48!black,urlcolor=blue!48!black,pdftitle={Sharp weighted product shifts on simplices}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Sharp weighted product shifts on simplices}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\definecolor{ink}{HTML}{102D3D}
+\definecolor{accent}{HTML}{346473}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{accent}\textbf{Polynomial optimization}\hfill Research manuscript \enspace$\cdot$\enspace December 2026}
+
+\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink} Sharp weighted product shifts\\[2pt] on simplices}
+
+\smallskip
+\noindent\textbf{Abstract.}
+We compute the exact quartic leading constant of the Putinar certificate error for a product of any selected barycentric coordinates with a positive polynomial weight and a positive, possibly nonconstant, correction. It is a maximum of explicit ratios on codimension-two faces. In the radial subclass we further study weights vanishing at the far endpoint. For endpoint multiplicity at least two the exact large-order spectral cutoff still holds and gives fractional corrections. At a simple endpoint zero the same local radial construction fails; a criterion from the first result exhibits an open family where the candidate itself is infeasible.
+
+\section{The weighted product constant}
+Use the probability simplex in \(p\ge3\) barycentric coordinates \(x_i\ge0\), \(\sum_i x_i=1\), with its ordinary quadratic module on the individual generators \(x_i\). Write \(\Q_n\) for the truncation at whole term degree \(n\), using any affine coordinate system on the simplex. Fix a set \(J\subseteq\{1,\ldots,p\}\) of at least two coordinates, \(V=\prod_{j\in J}x_j\), and fixed real polynomials \(F,P\) strictly positive on the closed simplex. Let \(E_n=\inf\{\varepsilon\ge0:VF+\varepsilon P\in\Q_n\}\).
+
+\begin{theorem}\label{product}
+With the conventions above, the leading constant is
+\begin{equation}\label{faces}
+ \lim_{n\to\infty} n^4 E_n=\frac{M}{16},
+ \qquad M=\max_{\substack{i<j\\i,j\in J}}\ 
+                 \max_{\substack{x_i=x_j=0\\x\text{ in the simplex}}}
+          \frac{F(x)}{P(x)}
+          \prod_{\ell\in J\setminus\{i,j\}}x_\ell .
+\end{equation}
+\end{theorem}
+
+For the full triangle product \(xyz\), \(M=\max_{a\text{ a vertex}} F(a)/P(a)\).
+This result allows arbitrary positive \(F,P\), not only radial ones. It is an explicit first-order limit, not an exact finite-degree formula. Goel's slice \cite[Conjecture 5.2]{goel} already identifies the unweighted candidate Hessian. The unweighted exact transfer in \cite{transfer} supplies our principal localization and residual bounds. The general variational limit for individual generators \cite{limits} and the quartic order bounds of \cite{tb} are also prior. The point here is the explicit weighted ratio, with a nonconstant shift \(P\) and a controlled transfer of the exact two-coordinate cost.
+
+\section{Restriction gives the lower bound}
+Fix a pair \(i,j\in J\) and a point \(a\) of their common face with
+\(A=F(a)\prod_{\ell\in J\setminus\{i,j\}}a_\ell>0\).
+Restrict to the affine triangle \(x_i=x,\ x_j=y,\ x_\ell=a_\ell(1-x-y)\) otherwise.
+The generators restrict to nonnegative multiples of the three barycentric generators, so the degree cap is preserved. The restricted objective has the form \(xyK(x,y)\) with \(K(0,0)=A\), and the restricted shift profile \(P_s\) satisfies \(P_s(0,0)=P(a)\).
+
+We use the corner normalization in the band-limited extraction of \cite[\S3]{triangle}. Along certificates with \(n^4E_n\to L<\infty\), lift by squaring the spherical coordinates near this vertex, and use \(x=u^2/n^2,\ y=v^2/n^2\). The squared norm of the vector of square factors, multiplied by \(n^4\), tends on compact sets to \(A u^2v^2+L P(a)\). The character blocks are even-even, odd-even, and even-odd as in \cite{triangle}. The same equicontinuity and spectral estimates apply: on the full triangle \(xyK\) is bounded by a constant times \(xy\), and \(P_s\) is bounded. Thus along a unit great circle at speed \(1/n\) the scaled vector has the same \(O((1+|u|+|v|+|t|)^2)\) bound and frequencies in \([-1,1]\); the Gram extraction supplies the same unit-disk spectral constraint in the limit. One can use odd budgets here: once the target has degree at most the preceding odd cap, the top homogeneous terms of free squares in an even cap vanish, so that cap adds nothing. By \cite{triangle,five}, the unit-bandwidth cost of \(u^2v^2\) is \(1/16\). Dividing by \(A\) yields \(L P(a)/A\ge1/16\). Infinite lower limits need no estimate. Taking the maximum over the selected faces gives the asserted lower bound.
+
+\section{A localized upper bound}
+Use the coordinate split from \cite[\S4]{transfer}. For a large fixed integer \(b\), write
+\begin{gather*}
+ x=h_b(x)+x a_b(x)+(1-x)s_b(x),\\
+ h_b(x)=x[1-(1-x)^{2b+1}],\quad
+ a_b(x)=(1-x)^{2b+2},\quad
+ s_b(x)=x^2(1-x)^{2b}.
+\end{gather*}
+The three scalar multipliers are univariate SOS. In the expansion of \(V\), the principal terms have two \(a_b\) factors and the pair product \(x_i x_j\). Put
+\[
+ B_b=\sum_{\substack{i<j\\i,j\in J}}
+          a_b(x_i)a_b(x_j)\prod_{\ell\in J\setminus\{i,j\}}h_b(x_\ell).
+\]
+For odd \(m\) let \(u=b_m^{\mathrm{tri}}\) be the exact triangle shift for \(xy\) at cap \(m\) from \cite{five}, so \(u\sim1/(16m^4)\). The split and the nonprincipal estimates of \cite[\S\S2,4--5]{transfer} give
+\begin{equation}\label{localized}
+ V+u B_b+\rho_m\in\Q_{m+O_b(1)},\qquad
+ 0\le\rho_m\le C_J(u/b+m^{-6}).
+\end{equation}
+For clarity, each principal term lifts the triangle certificate because \(1-x_i-x_j\) is a sum of the other generators, and its SOS multiplier costs only a fixed degree. Terms with at most one selected linear multiplier already belong to the module. For the rest, \cite[\S5]{transfer} gives compensation \(C_J(\delta^2/b+\delta^3)\) at budget \(4|J|s+O_b(1)\) with \(\delta\asymp s^{-2}\) in the source's normalization. Take \(s=\lfloor m/(4|J|)\rfloor\). The arguments only use affine combinations \(1-x_i,1-x_i-x_j\) of the individual generators and work unchanged if a selected coordinate is the original slack.
+
+We also have
+\begin{equation}\label{envelope}
+ \limsup_{b\to\infty}\max \frac{F B_b}{P}\le M.
+\end{equation}
+Along a subsequence of maximizing points converging to a point of the simplex, a summand can survive only if exactly its two selected coordinates tend to zero: the \(a_b\) factors decay away from zero and \(0\le h_b(t)\le t\). At most one pair survives, and its limiting upper bound is the corresponding face value in \eqref{faces}.
+
+\paragraph{Insertion of \(F\).}
+Fix \(\eta>0\). Choose \(b\) large enough using \eqref{envelope} and \(C_J/b\), and then \(m\) large. For a fixed sufficiently small \(c_*\ge0\) put \(B=B_b+c_*\), so that
+\[
+ V+uB\in\Q_{m+O_b(1)},\qquad F B/P\le M+\eta/3 ;
+\]
+here \(c_*\) dominates \(\rho_m/u\) for large \(m\). The polynomial \(B\) is SOS.
+
+Choose \(A>\max F\) and \(w=1-F/A\); then \(0\le w<\lambda<1\) on the simplex for some fixed \(\lambda\). The fixed strictly positive polynomials \(\lambda^2-w^2\) and \(1-V^2\) have fixed-degree Putinar certificates. For every \(j\ge1\), the polynomials \(\lambda^j-w^j\) and \(\lambda^j-Vw^j\) have certificates of degree \(O(j+1)\), since
+\[
+ \lambda^{2j}-V^2w^{2j}
+ =(1-V^2)\lambda^{2j}+V^2(\lambda^2-w^2)
+                           \sum_{i=0}^{j-1}\lambda^{2(j-1-i)} w^{2i}.
+\]
+Add \((\lambda^j-Vw^j)^2\) and divide by \(2\lambda^j\); omit the \(1-V^2\) term for the first inequality.
+
+Let \(S_q\) be the degree \(q\) truncation of the binomial series for \(\sqrt{1-w}\). As in \cite[\S3]{transfer},
+\(A S_q(w)^2-F=A\sum_{j=q+1}^{2q}c_jw^j\), with \(c_j\ge0,\ \sum c_j\le1\).
+Put \(t_q=A\lambda^{q+1}\). The preceding identities give
+\[
+ F+t_q-A S_q(w)^2,\qquad VF-A S_q(w)^2 V+t_q
+        \quad\in\Q_{O(q+1)} .
+\]
+Multiply the certificate of \(V+uB\) by the SOS \(A S_q(w)^2\) and add the second inequality.
+The result is \(VF+uA S_q(w)^2 B+t_q\) at budget \(m+O_b(1)+O(q+1)\).
+For a small fixed \(\delta>0\), \((M+2\eta/3)P-FB-\delta B>0\) on the simplex. A fixed certificate for it, plus multiplication of the first inequality by \(B\) with \(t_q\le\delta\), makes
+\((M+2\eta/3)P-A S_q(w)^2 B\) feasible at \(O(q+1)\).
+For \(t_q/u\) sufficiently small, also \(\eta uP/3-t_q\) has a fixed-degree certificate, by using a fixed strict bound \(P\ge c>0\) and a certificate of \(P-c\).
+Hence \(VF+(M+\eta)uP\) is feasible at budget \(m+O_b(1)+O(q+1)\).
+Take \(q\) a sufficiently large fixed multiple of \(\log n\), so \(t_q=o(n^{-4})\), and take \(m\) the largest odd integer below \(n-C\log n\) for a large enough fixed \(C\). Then \(n^4u\to1/16\) and these certificates fit. Let \(\eta\downarrow0\) to finish Theorem~\ref{product}.
+
+\section{Radial weights vanishing at the endpoint}
+Use the angular quadratic \(q=h^2-\|\sum_i x_i v_i\|^2\) and the vector hypotheses of \cite{radial}. Normalize \(P(0)=W(0)=1\), with fixed \(P>0\), \(W\ge0\) on \([0,1]\). Suppose \(W\) has a zero of order \(s\ge1\) at \(1\); set \(w_s=\lim_{h\uparrow1} W(h)/(1-h)^s>0\).
+Use odd full degree \(n\) and the spectral quantities of \cite{global}.
+In particular \(\tau(U)=(2\pi)^{-1}\int_0^1 \log U(h)/(h^{3/2}\sqrt{1-h})\,dh\), allowing its integrable endpoint singularity. Let \(2m_j\) be the multiplicities of the interior zeros, \(a=\max(s,m_j)\), and \(L_n=2n-2+\tau(P)+\tau(W)\).
+Let \(\varepsilon_n\) be the least shift in \(Wq+\varepsilon P\).
+
+\begin{theorem}\label{endpoint}
+If \(s\ge2\), the paired root criterion of \cite{radial} is exact at all sufficiently large odd \(n\) and its paired even cap. In particular \(\varepsilon_n=4L_n^{-4}+o(L_n^{-5})\), with a convergent expansion in a fixed fractional power of \(1/L_n\). For \(a\ge3\),
+\begin{equation}\label{frac}
+ \varepsilon_n=4L_n^{-4}-2^{4+1/a}C L_n^{-5-2/a}+o(L_n^{-5-2/a}).
+\end{equation}
+Here \(C\) sums the interior contributions of half-multiplicity \(a\) as in \cite[\S6]{global}, and includes
+\[
+ C_{\rm end}=(P(1)/w_s)^{1/(2s)}\csc(\pi/(2s))
+\]
+if \(s=a\). For \(s=1\), the paired root equation still has a unique eventual candidate, but the specific one-variable residual required for the original radial lift is negative at an exterior real argument. This last statement is an obstruction to the lift, not a general claim of nonmembership.
+\end{theorem}
+
+\paragraph{The extra small roots.}
+Put \(D=\max(\deg P,\deg W+2)\), \(d=\deg P\), and \(r=y^{-1/4}\) for the spectral test at \(P+yWq\). After removing \((1-w^2)^{n-D}\) the even spectral polynomial is \(F_0(w)+yw^4J_0(w^2)\), as in \cite{global}. It has full degree \(2D\) since \(P(1)>0\), but after division by \(y\) its limit has degree \(2D-2s\). Thus \(2s\) roots escape to infinity, giving \(s\) small stable reciprocals \(b=-1/w\).
+Near \(b=0\), the root equation is
+\[
+ r^4 P(1/(1-b^2)) + (1/(1-b^2))^2 W(1/(1-b^2))=0 .
+\]
+Scale \(b=r^{2/s}v\) and divide by \(r^4\). The limiting simple roots satisfy
+\(v^{2s}=(-1)^{s+1}P(1)/w_s\), with \(s\) in the right half-plane and none purely imaginary. Analytic branches in \(r^{2/s}\) give exactly these choices. If \(s\) is even they are all nonreal; if \(s\) is odd there is one positive real branch, with the others conjugate pairs. The sum of these \(s\) roots to leading order is \(C_{\rm end}r^{2/s}\): their angles are \((j-(s-1)/2)\pi/s,\ 0\le j<s\). The two large reciprocals and the bounded nonzero ones are unchanged from \cite{global}.
+
+Let \(T\) and \(K\) be the sum and product of the large conjugate pair, and \(R(r)\) the sum of the other stable reciprocals. Positive regularization of \(W\) as in \cite{global} gives \(R(0)=D-2+\tau(W)\), since the new zero reciprocals contribute nothing in the limit and the log singularity at \(1\) is integrable against \((1-h)^{-1/2}\). Thus the equation \(T-[R(r)-R(0)]=L_n\) has a unique small solution \(r_n\sim1/(\sqrt2 n)\). The large-pair-only argument in \cite{global} excludes other zeros as \(n\to\infty\): bounded \(y\) cannot match the growing sum, and for diverging \(y\) any pair with exactly one large reciprocal is nonreal. Equation inversion, including the extra term of \(R\) found here, gives \eqref{frac} once feasibility holds. As in \cite{global}, the inverse exists analytically in a common fractional parameter.
+
+\paragraph{The missing real-axis region.}
+At the candidate write
+\[
+ B(-w)=(1+w)^{n-D}H_r(w)(1-Tw+Kw^2),\qquad
+ A(-w)=(1-w)^{n-d}A_P(-w).
+\]
+The factor \(H_r=H_f H_e\) is split into the finite-nonzero and the small reciprocals. Define \(G=(B(-w)-A(-w))/w^3\). The local log-ratio comparison of \cite{global} applies unchanged: reciprocals in \(H_r\) are uniformly bounded, yielding positivity near zero and \(G(0)\sim4n^3/3\). The compact real regions away from zero have the same exponential comparisons, and the far positive region gives \(B(-w)>0>A(-w)\) since \(P(1)>0\). It remains to compare on \(w=-t\) with \(t\ge R_0>1\).
+
+Take \(R_0\) beyond all real roots of \(H_f(-t)\) uniformly. The sign of \((1-t)^{n-D}H_f(-t)\) is \((-1)^{n-2-s}\).
+For even \(s\) it is negative, and \(H_e(-t)>0\) as a product of conjugate pair factors. Then \(B(t)<0<A(t)\).
+For odd \(s\), the prefactor is positive and \(H_e(-t)\) has exactly one real factor \(1-b_e t\) with \(b_e>0\), the others conjugate. Thus \(B(t)\le0<A(t)\) when \(t\ge1/b_e=O(n^{2/s})\).
+For \(R_0\le t\le1/b_e\), the bound \(|H_r(-t)(1+Tt+Kt^2)|\le C n^2t^D\), together with \(A_P(t)\ge c t^d\), yields
+\[
+ \frac{|B(t)|}{A(t)}
+ \le C'n^2\Big(\frac{t-1}{t+1}\Big)^{n-D}
+ \le C'n^2 e^{-2(n-D)/(t+1)}.
+\]
+For odd \(s\ge3\) this tends uniformly to zero. Hence \(G>0\) everywhere for \(s\ge2\). The angular lift and the derivative-sharpness proof of \cite{global} apply as written, including positivity of the even profile at the negative diagonal node from \(B(w)=B(-w)>0\). This proves the exact cutoff and \eqref{frac}.
+
+\paragraph{Simple terminal zero.}
+For \(s=1\), take \(t=n\). The only small real reciprocal is asymptotic to \(\sqrt{P(1)/w_1}\,r^2\), so \(1-b_e n\to1\).
+The prefactor \((1-n)^{n-D}H_f(-n)\) is positive, \(H_f\) has degree \(D-3\) with nonzero limiting leading magnitude, and the pair factor grows as \(2n^4\).
+Since \((n-1)^{n-D}/(n+1)^{n-d}\sim e^{-2} n^{d-D}\), the ratio \(B(n)/A(n)\) is asymptotic to a positive constant times \(n\). Thus \(G(-n)<0<G(n)\). At \(h=n^2/(n^2-1)>1\), the residual \((1-h)^{n-3}G(n)G(-n)\) needed for the radial lift is negative. This proves the promised obstruction, but by itself not a sharp true-cutoff result.
+
+For the triangle with \(q=4xy\), factor \(W(h)=(1-h)F(h)\) in this simple-zero case. If \(F\) is strictly positive on the closed interval, Theorem~\ref{product} gives the actual leading error \(\max(1,F(1)/P(1))/(4n^4)\) in normalized units. The paired candidate from the origin alone gives \(1/(4n^4)\), so it is infeasible for all sufficiently high odd \(n\) whenever \(F(1)>P(1)\). This is a true nonmembership conclusion in that open class. In the balanced unweighted \(xyz\) example, the strict finite discrepancy of \cite{cubic} instead uses the centroid.
+
+\paragraph{An endpoint example.}
+For \(P=1,\ W=(1-h)^s,\ s\ge3\), \(\tau(W)=-s\) and the only contribution is \(C=\csc(\pi/(2s))\). Consequently in whole degree units the true error is
+\[
+ \frac1{4n^4}+(1+s/2)n^{-5}
+ -\frac{2^{-1-1/s}}{\sin(\pi/(2s))}\, n^{-5-2/s}
+ +o(n^{-5-2/s}).
+\]
+Goel's weighted triangle slices \cite[Conjecture 5.2]{goel} give an earlier occurrence of these objectives and their order bounds; the precise correction and the comparison distinguishing endpoint multiplicities are separate.
+
+\paragraph{Disclosure.}
+OpenAI AI systems contributed to the mathematical arguments, drafting, and two separate internal checks of the proof components. This is a paper proof; no Lean formalization or journal peer review is claimed. It does not give a general finite formula at simple endpoint zeros.
+
+\begin{thebibliography}{9}
+\bibitem{goel} D. Goel. \emph{Where Schm\"udgen Needs Degree 2, Putinar Can Need Unbounded Degree}.
+\href{https://hexagonmath.org/pdf/2612.00320v2}{Hexagon:2612.00320v2}.
+\bibitem{tb} A. Taveira Blomenhofer et al. \emph{Optimal degree bounds for sum-of-squares representations}.
+\href{https://arxiv.org/html/2610.24638v1}{arXiv:2610.24638v1}.
+\bibitem{transfer} \emph{Exact reduction of simplex product degree constants to a triangle}.
+\href{https://github.com/bilbillm/math/tree/main/frontier-archive/06-simplex-transfer}{Archive No.\ 06}.
+\bibitem{triangle} \emph{A sharp limit for Putinar certificates at the triangle corner}.
+\href{https://github.com/bilbillm/math/tree/main/frontier-archive/07-triangle-limit}{Archive No.\ 07}.
+\bibitem{limits} \emph{Quartic limits and power gaps for Putinar certificates}.
+\href{https://github.com/bilbillm/math/tree/main/frontier-archive/08-putinar-limits}{Archive No.\ 08}.
+\bibitem{five} \emph{Sharp certificates on a simplex: five squares for the product of two coordinates}.
+\href{https://github.com/bilbillm/math/tree/main/frontier-archive/13-simplex-five-squares}{Archive No.\ 13}.
+\bibitem{radial} \emph{A spectral root criterion for radial Putinar certificates}.
+\href{https://github.com/bilbillm/math/tree/main/frontier-archive/22-radial-root-criterion}{Archive No.\ 22}.
+\bibitem{cubic} \emph{A three-corner obstruction for the triangle product}.
+\href{https://github.com/bilbillm/math/tree/main/frontier-archive/23-triangle-product}{Archive No.\ 23}.
+\bibitem{global} \emph{Global weights and fractional corrections in a Putinar hierarchy}.
+\href{https://github.com/bilbillm/math/tree/main/frontier-archive/24-weighted-radial-limits}{Archive No.\ 24}.
+\end{thebibliography}
+\end{document}

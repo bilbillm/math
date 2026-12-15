@@ -1,0 +1,522 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,top=24mm,bottom=24mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{Ink}{HTML}{14263C}
+\definecolor{Marine}{HTML}{00645F}
+\definecolor{Dim}{HTML}{34566B}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=Marine,linkcolor=Marine,
+ pdftitle={Gcd screens and exact small-prime profiles in B22},
+ pdfauthor={AI-assisted research draft},
+ pdfsubject={Analytic number theory, pointwise estimates, arithmetic restrictions}}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.8pt plus .35pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.7pt}\setlength{\parskip}{0pt}}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2ex \@plus -.4ex \@minus -.25ex}{.65ex \@plus .1ex}%
+  {\normalfont\sffamily\Large\bfseries\color{Ink}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.7ex \@plus -.25ex \@minus -.25ex}{.45ex \@plus .2ex}%
+  {\normalfont\sffamily\large\bfseries\color{Marine}}}
+\makeatother
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\allowdisplaybreaks[2]
+\renewcommand{\labelitemi}{\(\bullet\)}
+\makeatletter
+\def\ps@bnote{
+\def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\fontsize{8.1}{10}\selectfont\color{Marine}\bfseries B22\quad /\quad ANALYTIC NUMBER THEORY\hfil\color{Dim}\mdseries NOTES 52 + 53\quad /\quad 15 DEC 2026}\vskip 5.2pt\color{Dim!50}\hrule height 0.42pt}}
+\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{Dim!50}\hrule height 0.42pt\vskip 6pt\hbox to \textwidth{\sffamily\fontsize{8.1}{10}\selectfont\color{Dim}AI-assisted research draft\quad /\quad Gcd screens and exact small-prime profiles\hfil\thepage}}}
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{bnote}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{17pt}
+\begin{document}
+{\noindent\fontsize{20.74}{25.8}\selectfont\bfseries\color{Ink}A simultaneous gcd screen for the\\[.12em]two B22 deep coefficients\par}
+\vspace{.35em}
+{\noindent\small\sffamily\color{Dim}Research note 52\quad / \quad15 December 2026\quad / \quad AI-assisted research draft\par}
+\vspace{.7em}
+\noindent{\bfseries\color{Marine}Abstract.}
+The equation \(ap+bl=n\), for primes larger than the labels, forces \((a,b)=(a,n)=(b,n)\). In the original deep sums the equation is \textbf{not} imposed. We show that every off-diagonal class can nevertheless be discarded, with a power saving even after choosing different gates and summing absolute class errors. On the nontrivial diagonal the moving-window exponent reaches every value below one. No hypothesis on zeros is needed.
+\par\vspace{.35em}
+\subsection{1. The screen and the window bounds}
+
+Take a sufficiently large even integer \(n\), and put \[
+ L=\log n,\quad U=\lfloor n^{1/16}\rfloor,\quad Q=\lfloor n^{1/3}\rfloor,
+ \qquad \alpha(a)=-\sum_{d\mid a,\ d\le U}\mu(d).
+\] The labels are integers \(n^{1/4}<a,b\le Q\). Write \[
+  \mathfrak c(a,b)=((a,b),(a,n),(b,n)),\qquad
+  \mathcal C=\{(g,h,k): 1\le g,h,k\le Q,\ h\mid n,\ k\mid n\}.
+\] Parentheses within a component denote gcd. Write \(g^\circ=(g,g,g)\) and call these classes diagonal. A gate \(\mathcal B\) consists of three arbitrary intervals \[
+                 a\in A,\qquad b\in B,\qquad \log(b/a)\in I .
+\] All endpoint conventions are allowed. The intervals may depend on both \(n\) and the class, and can be clipped to the possible ranges. Use \(\sum_{\mathfrak c,\mathcal B}\) for the sum over label pairs of the given class subject to this gate. Put \[
+ P_{\mathfrak c}(\mathcal B)
+   =\sum_{\mathfrak c,\mathcal B}\alpha(a)\alpha(b)
+      \sum_{\substack{p,l>U\ {\rm prime}\\ap+bl=n}}\log p\log l .
+\] As in Note 51 set \(H=256Q\lfloor\log_2(n+2)\rfloor^2\), \(e(t)=\exp(2\pi it)\), and \[
+ W_n=\bigcup_{\substack{1\le s\le Q\\ r\bmod s}}^*
+       \{\theta\in\mathbb T:\|\theta-r/s\|\le H/(sn)\},
+ \qquad J_n(m)=\int_{\mathbb T\setminus W_n}e(m\theta)\,d\theta .
+\] Use reduced fractions and probability measure on the circle. Define \[
+ D_{\mathfrak c}^R(\mathcal B)=
+ \sum_{\mathfrak c,\mathcal B}\alpha(a)\alpha(b)
+ \sum_{\substack{i,j>U\\ai,bj\le n}} R(a,i)R(b,j)J_n(ai+bj-n)
+\] with the offset zero included. The two choices are \[
+ \begin{aligned}
+ \Lambda(a,i)&=\Lambda(i),\\
+ V(a,i)&=(\mu_{>d_a}*\Lambda_{>d_a}*{\bf1})(i),\qquad
+ d_a=\left\lfloor\sqrt{U\lfloor n^{111/256}\rfloor/a}\right\rfloor ,
+ \end{aligned}
+\] using Dirichlet convolution and strict truncation. The original separated gate uses both components of \(|\log(b/a)|>(1+L)^{3/50}\), with no further label cuts.
+
+The following signed mean uses the same divisor formula for \(\alpha\) on \textbf{all} integers, including zero. Take an average over one full period, for example modulo \([n,1,2,\ldots,U]\), where brackets denote lcm. For each \(p,l\) let \(I_{p,l}\) be the real \(x\in[1,n-1]\) for which \(a=x/p,\ b=(n-x)/l\) pass the label ranges and \(\mathcal B\). Put \[
+ \begin{aligned}
+ \mathcal R_g&=\operatorname{avg}_x\,
+       {\bf1}_{(x,n)=g}\alpha(x)\alpha(n-x),\\
+ \mathcal G(\mathcal B)&=
+   \sum_{p,l>U\ {\rm prime}}\frac{\log p\log l}{pl}
+                         |I_{p,l}|.
+ \end{aligned}                                                     \tag{1}
+\] The bars inside the second line mean real length, without a gcd or integrality test. In particular \(\mathcal G\ll nL^4\). Write \(X\lesssim Y\) for \(X\ll_\epsilon n^\epsilon Y\) for every fixed \(\epsilon>0\).
+
+\textbf{Theorem 1 (simultaneous transfer).} For either \(R=\Lambda,V\), put \(M_{g^\circ}(\mathcal B)=\mathcal R_g\mathcal G(\mathcal B)\) and \(M_{\mathfrak c}=0\) otherwise. Then \[
+ \sum_{\mathfrak c\in\mathcal C}\sup_{\mathcal B}
+ \left|D_{\mathfrak c}^R(\mathcal B)-P_{\mathfrak c}(\mathcal B)
+                               +M_{\mathfrak c}(\mathcal B)\right|
+                                  \lesssim n^{599/600}.          \tag{2}
+\] Consequently \[
+ \begin{aligned}
+ \sum_{\mathfrak c\ {\rm off\ diagonal}}\sup_{\mathcal B}
+                      |D_{\mathfrak c}^R(\mathcal B)|
+                           &\lesssim n^{599/600},\\
+ \sum_{\mathfrak c\in\mathcal C}\sup_{\mathcal B}
+      |D_{\mathfrak c}^R(\mathcal B)-P_{\mathfrak c}(\mathcal B)|
+                  &\ll n\exp(-cL^{3/5}(\log L)^{-1/5})
+ \end{aligned}                                                     \tag{3}
+\] for some absolute \(c>0\). The first line includes \textbf{all} \(g\nmid n\). The second line does not hide \(n^{o(1)}\) in its estimate.
+
+\textbf{Theorem 2 (the nontrivial diagonal).} For \(0\le w\le L\), \[
+ \sum_{\substack{g\mid n\\1<g\le Q}}\ 
+  \sup_{\mathcal B:\ |I|\le w}
+    \left(|P_{g^\circ}(\mathcal B)|+
+          |D_{g^\circ}^\Lambda(\mathcal B)|+
+          |D_{g^\circ}^V(\mathcal B)|\right)
+                   \ll n(1+w)L^{-1+o(1)} .                       \tag{4}
+\] Here \(L^{o(1)}\) allows every fixed positive exponent loss. If the two label intervals must each lie in a single dyad, the bound is \(nL^{-2+o(1)}\), even if the dyads vary with \(g\). For any fixed \(\theta>0\), the terms of (4) with \[
+       g>\exp(\theta(\log L)^2)
+                  \quad\text{or}\quad P^+(g)>L^{1+\theta}         \tag{5}
+\] have sum \(o(n)\) even for \(w=L\). Here \(P^+\) is the largest prime factor.
+
+Thus for the \textbf{original} deep coefficients the noncoprime-label part \((a,b)>1\), including the even-even part on its own, is \(o(n)\) on arbitrary windows of length \(L^\eta\) with any fixed \(\eta<1\). Indeed take the desired classes in (3)--(4); on the diagonal for even \(n\) the parity of both labels is that of \(g\). In particular this transfers the physical even-even conclusion of Note 50 to the deep coefficients. On the entire separated region only the diagonal outside (5) need be kept. This still includes \(1^\circ\) and, for example, \(2^\circ\). No \(o(n)\) estimate is asserted for their full signed sum.
+
+\subsection{2. Expansion and the high denominators}
+
+We use the estimates and conventions of Note 51, restating the changes needed to avoid losses from the number of classes. Choose all gates independently. For (2) we may sum with any complex phases \(\xi_{\mathfrak c}\) of modulus at most one, by duality. All bounds will be independent of these choices. Put \([j,k]=\operatorname{lcm}(j,k)\). For a class \((g,h,k)\) expand its indicator as \[
+ \sum_{\substack{v\le Q,\ g\mid v\\h\mid t\mid n,\ k\mid u\mid n}}
+  \mu(v/g)\mu(t/h)\mu(u/k)\,
+          {\bf1}_{[v,t]\mid a}{\bf1}_{[v,u]\mid b}.               \tag{6}
+\] This is Möbius inversion of the three gcd tests. Call an index \((g,h,k,v,t,u)\) an address and set \(C=[v,t],\ C'=[v,u]\) at that address. Each single label is incident to at most \(n^{o(1)}\) addresses on its own side: on the left \(v\mid a,\ g\mid v\), and the choices of \(h,t,k,u\) cost at most \(\tau(n)^4\); similarly on the right.
+
+Here is the simultaneous version of the comparison step in Note 51, Section 2. For the two endpoints of each ratio gate use binary comparisons between clipped integers depending on the left and right label separately. Fix the first differing bit for each comparison. On each side sum over incident addresses passing the separate tests, including the required bit values. Multiply by independent fair signs indexed by the address and the two preceding binary prefixes, using the \textbf{same} signs on both sides. Put the phase and the coefficients of (6) on the left. Averaging the product identifies both the address and the prefixes. Each of the two multipliers has size \(n^{o(1)}\), and there are only \(O(L^2)\) pairs of bit positions. Upper endpoints can use reversed comparisons; missing endpoints need no comparison. The procedure also works for a selected subset of addresses. It transfers any bound for arbitrary bounded separated label multipliers at cost \(n^{o(1)}\).
+
+In particular the three mixed bounds used in Note 51, Section 8, replace \(D^V\) by \(D^\Lambda\) at total cost \(\lesssim n^{255/256}\). Prime powers of exponent at least two and primes at most \(\sqrt n\) on either side can be discarded at cost \(\lesssim n^{11/12}\) by the Parseval argument there and in Section 2 of that note. This applies to \(P\) as well, using the full circle. The remaining difference \(P-D\) is the integral over \(W_n\) with the actual large primes and their logarithmic weights.
+
+Use the parameters \[
+         \lambda=1/150,\quad \kappa=1/120,\quad
+         T=n^\kappa,\quad M=2^{\lfloor\kappa\log_2 n\rfloor}.
+\] The high denominators \(s/(s,n)\ge n^\lambda\) cost \(\lesssim n^{1-\lambda/4}=n^{599/600}\). Indeed Note 51, Sections 3--4, permits arbitrary separated label weights of size \(n^{o(1)}\) here. In that proof the exceptional common-divisor split at \(n^{1/60}\) is unchanged. For the remaining components, (11) there follows with right side \(O(n^{-\lambda})\), since its bound for the product after division by \(r_0=s/(s,n)\) is \(O(r_0^{-1}+n^{-1/15})\). The same interpolation and summation give the claimed exponent. This is applied after simultaneous separation, not once per address.
+
+\subsection{3. Low denominators: thin projections}
+
+The low set \(\mathcal D\) has at most \(\tau(n)n^\lambda\) elements, and the union of its arcs has measure \(\lesssim n^{1/3-1+\lambda}\). Work in one pair of label dyads of lower ends \(A_0,B_0\), clipping by the label intervals. For a single label put \(P_a(\theta)=\sum_{\sqrt n<p\le n/a}
+(\log p)e(ap\theta)\), with primes in the sum. On the low arcs at one denominator \(s\), Note 51, (13), says \[
+       \|P_a\|_{2,s}^2\lesssim n(a,s)/a^2 .                     \tag{7}
+\] Indeed after multiplying the frequency by \(a\) the distinct arc centers have separation at least \(1/s\), multiplicity at most \((a,s)\), and the Jacobian is \(1/a\).
+
+Suppose that we have paired subsets of the two dyads, indexed by addresses and possibly cells within each address. Suppose each left subset has at most \(O(A_0/K)\) labels and each label lies in at most \(n^{o(1)}\) of these subsets. Allow independent multipliers of modulus \(n^{o(1)}\) for the labels of each subset. The sum of the squared \(L^2\) norms of all its left waves on the low arcs is \[
+ \lesssim \frac{A_0}{K}
+       \sum_{s\in\mathcal D}\sum_{A_0\le a<2A_0}\frac{n(a,s)}{a^2}
+                 \lesssim n^{1+\lambda}/K .                     \tag{8}
+\] This uses Cauchy on each subset and \(\sum_{a<2A_0}(a,s)\le2A_0\tau(s)\). With the analogous right assumption at \(K'\), the sum of absolute paired integrals costs \(\lesssim n^{1+\lambda}/\sqrt{KK'}\). The exact ratio tests can still be imposed by binary comparison within each pair: the multipliers were independent on every subset, and the number of comparison levels is polylogarithmic.
+
+First discard the addresses with \(CC'>T^2\). Group \(C,C'\) in dyads with lower ends \(K,K'\). The multiples of \(C\) in the left dyad have count \(O(A_0/K)\) if nonempty, and likewise on the right. The incidence condition holds by (6), and \(KK'>T^2/4\). Thus (8) bounds this whole operation by \(\lesssim n^{1+\lambda-\kappa}=n^{599/600}\).
+
+On each remaining address apply the subdivision of Note 51, Section 5, to the ratio test with \(M\) equal relative subdivisions at the last level. There are \(O(M)\) accepted rectangles and at most \(O(M)\) undecided cells. Each terminal row or column meets \(O(1)\) undecided cells within that address: the relevant straight boundaries \(b=ca\) have slopes comparable to \(B_0/A_0\) when meeting the dyads. Exact endpoints are allowed, using disjoint half-open subdivisions. For all the undecided cells together use (8) at \(K=K'=M\), keeping \(C\mid a,\ C'\mid b\) in the subsets. The bounded projection multiplicity within each address combines with the incidence bound over addresses. This gives the same error as above.
+
+\subsection{4. Resonance and exact diagonal support}
+
+We now have \(CC'\le T^2\), so \(v\le T\) and \(C,C'\le T^2\). On each accepted rectangle, the left labels have weight \[
+ \alpha(a){\bf1}_{C\mid a}
+       =-\sum_{d\le U}\mu(d){\bf1}_{[d,C]\mid a}.
+\] After collecting equal lcms this is a divisor weight of length at most \(UC\le n^{1/16+2\kappa}<n^{1/10}\) with coefficients of size \(n^{o(1)}\). The bound follows since \(d\mid[d,C]\). At a reduced fraction of denominator \(s\in\mathcal D\) the resonance and the uniform error in Note 51, (14), are \[
+ \eta_{s,C}=-\sum_{\substack{d\le U\\s\mid[d,C]}}
+                         \frac{\mu(d)}{[d,C]},\qquad
+  |\eta_{s,C}|\lesssim\frac1{[s,C]},\qquad
+  |\text{error}|\lesssim n^{13/16} C .                            \tag{9}
+\] The multiplier of \(\eta_{s,C}\) is the \textbf{unweighted-label} wave \(T_I(\beta)\) of that note for the accepted interval; its absolute integral in \(\beta\) is \(\lesssim n^{1/12}\). Use the corresponding assertion with \(C'\) on the right. There are \(\lesssim T\) retained addresses since \(v\le T\) and \(g\mid v\). Therefore the error-error terms cost \[
+ \lesssim M T^3 n^{1/3-1+\lambda+13/8}
+             \lesssim n^{599/600}.
+\] For the cross terms use \(s|\eta_{s,C}|\lesssim1\) and \(C,C'\le T^2\). The cost is \(\lesssim M T^3 n^{\lambda+13/16+1/12}\lesssim n^{599/600}\).
+
+Write \(c_s(n)=\sum_{r\bmod s}^* e(nr/s)\). The scalar coefficients in Note 51, (17), obey the joint estimate \[
+ \sum_{\rm retained\ addresses}|\eta_{s,C}\eta_{s,C'}|
+       \lesssim\sum_{v\le T}[s,v]^{-2}\lesssim s^{-2}.           \tag{10}
+\] For the last inequality group by \((s,v)\) and sum inverse squares. Thus their absolute sum after multiplication by \(|c_s(n)|\) is \(\lesssim1\), with tail \(\lesssim Y^{-1}\) over \(s>Y\). This uses \(|c_s(n)|\le\sum_{d\mid s,\,d\mid n}d\) and summation over multiples of \(d\).
+
+For precision, the real-volume argument of Note 51, Section 7, now runs in the following order.
+
+\begin{itemize}
+\tightlist
+\item
+  Within the low set discard \(s>n^{1/16}\) at total cost \(\lesssim Mn^{15/16}\) by (10), using full-period Parseval on each unweighted-label wave pair.
+\item
+  On the retained denominators truncate the integral at \(|\beta|\le n^{-1+1/16}\), replace integer labels by real intervals and extend the resulting integral to the line. The three costs per rectangle before the scalar coefficient are \(\lesssim n^{15/16}, n^{3/4+2/16}, n^{15/16}\), respectively, as proved there. In the first bound the \(n^{3/4}\log n\) cross term from (15) there is absorbed. Thus (10) again suffices even with the factor \(M\). Fourier inversion gives the volume in (1) restricted to the accepted rectangle and primes above \(\sqrt n\).
+\item
+  Restore the volume of the undecided cells, at cost \(\lesssim n/M\) by the linear ratio-strip bound there, and restore smaller primes at cost \(\lesssim n^{5/6}\). For each address these estimates are against the scalar coefficients; (10) controls their total. Sum the disjoint rectangles and dyads before extending the scalar sum to \textbf{all} \(s\). The missing denominators satisfy \(s\ge n^\lambda\), so extension costs \(\lesssim n^{1-\lambda}\), with no factor \(M\).
+\end{itemize}
+
+Consequently the retained expression for \(P-D\) is, up to the claimed error, (6) with its pair of indicators replaced by \(\mathcal G(\mathcal B)\) times \[
+ R(C,C')=\sum_{s\ge1}c_s(n)\eta_{s,C}\eta_{s,C'}
+   =\operatorname{avg}_x\alpha(x)\alpha(n-x)
+                        {\bf1}_{C\mid x}{\bf1}_{C'\mid n-x}.     \tag{11}
+\] The gates, class phases and Möbius coefficients of (6) are understood, not an extra factor \(\alpha(a)\alpha(b)\). The average is over a common period. The equality is the ordinary congruence-density identity: for moduli \(j,j'\) the numerator of the density over \(jj'\) is \(\sum_{s\mid(j,j')}c_s(n)=(j,j'){\bf1}_{(j,j')\mid n}\). The same identity defines \(R(C,C')\) for any addresses, including larger ones. In particular it vanishes unless \(v\mid n\).
+
+In (11) we may restore the omitted addresses \(CC'>T^2\) and also extend \(v\le Q\) to all \(v\mid n\), dropping \(v\nmid n\). Indeed the new addresses are \(n^{o(1)}\) in number and satisfy \(CC'>T^2\). For any \(C\le n\), the bound for \(\eta_{s,C}\) in (9) still holds by summing over lcms, and \[
+  \sum_{s\le n^2} s|\eta_{s,C}|^2
+   \lesssim \sum_{j\mid C}\frac{j}{C^2}
+                            \sum_{m\le n^2}\frac1m
+   \lesssim C^{-1}.
+\] Here \(j=(s,C)\), and \(s\le UC\) in the support. Thus by Cauchy \(|R(C,C')|\lesssim(CC')^{-1/2}\), and restoration costs \(\lesssim n/T\). Now every divisor test in (6) is evaluated on \(x,n-x\) in the mean. \textbf{All three gcds equal \((x,n)\)} there, even when this exceeds \(Q\). Möbius inversion gives exactly \(M_{\mathfrak c}\) on the requested classes. This proves (2).
+
+The same gcd equality holds for \(ap+bl=n\) when \(p,l>Q\), since \((a,n)=(a,bl)=(a,b)=(b,ap)=(b,n)\). Terms with a smaller prime have combined absolute cost \(\lesssim n^{2/3}\) by counting positions \(ap\) or \(bl\le Q^2\) and using divisor bounds. This proves the off-diagonal line in (3).
+
+\subsection{5. A total-variation bound for the signed means}
+
+Let \(F=L^{3/5}(\log L)^{-1/5}\). For all \(g\mid n\), inverting \((x,n)=g\) gives \[
+ \mathcal R_g=\sum_{g\mid t\mid n}\mu(t/g)R(t,t).
+\] Indeed \(t\mid x\) and \(t\mid n-x\) are equivalent for \(t\mid n\). We show \[
+                  \sum_{g\mid n}|\mathcal R_g|\ll e^{-cF}.       \tag{12}
+\] For \(t>T\) the estimate \(|R(t,t)|\lesssim1/t\) already suffices. For \(t\le T\) the \(s>n^{1/32}\) terms in (11), summed with multiplicity \(\tau(t)\), are negligible by the same tail calculation as in (10), with \(t\) in place of \(v\).
+
+For \(s\le n^{1/32}\), let \(b\) be the product of the full prime powers in \(s\) whose exponents exceed those in \(t\). The condition \(s\mid[d,t]\) means \(b\mid d\). Unless \(b\) is squarefree, \(\eta_{s,t}=0\); otherwise \((b,t)=1\) and \(bt=[s,t]\). In the latter case \[
+ \eta_{s,t}=-\frac{\mu(b)}{bt}
+      \sum_{e\mid t}\frac{\varphi(e)\mu(e)}e
+        \sum_{\substack{j\le U/(be)\\(j,be)=1}}\frac{\mu(j)}j.
+                                                                    \tag{13}
+\] Indeed put \(d=bm\), expand \((m,t)=\sum_{e\mid m,\,e\mid t}
+\varphi(e)\), then write \(m=ej\).
+
+The inner sum is \(O(e^{-cF})\) uniformly. We give the argument since a divisor-bounded loss in this step would not suffice. Its length is at least \(n^{1/50}\) eventually by \(1/16-1/32-\kappa>1/50\). For any \(X\ge n^{1/100}\) the ordinary sum \(\sum_{j\le X}\mu(j)/j\) is \(O(e^{-cF})\) by the classical Korobov--Vinogradov Mertens bound {[}L{]} and partial summation, using \(\sum_{j\ge1}\mu(j)/j=0\). The latter identity also follows by convergence and taking the right limit of \(1/\zeta(s)\) at one. To impose coprimality to \(be\), convolve the ordinary Möbius function with the indicator of integers supported on primes dividing \(be\). This identity follows prime by prime. For such multipliers \(r\le n^{1/100}\) use the ordinary bound after dividing the length by \(r\); for larger ones use \(O(L)\). At \(\theta_0=1/\log L\), \[
+  \prod_{p\mid be}(1-p^{-1+\theta_0})^{-1}
+           \ll (\log L)^{O(1)}.
+\] Split at \(L^2\), using Mertens' prime reciprocal estimate below the split and \(O(L)\) prime factors above. Thus the harmonic tail in \(r\) gains \(\exp(-L/(100\log L))\) by Rankin. This proves the assertion with a possibly smaller \(c>0\).
+
+By (13) we have \(|\eta_{s,t}|\ll \tau(t)e^{-cF}/[s,t]\). The remaining absolute summation costs only logarithms. Indeed \[
+ \sum_{t\ge1}\frac{\tau(t)^3}{[s,t]^2}
+        \ll\frac{\tau(s)^4}{s^2},\qquad
+ \sum_{s\le n}\frac{\tau(s)^4}s\ll L^{16}.
+\] The first follows by grouping \(t=jm\) with \(j=(s,t)\) and using \(\sum_m\tau(m)^3/m^2<\infty\); the second follows from \(\tau^4\le\tau_{16}\). Use \(|c_s(n)|\le s\). This proves (12) and, by (1)--(2), the second line of (3).
+
+\subsection{6. One marked-row estimate for all diagonal gates}
+
+It remains to estimate the physical sums in (4); (3) then transfers their bounds. We specify how to use the earlier marked-row theorem {[}P{]} simultaneously. In particular, applying it separately for all \(g\mid n\) could cost more than any power of \(L\).
+
+Use the marking of Note 50, Section 3, with \textbf{no} omitted bands. Fix \(0<\varepsilon<1\) small. The bands consist of primes \(p\nmid n\) with \[
+ 2^jL^{\varepsilon/8}<\log p\le 2^{j+1}L^{\varepsilon/8},\qquad
+ 0\le j<\lfloor(1/2-\varepsilon/4)\log_2 L\rfloor.
+\] A label is marked if it has prime factors in \(2k_0\) bands whose indices are pairwise separated by at least three; \(k_0\) is chosen as in Note 31, Sections 2 and 4. Discard records with \(\min(p,l)\le2Q\) at cost \(\lesssim n^{2/3}\) for the union. For the remaining primes \((a,b)=(a,n)=(b,n)\). We claim that the union with at least one marked label costs \(O(nL^{-10})\) after summing with arbitrary phases \(\xi_g\) and arbitrary gates \(\mathcal B_g\). This uses a single simultaneous application per cell of {[}P{]}, not per gcd.
+
+Here are details of the change to the complete-cell proof of Note 31, Section 4. For the left-marked part, allow also an optional unmarked condition on the right. After the same selection of the first \(2k_0\) occupied separated bands, average one prime witness in each and expand \(d\mid a,d\le U\). Select \(k_0\) active witnesses of the same divisibility status in \(d\), with product \(y\). As there write \[
+ a=yr,\quad q=rp,\quad d=y^\iota d_0,\quad
+ b=smj,\quad v'=sjl,\quad e'=sm>U,\quad yq+mv'=n.
+\] Here \(\iota=0,1\) is the membership status; \(e'\) is the complementary-range divisor in \(\alpha(b)=\sum_{e'\mid b,\,e'>U}\mu(e')\). The smooth part \(s\) of \(e'\) uses primes up to \(z=\exp(L^{3/4})\); \(m\) has no such prime and is taken coprime to \(n\). In particular \((y,n)=1\), throughout the \textbf{complete} row as well as at original records. Thus \[
+                          g=(a,n)=(r,n) .                        \tag{14}
+\] The prime tests \(p,l>2Q\) are separate tests on the records. The marked row of {[}P{]} sums over all active \(y\) in the selected bands with the dyadic bump, and all these rough \(m\) in their interval, with weights \(B(q)\mu(m)\beta(v')\). It permits arbitrary such \(B,\beta\) with the squared-norm and supremum bounds of Note 31, (8).
+
+Fix the pattern, bump scale and small multiplicative cell in \(q,r,d_0,m,v',s,j\) as in that proof. Attach to the cell the \textbf{set of all} \(g\) for which it has an admissible witness of class \(g^\circ\) in its assigned gate, outside the exceptional sets and with nonzero bump. In the left record multiply by \(\xi_{(r,n)}\) times membership in this set. This is a single bounded record multiplier. It introduces no condition on \(y\) or \(m\), does not increase the absolute record envelopes, and does not call for one cell per gcd. The cases with right marked and left unmarked use the reversed orientation and the reflected ratio intervals.
+
+For clarity, let \(D_0\) be the large fixed leakage parameter of Note 31, Section 4.2, and \(\Delta=L^{-4D_0}\) the cell log width. At a witness both positions \(x=ap,n-x=bl\) are at least \(nL^{-D_0}\). In the same cell \(mv'=n-x\) varies by a factor \(1+O(\Delta)\), so the logs of \(a,b,d,e',b/a\) vary by \(O(\Delta L^{D_0})\) on solutions. Use a witness of the \textbf{same} recorded \(g\) when checking the gate. Both reconstructed labels are at most \(2Q\) and the prime tests imply that (14) equals the exact gcd on all such solutions. Each original record off the excluded sets retains its own cell; every completed record off these sets and the boundary strips satisfies its original gate.
+
+The only new counting issue is the union of strips with different endpoints for each \(g\). Put \(w_0=O(\Delta L^{D_0})\). For a label endpoint at \(R_g\gg n^{1/4}\), the possible multiples of \(g\) within relative width \(O(w_0)\) number \(O(w_0R_g/g+1)\); each permits \(O(n/R_g)\) positions. The sum over \(g\mid n\) is \(O(nw_0 L^{o(1)}+n^{3/4+o(1)})\). For a log-ratio endpoint, in a dyad pair the number of possible label pairs at exact gcd \(g\) is \(O((A_0/g)(w_0 B_0/g+1))\) if nonempty. Each admits \(O(ng/(A_0B_0))\) positions, giving the same bound on summation by \(\sum_{g\mid n}1/g=L^{o(1)}\). There are \(O(L^2)\) dyad pairs. The fixed divisor thresholds are unchanged. These counts work with all conventions at ties.
+
+The remaining exclusions and envelopes are precisely those of Note 31, (9)--(10) and Section 4.3. In particular the pointwise envelope is \(L^6\tau(x)^5\tau(n-x)^5\), with squared sum \(\ll nL^{C_*}\) independent of \(k_0\); take \(D_0>C_*+100\). The complete-cell coefficients obey \(\sum_q|B(q)|^2\ll(n/Y_0)L^{65}\) for bump scale \(Y_0\), and \(|\beta(v')|\le L^{2(2D_0+2)+2}\). With requested saving \(1000(D_0+1)\) in the squared row estimate before choosing \(k_0\), the \(O(L^{7(4D_0+1)+3})\) cells, scales and patterns cost \(O(nL^{-10})\) in total as claimed.
+
+\subsection{7. Why a common prime improves the exponent}
+
+For a dyad of lower end \(A_0\) let \(R_{A_0}(g)\) be the sum of \(|\alpha(a)|/a\) over the unmarked labels in it divisible by \(g\). We use the following consequence of Note 50, Section 4, with \(G=\exp((\log L)^3)\): \[
+ \begin{array}{ll}
+ R_{A_0}(g)\ll \dfrac{\tau(g)}g L^{-1+O(\varepsilon)+o(1)}
+       & (1<g\le G,\ P^-(g)\le L^{10}),\\[4pt]
+ R_{A_0}(g)\ll \dfrac{\tau(g)}g L &(\text{all }g).
+ \end{array}                                                       \tag{15}
+\] The first estimate is its tiny-prime argument, not the estimate for unrestricted labels. Here \(P^-\) denotes least prime, with \(P^-(1)=\infty\). To see the slight extension explicitly, split \(a=sm\) with \(s\) supported on primes through the top band cutoff \(\exp W,\ W\asymp L^{1/2-\varepsilon/8}\), and \(P^-(m)>\exp W\). The smooth harmonic sum of \(\tau(s)/s\) for \(g\mid s\) is \(\ll \tau(g)L^{\varepsilon/4+o(1)}/g\) by Note 50, (9), and \(s>n^{1/100}\) is negligible there. In the remaining range pair the squarefree divisors with and without the prime \(t=P^-(a)\le L^{10}\). For each divisor of \(s\) not containing \(t\), this gives the absolute signed-window estimate of Note 49, (2), on \(m\) with width \(\log t\le10\log L\). In that estimate \(f(c)\le2\); after division by the dyad length it is at most \[
+         L^{-2+o(1)}(L/W)^2=L^{-1+\varepsilon/4+o(1)}.
+\] This proves the first line of (15). The second follows from the ordinary divisor bound summed over multiples.
+
+For the double-unmarked contribution use the two-residue sieve of Note 31, Section 3. On a fixed label pair of exact gcd \(g\) the weighted prime count is zero unless \(g\mid n\), and otherwise is \(\ll n g L^{o(1)}/(ab)\). Thus for each \(g\mid n,\ g>1\), and any assigned dyad pair, its absolute contribution is bounded by \[
+                       n L^{o(1)} g R_{A_0}(g)R_{B_0}(g).
+\] Only at this step is the exact gcd relaxed to divisibility. We have \[
+ \begin{aligned}
+ \sum_{g\mid n}\tau(g)^2/g&\le L^{o(1)},\\
+ \sum_{\substack{g\mid n\\g>\exp(\theta(\log L)^2)}}\tau(g)^2/g
+                   &\ll L^{-\theta+o(1)},\\
+ \sum_{\substack{g\mid n\\P^+(g)>L^{1+\theta}}}\tau(g)^2/g
+                   &\ll L^{-\theta+o(1)} .
+ \end{aligned}                                                       \tag{16}
+\] For the first two use the Euler product as in Section 5, with Rankin exponent \(1/\log L\) in the second. For the third extract a prime above the threshold; the sum of its possible reciprocals is at most \(O(L^{-\theta})\), since \(n\) has \(O(L)\) prime factors. Set \(P^+(1)=1\).
+
+Use the crude line of (15) for \(g>G\), whose sum of \(\tau(g)^2/g\) is \(O_J(L^{-J})\) for all fixed \(J\) by the same Rankin bound. Use it also for \(P^-(g)>L^{10}\) with \(g>1\), which costs \(O(L^{-9+o(1)})\) in (16). Use the sharp line on all other \(g>1\). This proves the dyadic estimate after choosing \(\varepsilon\) arbitrarily small before \(k_0\). Each \(g\) has only \(O(L(1+w))\) relevant pairs of dyads, with no need to align their locations across classes. Equations (15)--(16) and the simultaneous marked estimate give (4), and give \(o(n)\) on (5) by making the exponent loss smaller than \(\theta\). This proves Theorem 2.
+
+\subsection{Sources and scope}
+\begingroup\raggedright\footnotesize
+
+\begin{itemize}
+\tightlist
+\item
+  {[}P{]} skayla2007, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/8794}{balanced short-factor residual, PR 8794}, especially the theorem {\small\ttfamily B22BalancedMarked.\allowbreak{}marked\_\allowbreak{}row\_\allowbreak{}pairing\_\allowbreak{}verified} in \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0289fff902091c3fd642b3aa24edab05cd260261/lean/Conjectures/Goldbach/B22BalancedShortFactorResidual/ShortWindowScales.lean\#L1569-L1589}{ShortWindowScales.lean}. The determinant theorem, marking method and active-row strategy are upstream work. The original two tasks are distinguished in \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/9933}{PR 9933}. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/7086}{PR 7086} concerns a gcd involving an \textbf{arc denominator}, not this simultaneous screen on the two short labels.
+\item
+  {[}L{]} E. S. Lee and N. Leong, \href{https://arxiv.org/pdf/2208.06141}{New explicit bounds for Mertens function and the reciprocal of the Riemann zeta-function}. Only the classical shape of the Mertens bound is used.
+\item
+  Note 31, \emph{Moving ratio windows in the B22 correlation}, Sections 2--4, SHA-256 {\fontsize{8.4}{10}\selectfont\ttfamily 304a5c42\allowbreak{}c29ff034\allowbreak{}d97fdab0\allowbreak{}73018644\allowbreak{}aa9926de\allowbreak{}287bf5e9\allowbreak{}bb3ca175\allowbreak{}322da70a}. We use its marked argument, not its unmarked bound or spectrum theorem.
+\item
+  Note 49, \emph{Signed divisor windows on rough integers}, SHA-256 {\fontsize{8.4}{10}\selectfont\ttfamily fdbc415f\allowbreak{}6d903547\allowbreak{}d6124e20\allowbreak{}bf120306\allowbreak{}ceaaf014\allowbreak{}8ccb8735\allowbreak{}dd1e3b4d\allowbreak{}fb8f6cdd}; Note 50, \emph{Least-prime strata and a sharp absolute-mass obstruction in B22}, SHA-256 {\fontsize{8.4}{10}\selectfont\ttfamily fd905d8b\allowbreak{}6565f9ce\allowbreak{}0f784d94\allowbreak{}0449946a\allowbreak{}d8185cea\allowbreak{}dfc6720a\allowbreak{}9ad6788b\allowbreak{}5de34c09}.
+\item
+  Note 51, \emph{A pointwise bridge from the B22 deep arcs to lattice discrepancy}, SHA-256 {\fontsize{8.4}{10}\selectfont\ttfamily d105e483\allowbreak{}9429b492\allowbreak{}2852a462\allowbreak{}e15629c3\allowbreak{}7f2cb449\allowbreak{}51233699\allowbreak{}cc19b8c0\allowbreak{}97a86804}, including its earlier separated mixed-term input for \(D^V\). Its pointwise comparison alone would not justify summing arbitrary gates over all the classes of this note.
+\item
+  This is a paper argument. It does not assert a new full Lean verification, a solution of the separated residual, or a bound for every large even integer on the classical Goldbach error.
+\end{itemize}
+
+\endgroup
+\clearpage
+{\noindent\fontsize{20.74}{25.8}\selectfont\bfseries\color{Ink}Exact small-prime profiles inside\\[.12em]the B22 deep sums\par}
+\vspace{.35em}
+{\noindent\small\sffamily\color{Dim}Research note 53\quad / \quad15 December 2026\quad / \quad AI-assisted research draft\par}
+\vspace{.7em}
+\noindent{\bfseries\color{Marine}Abstract.}
+For every large even target one may sort the two short labels by their \textbf{entire} small-prime parts, with multiplicities. The error in replacing the deep coefficient by the prime equation is small even in total variation over the pairs of profiles, with gates varying by cell and the exact label gcd also recorded. We first prove a bound for a single pair of labels. Its scale is the physical progression length, up to divisor and logarithmic losses, although the deep integral includes every offset. No zero hypothesis is used.
+\par\vspace{.35em}
+\subsection{1. Statement}
+
+Write \(L=\log n,\ Q=\lfloor n^{1/3}\rfloor,\ U=\lfloor n^{1/16}\rfloor\) and \(H=256Q\lfloor\log_2(n+2)\rfloor^2\). As before \(n\) is a sufficiently large even integer, \(n^{1/4}<a,b\le Q,\ \alpha(a)=-\sum_{d\mid a,d\le U}\mu(d)\). Write \(e(x)=\exp(2\pi ix)\) and \[
+ W=\bigcup_{\substack{s\le Q\\r\bmod s}}^{*}
+   \{\vartheta\in\mathbb T:\|\vartheta-r/s\|\le H/(sn)\}.
+\] The fractions are reduced, \(s\ge1\), and integration is on the circle with mass one. For each fixed label pair use \[
+ \begin{aligned}
+  P_{a,b}&=\sum_{\substack{p,l>U\ {\rm prime}\\ ap+bl=n}}\log p\log l,\\
+  D^R_{a,b}&=\int_{\mathbb T\setminus W}
+                  F_a(\vartheta)F_b(\vartheta)e(-n\vartheta)\,d\vartheta,\\
+  F_a(\vartheta)&=\sum_{U<i\le n/a}R(a,i)e(ai\vartheta),\\
+  R(a,i)&=\Lambda(i)\quad\text{or}\quad
+         V(a,i)=(\mu_{>d_a}*\Lambda_{>d_a}*{\bf1})(i),\\
+  d_a&=\left\lfloor\sqrt{U\lfloor n^{111/256}\rfloor/a}\right\rfloor .
+ \end{aligned}
+\] Here the convolution is Dirichlet convolution. In particular the deep sums have not lost their zero offsets.
+
+Let \(\mathcal S\) be a set of primes and put \(a_{\mathcal S}=\prod_{p\in\mathcal S}p^{v_p(a)}\). The cell index is \[
+                 \nu(a,b)=(a_{\mathcal S},b_{\mathcal S},(a,b)).
+\] As usual parentheses in an arithmetic argument denote gcd and brackets denote lcm. A gate \(\mathcal B\) imposes three arbitrary intervals, in \(a,b,\log(b/a)\), with any endpoint conventions. For \(X=P,D^\Lambda,D^V\) put \[
+      X_\nu(\mathcal B)=\sum_{\substack{\nu(a,b)=\nu\\\mathcal B}}
+                           \alpha(a)\alpha(b)X_{a,b}.
+\]
+
+\textbf{Theorem 1.} Fix \(0<\rho<1\). For \textbf{any} set \[
+   \mathcal S\subseteq\{p:p\le\exp(L^\rho)\}\cup\{p:p\mid n\}
+\] and either \(R=\Lambda,V\), one has, with \(c=c(\rho)>0\), \[
+ \sum_\nu \sup_{\mathcal B}|D^R_\nu(\mathcal B)-P_\nu(\mathcal B)|
+      \ll_\rho n\exp\left(-c\min\left\{
+        L^{3/5}(\log L)^{-1/5},\ L^{1-\rho}\log L\right\}\right).
+                                                                  \tag{1}
+\] There is also a version with larger prime sets. For any fixed \(J>0\) the left side is \(O_J(nL^{-J})\) if \[
+  \mathcal S\subseteq
+   \{p:p\le\exp(L\log\log L/(C_J\log L))\}\cup\{p:p\mid n\},       \tag{2}
+\] where \(C_J>0\) is sufficiently large. No compatibility between the gates of different cells is assumed. In particular a bounded complex function of the two profiles and their label gcd may be inserted. It need not split between the sides. If \(\mathcal S\) includes every prime divisor of \(n\), then the other two gcds \((a,n),(b,n)\) of Note 52 are already known in each cell.
+
+The comparison in (1) is not an upper bound of the same size on the coefficients themselves. One purpose is to perform the marked-label deletion on the original deep sums; see Section 6. The saving \(n^{599/600+o(1)}\) off the gcd diagonal in Note 52 without the extra profile resolution is a separate result.
+
+\subsection{2. Coprime numerators and the single-pair bound}
+
+We prove the following estimate for two arbitrary complex sequences \(u_i,v_j\), supported on \(1\le i\le n/a\), \(1\le j\le n/b\), respectively, and satisfying \(|u_i|\le L\tau(i),\ |v_j|\le L\tau(j)\), with \(\tau\) the divisor count. Write \(A(\vartheta)=\sum_i u_i e(ai\vartheta)\), \(B(\vartheta)=\sum_j v_j e(bj\vartheta)\). For an absolute constant \(C\), \[
+ \left|\int_E A(\vartheta)B(\vartheta)e(-n\vartheta)\,d\vartheta\right|
+        \ll \frac{n(a,b,n)}{ab}\ L^C \tau(a)^C\tau(b)^C
+                       \quad (E=W,\ \mathbb T,\ \mathbb T\setminus W).
+                                                                  \tag{3}
+\] Here \(n(a,b,n)\) denotes \(n\) \textbf{times} the gcd of three integers. In particular (3) bounds \(P_{a,b},D^R_{a,b}\), without the label weights. Indeed the prime and von Mangoldt weights satisfy the envelope, and \(|V(a,i)|\le\sum_{d\mid i}\sum_{m\mid i/d}\Lambda(m)
+ \le\tau(i)\log i\).
+
+We use the progression estimate, for \(N\ge2,\ K\le\sqrt N\) and any residue \(j_0\), \[
+    \sum_{\substack{1\le j\le N\\ j\equiv j_0\bmod K}}\tau(j)^2
+              \ll (N/K)\tau(K)^{C}(\log(2N))^C.                 \tag{4}
+\] To prove it, group the prime factors of \(j\), with repetition. At most two exceed \(N^{1/3}\). Group the others greedily into consecutive blocks of product at most \(N^{1/3}\), starting a new block only when the next factor would exceed this cap. Each pair of consecutive blocks has product exceeding \(N^{1/3}\), so there are at most six blocks. By submultiplicativity, \[
+        \tau(j)^2\ll\sum_{\substack{d\mid j\\d\le N^{1/3}}}\tau(d)^{12}.
+\] Count the multiples of \(d\) in the stated progression by \(1+N(d,K)/(dK)\). The first part contributes at most \(N^{1/3}(\log(2N))^{O(1)}\). In the second, expand \((d,K)=\sum_{r\mid d,r\mid K}\varphi(r)\) and use \(\tau(rm)\le\tau(r)\tau(m)\). This proves (4), using throughout \(\sum_{d\le X}\tau(d)^h/d\ll_h(\log(2X))^{2^h}\) for fixed positive integers \(h\).
+
+On the full circle, require \((a,b)\mid n\) and use Cauchy on the equation \(ai+bj=n\). Each variable lies in a single residue class, of modulus \(b/(a,b)\) or \(a/(a,b)\). Equation (4) applies since \(n/a,n/b\ge Q^2\); it gives (3). It remains to prove the wide-arc bound. The arcs are disjoint for large \(n\) since \(2HQ<n\).
+
+Group denominators \(s\) by \[
+      G=(a,s),\qquad G'=(b,s),\qquad W_0=[G,G'],\qquad s=W_0m.
+\] At a fixed offset \(\beta\), expand the reduced-numerator condition \textbf{only on the part not already enforced modulo} \(m\). For any function \(f\) on the circle, \[
+ \sum_{r\bmod W_0 m}^{*} f(r/(W_0m))
+   =\sum_{\substack{d\mid W_0\\(d,m)=1}}\mu(d)
+         \sum_{\substack{r\bmod (W_0/d)m\\(r,m)=1}}
+                          f(r/((W_0/d)m)).                        \tag{5}
+\] Indeed impose \((r,m)=1\) first, then use inclusion-exclusion for \((r,W_0)=1\). We retain the \textbf{original} integration radius \(H/(W_0mn)\) in each term.
+
+Fix \(G,G',d\). Put \[
+ \ell=W_0/d,\quad g=(a,\ell),\quad h=(b,\ell),\quad t=(g,h),
+ \qquad K=\ell/g=h/t,\quad K'=\ell/h=g/t.
+\] For the permitted \(m\) one has \[
+    (\ell m,a)=g,\qquad(\ell m,b)=h,\qquad
+             [g,h]=\ell,\qquad (a/g,m)=(b/h,m)=1 .
+\] Indeed for each prime dividing \(m\), its exponent in \(W_0\) equals the maximum of its exponents in \(a,b\): \(s=W_0m\) has strictly greater exponent than \(W_0\). Such a prime does not divide \(d\). At all other primes the assertions follow from \(\ell\mid W_0\mid[a,b]\).
+
+For each reduced residue modulo \(m\), the inner sum of (5) includes all its \(\ell\) lifts. Their sum kills every pair \(i,j\) except those satisfying \(ai+bj\equiv n\bmod\ell\). This requires \(t\mid n\). If so, the condition is exactly \[
+                 ai\equiv n\bmod h,\qquad bj\equiv n\bmod g ,
+\] since \([g,h]=\ell\) and \((a,h)=(b,g)=t\). Each side thus has one fixed residue class, \(i\equiv i_0\bmod K\), \(j\equiv j_0\bmod K'\), independent of \(m\). Insert these two restrictions into \(A,B\) before applying Cauchy to the sum over denominators, numerators and offsets. The restrictions are justified only after summing all the lifts.
+
+\subsection{3. The transformed arcs retain their spacing}
+
+On the first side write \(i=i_0+Kz\). After removing a phase of modulus one the sum is the trigonometric polynomial with coefficients \(u_{i_0+Kz}\), at frequency \[
+                (a/g)r/m+aK\beta .
+\] The centers for a fixed \(m\) run through the reduced residues divided by \(m\), each with multiplicity \(\ell\). The half-length in the transformed variable is \(D/m\), where \(D=aKH/(W_0n)\), and \(m\le M_0=Q/W_0\). For large \(n\), \(D<1/4\). Across \textbf{all} these denominators the transformed intervals about distinct reduced fractions have overlap \[
+         O(1+D M_0)=O(1+aKHQ/(W_0^2 n))=O(L^2),                  \tag{6}
+\] since \(K\le W_0,\ a\le Q\). For example, those with \(m<1/(2D)\) are disjoint by separation \(1/(mm')\). At \(M\le m<2M,\ M\ge 1/(2D)\), the overlap is \(O(1+DM)=O(DM)\) by spacing \(1/(4M^2)\). Sum geometrically. This proof also covers a single torus arc at denominator one.
+
+After the change of variables Parseval and (4) give \[
+ \begin{aligned}
+ &\sum_m\sum_{\substack{r\bmod\ell m\\(r,m)=1}}
+     \int_{|\beta|\le H/(W_0mn)}
+     \left|\sum_{i\equiv i_0\bmod K}u_i e(ai(r/(\ell m)+\beta))\right|^2
+          \,d\beta\\
+ &\hspace{10mm}\ll\frac{\ell L^2}{aK}\sum_{i\equiv i_0\bmod K}|u_i|^2
+          \ll\frac{\ell n}{a^2K^2}L^{C}\tau(K)^C .
+ \end{aligned}                                                       \tag{7}
+\] The \(m\)-sum still has its group restrictions. The second side has the corresponding bound with \(b,K'\). Taking the geometric mean, the factor left from the two lifted waves is \(\ell/(KK')=t\), and \(t\mid(a,b,n)\). Since \(K\mid b\), \(K'\mid a\), and there are at most \(\tau(a)^2\tau(b)^2\) choices of \(G,G',d\), this proves (3) after enlarging \(C\). Both the residue-class restriction and the retained primitivity modulo \(m\) are important: discarding either too early could cost a power rather than a divisor factor.
+
+\subsection{4. Total variation and the truncated profile expansion}
+
+Let \(R_0=n^\kappa,\ \kappa=1/2400\). For a positive integer \(r\), write \(r\in\langle\mathcal S\rangle\) when it has no prime factor outside \(\mathcal S\). For a cell \((u,u',g)\) the exact indicator is obtained by multiplying the three sums \[
+ \sum_{\substack{u\mid r\mid a\\r\in\langle\mathcal S\rangle}}\mu(r/u),
+ \qquad
+ \sum_{\substack{u'\mid r'\mid b\\r'\in\langle\mathcal S\rangle}}\mu(r'/u'),
+ \qquad
+                  \sum_{g\mid v\mid(a,b)}\mu(v/g).                \tag{8}
+\] Use only smooth \(u,u'\) in this formula. Truncate \(r,r',v\) at \(R_0\). No error is made unless \[
+    a_{\mathcal S}>R_0,\qquad b_{\mathcal S}>R_0,\qquad
+                  \text{or}\quad (a,b)>R_0,                     \tag{9}
+\] where at least one of the three conditions is meant. At a fixed \(a,b\) the sum over all cells of the absolute indicator errors is at most \(1+\tau(a)^4\tau(b)^4\), by summing first over divisors of each \(r,r',v\). Thus even with independent gates, (3) bounds the error for either \(P\) or \(D^R\) by \[
+  \ll n L^{C_1}
+         \sum_{\substack{a,b\le Q\\\text{one of (9)}}}
+                \frac{(a,b,n)}{ab}\tau(a)^{C_1}\tau(b)^{C_1} ,
+                                                                    \tag{10}
+\] for some absolute positive integer \(C_1\), absorbing both label weights.
+
+The last alternative of (9) contributes \(O(n^{1-\kappa+o(1)})\) to (10). Indeed the divisor factors are \(n^{o(1)}\), and grouping by \(h=(a,b)\) costs at most \(O(L^2)\) times \[
+       \sum_{h>R_0}\frac{(h,n)}{h^2}
+        \le \sum_{d\mid n} d\sum_{\substack{h>R_0\\ d\mid h}}h^{-2}
+                   \ll\tau(n)/R_0 .
+\] For the first two alternatives and \(0<\delta\le1/4\), Rankin's inequality bounds (10) by \[
+     n L^{C_2}
+       \exp\left(-\kappa\delta L+
+         C_2\sum_{\substack{p\le Q\\ p\in\mathcal S}}p^{-1+\delta}\right)
+                                                                    \tag{11}
+\] up to an absolute constant. For example insert \(R_0^{-\delta} a_{\mathcal S}^\delta\), expand \((a,b,n)=\sum_{d\mid a,b,n}\varphi(d)\), and set \(a=di,b=dj\). The sums of \(\tau(i)^{C_1}i_{\mathcal S}^\delta/i\), \(\tau(j)^{C_1}/j\) and \(\tau(d)^{2C_1}d_{\mathcal S}^\delta/d\) are bounded by Euler products with local factors \(1+O_{C_1}(p^{-1+\delta{\bf1}_{p\in\mathcal S}})\). The prime reciprocal sum without the tilt is \(O(\log L)\). All constants in (11) are independent of the prime set.
+
+For (1) choose \(\delta=(1-\rho)\log L/(2L^\rho)\). The sum in (11) is \(O(L^{(1-\rho)/2}\log L)+o(1)\), using Mertens through \(\exp(L^\rho)\) and at most \(O(L)\) prime divisors of \(n\) above this point. Thus (11) saves \(\exp(-c_\rho L^{1-\rho}\log L)\). For (2) write \(z=\exp(L\log\log L/(C_J\log L))\) and take \(\delta=C_J\log L/(2L)\). The contribution above \(z\) is again \(o(1)\). Below it, use \[
+ \sum_{p\le z}\frac{p^\delta-1}p
+ \le\delta z^\delta\sum_{p\le z}\frac{\log p}p
+      \ll(\log L)^{1/2}\log\log L=o(\log L).
+\] The remaining ordinary harmonic prime sum is \(O(\log L)\) with an absolute constant. Choosing \(C_J\) sufficiently large gives \(O_J(nL^{-J})\) in (11). This finishes the tail estimates.
+
+\subsection{5. The retained cells}
+
+An address now consists of \(r,r',v\le R_0\) and \(u\mid r,\ u'\mid r',\ g\mid v\), with the smoothness requirements in (8). There are \(O(R_0^3 L^3)\) addresses. Put \(K=[r,v],\ K'=[r',v]\), both at most \(R_0^2\). The left weight is \[
+     \alpha(a){\bf1}_{K\mid a}
+                 =-\sum_{d\le U}\mu(d){\bf1}_{[d,K]\mid a}
+\] and similarly on the right. Collecting equal lcms gives divisor coefficients of size \(n^{o(1)}\), of length at most \(UR_0^2<n^{1/10}\). Thus Note 51, Theorem 1 with its separated reference (4), gives for each address \[
+        P-D^\Lambda
+            =\mathcal G(\mathcal B)\mathcal R(K,K')
+              +O\left(n^{239/240+o(1)}R_0^4\right),              \tag{12}
+\] with the Möbius signs in (8) still to be applied. Here \(\mathcal G\) is the real prime volume of Note 52, (1), bounded by \(O(nL^4)\), and \(\mathcal R(K,K')\) is the periodic mean of \(\alpha(x)\alpha(n-x)\) with \(K\mid x,\ K'\mid n-x\). To be explicit, the theorem in Note 51 is applied to the \textbf{prime} version; the \(\Lambda\)-replacement additionally costs \(n^{11/12+o(1)}\) by its Section 8 with these individual label tests. For \(V\) the prior separated mixed bounds there add at most \(n^{255/256+o(1)}\), since the only extra tests are \(K\mid a,\ K'\mid b\) and the original gate intervals. After summation the errors are \[
+      \ll n^{239/240+o(1)}R_0^7+n^{255/256+o(1)}R_0^3
+                                 \ll n^{1-1/800+o(1)} .
+\]
+
+We check that the absolute sum of all arithmetic means in (12) is small. By the congruence-density identity of Note 52, (11), \[
+ \mathcal R(K,K')=\sum_{s\ge1}c_s(n)\eta_{s,K}\eta_{s,K'},
+ \qquad
+ \eta_{s,K}=-\sum_{\substack{d\le U\\s\mid[d,K]}}
+                  \frac{\mu(d)}{[d,K]},
+\] where \(c_s\) is a Ramanujan sum. For fixed \(K,K'\) the number of addresses is at most \(\tau(K)^4\tau(K')^4\): \(r,u,v,g\) all divide \(K\) and \(r',u'\) divide \(K'\). Write \(F=L^{3/5}(\log L)^{-1/5}\). From Note 52, Section 5, \[
+ |\eta_{s,K}|\ll \frac{\tau(K)}{[s,K]}e^{-cF}
+                 \quad(s\le n^{1/32}),
+ \qquad
+ |\eta_{s,K}|\le \frac{n^{o(1)}}{[s,K]}\quad(\text{all }s).
+\] The first bound does not require \(K\mid n\): formula (13) there is valid for any \(K\), and its length condition holds since \(K\le R_0^2<n^{1/120}\). The second follows by collecting the lcms. For every fixed integer \(b\ge1\), \[
+        \sum_{K\le R_0^2}\frac{\tau(K)^b}{[s,K]}
+           \ll_b L^{2^b}\frac{\tau(s)^{b+1}}s .
+\] Group by \(j=(s,K)\) and write \(K=jm\). Using \(b=5,\ |c_s(n)|\le s\) and the divisor harmonic estimate gives a total \(\ll L^{O(1)}e^{-2cF}\) in the small \(s\) range. For \(s>n^{1/32}\), use \(b=4\), the second bound, and \(\sum_{s>Y}|c_s(n)|/s^2\ll\tau(n)/Y\). Only \(s\le UR_0^2\) are relevant, so all divisor losses are \(n^{o(1)}\) here. This part saves a fixed power. These estimates prove Theorem 1 after (10)--(12).
+
+\subsection{6. Consequences at every sufficiently large even target}
+
+\textbf{Corollary 2 (deleting the marked part inside the integral).} Fix \(0<\varepsilon<1\). Let \(\omega(a)\) be the set of occupied bands, with all bands eligible. Specifically \(0\le j<J_0=\lfloor(1/2-\varepsilon/4)\log_2 L\rfloor\) is occupied if some prime \(p\mid a,\ p\nmid n\) has \[
+          2^j L^{\varepsilon/8}<\log p
+                       \le2^{j+1}L^{\varepsilon/8}.
+\] Record the index \[
+        \sigma=(\omega(a),\omega(b),(a,b),(a,n),(b,n)).
+\] A set is marked at threshold \(k\) if it contains \(2k\) indices with pairwise differences at least three in absolute value. A cell \(\sigma\) is marked if either set is marked. Define \(D^R_\sigma(\mathcal B)\) by aggregating the indicated label pairs in the original sum. For every fixed \(A>0\) there is a fixed \(k=k(A,\varepsilon)\) such that \[
+       \sum_{\sigma\ {\rm marked}}\ \sup_{\mathcal B}
+                     |D^R_\sigma(\mathcal B)|\ll_{A,\varepsilon} nL^{-A}.
+                                                                  \tag{13}
+\] Thus the entire separated gate can be reduced to \textbf{two unmarked labels} while retaining both original long weights, the exact deep mask and all offsets. The remaining signed sum is not estimated by (13).
+
+Indeed take \(\rho=1/2\) and include all primes through \(\exp(\sqrt L)\) and all divisors of \(n\) that are prime in \(\mathcal S\). Each \(\sigma\) is determined by \(\nu\). Aggregation therefore transfers (13) to the physical equation at a cost bounded in (1). For the physical part discard records with \(\min(p,l)\le2Q\) at cost \(n^{2/3+o(1)}\) altogether, so the gcd triple is diagonal. There are \(2^{2J_0}\le L\) pairs of occupation sets.
+
+For each fixed marked pair apply the simultaneous marked proof of Note 52, Section 6, with the numerical gates depending on the diagonal gcd. Orient a marked side to the left. The additional conditions fixing both \textbf{whole sets} need no further restriction on the active variables. On the left, in the notation \(a=yr\) of that proof, the occupied set is \(\omega(r)\) union the predetermined active indices. On the right \(b=smj\), where \(m\) has no prime at most \(\exp(L^{3/4})\), so the occupied set is \(\omega(sj)\). Both are separate record tests. They apply to complete cells as well. If both sets are marked use the left orientation only.
+
+For any desired saving \(L^{-B}\) per pair the fixed leakage parameter \(D_0\) in Note 52 can be taken larger than \(C_*+2B+100\). The excluded positions cost \(\ll nL^{(C_*-D_0)/2}\) by the squared envelope of Note 31. The squared marked-row saving \(1000(D_0+1)\) absorbs both the cell count and this desired power. Fix \(B=A+2\) before selecting \(k\); the estimates do not depend on which occupied sets were specified. Summing over them proves (13).
+
+\textbf{Corollary 3 (least-prime profile).} For fixed \(0\le\rho,\rho'\le1/2\) impose \[
+             P^-(a)\le\exp(L^\rho),\qquad
+             P^-(b)\le\exp(L^{\rho'}),
+\] where \(P^-\) denotes least prime. A star in either slot removes that test. Define \[
+ \begin{aligned}
+   \lambda&=1/\log2,\qquad \delta=1-\lambda+\lambda\log\lambda,\\
+   c_\rho&=\min(2,2(1-\rho)/\log2),\\
+   r_\rho&=2-\rho-\tfrac12c_\rho(1+\log(2/c_\rho)),\qquad
+              r_*=r_{1/2}=(1+\delta)/2 .
+ \end{aligned}
+\] For the filtered coefficient on any gate as in Section 1, \[
+              |D^{R;\rho,\rho'}(\mathcal B)|
+                  \ll n(1+|I|) L^{1-r_\rho-r_{\rho'}+o(1)}.     \tag{14}
+\] The bound is \(nL^{-r_\rho-r_{\rho'}+o(1)}\) on two single label dyads with arbitrary interval restrictions inside them. Indeed these filters are functions of the profiles in (1) at exponent \(1/2\). Apply Note 50, Theorem 1, to the physical sum, summing the dyadic version over at most \(O(L(1+|I|))\) dyad pairs as needed. In contrast to an unfiltered comparison this transfers each of its two-sided least-prime tests to both deep sums.
+
+\subsection{Sources and scope}
+\begingroup\raggedright\footnotesize
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/9933}{Official separated decomposition}. The prior full-matrix mixed estimates in Note 51, Section 8, are needed for the \(V\) comparison, not for (3).
+\item
+  skayla2007, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/8794}{balanced short-factor proof}. The marked-row input in Corollary 2 is the earlier theorem {\small\ttfamily B22BalancedMarked.\allowbreak{}marked\_\allowbreak{}row\_\allowbreak{}pairing\_\allowbreak{}verified} in \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0289fff902091c3fd642b3aa24edab05cd260261/lean/Conjectures/Goldbach/B22BalancedShortFactorResidual/ShortWindowScales.lean\#L1569-L1589}{ShortWindowScales.lean}. The related \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/9244}{B23 marked-window reference proofs} concern another cell. The active-prime mechanism and the complete-cell argument are not new here.
+\item
+  Note 31, \emph{Moving ratio windows in the B22 correlation}, Sections 2--4, SHA-256 {\fontsize{8.4}{10}\selectfont\ttfamily 304a5c42\allowbreak{}c29ff034\allowbreak{}d97fdab0\allowbreak{}73018644\allowbreak{}aa9926de\allowbreak{}287bf5e9\allowbreak{}bb3ca175\allowbreak{}322da70a}; Note 50, \emph{Least-prime strata and a sharp absolute-mass obstruction in B22}, SHA-256 {\fontsize{8.4}{10}\selectfont\ttfamily fd905d8b\allowbreak{}6565f9ce\allowbreak{}0f784d94\allowbreak{}0449946a\allowbreak{}d8185cea\allowbreak{}dfc6720a\allowbreak{}9ad6788b\allowbreak{}5de34c09}.
+\item
+  Note 51, \emph{A pointwise bridge from the B22 deep arcs to lattice discrepancy}, SHA-256 {\fontsize{8.4}{10}\selectfont\ttfamily d105e483\allowbreak{}9429b492\allowbreak{}2852a462\allowbreak{}e15629c3\allowbreak{}7f2cb449\allowbreak{}51233699\allowbreak{}cc19b8c0\allowbreak{}97a86804}; Note 52, \emph{A simultaneous gcd screen for the two B22 deep coefficients}, SHA-256 {\fontsize{8.4}{10}\selectfont\ttfamily 329c3eb4\allowbreak{}673334c6\allowbreak{}86b2afe6\allowbreak{}c67d334a\allowbreak{}2c2a1008\allowbreak{}0335ba1f\allowbreak{}9c687362\allowbreak{}4d3cfc0d}. We use the periodic-mean estimate of its Section 5, not any unproved hypothesis about the zeta function.
+\item
+  This is a paper argument, not a full Lean verification. The pointwise signed estimate on the entire separated region has not been proved here.
+\end{itemize}
+
+\endgroup
+
+\end{document}

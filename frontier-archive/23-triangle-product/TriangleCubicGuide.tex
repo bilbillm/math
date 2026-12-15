@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={三条边都看完，中心却对不上}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{9pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\thispagestyle{empty}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 三条边都看完，中心却对不上}
+
+\large
+想象把 1 份材料分成 \(x,y,z\) 三份，每份都非负，合起来恰好是 1。我们想用
+「平方」和「每份比例乘一个平方」来证明 \(xyz+\text{一点余量}\) 非负。次数越高，
+可用的算式越多，所需的余量通常越小。
+
+\textbf{最早两次，能把答案算准。} 允许总次数三次，最少加 \(1/48\)；允许五次，
+只要 \(1/2160\)。例如第一条证书只有三项：
+\[
+ 1+48xyz=x(3-4x)^2+y(3-4y)^2+z(3-4z)^2 .
+\]
+因为 \(x,y,z\ge0\)，右边每项都摆得明明白白。
+
+\textbf{次数再高，光看一个角不够。} 只在一个顶点附近算斜率，会找到一个很像
+答案的数。但如果真取那个数，从三个顶点分别推到同一个中心，
+会对中心的结果提出互不兼容的要求。这个矛盾不是电脑四舍五入造成的，
+而是一个整数整除条件不成立。于是七次及更高奇次数，实际要加得比那个数更多。
+
+\textbf{剩下的差距有多大？} 我们另外拼出了一个严格可用的上界。对很大的次数 \(n\)，
+最低余量约为 \(1/(16n^4)\)。两侧的差距比主项小一档，但还没算出下一档的
+确切系数，更没给出所有有限次数的精确答案。
+
+这道题里的第三份是 \(z=1-x-y\)，所以图形是一张三角形，不是三维四面体。
+
+\noindent\color{accent}\rule{\textwidth}{.5pt}\par\smallskip\color{black}
+\normalsize
+AI 协作数学证明稿，已做两次独立内部数学复核。配套程序可精确复算前两条恒等式
+和若干阶的代数数据；全阶结论靠纸笔推理，不是 Lean 形式化或期刊同行评审。
+\end{document}

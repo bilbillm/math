@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=blue!48!black,urlcolor=blue!48!black,pdftitle={A three-corner obstruction for the triangle product}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small A three-corner obstruction for the triangle product}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\definecolor{ink}{HTML}{102D3D}
+\definecolor{accent}{HTML}{346473}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{accent}\textbf{Polynomial optimization}\hfill Research manuscript \enspace$\cdot$\enspace December 2026}
+\vspace{8pt}
+
+\noindent{\LARGE\bfseries\color{ink} A three-corner obstruction\\[2pt]for the triangle product}
+
+\smallskip
+\noindent\textbf{Abstract.}
+We study the exact correction needed for a degree-bounded Putinar certificate of the product of all three barycentric coordinates on a triangle. At degrees three and five the minimum shifts are \(1/48\) and \(1/2160\). For every higher odd degree, the candidate furnished by a one-corner interpolation is strictly below the true shift. The three corner tests together would impose an arithmetic equality at the centroid, which fails in \(\mathbb Z[\sqrt{-2}]\). A separate upper bound determines the quartic leading constant and traps the next-order term between two explicit bounds.
+
+\section{Statement}
+Work on the triangle \(x,y,z\ge0,\ x+y+z=1\), with coordinates \(x,y\) and \(z=1-x-y\).
+Let \(\mathcal Q_j\) be the quadratic module with free squares and squares times each of
+\(x,y,z\), capped at total degree \(j\) of each \emph{whole} term. No products of the generators
+are added. Put \(E_j=\inf\{a\ge0:xyz+a\in\mathcal Q_j\}\).
+
+\begin{theorem}\label{main}
+For odd \(n=2k+1\), \(k\ge1\), \(E_{n+1}=E_n\). The first two values are
+\(E_3=1/48\) and \(E_5=1/2160\).
+For every odd \(n\ge7\),
+\begin{equation}\label{mainineq}
+ \frac{1}{16n(n-2)^3}< E_n\le
+ \frac{1}{16(n-3)^2(n-2)(n-4)}.
+\end{equation}
+In particular \(j^4 E_j\longrightarrow 1/16\), for all integer \(j\).
+Along odd degrees, the lower and upper limits of \(n^5(E_n-1/(16n^4))\) both belong
+to \([3/8,3/4]\).
+\end{theorem}
+
+No exact shift at \(n\ge7\), equality of the next-order lower and upper limits,
+or formula for the product of three independent coordinates on a solid simplex is asserted.
+Goel \cite[Conjecture 5.2]{goel} already uses the weighted pair \(xy(1-x-y)\)
+as a face restriction of a higher-dimensional product, and earlier general estimates
+give the quartic order in the fixed triangle setting \cite[Theorem 2.19]{taveira}.
+We use the angular lift and one-corner interpolation of \cite{radial} and the exact
+two-coordinate result of \cite{five}. Here the central obstruction couples the three
+vertices; it is not another independent application of one vertex's bound.
+
+\section{A candidate from each vertex}
+At the \(z\) vertex write \(h=x+y\), \(q=4xy\), \(W=1-h\), \(P=1\).
+The normalized objective \(1+aWq=1+4a xyz\) corresponds to shift \(1/(4a)\) for \(a>0\).
+Let \(m=n-3=2k-2\), and define
+\[
+ u=2m+3,\qquad v=(u^2-3)/2,\qquad
+ A(w)=(1+w)^n,\qquad
+ B(w)=(1-w)^m(1+uw+vw^2-w^3).
+\]
+Then
+\begin{equation}\label{B}
+ B(w)B(-w)=A(w)A(-w)+a_*w^4(1-w^2)^m,\qquad
+ a_*=\frac{(u-1)^3(u+3)}4=4(2k-1)^3(2k+1).
+\end{equation}
+Indeed the product of the two cubic factors is \(1+(2v-u^2)w^2+(v^2+2u)w^4-w^6\).
+The cubic factor of \(B\) has one positive real root \(r\) by Descartes' rule and the intermediate value theorem. It has \(r=v+u/r+1/r^2>v\), so the other two roots have sum \(v-r<0\) and product \(1/r>0\). They are either negative reals or conjugate with negative real parts. Thus \(B\) has two roots in the open left half-plane and \(n-2\) in the right half-plane. The derivative match \(B'(0)=u-m=n=A'(0)\) is exact.
+
+For \(h=\sin^2\theta\), split \(\cos^n\theta\,A(i\tan\theta)\) into
+\(\cos\theta f(h)+i\sin\theta g(h)\), and use \(Q,D\) similarly for \(B\). These are real profiles through degree \(k\) as in \cite[\S3]{radial}. Consequently
+\begin{equation}\label{profiles}
+ (1-h)f^2+hg^2=1,\qquad
+ (1-h)Q^2+hD^2=1+a_*h^2(1-h).
+\end{equation}
+They satisfy \(f(0)=Q(0)=1\), \(g(0)=D(0)=n\), and \(f'(0)=Q'(0)<0\).
+For \(m\ge2\), the one-corner interpolation of \cite[\S4]{radial} applies to this particular pair even without the global assumption on the weight. We record the needed conditions.
+Write \(B(-w)-A(-w)=w^3 G(w)\). The constant term of \(G\) and the diagonal derivative are
+\begin{align*}
+ G(0)&=\frac{2(m+1)(m+3)(2m+1)}3,\\
+ D'(0)&=G(0)-\binom{m+3}{3}-k(m+3)\\
+      &=\frac{(m+3)(7m^2+6m-4)}6>0 .
+\end{align*}
+The even coefficients of \(B\) are positive. Its coefficient at degree two equals that
+of \(A\); at even \(j\ge4\) it is
+\[
+ \binom m j-u\binom m{j-1}+v\binom m{j-2}+\binom m{j-3}.
+\]
+When the negative term is present,
+\(\binom m{j-1}/\binom m{j-2}=(m-j+2)/(j-1)\le(m-2)/3\)
+and \(v>u(m-2)/3\). If it is absent, at least one positive term remains.
+The phase and logarithmic derivative arguments therefore give \(k-1\)
+positive simple zeros of \(D\) with alternating \(Q\) signs and a negative
+simple zero at which \(Q>0\). For the axes \(A\) gives the \(k\) positive
+zeros of \(g\) with its alternating \(f\) signs. These are the local
+conditions used by the two interpolations; positivity of \(G\) on the real
+line is not required for that part of the argument.
+
+\section{The centroid compatibility test}
+For any degree-three target the certificates of degrees \(n\) and \(n+1\)
+coincide: free squares are the only possible contributors at homogeneous
+degree \(n+1\), so each such factor's top part vanishes. Absorbing their
+remaining squares by \(x+y+z=1\), a degree-\((n+1)\) certificate can
+therefore be written with exactly the three types of weighted rows of
+degree at most \(k\). This gives the parity conclusion of Theorem~\ref{main}.
+
+Assume \(1+4a_* xyz\) has a certificate. At the \(z\) vertex regard the
+\(z\)-weighted rows as the slack rows. By the two interpolations, the
+norm of their average axis derivative is at most \(|f'(0)|\), whereas
+the norm along the diagonal is at least \(|Q'(0)|=|f'(0)|\). The two
+derivatives agree, so the triangle inequalities in both bounds are
+equalities. On the \(z\) diagonal, the slack vector must then equal
+\(Q(h)E_z\), where \(E_z\) is its unit value at the vertex. To see this,
+in the negative-node interpolation the signed terms must point in the
+same direction; the origin term is a nonzero positive multiple of \(E_z\).
+The other node bounds are then saturated with the prescribed \(Q\) signs.
+The origin, the \(k-1\) positive nodes and the negative node are \(k+1\)
+distinct values, enough to fix that vector polynomial. The same holds
+at each vertex, with its own unit vector and exactly the same scalar
+profile, since the objective is symmetric.
+
+At the centroid \(x=y=z=1/3\), this makes the norm squared of each
+coordinate row vector \(Q(2/3)^2\). Evaluating the certificate there
+therefore gives \(Q(2/3)^2\). But \eqref{profiles} at \(h=2/3\) says that
+the value is \((1/3)Q(2/3)^2+(2/3)D(2/3)^2\). Thus
+\begin{equation}\label{center}
+ Q(2/3)^2=D(2/3)^2.
+\end{equation}
+This necessary condition is the step that uses all three vertices.
+
+\paragraph{Arithmetic obstruction.}
+Let \(s=\sqrt{-2}\) with positive imaginary part. Since \(B(s)=3^k(Q(2/3)+sD(2/3))\) and its cubic factor at \(s\) equals
+\((2m+5)(-(2m+1)+s)\), equality \eqref{center} says that
+\[
+ (1-s)^m (-(2m+1)+s)
+\]
+is an integer multiple of \(1-s\) or \(1+s\): its coefficients of \(1,s\)
+are integers and would be equal up to sign.
+Put \(\alpha=1-s\), \(\beta=1+s\), \(J=-(2m+1)+s\).
+In \(\mathbb Z[s]\) the elements \(\alpha,\beta\) are comaximal, since
+\(\alpha\beta-(\alpha+\beta)=3-2=1\). So are their powers.
+If \(\alpha^m J=r\alpha\) for an integer \(r\), then
+\(\alpha^{m-1}\mid r\), and conjugation gives \(\beta^{m-1}\mid r\).
+Comaximality implies \(\beta^{m-1}\mid J\).
+If \(\alpha^m J=r\beta\), comaximality first gives \(\alpha^m\mid r\).
+Again conjugate and cancel powers of \(\alpha\) to get \(\beta^m\mid J\).
+Thus either case requires \(3^{m-1}\mid \operatorname{Norm}(J)=(2m+1)^2+2\).
+At \(m=4\) that norm is 83, not divisible by 27. At \(m\ge6\) it is
+strictly smaller than \(3^{m-1}\): start with \(171<243\) and note the norm's
+single-step growth factor is less than three. This contradicts
+\eqref{center} for every even \(m\ge4\).
+
+The feasible coefficients \(a\ge0\) form a closed interval containing
+zero, by convexity and the fixed-degree closure argument of integrating
+on an interior ball to bound the Gram matrices. If any \(a>a_*\) were
+feasible, mixing with the constant \(1\) would make \(a_*\) feasible.
+Since \(a_*\) is infeasible, the cutoff is strictly below \(a_*\), giving
+the strict lower bound in \eqref{mainineq}.
+
+\section{Small endpoints and a general upper bound}
+The first two feasible endpoint certificates are particularly simple:
+\begin{align*}
+ 1+48xyz&=\sum_{\mathrm{cyc}}x(3-4x)^2,\\
+ 1+2160xyz&=\sum_{\mathrm{cyc}}x(5-20x+16x^2+80yz)^2 .
+\end{align*}
+These polynomial identities hold under \(x+y+z=1\), and the exact examples
+checker also verifies them by interpolation on a rational grid. The
+first endpoint is optimal by the weak-weight theorem of \cite{radial},
+since \(K=1\) at \(n=3\) and \eqref{B} matches the stable factor at \(a_*=12\).
+For \(n=5\), the two derivative tests above still saturate at \(a_*=540\).
+If some larger coefficient were feasible, mix with a constant certificate
+having a separate nonzero constant slack row at the chosen vertex. In
+the axis interpolation, the origin and the first positive node then have
+opposite signs in this nonzero component; the triangle inequality becomes
+strict. This contradicts the diagonal lower derivative bound. Hence
+the second endpoint is optimal as well.
+
+For all odd \(n\ge5\), let \(b_{n-2}\) be the sharp two-coordinate shift at
+degree \(n-2\) from \cite{five}, where
+\[
+ b_j=\frac{1}{16(j-1)^2j(j-2)}\qquad(j\ge3\text{ odd}).
+\]
+Apply the three barycentric versions of that certificate. Multiply them
+by \(x^2,y^2,z^2\), respectively, and use
+\(xyz=x^2yz+y^2xz+z^2xy\). This gives
+\(xyz+b_{n-2}(x^2+y^2+z^2)\in\mathcal Q_n\).
+Furthermore \(1-x^2-y^2-z^2=\sum_i x_i(1-x_i)\in\mathcal Q_3\), since
+\(x_i(1-x_i)=x_i(1-x_i)^2+(1-x_i)x_i^2\) and \(1-x_i\) is the sum
+of the other generators. This proves the upper bound of \eqref{mainineq}.
+Expanding both denominators gives the asserted next-order bounds; the
+odd/even equality gives the leading limit also for even \(j\).
+
+\paragraph{Disclosure.}
+OpenAI AI systems developed the mathematics and this draft; two separate
+internal reviews checked the proof. The exact arithmetic script illustrates
+the identities and the low-degree certificates but does not encode the
+all-orders argument. This is not Lean formalization or external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{goel} D. Goel. \emph{Where Schm\"udgen Needs Degree 2, Putinar Can Need Unbounded Degree}.
+\href{https://hexagonmath.org/pdf/2612.00320v2}{Hexagon:2612.00320v2}.
+\bibitem{taveira} A. Taveira Blomenhofer et al.
+\emph{Optimal degree bounds for sum-of-squares representations}.
+\href{https://arxiv.org/html/2610.24638v1}{arXiv:2610.24638v1}.
+\bibitem{radial} \emph{A spectral root criterion for radial Putinar certificates}.
+AI-assisted companion manuscript, December 2026.
+\href{https://github.com/bilbillm/math/tree/main/frontier-archive/22-radial-root-criterion}{Manuscript and sources}.
+\bibitem{five} \emph{Sharp certificates on a simplex: five squares for the product of two coordinates}.
+AI-assisted companion manuscript, December 2026.
+\href{https://github.com/bilbillm/math/tree/main/frontier-archive/13-simplex-five-squares}{Manuscript and sources}.
+\end{thebibliography}
+\end{document}

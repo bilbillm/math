@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[unicode,colorlinks,linkcolor=blue!48!black,urlcolor=blue!48!black,pdftitle={A spectral root criterion for radial Putinar certificates}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small A spectral root criterion for radial Putinar certificates}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\definecolor{ink}{HTML}{102D3D}
+\definecolor{accent}{HTML}{346473}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{11pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{claim}{Claim}
+\newcommand{\bx}{\boldsymbol{x}}
+\newcommand{\qmod}{\mathcal Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cA}{\mathcal A}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{accent}\textbf{Polynomial optimization}\hfill Research manuscript \enspace$\cdot$\enspace December 2026}
+
+\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink} A spectral root criterion\\[2pt] for radial Putinar certificates}
+
+\smallskip
+\noindent\textbf{Abstract.}
+We decide exact degree-bounded membership of \(P(h)+cW(h)q\) in the ordinary quadratic module of a simplex. Here \(h\) is the sum of the coordinates, \(q\) is an angular quadratic, and \(P\) may use the entire odd degree budget. There is no bound on the ambient dimension. For a class of univariate weights \(W\), the largest feasible coefficient \(c\) is the unique positive zero of a symmetric expression in pairs of roots of a one-variable stable polynomial. Reflection of all but two roots supplies a derivative match. A complex root count makes an angular lift possible, and two signed interpolations show it is sharp. We also give a weight outside the sufficient class for which three different positive parameter values pass the root equation and one is proved infeasible. Dually, the test describes the projection of order-\(N\) feasible moment tables on all radial moments through degree \(2N-1\) and one weighted angular coordinate.
+
+\section{Statement}
+For \(p\ge2\), use the generators \(x_1,\ldots,x_p,1-h\) on
+\(\{x_i\ge0,\ h=\sum_i x_i\le1\}\).
+Write \(\qmod_j\) for the cone of sums of a free sum of real polynomial squares and one sum of squares times each individual generator, with degree at most \(j\) on each \emph{whole} term. No products of distinct generators are added. Put
+\[
+    Z=\sum_i x_i v_i,\qquad q=h^2-\norm{Z}^2,
+\]
+where the \(v_i\) are real Euclidean vectors with \(\norm{v_i}\le1\) and zero lies in the convex hull of the unit vectors among them. In particular \(q=4xy\) on the triangle with \(v_1=1,v_2=-1\). Let \(N\ge2\), \(k=N-1\), \(n=2k+1=2N-1\).
+Assume \(W\in\RR[h]\) has degree at most \(n-2\), is nonnegative on \([0,1]\), and \(W(0)=1\). The transformed weight must satisfy
+\begin{equation}\label{weight}
+ K(t)=(1-t)^{n-2}W\!\left(\frac{-t}{1-t}\right)\le1\quad(t>0).
+\end{equation}
+The expression defining \(K\) is polynomial at \(t=1\). Condition \eqref{weight} includes \(W=1\), \(W=1+\lambda h\) for \(\lambda\ge-1/2\), and products of at most \(n-2\) factors \(1-\theta_j h\) with \(0\le\theta_j\le1/2\).
+For the last case \(K(t)\) is the product of \(n-2\) factors \(1-(1-\theta_j)t\) after padding by zeros. Each has modulus less than one for \(0<t<2\); for \(t\ge2\) the odd number of factors makes the product nonpositive. In the linear case \(K(t)=(1-t)^{n-3}(1-(1+\lambda)t)\); before the last factor vanishes its factors are at most one in modulus and after it vanishes the product is nonpositive. The condition also includes \(W=(1-h)^s\) for \(0\le s\le n-2\) when \(n-2-s\) is odd or zero, since then \(K(t)=(1-t)^{n-2-s}\). We allow zeros of the weight, but not arbitrary nonnegative weights; Section~\ref{counter} shows why.
+
+For \(P>0\) on \([0,1]\), \(\deg P\le n\), first normalize \(P(0)=1\). For \(y\ge0\) define the stable polynomial \(B_y\) by \(B_y(0)=1\), degree \(n\), all roots in the open left half-plane, and
+\begin{equation}\label{factor}
+ B_y(w)B_y(-w)=(1-w^2)^nP\!\left(\frac{-w^2}{1-w^2}\right)+yw^4K(w^2).
+\end{equation}
+The even polynomial on the right is positive for \(w\in i\RR\): it is
+\((1-w^2)^n\) times \(P(h)+yh^2W(h)\) after substituting \(h=-w^2/(1-w^2)\). Its top coefficient is nonzero, since \(P(1)+yW(1)>0\). Its roots split into opposite pairs, so \(B_y\) exists and is unique. Put
+\begin{equation}\label{delta}
+ A=B_0,\quad \sigma=A'(0),\quad
+ B_y(w)=\prod_{i=1}^{n}(1+b_iw),\quad S_y=\sum_i b_i,\qquad
+ \Delta(y)=\prod_{i<j}\big[S_y+\sigma-2(b_i+b_j)\big].
+\end{equation}
+The \(b_i\) have positive real part and are closed under conjugation; the product is real.
+
+\begin{theorem}\label{main}
+With the stated hypotheses, \(\Delta\) has exactly one positive zero \(c_*\), and for \(c\ge0\),
+\[
+ P(h)+cW(h)q\in\qmod_{2N}\ \Longleftrightarrow\
+ P(h)+cW(h)q\in\qmod_n\ \Longleftrightarrow\
+ \Delta(c)\ge0\ \Longleftrightarrow\ c\le c_* .
+\]
+In original units the cutoff is \(P(0)\) times the cutoff for \(P/P(0)\).
+For \(P\ge0\) on \([0,1]\), take the decreasing limit of the cutoffs
+for \(P+\varepsilon\) in original units. For \(c<0\) the membership test
+is \(P(h)+ch^2W(h)\ge0\) on \([0,1]\). If \(P\) is negative anywhere
+on the interval, membership is impossible for every \(c\).
+\end{theorem}
+
+\paragraph{Smallest order.}
+For \(N=2\), \(W=1+\lambda h\) with \(\lambda\ge-1/2\), the formula reduces
+to \(c_*=4\sigma(A_3+(1+\lambda)\sigma)\), where \(A_j\) denotes the coefficient of \(w^j\). For \(P=1\), this is \(48+36\lambda\). In particular \(1+c(4xy)\) of degree at most three lies in \(\qmod_3\) exactly up to \(c=48\) on the nonnegative ray.
+
+\paragraph{Prior context.}
+Goel \cite[\S2, Conjecture 5.2]{goel} gives an optimally scaled power lower bound for \(xy+\varepsilon\) on the triangle and uses weighted \(xy(1-x-y)^s\) in a face restriction. Those are earlier obstructions, not the full radial test. Baldi and Ko\v cvara \cite[\S3.2]{bk} give numerical formula questions for two fixed square examples; the domains, generators and objectives differ. The stable factor in \eqref{factor} is a one-variable spectral factorization, in the spirit of classical Fej\'er--Riesz factorization \cite{fr}. The additional ingredients here are the pair condition, the real-line sign control of its residual, and matching sharp interpolation. The quadratic \(P\), \(W=1\) case has a small matrix description in \cite{body}; the present theorem keeps all radial degrees. We make no claim of an exhaustive priority search.
+
+\section{Pair reflection and location of the residual}
+By continuity of the roots as a multiset, \(\Delta\) is continuous on the nonnegative axis. At zero each factor has strictly positive real part, since it is twice the sum of the remaining \(n-2\) of the \(b_i\). Conjugation gives \(\Delta(0)>0\).
+For large \(y\) exactly two \(b_i\) become unbounded: rescale \(w=y^{-1/4}z\) in \eqref{factor} to obtain the simple limiting zeros of \(1+z^4\). In a fixed small disk about zero the quotient of \eqref{factor} by \(y\) approaches \(w^4K(w^2)\), giving exactly four roots in that disk for large \(y\) by Rouch\'e's theorem. The two stable reciprocals are conjugate and, divided by \(y^{1/4}\), tend to \(e^{\pm i\pi/4}\). The factor of \(\Delta\) involving them both is negative; the factors with exactly one of them are nonreal in conjugate pairs; the other factors have positive real part. Therefore \(\Delta<0\) for large \(y\).
+
+We can arrange \(A_3>k\sigma\) by a degree-preserving projective change. For \(\lambda>0\) set \(D(h)=1+(\lambda-1)h\), \(x_i'=\lambda x_i/D(h)\) and \(h'=\lambda h/D(h)\). We have \(1-h'=(1-h)/D(h)\) and \(q'=\lambda^2 q/D(h)^2\). Multiplying the pulled-back target by \(D(h)^n\) preserves membership in \(\qmod_n\) in both directions: absorb free squares using the sum of the generators, and each pulled-back weighted square has row \(D(h)^k S_i(\bx')\) of degree at most \(k\), with generator multiplied by the positive constant \(\lambda\) or \(1\). The inverse uses \(1/\lambda\). For such targets the same equivalence holds in \(\qmod_{n+1}\), since free squares cannot keep a top part of degree \(n+1\) if the target has degree at most \(n\).
+After the change \(P_\lambda=D^n P(h')\), \(W_\lambda=D^{n-2}W(h')\), \(y_\lambda=\lambda^2y\), and \(K_\lambda(t)=K(\lambda t)\). The stable factor becomes \(B_y(\sqrt{\lambda}w)\), so the roots in \eqref{delta} scale by \(\sqrt{\lambda}\), and the sign of \(\Delta\) is unchanged at the corresponding parameter. The ratio \(A_3/\sigma\) scales by \(\lambda\); initially \(A_3>0\) by strict stability and \(n\ge3\). Choose \(\lambda\) large as asserted and work in these units. Condition \eqref{weight} implies \(K'(0)\le0\).
+
+At a positive zero of \(\Delta\), choose a vanishing pair \(i,j\). It must consist of two real factors or a conjugate pair: otherwise its disjoint conjugate would use with it real parts summing to \(S_y+\sigma>S_y\). Reflect every other factor and set
+\[
+ B(w)=(1+b_iw)(1+b_jw)\prod_{\ell\notin\{i,j\}}(1-b_\ell w).
+\]
+Then \(B\) is real, with two left-half and \(n-2\) right-half roots, \(B'(0)=\sigma\), and \(B(w)B(-w)=A(w)A(-w)+yw^4K(w^2)\). Their quadratic coefficients agree too, because \(A(0)=B(0)=1\) and \(A_1=B_1=\sigma\). Hence
+\begin{equation}\label{g}
+ B(-w)=A(-w)+w^3G(w),\qquad
+ X(w)-X(-w)-w^3G(w)G(-w)=ywK(w^2),\quad X=AG .
+\end{equation}
+The degree of \(G\) is \(n-3\) and its leading coefficient positive: \(A\) has positive leading coefficient and the odd number of reflected factors makes the leading coefficient of \(B\) negative. In particular
+\begin{equation}\label{coefs}
+ 2X_1=y,\qquad 2X_3-G_0^2=yK'(0).
+\end{equation}
+
+\begin{claim}\label{locate}
+\(G\) has positive constant coefficient, has no root in the open right half-plane, and is positive on the whole real line. Moreover \(G_0>A_3+k\sigma\).
+\end{claim}
+\begin{proof}
+For \(0<\varepsilon<1\), the polynomial \(B(-w)-(1-\varepsilon)A(-w)\) has exactly two roots in the open right half-plane, by Rouch\'e on a large right semicircle. On the imaginary axis, nonnegative \(W\) gives weak dominance by \eqref{factor}; damping makes it strict since \(A\) is nonvanishing there. Similarly, \(|B_n|\ge A_n\) suffices for strict dominance on a large semicircle after damping. At \(\varepsilon=0\) we permit nonzero imaginary roots of \(G\).
+
+If \(G_0>0\), the three roots approaching zero have two in the right half-plane, by the rescaling \(w=\varepsilon^{1/3}z\), which gives \(G_0z^3+1\) with simple roots. This leaves no root of \(G\) in the open right half-plane. If \(G_0=0\), \eqref{coefs} gives \(G_1=y/2>0\); now the four approaching zero are governed by \(G_1z^4+1\), again with two on the right. The roots of the real polynomial \(G/w\) lie in the closed left half-plane and its leading coefficient is positive. Its coefficients are nonnegative by grouping real linear and conjugate quadratic factors, including the quadratics associated to imaginary pairs. Since \(A_2>0\), this yields \(X_3\ge A_2G_1>0\), contradicting \(2X_3=yK'(0)\le0\).
+
+If \(G_0<0\), only one of the three near-zero roots lies on the right, so \(G\) has at most one right-half root; there is one positive real root \(r\) by the sign of its constant and leading coefficients. Let \(Y=AG/(w-r)\). All its roots lie in the closed left half-plane and its coefficients are nonnegative. By \eqref{coefs}, \(Y_0-rY_1=y/2>0\).
+After dividing by each factor's constant term, the real factors of \(Y\)
+are \(1+aw\) or \(1+aw+bw^2\) with \(a\ge0\) and \(b>0\) in the quadratic case.
+At \(-r\) every factor is at least \(1-ar>0\), and their product is strictly greater than \(1-rY_1/Y_0\): at least two of the real factors of \(A\) have \(a>0\), since \(A\) is strictly stable of degree at least three. Consequently \(Y(-r)> y/2\). But \eqref{g} at \(r\) gives \(2Y(-r)=yK(r^2)\le y\), a contradiction.
+
+Thus \(G_0>0\), and the coefficients of \(G\) are nonnegative.
+If \(G(-r)=0\) on the negative real axis, then \(X(-r)=0\) and
+\(X(r)=2\sum_{j\text{ odd}}X_jr^j\ge yr+2A_3G_0r^3>yr\). By \eqref{g}, \(X(r)=yrK(r^2)\le yr\). Therefore \(G\) is positive on the real line.
+Finally \eqref{coefs} and \(K'(0)\le0\) give \(G_0^2\ge2X_3\ge2A_3G_0\); thus \(G_0\ge2A_3>A_3+k\sigma\) in our projective units.
+\end{proof}
+
+\section{Polynomial profiles and an angular lift}
+With \(h=\sin^2\theta\), use
+\begin{align*}
+ \cos\theta f(h)+i\sin\theta g(h)&=\cos^n\theta\, A(i\tan\theta),\\
+ \cos\theta Q(h)+i\sin\theta P_D(h)&=\cos^n\theta\, B(i\tan\theta).
+\end{align*}
+Each is a pair of real polynomials of degree at most \(k\). A coefficient \(a_{2j}\) or \(a_{2j+1}\) contributes \((-1)^j a_\ell h^j(1-h)^{k-j}\) in its corresponding profile. The polynomial identities are
+\begin{equation}\label{norms}
+ (1-h)f^2+hg^2=P,\qquad (1-h)Q^2+hP_D^2=P+yh^2W .
+\end{equation}
+Also \(f(0)=Q(0)=1\), \(g(0)=P_D(0)=\sigma\), \(f'(0)=Q'(0)=-k-A_2<0\).
+Define \(R=(f-Q)/h^2\), \(V=(g-P_D)/h\), and \(L_0=V^2+h(1-h)R^2\). The agreement of coefficients in \eqref{g} ensures division is exact. Then
+\begin{equation}\label{polyL}
+ L_0(h)=(1-h)^{n-3}G(w)G(-w),\qquad w^2=-h/(1-h).
+\end{equation}
+Indeed the squared modulus of the profile difference is \(h^3 L_0\) and, by \eqref{g}, equals \(h^3(1-h)^{n-3}G(w)G(-w)\). This gives the rational identity by agreement on an interval. Outside \([0,1]\) the variable \(w\) is real, \(n-3\) is even and Claim~\ref{locate} applies; on \([0,1]\) use the definition. Thus \(L_0\) is nonnegative on the whole real line.
+
+Write \(L_0=\norm{C}^2\) as two real squares of degree at most \(k-1\); rotate the vector \(C\) so that \(C(0)=e_1 V(0)\) for a fixed first unit vector \(e_1\), and put \(J=(C-e_1 V)/h\). With unit directions \(v_i\), set
+\[
+ U=Q+\norm{Z}^2R,\qquad
+ U_i=e_1P_D+\ip{v_i}{Z}C-\norm{Z}^2J,\qquad
+ T_i=(v_i\wedge Z)\otimes C .
+\]
+The wedge denotes the vector of two-by-two minors. Every square row has degree at most \(k\), interpreting degree bounds below zero as the zero polynomial. Under weights \(x_i/h\) and writing \(\tau=\norm{Z}^2/h^2\), the mean of the pairs \((U_i,T_i)\) is \((e_1[(1-\tau)P_D+\tau g],0)\), since \(\sum_i x_i(v_i\wedge Z)=0\). Their total variance is \(h^2\tau(1-\tau)L_0\), by \(\ip{v_i}{Z}^2+\norm{v_i\wedge Z}^2=\norm{Z}^2\). Also \(U=(1-\tau)Q+\tau f\). Expanding the norms and cancelling the interpolation deficit \(h^3 L_0=(1-h)(f-Q)^2+h(g-P_D)^2\) gives
+\[
+ (1-h)U^2+\sum_i x_i\big(\norm{U_i}^2+\norm{T_i}^2\big)
+ =(1-\tau)(P+yh^2W)+\tau P=P+yWq.
+\]
+The calculation on the interior is a polynomial identity. To allow shorter directions, split each \(v_i\) into two unit directions \((v_i,\pm\sqrt{1-\norm{v_i}^2})\) and substitute the corresponding coordinates by \(x_i/2\) each. This preserves the target and the whole degree cap. Thus every positive zero of \(\Delta\) gives a certificate.
+
+\section{Optimality from two interpolations}
+Suppose a representation exists at this \(y\) through degree \(2N\). The only possible contributors at homogeneous degree \(2N\) are free squares, so their top forms vanish individually; their factors have degree at most \(k=N-1\). Absorb them using \(1=(1-h)+\sum x_i\). Let \(S\) be the slack square vector of degree at most \(k\), and choose a probability vector \(\pi\) on unit directions with \(\sum\pi_i v_i=0\).
+Set \(R_a(t)=\sum_i\pi_i S(t e_i)\), \(R_d(t)=S(t\pi)\) for coordinate basis vectors \(e_i\).
+They agree in value and derivative at zero, and that value has norm one.
+By convexity on the axes and the sign of the coordinate weights on the diagonal,
+\begin{align}
+ (1-t)\norm{R_a(t)}^2&\le P(t) &&(0\le t<1),\label{ax}\\
+ (1-t)\norm{R_d(t)}^2&\le P(t)+yt^2W(t) &&(0<t<1),\label{dp}\\
+ (1-t)\norm{R_d(t)}^2&\ge P(t)+yt^2W(t) &&(t<0).\label{dn}
+\end{align}
+
+\paragraph{Upper derivative bound.}
+For \(u=\tan\theta\), the phase of \(1+iau\) has derivative \(\Re(a)/|1+iau|^2\). The phase of \(A(i\tan\theta)\) increases from zero to \(n\pi/2\), since conjugate offsets in the limiting angles cancel. The crossings of \(j\pi\), \(1\le j\le k\), give \(k\) increasing positive zeros of \(g\) with \(f\) of signs \((-1)^j\). In interpolation of the derivative at zero from zero and these nodes, the coefficient at zero is negative and the others have signs \((-1)^{j-1}\). Thus all signed scalar contributions for \(f'(0)\) are negative. At the nodes \eqref{ax} and \eqref{norms} give \(\norm{R_a}\le |f|\), so the triangle inequality yields
+\begin{equation}\label{up}
+ \norm{R_a'(0)}\le |f'(0)|.
+\end{equation}
+
+\paragraph{Lower derivative bound.}
+The phase of \(B(i\tan\theta)\) starts at zero with positive derivative \(\sigma\), and ends at \((4-n)\pi/2=(3/2-k)\pi\) because it has two factors with positive and \(n-2\) with negative real linear coefficients. Hence there are \(k-1\) increasing interior zeros \(r_j\) of \(P_D\) with \(Q(r_j)\) of signs \((-1)^{j+1}\), from successive crossings of \(0,-\pi,\ldots,-(k-2)\pi\) after the initial rise. The list is empty if \(k=1\).
+By Claim~\ref{locate},
+\[
+ P_D'(0)=-k\sigma-B_3=G_0-A_3-k\sigma>0,
+ \qquad P_D(0)=\sigma>0 .
+\]
+Since \(P_D\) has degree at most \(k\), those \(k-1\) positive roots and the sign of its logarithmic derivative force one additional negative real root \(r_0\), all roots simple. Otherwise every root would be positive and the logarithmic derivative nonpositive. Here \(Q(r_0)>0\): all the even coefficients of \(B(w)=A(w)-w^3G(-w)\) are positive and the profile expansion at negative \(h\) then has positive terms.
+
+Interpolate evaluation at \(r_0\) from the value and derivative at zero and the \(k-1\) values at the positive nodes. The coefficient of the derivative is
+\(r_0\prod_{j\ge1}(1-r_0/r_j)<0\). The coefficient of the value at zero is
+\[
+ (1+r_0\textstyle\sum_{j\ge1}1/r_j)\prod_{j\ge1}(1-r_0/r_j)>0,
+\]
+since the first factor is \(-r_0 P_D'(0)/P_D(0)\). The other coefficients have signs \((-1)^{j-1}\), from the cardinal polynomials with a double root at zero. All contributions for \(Q\) have positive sign. The bounds \eqref{dp}--\eqref{dn} imply \(\norm{R_d(r_j)}\le |Q(r_j)|\) for positive nodes and \(\norm{R_d(r_0)}\ge Q(r_0)\). The triangle inequality gives
+\begin{equation}\label{down}
+ \norm{R_d'(0)}\ge |Q'(0)|=|f'(0)|.
+\end{equation}
+Thus \eqref{up} is an equality for every representation at \(y\).
+
+If some larger coefficient were feasible, mix its certificate with a certificate at zero coefficient to reach \(y\). Choose the latter certificate with a nonzero constant slack component, by removing \(\varepsilon>0\) from \(P\) below its minimum, factoring the univariate \(P-\varepsilon\) on \([0,1]\), and adding back \(\varepsilon[(1-h)+\sum x_i]\). The univariate factorization has the odd bound \(n\): split the squares of the nonnegative even polynomial \((1+t^2)^n(P-\varepsilon)(t^2/(1+t^2))\) into even and odd parts to obtain \((1-h)\) and \(h\) times squares through degree \(k\). Keep the constant component separate in the mixed square rows. In the upper interpolation at \(y\), the contribution from zero and the first positive node now have opposite signs in that nonzero component. The triangle inequality in \eqref{up} is strict, contradicting \eqref{down}. This proves any positive zero of \(\Delta\) is the largest feasible parameter. The sign change and continuity give uniqueness and the claimed sign test.
+
+Undoing the projective change proves the claim in the original units for every \(P>0\). The univariate \(N=2\) example follows directly from \eqref{coefs}: \(G\) is constant, so \(y=2\sigma G_0\) and \(G_0=2A_3-2K'(0)\sigma\).
+
+\section{Endpoint cases and the moment projection}
+Mixing with the coefficient-zero certificate covers the complete feasible nonnegative interval. If \(P\) is merely nonnegative, the cutoff of \(P+\varepsilon\) is monotone in \(\varepsilon\) and bounded as \(\varepsilon\) decreases. The cones are closed at fixed degree: integration on an interior ball bounds the traces of all PSD Gram matrices of a convergent certified sequence, since every generator is uniformly positive on that ball and a monomial Gram matrix of integration is positive definite. Pass to limit Gram matrices. This proves the endpoint assertion; the reverse bound follows from adding \(\varepsilon\) to a certificate.
+For \(c<0\) the diagonal ray shows necessity, and for sufficiency use
+\[
+ P+cWq=(P+ch^2W)+(-c)W\norm{Z}^2 .
+\]
+Use the univariate factorization at odd degrees \(n\) and \(n-2\), with \(h=\sum x_i\). An axis restriction shows that no target with negative \(P\) anywhere on the interval is feasible. This finishes Theorem~\ref{main}.
+
+An order-\(N\) table is a linear functional \(L\) on polynomials through degree \(2N\), with \(L(1)=1\) and \(L(\qmod_{2N})\ge0\). Consider the projection on
+\((L(h),\ldots,L(h^n),-L(W(h)q))\).
+It is compact. To see this, a normalized functional nonnegative on \(\qmod_n\) has bounded moments through degree \(n\): \(1-x_i^2\) belongs to \(\qmod_3\) because \(1-x_i\in\qmod_1\) and \(x_i(1-x_i)=x_i(1-x_i)^2+x_i^2(1-x_i)\). Induction bounds its even moment diagonals through degree \(2k\); Cauchy--Schwarz in the linear localizers bounds the odd top off-diagonals since \(x_i\) and \(1-x_i\) are in \(\qmod_1\).
+Such a functional extends one more degree: the kernel of the ordinary matrix through degree \(k\) is in every linear localizer's kernel, since the generators sum to one. Its coupling to degree \(N\) therefore vanishes (factor a degree-\(N\) monomial as \(x_i\) times one of degree \(k\)). Choose a large positive definite homogeneous top block from integration of homogeneous monomials on a ball. The Schur complement gives a positive semidefinite completion, and the linear localizers are unchanged. The projection is therefore the image of a compact set of odd-degree tables.
+
+Theorem~\ref{main} supplies all affine tests of this projection. Indeed, nonnegativity of \(L(P+cWq)\) on all normalized tables is equivalent to membership in the truncated closed cone. A strict separator with zero mass at \(1\) can be perturbed by a point evaluation before normalization. This gives the whole projection including boundary points. The statement concerns only the specified radial moments and weighted angular coordinate for the chosen generators. It neither identifies all multivariate moment tables nor asserts that pseudo-moments are genuine measure moments.
+
+
+\section{A weight with multiple roots and an infeasible endpoint}\label{counter}
+An explicit example shows that nonnegativity of \(W\) alone is insufficient even for uniqueness of the root equation. Use the triangle \(h=x+y\), put \(v=x-y\), \(q=h^2-v^2=4xy\), and take
+\[
+ N=3,\qquad P(h)=(1-99h/100)^5,\qquad W(h)=1-h.
+\]
+Thus \(A(w)=(1+w/10)^5\) and \(K(t)=(1-t)^2\), which violates \eqref{weight}. We still define \(\Delta\) by \eqref{factor}--\eqref{delta}.
+Write \(G(w)=d+e w+w^2/50000\) and \(B(w)=A(w)-w^3G(-w)\).
+For \(B(w)B(-w)=A(w)A(-w)+yw^4(1-w^2)^2\), coefficient comparison in \eqref{g} gives
+\begin{align*}
+ y&=d+2e,\qquad e=(50000d^2-101000d-1)/210000,\\
+ 0&=2500000000d^4-10100000000d^3-10788600000d^2
+        -1701890000d+437431.
+\end{align*}
+The coefficient of \(w^7\) in \eqref{g} agrees because \(G_2=2A_5\); \(w,w^3,w^5\) give the displayed relations and exhaust the remaining odd coefficients. The quartic changes sign in each of the following disjoint rational intervals; the last column bounds the corresponding \(y\).
+\[
+\begin{array}{c|c|c}
+ d\text{ interval}&\text{endpoint signs}&y\text{ interval}\\ \hline
+ (-707/1000,-705/1000)&+,-&(207/1000,43/200)\\
+ (-196/1000,-195/1000)&-,+&(6/625,3/250)\\
+ (494/100,495/100)&-,+&(59/5,1187/100)
+\end{array}
+\]
+All bounds follow by rational endpoint substitution and monotonicity of \(e\) on the three intervals. A small checker verifies the inequalities exactly.
+
+For each root so obtained, \(B(-w)\) has exactly two right-half roots. Apply Rouch\'e to \(B(-w)-(1-\varepsilon)A(-w)=w^3G(w)+\varepsilon A(-w)\) as before: weak dominance on the axis, equal leading magnitudes at infinity, and positive damping ensure strict boundary dominance. In the first two intervals \(G\) has one strictly positive and one strictly negative real root, and the limiting cubic \(dz^3+1\) has one right-half root. In the third both \(G\) roots have negative real part, and the cubic gives two on the right. In both cases the perturbed polynomial has exactly two right-half roots for small damping. Comparing \(B\) to the stable factor \(B_y\) and using \(B'(0)=A'(0)\) gives a vanishing pair in \eqref{delta}. Thus \(\Delta\) has at least three positive zeros.
+
+\paragraph{Infeasibility at the upper candidate.}
+Take a zero from the third interval and now allow the target \(P+yWq+\gamma qv^2\) with an arbitrary real \(\gamma\).
+The added term vanishes on the axes and diagonal. The profiles still satisfy \(P_D'(0)=d-1.01>0\) and the even coefficients of \(B\) are positive. The interpolation at the two axis nodes and the two (one negative, one positive) diagonal nodes is therefore valid exactly as in \eqref{up}--\eqref{down}; no real-line positivity of \(G\) was needed there. If the target has a degree-six certificate, the common derivative inequality is an equality.
+
+This equality forces the slack along both axes to be \(f(h)E\), where \(E\) is its value at the origin, of norm one. Indeed, in the triangle inequality for the axis derivative the signed contribution of the origin is nonzero along \(E\); the other vectors have to point in the same direction. Equality in the norm bound for the average of the two axes forces the axis slack values to agree at the two positive nodes. Their signed values are \(f(h)E\) there, so ordinary interpolation fixes the entire quadratic axis profiles. Equality in the diagonal evaluation has the same property, since the coefficient of the value at zero is positive. The diagonal slack equals \(Q(h)E\) at zero and both of its interpolation nodes, hence everywhere on that line. The full slack is \((Q+v^2R)E\), because its difference from this expression vanishes at \(v=0,h,-h\) and has degree at most two.
+
+Average the certificate under exchange of \(x,y\), by concatenating square rows. Write the coordinate rows as \(R_+(h,v),R_-(h,v)=R_+(h,-v)\). At each positive zero of \(g\), \(R_+\) vanishes on the axis \(v=h\) by \eqref{norms} and the now fixed slack. At both zeros of \(P_D\), \(R_+\) vanishes on the diagonal \(v=0\), since the two coordinate weights there have the same nonzero sign. Thus these two profiles of \(R_+\) are constant vector multiples of \(g\) and \(P_D\) respectively; the vectors agree by comparison at the origin, where \(g(0)=P_D(0)=\sigma>0\), and are unit by the diagonal identity. Call their common vector \(e_*\). A quadratic with those two prescribed traces has the form
+\[
+ R_+(h,v)=e_*P_D(h)+v\big(e_*V(h)+(v-h)J\big)
+\]
+for a constant vector \(J\). Its mean under the weights \(x/h, y/h\), with the exchanged row included, is \(e_*(P_D+(v^2/h)V)\). The variance is \(v^2(h^2-v^2)\norm{e_*V(h)-hJ}^2/h^2\). Comparing the squared means with \eqref{norms}, the deficit again has the form in the angular lift. Cancelling the common factor in the interior gives the polynomial identity
+\begin{equation}\label{fiber}
+ \norm{e_*V(h)-hJ}^2=L_0(h)+\gamma h .
+\end{equation}
+Conversely, if the right side is nonnegative on the real line, factor it into squares of affine polynomials, rotate their vector to have value \(e_*V(0)\) at zero, and express it as \(e_*V-hJ\). The same rows give the full certificate. Thus \eqref{fiber} is an exact scalar test in this particular one-dimensional fiber.
+
+In the third interval \(G(2)>0\), whereas \(G(-2)=d-2e+4/50000<0\). At \(h=4/3\) we have \(w^2=4\), so \eqref{polyL} is negative. In particular \(\gamma=0\) is infeasible at that candidate. The feasible interval in \(y\) is closed, contains zero, and cannot extend up to or beyond this zero. Its exact endpoint is not claimed here.
+
+\paragraph{Disclosure.}
+OpenAI AI systems produced the mathematical draft and two separate internal mathematical checks. This is a paper proof, not a Lean formalization or external peer review. The accompanying checksum list and bounded algebra example are reproducibility aids, not machine checks of the general theorem.
+
+\begin{thebibliography}{9}
+\bibitem{goel} D. Goel. \emph{Where Schm\"udgen Needs Degree 2, Putinar Can Need Unbounded Degree}. \href{https://hexagonmath.org/pdf/2612.00320v2}{Hexagon:2612.00320v2}.
+\bibitem{bk} L. Baldi and M. Ko\v cvara. \emph{Conjectures in Real Algebra and Polynomial Optimization through High Precision Semidefinite Programming}. \href{https://arxiv.org/html/2612.07255v1}{arXiv:2612.07255v1}.
+\bibitem{fr} M. A. Dritschel and J. Rovnyak. \emph{The operator Fej\'er--Riesz theorem}. \href{https://uva.theopenscholar.com/files/james-rovnyak/files/p71.pdf}{Surveys in Differential Geometry 15 (2010), 223--254}.
+\bibitem{body} \emph{A three-moment body on the simplex}. AI-assisted companion manuscript, December 2026. \href{https://github.com/bilbillm/math/tree/main/frontier-archive/21-simplex-moment-body}{Manuscript and sources}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,top=24mm,bottom=24mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{Ink}{HTML}{14263C}
+\definecolor{Marine}{HTML}{00645F}
+\definecolor{Dim}{HTML}{34566B}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=Marine,linkcolor=Marine,
+ pdftitle={A lattice prediction for moving B22 boxes},
+ pdfauthor={AI-assisted research draft},
+ pdfsubject={Analytic number theory, mean squares, bilinear sums}}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.8pt plus .35pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.7pt}\setlength{\parskip}{0pt}}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2ex \@plus -.4ex \@minus -.25ex}{.65ex \@plus .1ex}%
+  {\normalfont\sffamily\Large\bfseries\color{Ink}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.7ex \@plus -.25ex \@minus -.25ex}{.45ex \@plus .2ex}%
+  {\normalfont\sffamily\large\bfseries\color{Marine}}}
+\makeatother
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\allowdisplaybreaks[2]
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\noindent\fontsize{20.74}{25.8}\selectfont\bfseries\color{Ink}A lattice prediction for moving B22 boxes\\[.12em]without a zero hypothesis\par}
+\vspace{.35em}
+{\noindent\small\sffamily\color{Dim}Research note 45\quad / \quad15 December 2026\quad / \quad AI-assisted research draft\par}
+\vspace{.7em}
+\noindent{\bfseries\color{Marine}Abstract.}
+For two fixed bounded coefficient arrays, we replace the count
+of pairs by the volume on their exact congruence lattice and
+estimate the squared error over a dyadic range of targets.
+The exponents are \(11/4\) for an arbitrary moving box and
+\(45/16\) for quadratic variation over disjoint boxes.
+For the original signed weights, three ratio windows and both
+signs share a single arithmetic profile after normalization.
+We obtain a second-moment asymptotic on every interval of
+length at least \(N^{7/8+\delta}\), with the truncated
+M\"obius sums retained in the main term.
+\par\vspace{.35em}
+\subsection{1. A theorem for two arrays}
+
+Take integer \(N\to\infty\), \(n\in[N,2N]\) integral and \(X=4N\). Throughout \(\lesssim\) allows an arbitrarily small fixed positive power loss in \(N\). Write \[
+   A_-=N^{1/4},\qquad A_+=(2N)^{1/3},\qquad
+   U_+=\lfloor(2N)^{1/16}\rfloor .
+\] Take arbitrary complex arrays \(w(d,p)\), \(w'(f,l)\) bounded by 1, fixed across the targets. Here \(p,l\) are \textbf{arbitrary positive integers} and \(1\le d,f\le U_+\). Set \(h=dp,\ k=fl\). On the discrete side let \[
+   a=di,\quad b=fj,\qquad
+   x=hi=ap,\quad y=kj=bl,\qquad x+\sigma y=n,\quad
+   \sigma=\pm1,
+\] with \(i,j\) positive integers. We require \(x,y\in[1,X]\) and \(A_-<a,b\le A_+\). A box \(B\) is a product of intervals, with arbitrary endpoint conventions, in the seven coordinates \[
+  v=(\log a,\log b,\log d,\log f,\log(ab),\log(b/a),\log x).
+\] For fixed \(n,\sigma,d,p,f,l\) let \(I_B\) be the set of real \(x\) obeying those ranges and \(v\in B\), with \(y=\sigma(n-x),\ a=x/p,\ b=y/l\); write \(|I_B|\) for Lebesgue measure. Define \[
+ \begin{aligned}
+ T_\sigma(n,B)&=\sum_{d,p,f,l} w(d,p)w'(f,l)
+       \sum_{\substack{x\in I_B\cap\mathbb Z\\
+                    h\mid x,\ k\mid n-x}}1,\\
+ V_\sigma(n,B)&=\sum_{d,p,f,l} w(d,p)w'(f,l)
+       \frac{(h,k){\bf1}_{(h,k)\mid n}}{hk}|I_B| .
+                                                               \end{aligned}\tag{1}
+\] This volume uses zero for an insoluble pair and real length divided by the spacing of its progression otherwise. Only finitely many entries can contribute. Put \(E=T-V\), with the sign understood. For real \(2\le r\le\infty\) define \[
+       W_r(n)=\max_\sigma\ \sup_{\mathcal B}
+           \big\| (E_\sigma(n,B))_{B\in\mathcal B}\big\|_{\ell^r}
+\] over finite disjoint families of boxes in the ambient space, chosen separately at each target. For \(r=\infty\) this is the supremum for a single box.
+
+\textbf{Theorem 1.} Unconditionally, \[
+  \sum_{N\le n\le2N}W_r(n)^2
+       \lesssim N^{\,3-\frac{3(r-1)}{4(3r-2)}}.                  \tag{2}
+\] In particular the exponents are \(11/4\) for a single arbitrary box and \(45/16\) for quadratic variation. The endpoint at infinity in (2) is interpreted by continuity. This is not a statement about coefficients chosen after seeing \(n\).
+
+\subsection{2. The raw physical sums}
+
+Use Note 44's definitions, briefly recalled here. For \(t\in[N,2N]\) put \(U(t)=\lfloor t^{1/16}\rfloor\), \(\alpha_t(a)=-\sum_{d\mid a,\ d\le U(t)}\mu(d)\). Let \(\mathcal R_t\) in the log coordinates of \(a,b\) require \(t^{1/4}<a,b\le t^{1/3}\) and impose either no further restriction, or \(|\log(b/a)|>(1+\log t)^{3/50}\), or its closed complement. Denote the area by \(A(t)\). For each choice take both signs in the sum \[
+ P_\sigma(n)=
+     \sum_{\substack{ap+\sigma bl=n,\ ap,bl\le X\\
+                   (\log a,\log b)\in\mathcal R_n\\
+                    p,l>U(n)\ {\rm prime}}}
+             \alpha_n(a)\alpha_n(b)\log p\log l.                 \tag{3}
+\] Thus the plus sign gives exactly Note 44, (1). Write \(g_+(t)=tA(t),\ g_-(t)=(X-t)A(t)\) and define \[
+  G_\sigma(t)=\int_{1\le x,y\le X,\ y=\sigma(t-x)}
+     \sum_{p,l>U(t)\ {\rm prime}}
+       \frac{\log p\log l}{pl}
+       {\bf1}_{(\log(x/p),\log(y/l))\in\mathcal R_t}\,dx .
+\] This normalization depends on the window. By the classical prime number theorem, for any fixed \(C>0\), \[
+                G_\sigma(t)=g_\sigma(t)
+                    (1+O_C((\log N)^{-C})).                    \tag{4}
+\] Indeed outside \(x<\sqrt t\) or \(y<\sqrt t\), log-prime harmonic masses on the relevant intervals agree with their log lengths to arbitrary logarithmic accuracy: \(p,l\) are at least \(t^{1/6}\). Apply partial summation on the fibers of the log region, each a union of at most two intervals, with length of variation \(O(\log N)\) in the other coordinate. The omitted pieces cost \(O(\sqrt N(\log N)^2)\); the endpoint length changes by at most 2. This is the argument of Note 44, (6).
+
+For all six cases use \textbf{the same} profile. Set \[
+ \begin{aligned}
+   m_q(t)&=\sum_{d\le U(t),\ q\mid d}\frac{\mu(d)}d,\qquad
+   b_q(t)=m_q(t)^2+m_{2q}(t)^2,\\
+   R(n)&=\sum_{q\ {\rm odd}}c_q(n)b_q(n),\qquad
+   S(t)=\sum_{q\ {\rm odd}}\varphi(q)b_q(t)^2,
+                                                               \end{aligned}\tag{5}
+\] where \(c_q(n)=\sum_{a\bmod q}^*e(an/q)\) with \(e(z)=\exp(2\pi iz)\). The sums stop at \(U_+\).
+
+\textbf{Theorem 2.} Unconditionally, for each case, \[
+    \sum_{\substack{N\le n\le2N\\2\mid n}}
+         |P_\sigma(n)-G_\sigma(n)R(n)|^2
+                            \lesssim N^{11/4}.                 \tag{6}
+\] For every real interval \(J\subset[N,2N]\) of length \(H\ge N^{7/8+\delta}\), fixed \(\delta>0\), and every fixed \(C>0\), \[
+    \sum_{n\in J\cap2\mathbb Z}P_\sigma(n)^2
+      =\big(1+O_{\delta,C}((\log N)^{-C})\big)
+                   \frac12\int_J g_\sigma(t)^2 S(t)\,dt .       \tag{7}
+\] For any two of the six cases, their \textbf{centered Pearson correlation} \(\rho_J\) across the even integers in \(J\), using each \(P_\sigma/G_\sigma\) with its own normalization, satisfies \[
+                     1-\rho_J\lesssim N^{7/8}/H.               \tag{8}
+\] In (8) the precise \(G\) matters. This is not a bound for the correlation of the unnormalized sums. Formula (7) is an equivalence to an explicit arithmetic main term and does not assume an upper power estimate on \(S\).
+
+\subsection{3. Exponential sums with one free variable}
+
+We first prove the fixed-frequency bound behind (2). For a real frequency vector \(z\) replace the box indicator by \(\exp(i z\cdot v)\) in both sums of (1), using the unrestricted real domain and the same phase inside the volume integral. Call the resulting error \(E^*_\sigma(n,z)\). Here and below the letter \(i\) in an exponential or imaginary power denotes the imaginary unit.
+
+For \(1\le T\le N^{3/16-\xi}\), fixed small \(\xi>0\), uniformly on \(|z_j|\le T\), we claim \[
+           \sum_{N\le n\le2N}|E^*_\sigma(n,z)|^2
+                           \lesssim N^{21/8}T.                  \tag{9}
+\] The phase factors into separate powers of the free variables \(i,j\) and unit-modulus factors on the arrays. We may therefore use new arrays of modulus at most 1, and the first side has the form \[
+  F(\theta)=\sum_{d,p}w(d,p)
+      \sum_{i\in I_{d,p}\cap\mathbb Z}
+              i^{iu} e(\theta h i),\qquad |u|\le 4T,
+ \quad I_{d,p}=(A_-/d,A_+/d]\cap(0,X/h].
+\] The second side \(F'\) is analogous. By divisor multiplicity \(\int_0^1|F|^2\lesssim N\). The corresponding rational model, independent of the reduced numerator, is \[
+     M_q(\beta)=\sum_{d,p:\ q\mid h} w(d,p)
+             \int_{I_{d,p}} s^{iu}e(\beta h s)\,ds .
+\] These Fourier transforms obey \[
+ \int_{\mathbb R}|M_q|^2\lesssim N/q^2,\qquad
+ |M_q(\beta)|\lesssim q^{-1}\min(N,\sqrt T/|\beta|).             \tag{10}
+\] Indeed the density at \(x\) after \(x=hs\) is bounded by \[
+      \sum_{h\ll N^{13/16},\ q\mid h}\frac{\tau(h)}h
+                   \lesssim 1/q.
+\] This proves the first statement by Plancherel. On a dyad \(s\asymp I\), when \(|\beta|hI\) exceeds a sufficiently large multiple of \(|u|\), the first derivative estimate gives \(O(1/(|\beta|h))\). Otherwise use the second derivative estimate \(O(I/\sqrt{|u|})\) for \(|u|\ge1\) and the trivial estimate for \(|u|<1\), giving \(O(\sqrt T/(|\beta|h))\) in either case. This proves (10).
+
+Take \(Q=\lfloor N^{3/8}\rfloor\), with disjoint arcs \(\theta=a/q+\beta,\ (a,q)=1,\ q\le Q,\ |\beta|\le2Q/(qN)\) modulo one, for large \(N\). We prove \[
+  |F(\theta)|\lesssim N^{13/16}\sqrt T\quad\text{off the arcs},
+ \qquad
+  |F(\theta)-M_q(\beta)|\lesssim N^{13/16}\sqrt T
+                                      \quad\text{on an arc}.    \tag{11}
+\]
+
+Work on dyads \(h\in[L,2L),\ i\in[I,2I)\), always keeping the original section, which is an interval. We have \[
+  N^{3/16}\ll I\ll N^{1/3},\qquad
+  L\ll N^{13/16},\qquad LI\ll N .
+\] There are at most \(\tau(h)\) choices at \(h\). Put \(V=1+|u|\) and \(\lambda_h=\|\theta h\|\), distance to the nearest integer. For \(\lambda_h>C_0 V/I\) with a sufficiently large absolute \(C_0\), the sum over \(i\) is \(O(1/\lambda_h)\) by the monotone first derivative test. Otherwise it is \(O(I/\sqrt V)\) by the discrete second derivative test, since the phase curvature in cycles is of size \(|u|/I^2\) for \(|u|\ge1\); \(V\ll I\), and one uses the trivial bound for \(|u|<1\).
+
+Off the arcs take the Dirichlet approximation with \(Q<q\le N/Q,\ |\theta-a/q|\le q^{-2}\). For \(0<\lambda\le1/2\) the count of \(h\) on the dyad with \(\lambda_h\le\lambda\) is \[
+           \ll (L/q+1)(1+q\lambda)
+\] by spacing in blocks of length \(\lfloor q/2\rfloor\). Summing the two derivative estimates, dyadically in \(\lambda_h\) outside the central range, therefore costs \[
+           \lesssim (L/q+1)I+(L+q)\sqrt V
+                 \lesssim N^{13/16}\sqrt T.
+\] This proves the minor-arc assertion.
+
+On an arc put \(\rho=|\beta|L\). If \(\rho<1/4\), remove the multiples \(q\mid h\) and replace their sums by the integrals in \(M_q\). Each error is \(O(1)\): the phase in cycles \(\beta h s+(u/(2\pi))\log s\) has monotone derivative of modulus at most \(3/4\) for large \(N\). For instance Euler summation gives endpoint terms \(O(1)\); expanding the mean-zero sawtooth into Fourier modes, the nonzero mode \(m\) costs \(O(1/|m|)\) before its Fourier coefficient, by the first derivative estimate with the derivative of the original phase as a bounded-variation amplitude. This is summable after the coefficient, with the expansion justified first by Cesàro means. If instead \(\rho\ge1/4\), keep all discrete sums in the estimate below; the integrals with \(q\mid h\) are \(O(1)\) each by the continuous first derivative estimate.
+
+For the remaining discrete sums we have, for \(1/I\le\lambda\le 1/2\), \[
+     \#\{h\text{ remaining}:\lambda_h\le\lambda\}
+                       \ll (L+q)\lambda .                      \tag{12}
+\] If \(\rho<1/(4q)\), only nonmultiples remain, all at distance at least \(1/(2q)\). When the set is nonempty the rational part must then be within \(2\lambda\) of an integer, giving (12) by residue counting. For \(\rho\ge1/(4q)\) we have \(L\ge N/(8Q)\) and hence \(L\gg q\). Ignore exclusions. The number of pairs consisting of a numerator residue \(c\) in \(0,\ldots,q-1\) and an integer \(m\) with \[
+      |c/q+\beta h-m|\le\lambda
+\] possible for some real \(h\in[L,2L]\) is \(O(1+q(\rho+\lambda))=O(q(\rho+\lambda))\): the values of \(m-c/q\) form the grid of step \(1/q\). For each pair the integer \(h\) must occupy one residue class since \(ah\equiv c\bmod q\), in an interval of length at most \(\min(L,2\lambda/|\beta|)\). The count is \(O((L/q)\min(1,\lambda/\rho))\), absorbing the endpoint since \(q|\beta|\le 2Q/N\ll1/I\le\lambda\). Multiplication proves (12). The same derivative sums as before now cost \(\lesssim (L+q)\sqrt V\). This proves (11), including the small denominators.
+
+\subsection{4. The exact volume from the models}
+
+Compare \(F(\theta)F'(\sigma\theta)\) to \(M_q(\beta)M'_q(\sigma\beta)\) on the arcs and zero elsewhere. By (10) the squared norm of each piecewise one-side model is \(\lesssim N\), summing over all numerators and denominators. By (11), the squared \(L^2\) error in the product is \(\lesssim N^{21/8}T\). This gives the same bound for the sum of squared coefficient errors by Parseval.
+
+After summing over reduced numerators, the model coefficient takes the Ramanujan factor \(c_q(n)\), not \(\varphi(q)\). Extending the integrals to the real line costs per target \[
+   \lesssim\sum_{q\le Q}(q,n)\frac{T}{q^2}\frac{qN}{Q}
+                  \lesssim NT/Q                                \tag{13}
+\] by (10) and divisor summation. Here \(|c_q(n)|\le(q,n)\). The whole real integral is the convolution density at \(n\), since the two compactly supported densities are in \(L^2\), their convolution is continuous and the product of transforms integrable. For the minus sign this is reflection, not conjugation. Its absolute value is \(\lesssim N/q^2\) from (10). Adding \(q>Q\) thus costs per target \(\lesssim N/Q\). Both costs are admissible in (9), since \(N^3 T^2/Q^2\lesssim N^{21/8}T\).
+
+For fixed labels in the two densities the complete Ramanujan sum is \(\sum_{q\mid(h,k)}c_q(n)=(h,k){\bf1}_{(h,k)\mid n}\). The Jacobians are \(1/h,1/k\), and the twists now multiply to the original phase at real \(x,y\). This is precisely the twisted volume in (1) and proves (9).
+
+\subsection{5. Uniformity in the boxes}
+
+Consider the positive measures on the log coordinates obtained from \(T,V\) by using absolute weights. Each has mass \(\lesssim N\). For the discrete measure this is divisor multiplicity at \(x,y\); for the volume use \[
+ \sum_{d,p,f,l}\frac{(h,k){\bf1}_{(h,k)\mid n}}{hk}
+ \le\sum_{s\mid n}s
+      \left(\sum_{d,p:\ s\mid dp}\frac1{dp}\right)^2
+                         \lesssim 1                             \tag{14}
+\] over the possible ranges \(p,l\le X/A_-\). The inner sum is \(\lesssim 1/s\) by divisor multiplicity.
+
+A single strip of width \(\Delta\ge N^{-3/16}\) in one of the coordinates \emph{other} than \(\log d,\log f\) has mass \(\lesssim N\Delta\) for either measure. For the discrete measure, a strip in \(\log x\) gives \(O(1+N\Delta)\) possible \(x\). In any of the remaining coordinates fix \(b\) first if necessary, so that the strip restricts one of \(\log a,\log b\) to an interval of this width. As in Note 44, for fixed \(a,b\) there are at most \(1+X(a,b)/(ab)\) solutions if the gcd divides \(n\), and none otherwise. The 1 costs \(\lesssim N^{2/3}\). Bound the other term by summing over \(s\mid n,\ s\mid a,b\), with weight \(s\). The harmonic sum on the restricted multiples is \(O(\Delta/s+1/A_-)\), and on the others \(O(\log N/s)\). This suffices.
+
+For volume, the \(\log x\) strip follows from (14). Otherwise integrate first at fixed \(x,y\). Terms with \(p\le Q\) or \(l\le Q\) have \(x\le A_+Q\) or \(y\le A_+Q\), costing \(\lesssim N^{17/24}\) by (14). For the rest, the restriction in \(\log a\) (or in \(\log a\) after fixing \(b\)) gives a \(\log p\) interval of width \(\Delta\). For fixed \(s\mid n\) the corresponding first-side sum in (14) is bounded by \[
+     \ll \sum_{d\le U_+}\frac1d
+                 \left(\frac{\Delta(s,d)}s+\frac1Q\right)
+               \lesssim \Delta/s+1/Q .
+\] Indeed \(p\) is a multiple of \(s/(s,d)\). Together with the other side this gives \(\lesssim\Delta+1/Q\) after summing over \(s\mid n\). The other orientation is identical. This proves the strip assertion.
+
+We detail the interval multiplier to include the continuous volume. For target-dependent disjoint families we aim at the \(\ell^2\) norm over \(n\) of the \(\ell^r\) norms over boxes. Fix the sign; their maximum costs only a constant. Clip the boxes to the full coordinate ranges inside a cube of side \(O(\log N)\). For \(\log d,\log f\) replace each permitted discrete value by its cell with endpoints at neighboring midpoints, using consistent half-open conventions and extending the outer edges by one. Ignore empty cells. These replacements preserve disjointness: an intersection would otherwise be witnessed using a common pair of actual coordinate values. Both measures still see the same boxes.
+
+Take \(T=N^{s-\xi}\), with \(1/8\le s\le 3/16\) and sufficiently small fixed \(\xi>0\); put \(\Delta=N^{-s+2\xi}\). Convolve indicators in all seven coordinates with a product of the nonnegative unit-mass Schwartz kernels of bandwidth \(T\) used in Note 44. For both discrete coordinates the distance from an actual value to any new face is \(\gg1/U_+\), larger than \(\Delta\). For each other face use the strip bound. The error per box for \(E\) is \(\lesssim N\Delta\) since the off-strip tail is smaller than every power of \(N^{-1}\). For a single target the sum of absolute errors over the disjoint boxes is \(\lesssim N\): both the original and the smoothed indicators have sum at most 1 everywhere. Thus the \(\ell^r\) error per target is \(\lesssim N\Delta^{1-1/r}\).
+
+For the smoothed expressions the mixed norm is \(\lesssim N^{21/16}\sqrt T\) by (9). For completeness, dualize with coefficients \(z_{n,B}\) of norm one in \(\ell^2_n(\ell^{r'}_B)\), where \(1/r+1/r'=1\). In particular \(\sum|z_{n,B}|^2\le1\). Put \(f_n=\sum_B z_{n,B}{\bf1}_{B}\) using the adjusted boxes. For any set \(J_0\) of coordinates and positive steps \(v_j\), the mixed difference \(\Delta_{J_0}=\prod_{j\in J_0}(\tau_{v_j e_j}-1)\) satisfies \[
+     \sum_n\|\Delta_{J_0} f_n\|_2^2
+        \ll (\log N)^{7-|J_0|}\prod_{j\in J_0}v_j.
+\] At each point at most \(2^{|J_0|}\) boxes enter, one per translate; use Cauchy and the product formula for each single box difference, whose squared integral has factor at most \(2v_j\) in a differenced coordinate. In the frequency cube \([-T,T]^7\), split each coordinate into \(|z_j|\le1\) and dyads \(D_j\le|z_j|\le2D_j\). On a product cell take the high coordinates for \(J_0\) and \(v_j=1/D_j\). The radian-frequency difference multipliers are bounded away from zero. Plancherel and Cauchy on the cell give \[
+      \int_{\rm cell}\left(\sum_n|\widehat f_n(z)|^2
+                           \right)^{1/2}dz
+                            \ll(\log N)^{7/2}.
+\] Fourier inversion with the bounded smoothing multipliers and Cauchy in \(n\) now give the asserted mixed norm using (9) and only logarithmically many dyads. This is the mixed-difference argument of Note 37, Section 2, without a finite-list condition in the continuous coordinates.
+
+The squared bound is therefore \[
+          \lesssim N^{21/8}T+N^3\Delta^{2-2/r}.
+\] Choose \(s=3r/(8(3r-2))\), with \(s=1/8\) at infinity, and let \(\xi\) be arbitrarily small. This proves (2).
+
+\subsection{6. Specialization and the common profile}
+
+For (3) we may impose \(p,l>Q\) at a pointwise cost \(\lesssim A_+Q\lesssim N^{17/24}\): choose one short prime and its label, then use divisor multiplicity at the remaining value. Use weights \(-\mu(d)\log p\) on primes \(p>Q\) and similarly on the right, dividing out the log maxima before applying Theorem 1. Impose the moving cuts \(d,f\le U(n)\), the label ranges and the ratio gate by at most two boxes. For the volume, expand \((h,k){\bf1}_{(h,k)\mid n}\) as in Section 4. Removing \(q>Q\) costs \(\lesssim N/Q\). Now \(q\mid dp\) is equivalent to \(q\mid d\), and likewise on the right. The real indicator of the log region depends on \(x/p,y/l\), not on \(d,f\). Consequently the volume is \[
+     G_\sigma^{>Q}(n)\sum_{q\le U(n)}c_q(n)m_q(n)^2
+                           +O_\varepsilon(N^{5/8+\varepsilon}),
+\] where \(G_\sigma^{>Q}\) has both primes restricted to exceed \(Q\). Restoring the smaller primes there costs \(\lesssim N^{17/24}\), also after multiplication by the sum: it is bounded in modulus by \(\lesssim\sum_{q\le U_+}(q,n)/q^2\lesssim1\). The restoration is supported where \(x\) or \(y\) is at most \(A_+Q\). For even \(n\), use \(c_{2q}(n)=c_q(n)\) for odd \(q\), and \(m_q=0\) on nonsquarefree \(q\), to obtain exactly \(R(n)\). This proves (6).
+
+Here are the elementary mean estimates needed at the shorter length. Write \(\|w\|_*\) for supremum plus total variation on the dyad. We have \(\|b_q\|_*\lesssim q^{-2}\) and \(\|g_\sigma\|_*\lesssim N\) by absolute summation and the elementary area formula. For odd \(q,r\), \[
+ \sum_{n\in J\cap2\mathbb Z}c_q(n)c_r(n)
+  =\tfrac12H\varphi(q){\bf1}_{q=r}+O(qr\tau(q)\tau(r)).
+\] This follows from orthogonality on the common odd period and the divisor expansion, as in Note 44. Partial summation therefore gives \[
+   \sum_{n\in J\cap2\mathbb Z}g_\sigma(n)^2R(n)^2
+          =\tfrac12\int_J g_\sigma(t)^2 S(t)\,dt
+                               +O_\varepsilon(N^{2+\varepsilon}).
+                                                               \tag{15}
+\] The same estimate with \(g_\sigma=1\) has error \(O_\varepsilon(N^\varepsilon)\), and putting one modulus equal to 1 gives \[
+  \sum_{n\in J\cap2\mathbb Z} R(n)
+         =\tfrac12\int_J b_1(t)\,dt+O_\varepsilon(N^\varepsilon).
+\] Uniformly in \(t\), \(S(t)-b_1(t)^2\gg N^{-1/8}\) from the odd squarefree \(U(t)/2<q\le U(t)\), as in Note 44, (9). Indeed a positive proportion there are odd squarefree with \(\varphi(q)/q\) bounded below, and their summands are \(\varphi(q)/q^4\). Thus (15) has main term \(\gg H N^{15/8}A(N)^2\). For \(H\ge N^{7/8+\delta}\) this dominates the error norm squared in (6) by a fixed power. Applying (4) to the positive squared terms and using the triangle inequality for norms proves (7).
+
+For the centered estimate, write \(\bar R\) for the mean on \(J\cap2\mathbb Z\). With \(\#(J\cap2\mathbb Z)=H/2+O(1)\), the mean estimates and Cauchy on \(\int_J b_1\) yield \[
+  \sum_{n\in J\cap2\mathbb Z}|R(n)-\bar R|^2
+                   \gg H N^{-1/8}.
+\] The errors \(O_\varepsilon(N^\varepsilon)\) are harmless since \(\sup |b_1|\lesssim1\). By (4) and (6), the squared distance of each \(P_\sigma/G_\sigma\) from \(R\) on this set is \(\lesssim N^{3/4}\). Centering is an orthogonal projection and does not increase that distance. Each centered vector is therefore nonzero. For nonzero vectors \(v,w\) the distance of their unit directions is at most \(2\|v-w\|/\|w\|\). Compare both vectors to the centered profile, then use the squared chord identity \(2(1-\rho_J)\). This proves (8).
+
+\subsection{7. Comparison}
+
+\begin{itemize}
+\tightlist
+\item
+  The finite divisor expansions in \href{https://arxiv.org/pdf/1612.03136}{Coppola, Murty and Saha} and \href{https://arxiv.org/pdf/1705.07193}{Coppola and Murty} and the sieve-function setting of \href{https://arxiv.org/abs/1503.07502}{Coppola and Laporta} are earlier context. The comparison in (1) uses the actual lattice of each labelled pair, with a targetwise choice of seven coordinates.
+\item
+  \href{https://arxiv.org/abs/2310.00668}{Kim} studies shifted sums of multiplicative Dirichlet convolutions with additional assumptions. Here the weight arrays need not be multiplicative but there must be a free integer factor of size \(\gg N^{3/16}\) and the specific label ranges of Section 1.
+\item
+  Notes 37--39 give other deep and physical bounds, notably \(19/8\) for a different corrected error with stronger inputs. This note uses the mixed-difference idea of Note 37 and the projection identities of Note 44; the elementary parts used are given here. There is no critical-line input in (2), (6), (7) or (8). The power \(23/8\) as an upper bound for the raw plus moment, up to arbitrary power losses, remains the equivalence in Note 44.
+\end{itemize}
+
+These are paper arguments, not Lean proofs. The result is an averaged comparison, not a pointwise solution of the signed bilateral task or of binary Goldbach.
+
+\end{document}

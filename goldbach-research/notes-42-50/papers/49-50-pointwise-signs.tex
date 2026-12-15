@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,top=24mm,bottom=24mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{Ink}{HTML}{14263C}
+\definecolor{Marine}{HTML}{00645F}
+\definecolor{Dim}{HTML}{34566B}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=Marine,linkcolor=Marine,
+ pdftitle={Pointwise B22 windows and the size of both signs},
+ pdfauthor={AI-assisted research draft},
+ pdfsubject={Analytic number theory, mean squares, bilinear sums}}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.8pt plus .35pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.7pt}\setlength{\parskip}{0pt}}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2ex \@plus -.4ex \@minus -.25ex}{.65ex \@plus .1ex}%
+  {\normalfont\sffamily\Large\bfseries\color{Ink}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.7ex \@plus -.25ex \@minus -.25ex}{.45ex \@plus .2ex}%
+  {\normalfont\sffamily\large\bfseries\color{Marine}}}
+\makeatother
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\allowdisplaybreaks[2]
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\noindent\fontsize{20.74}{25.8}\selectfont\bfseries\color{Ink}Signed divisor windows on rough integers\par}
+\vspace{.35em}
+{\noindent\small\sffamily\color{Dim}Research note 49\quad / \quad15 December 2026\quad / \quad AI-assisted research draft\par}
+\vspace{.7em}
+\noindent{\bfseries\color{Marine}Abstract.}
+We estimate an absolute first moment of a sharp signed
+divisor sum with both a moving lower prime cutoff and a moving
+logarithmic width. At the exponent level we construct matching
+sets giving either sign, simultaneously over a range of perturbed
+endpoints. No zero hypothesis or determinant estimate is used in
+this first note.
+\par\vspace{.35em}
+\subsection{1. Statement}
+
+Write \(P^-(1)=\infty\), and \(P^-(m)\) for the least prime factor otherwise. Let \(L\to\infty\); fix positive \(\epsilon,\beta_0\). Use real parameters \[
+ \begin{gathered}
+  4\epsilon L\le \log D,\qquad
+       2\log D+4\epsilon L\le\log X\le L,\\
+  L^{\beta_0}\le W=\log Z\le\epsilon L,\qquad
+              \log 2\le w\le W,\qquad R=L/W,\\
+  c=\min\left(2,\frac{\log(L/w)}{\log 2\cdot\log R}\right),
+         \qquad f(c)=c(1+\log(2/c)).
+ \end{gathered}                                                   \tag{1}
+\] In particular \(1/\log 2\le c\le2\). Put \[
+ A_{D,w}(y)=\sum_{\substack{d\mid y\\De^{-w}<d\le D}}\mu(d),
+ \qquad M_D(y)=\sum_{\substack{d\mid y\\d\le D}}\mu(d).
+\] All sums on \(y\) below are over \(X\le y<2X,\ P^-(y)> Z\).
+
+\textbf{Theorem 1.} Uniformly in (1), \[
+             \sum_y |A_{D,w}(y)|
+              \ll {Xw\over L^2} R^{f(c)} L^{o(1)}.              \tag{2}
+\] If \(R\to\infty\), for either prescribed \(\sigma\in\{1,-1\}\) there are at least \[
+                    {Xw\over L^2} R^{f(c)-o(1)}                \tag{3}
+\] squarefree such \(y\) with \(A_{D',w}(y)=\sigma\) \textbf{simultaneously} for \(D\le D'\le De^{w/8}\). In fact there is just one qualifying divisor throughout. The lower construction works also in any fixed subinterval \([aX,bX)\subset[X,2X)\) with \(a<b\); constants may depend on it.
+
+\textbf{Corollary 2.} Let \(\lambda=1/\log2\) and \(\delta=1-\lambda+\lambda\log\lambda=0.08607133\ldots\). Under the size and roughness assumptions of (1), \[
+                   \sum_y |M_D(y)|
+                   \ll {X\over W}R^{-\delta}L^{o(1)}.            \tag{4}
+\] When \(R\to\infty\), each sign \(M_{D'}(y)=\pm1\), simultaneously for \(D\le D'\le De^{1/10}\), occurs on at least \((X/W)R^{-\delta-o(1)}\) squarefree such integers.
+
+Here \(L^{o(1)}\) allows any fixed positive exponent loss. We do not claim exact powers of \(\log L\). The upper proof below actually loses only powers of \(\log L\).
+
+\textbf{Context.} Ford {[}F{]} treats the unsigned existence problem on rough integers for a fixed-ratio interval, including the transition in the lower prime cutoff. Granville, Koukoulopoulos and Maynard {[}G{]} treat sharp sieve weights and tilted even moments. Aquila {[}A{]} obtains sharp fractional exponents, including \(\delta\) for the first moment, on ordinary integers and reflected primes. Its isolated-divisor construction builds on {[}F0{]}. Hildebrand {[}H{]}, Section 4.3, is an earlier rough first-absolute-moment reference identified in {[}A{]}. The B22 project {[}P{]} already proves a tilted rough-square bound and uses a first-moment saving \(1193/14000\) at a slightly shortened scale. Neither the constant \(\delta\) nor tilting or isolation as methods is new here. Our use is the joint law (2)--(3) at the exponent level, with its width gain all the way down to \(\log 2\), in the actual signed B22 weights.
+
+\subsection{2. Counting tools}
+
+Restrict first to squarefree integers. The other \(y\)'s have a square prime factor \(>Z\), i.e.~\(p^2\mid y,\ p>Z\), and so have count \(\ll X/Z\) by summing \(2X/p^2\). Their contribution to (2) or (4) is negligible by Cauchy and the elementary divisor moment estimates \(\sum_{j\le T}\tau(j)^k\ll_k T(1+\log T)^{2^k-1}\) for fixed positive integers \(k\), by comparison with the ordered \(2^k\)-divisor function.
+
+For \(\exp(\epsilon L)\le H\le 4e^{2L}\) and \(1/2\le u\le2\), \[
+ \sum_{\substack{H\le y<2H\\P^-(y)>Z}}\mu^2(y)u^{\omega(y)}
+       \ll {H\over L}R^u(\log L)^{O(1)},                         \tag{5}
+\] where \(\omega\) counts distinct prime factors. Indeed all integers here with no prime above \(Z_0=\exp(L/(\log L)^2)\) cost \(O_J(H L^{-J})\) for every fixed \(J\), even with weights \(\tau(y)^4\). Apply Rankin with \(a=1/\log Z_0\) and bound the Euler product at \(1-a\) by \(L^{O(1)}\), using \(p^a\le e\) and Mertens' estimate. From the other integers remove the largest prime \(r>Z_0\), writing \(y=mr\). For each \(m\) that occurs, \(H/m\ge Z_0/2\) and the number of primes is \(O(H(\log L)^2/(mL))\). Now \(\prod_{Z<p\le 2H}(1+u/p)\ll R^u\) by Mertens. This proves (5).
+
+For \(1/\!(2\log2)\le v\le1\) we shall use \[
+ \begin{aligned}
+ \sum_y\mu^2(y)v^{\omega(y)}|A_{D,w}(y)|
+       &\ll {Xw\over L^2}R^{2v}(\log L)^{O(1)},\\
+ \sum_y\mu^2(y)v^{\omega(y)}|A_{D,w}(y)|^2
+       &\ll {Xw\over L^2}R^{2v}(\log L)^{O(1)}.                 \end{aligned}\tag{6}
+\] The first line follows by dropping signs and writing \(y=dj\). The two weights factor since \(y\) is squarefree. For fixed \(d\) apply (5) to \(j\) at \(H=X/d\). Sum \(v^{\omega(d)}/d\) over the admissible squarefree rough \(d\) by (5) on \(O(w+1)\) dyads. The second line, the main analytic estimate, is next.
+
+\subsection{3. Harmonic square at arbitrary width}
+
+Let \(\mathcal D\) consist of all squarefree products of primes in \((Z,2X]\), without a size cutoff. If \(2\epsilon L\le\log Y\le
+2L\), then \[
+        \sum_{m\in\mathcal D}
+          {v^{\omega(m)}\over m}\,|A_{Y,w}(m)|^2
+          \ll {w\over L} R^{2v}(\log L)^{O(1)}.                 \tag{7}
+\] Either endpoint may be made open or closed. More generally moving either endpoint by \(O(h)\) in logarithm, \(h=L^{-30}\), costs a negligible error in this square-norm bound. Indeed, for a strip \(\mathcal I\) of that width near either endpoint the square of the count of divisors in it is bounded by \(\tau(m)\) times the count. Hence its weighted harmonic sum is \[
+ \le\prod_{Z<p\le2X}(1+2v/p)
+       \sum_{d\in\mathcal I}{\tau(d)\over d}
+ \ll L^2\big(hL+\exp(-\epsilon L/3)\big),                       \tag{8}
+\] using the elementary divisor hyperbola bound on the short interval at height \(\ge\exp(\epsilon L-O(1))\).
+
+Smooth the interval indicator by convolution in logarithm with a nonnegative smooth function of integral one supported on \([-h,h]\), from a fixed bump by rescaling. This changes only the strips in (8). By Fourier inversion, the smoothed cutoff at \(d\) is the integral over \(\xi\in\mathbb R\) of \[
+    Y^s d^{-s}\,{1-e^{-sw}\over 1+i\xi}\,\widehat b(hs)
+                      {d\xi\over 2\pi},
+      \qquad s=(1+i\xi)/L,
+\] where \(\widehat b(hs)=\int b(t)e^{hst}\,dt\) is the bilateral Laplace transform of the fixed normalized smoothing bump (reflected if needed). Using a second copy \(\psi,\ s'=(1+i\psi)/L\) to square the real sum, the harmonic sum of the divisor products gives exactly \[
+ \mathcal H(\xi,\psi)=
+     \prod_{Z<p\le2X}\left(1+{v\over p}(1-p^{-s})(1-p^{-s'})\right).
+\] The original product is finite. Its trivial size is \(O(L^4)\) up to an absolute constant and the transform decays faster than any fixed power of \(1+h|\xi|/L\). Thus one may insert smooth cutoffs to \(|\xi|,|\psi|\le 2L^{34}\), equal to one up to \(L^{34}\), with error \(O(L^{-20})\).
+
+Write \(\langle x\rangle=1+|x|\), \(H(x)=\min(R,\langle x\rangle)\). In this range \[
+ \begin{aligned}
+ |\mathcal H(\xi,\psi)| &\ll
+       \big(H(\xi)H(\psi)/H(\xi+\psi)\big)^v,\\
+ |\partial_\xi\mathcal H|&\ll|\mathcal H|
+       \big(\langle\xi\rangle^{-1}+\langle\xi+\psi\rangle^{-1}\big).
+ \end{aligned}                                                     \tag{9}
+\] To see this, expand the logarithm. The quadratic remainders and their first derivatives cost \(O(1/Z)\). By the prime number theorem with its classical exponential error and partial summation, the nonconstant prime sums in its linear part are, for \(j=1,2\), \[
+ \sum_{Z<p\le2X}{p^{-(j+it)/L}\over p}
+    =\int_{1/R}^{\log(2X)/L} e^{-(j+it)u}{du\over u}
+           + O_J(L^{-J}),
+\] uniformly for \(|t|\le4L^{34}\), also after differentiation in \(t\). Here \(W\ge L^{\beta_0}\) absorbs every polynomial loss. The real part of the integral equals \(\log(R/H(t))+O_\epsilon(1)\): split at \(1/\langle t\rangle\) and integrate by parts on the oscillating tail. The derivative is \(O(1/\langle t\rangle)\) by direct integration. The signs of the four terms in the logarithm are \(+,-,-,+\), proving (9).
+
+Use smooth dyadic partitions in the three bracket sizes \(\langle\xi\rangle,\langle\psi\rangle,\langle\xi+\psi\rangle\), using a smooth central piece at size one. By symmetry let their dyadic parameters be \(P,Q,S\) with \(P\ge Q,\ S\ll P\). The area of a box is \(O(QS)\). Put \(a=w/L\). On the \(\xi\) piece extract the phase \(\exp(i\xi\log Y/L)\) when \(aP\le1\). Otherwise separate the two endpoint phases. The frequencies \(\log Y/L\) and \((\log Y-w)/L\) are bounded below by \(\epsilon\). The remaining one-variable amplitudes have sizes \[
+    O(\min(1,aP)/P),\qquad O(\min(1,aQ)/Q),
+\] and the \(\xi\)-amplitude gains \(1/P\) on one derivative. This follows from the unsplit difference for \(aP\le1\), and from rapid decay with derivatives of the bump transform otherwise. The partitions cost \(O(1/P+1/S)\) on differentiation in \(\xi\). Thus (9) and one integration by parts in \(\xi\) gain \(1/S\) in the box bound. Its contribution is \[
+ \ll { \min(R,P)^{2v}\over P}\min(1,aP)^2
+ \ll a R^{2v}.
+\] The last inequality follows on either side of \(P=1/a\). Summing the \(O((\log L)^3)\) boxes proves (7).
+
+\subsection{4. Removing the largest prime and optimizing the tilt}
+
+We prove the second line of (6). As in (5), the part with no prime above \(Z_0\) is negligible. Divide \([X,2X)\) into \(O(1/h)\) disjoint intervals each contained in \([Y_0,(1+h)Y_0]\) with \(Y_0\ge X\). On writing \(y=mr\) with \(r>Z_0\) its largest prime, the number of possible primes \(r\) for each occurring \(m\) in one interval is \[
+                 \ll {hX\over mL}(\log L)^2 .
+\] Indeed \(Y_0/m\ge Z_0/2\), so the prime number theorem with exponential error applies even on that relative width. On squarefree integers the exact identity is \[
+ A_{D,w}(mr)=A_{D,w}(m)-\mu(m)
+        \sum_{\substack{j\mid m\\y/D\le j<y\exp(w)/D}}\mu(j).
+\] It follows by complementing the divisors attached to \(r\) inside \(m\). In the second sum replace \(y\) by \(Y_0\); the errors are bounded pointwise by counts in fixed strips as in (8). We may square by the triangle inequality with an absolute constant, drop the remaining restrictions on \(m\) except \(m\in\mathcal D\), and use (7) at \(D\) and \(Y_0 e^w/D\), both in range. The resulting bound on one interval is \(\ll(hX/L)(w/L)R^{2v}(\log L)^{O(1)}\). Summation proves (6).
+
+For \(c=2\), (2) follows from the first line of (6) at \(v=1\). Otherwise put \[
+       v=c/2,\qquad K=c\log R=\log(L/w)/\log 2.
+\] For \(\omega(y)\le K\) multiply the first line of (6) by \(v^{-K}\). For \(\omega(y)>K\) use Cauchy with the second line of (6) and (5) at \(u=c\), multiplying the result by \((vc)^{-K/2}\), which is valid since \(vc\ge1/(2\log^22)>1\). The two bounds coincide up to logarithmic factors because \[
+      (L/w)^{1/2}(vc)^{-K/2}=v^{-K},\qquad
+      R^{2v}v^{-K}=R^{f(c)}.
+\] This proves (2).
+
+\subsection{5. Isolation with a moving lower cutoff}
+
+Suppose \(B=\log R\to\infty\). Write \(d_*=B^{3/4}\), \(k=\lfloor cB-50d_*\rfloor\), positive eventually. We shall find squarefree products \(m=r_1\cdots r_k\), primes in increasing order, with \[
+ 10d_*\le\log(\log r_i/W)\le B-10d_*,
+                    \qquad m\le\exp(o(L)).                    \tag{10}
+\] The last condition follows from \(k=O(B)\) and \(\log r_i\le Le^{-10d_*}\). Call a divisor \(b\mid m\) isolated if for all \(b'\ne b\) dividing \(m\) one has \(|\log(b'/b)|>2w\). For either parity of the number of prime factors of \(b\), \[
+  \sum_{m\ {\rm as\ in}\ (10)}{1\over m}
+      \#\{b\mid m:\ b\ {\rm isolated,\ prescribed\ parity}\}
+               \ge R^{f(c)-o(1)}.                              \tag{11}
+\]
+
+Here are details of the separation estimate. Draw \(k\) primes independently in the range of (10) with probabilities \(1/(pH_0)\), where \(H_0=B-20d_*+o(1)\) is their harmonic mass by Mertens. The chance of a repetition is negligible by the lower cutoff. The sorted logarithms \(u_i=\log(\log r_i/W)\) satisfy, with probability \(1-o(1)\), \[
+       u_i\ge10d_*+i(B-20d_*)/k-d_*
+              \ge \log(w/W)+i\log2+5d_* \qquad (1\le i\le k).
+                                                                    \tag{12}
+\] For the first inequality, the distribution function on the stated interval differs from the uniform one by \(O(1/B)\) by Mertens. The expected number below each proposed endpoint inside the range is therefore \(\le i-\Omega(d_*)\); for endpoints below the range the inequality is automatic. The binomial Hoeffding bound and a union bound give an error \(O(k\exp(-c_0 d_*^2/k))=o(1)\) for an absolute \(c_0>0\). For the second inequality compare the two affine functions at \(i=0,k\), using \(w\le W\) and \(k\log2\le\log(L/w)-50d_*\log2\).
+
+Fix any subset of the ordered indices defining \(b\). A collision with another subset defining \(b'\) has a last differing index \(i\). There are at most \(2^{i-1}\) choices below it for \(b'\), and the choice at \(i\) is forced. For each such choice and each choice of the draw furnishing the \(i\)-th prime, condition on the other draws and insert at rank \(i\). A collision restricts \(\log r_i\) to an interval of length \(4w\) fixed by the lower ranks. On (12) one has \(\log r_i\ge we^{5d_*}2^i\). By the prime-counting upper bound and summing on unit log intervals, the harmonic prime mass in the allowed range is \(O(2^{-i}e^{-5d_*})\), as \(w\ge\log2\). Thus the probability of a collision together with (12) and distinctness is \(O(k^2 e^{-5d_*}/H_0)=o(1)\), uniformly for this subset. We need the mean count, not joint isolation of all subsets. Summing probabilities over the \(2^{k-1}\) subsets of either parity gives a lower bound \[
+        (1-o(1))\,2^{k-1}H_0^k/k!
+                      = R^{f(c)+o(1)}
+\] for the sum in (11), by Stirling. This proves (11).
+
+Given an isolated \(b\), take primes \[
+   {De^{-3w/4}\over b}<q<{De^{-w/4}\over b},
+       \qquad {X\over mq}\le r<{2X\over mq},
+       \qquad y=mqr .
+\] Here \(\log q=\log D+o(L)\), since \(R\to\infty\), and \(r\) is larger than \(De^{w/8}\) by (1). The primes \(q,r\) are, in order, the second largest and largest of \(y\). Every qualifying divisor for \(D'\) in (3) must contain \(q\), cannot contain \(r\), and by isolation can only be \(bq\), which always qualifies. Its sign is \(-\mu(b)\); there is no overcount since \(q,r,m\) and this divisor can be recovered. The harmonic prime mass of the \(q\)-interval is \(\gg w/L\) by the prime number theorem, and the number of \(r\)'s is \(\gg X/(mqL)\), also when its interval is shortened by the fixed proportions in the theorem. Summing via (11) proves (3).
+
+\subsection{6. The one-sided cutoff}
+
+To prove (4), remove squares as in Section 2 and set \(p=P^-(y)\). The integers with \(p>\exp(\epsilon L/2)\) cost \(O_\epsilon(X/L)\): they have boundedly many prime factors and removing the largest prime gives this bound by the prime-counting upper bound and the bounded harmonic prime mass above this cutoff up to \(2X\). On the other integers \[
+                         M_D(y)=A_{D,\log p}(y/p).
+\] Apply (2) at \(X/p,\ W'=\log p,\ Z'=p\), reducing \(\epsilon\) to \(\epsilon/2\). Then \(c=\lambda\) and \(f(\lambda)=2-\delta\). The bound after summation is \[
+  \ll {X\over L} L^{o(1)}
+    \sum_{Z<p\le\exp(\epsilon L/2)}
+       {1\over p}\left({L\over\log p}\right)^{1-\delta}
+    \ll {X\over L}R^{1-\delta}L^{o(1)},
+\] by grouping logarithms into doubling intervals. For the lower bound choose \(2W<\log p<3W\), a prime range of harmonic mass bounded below when \(R\to\infty\). For each \(p\) apply (3) at the same rescaled parameters, so \(p\) is recovered as the least prime factor, and \((\log p)/8>1/10\) eventually. This proves Corollary 2.
+
+\subsection{References}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}F{]} K. Ford, \href{https://arxiv.org/pdf/1901.02548}{Rough integers with a divisor in a given interval}, Theorem 1.
+\item
+  {[}F0{]} K. Ford, \href{https://doi.org/10.4007/annals.2008.168.367}{The distribution of integers with a divisor in a given interval}, particularly the use of isolated divisors.
+\item
+  {[}G{]} A. Granville, D. Koukoulopoulos, J. Maynard, \href{https://arxiv.org/abs/1606.06781}{Sieve weights and their smoothings}.
+\item
+  {[}A{]} W. Aquila, \href{https://hexagonmath.org/pdf/2611.01098v1}{Fractional moments of the sharp Möbius divisor sum on integers and reflected primes}, especially the unsigned antecedents, the discussion of tilted bounds, and the isolation argument on pages 8--9.
+\item
+  {[}H{]} A. Hildebrand, \href{https://doi.org/10.4064/aa-44-2-109-140}{Über die punktweise Konvergenz von Ramanujan-Entwicklungen zahlentheoretischer Funktionen}.
+\item
+  {[}P{]} The B22 balanced residual, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/8794}{project PR 8794}. See in particular the theorem named rough\_short\_first\_moment in \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0289fff902091c3fd642b3aa24edab05cd260261/lean/Conjectures/Goldbach/B22BalancedShortFactorResidual/DivisorPrimeSupport.lean}{DivisorPrimeSupport.lean}.
+\end{itemize}
+\clearpage
+{\noindent\fontsize{20.74}{25.8}\selectfont\bfseries\color{Ink}Pointwise B22 windows and the\\[.12em]size of both signs\par}
+\vspace{.35em}
+{\noindent\small\sffamily\color{Dim}Research note 50\quad / \quad15 December 2026\quad / \quad AI-assisted research draft\par}
+\vspace{.7em}
+\noindent{\bfseries\color{Marine}Abstract.}
+For individual even targets, we improve the allowable
+exponent for moving windows in two original B22 coefficients
+from \(0.08\) to every value below \(0.08607133\ldots\).
+For the physical sum we give a sharper profile according to the
+least prime in each label. We show that the residual positive
+and negative masses attain the predicted exponents separately
+for almost all even targets. The full separated signed estimate
+remains open.
+\par\vspace{.35em}
+\subsection{1. A pointwise bound}
+
+Use \(L=\log n,\ U=\lfloor n^{1/16}\rfloor,\ Q=\lfloor n^{1/3}\rfloor\), \(\alpha(a)=-\sum_{d\mid a,\ d\le U}\mu(d)\). Our labels always satisfy \(n^{1/4}<a,b\le Q\). For a bounded real interval \(I\) with arbitrary conventions at its endpoints put \[
+ P_I(n)=
+  \sum_{\substack{ap+bl=n,\ p,l>U\ {\rm prime}\\\log(b/a)\in I}}
+                \alpha(a)\alpha(b)\log p\log l.
+                                                                    \tag{1}
+\] A superscript \(\rho,\rho'\) imposes on \(a,b\), respectively, the extra conditions \[
+             P^-(a)\le\exp(L^\rho),\qquad
+             P^-(b)\le\exp(L^{\rho'}),\quad
+             0\le\rho,\rho'\le1/2.                              \tag{2}
+\] The symbol \(*\) in either position means no extra condition. Thus \(0\) in (2) means the label is even, not that it is unrestricted. Define \[
+ \begin{aligned}
+   c_\rho&=\min(2,\,2(1-\rho)/\log 2),\\
+   r_\rho&=2-\rho-\tfrac12 c_\rho(1+\log(2/c_\rho)),\\
+   r_*&=r_{1/2}=(1+\delta)/2,\qquad
+   \delta=1-\lambda+\lambda\log\lambda,\quad \lambda=1/\log 2 .
+ \end{aligned}                                                       \tag{3}
+\] In particular \(r_\rho=1-\rho\) on \(0\le\rho\le1-\log2\).
+
+\textbf{Theorem 1.} For every sufficiently large even \(n\) and every \(I\), uniformly even when the interval depends on \(n\), \[
+    |P_I^{\rho,\rho'}(n)|
+          \ll n(1+|I|)L^{1-r_\rho-r_{\rho'}+o(1)}.              \tag{4}
+\] If the two labels are additionally restricted to arbitrary intervals, each within one dyad, the bound is \(n L^{-r_\rho-r_{\rho'}+o(1)}\). The parameters in (2) are fixed. As usual \(L^{o(1)}\) allows every fixed positive loss in the logarithmic exponent.
+
+For clarity, let \(D_I^\Lambda,D_I^V\) be the original unfiltered deep coefficients of Note 31, (2). They use the same label gate, replace the primes by \(k,l>U,\ ak,bl\le n\), and weight by \(\alpha(a)\alpha(b)R(a,k)R(b,l)\) times \[
+ \int_{\mathbb T\setminus W_n}e((ak+bl-n)\theta)\,d\theta ,
+ \quad
+ W_n=\bigcup_{\substack{q\le Q\\s\bmod q}}^{*}
+ \left\{\theta:\|\theta-s/q\|\le
+       {256Q\lfloor\log_2(n+2)\rfloor^2\over qn}\right\}.
+\] Here \(e(u)=\exp(2\pi i u)\), the star requires reduced fractions, and the long weights are \(\Lambda(k)\) or \(V(a,k)=(\mu_{>d_a}*\Lambda_{>d_a}*{\bf1})(k)\) with \(d_a=\lfloor\sqrt{U\lfloor n^{111/256}\rfloor/a}\rfloor\). The convolution is multiplicative in the index (Dirichlet convolution). From (4) and Note 31, Section 5, \[
+   |P_I(n)|+|D_I^\Lambda(n)|+|D_I^V(n)|
+             \ll n(1+|I|)L^{-\delta+o(1)}.                      \tag{5}
+\] Indeed both comparisons there cost \(O_J(nL^{-J})\) for every fixed \(J\). We invoke only the unfiltered comparison in this step.
+
+Thus \(\eta<\delta=0.08607133\ldots\) replaces \(\eta<0.08\) as a sufficient range for \(o(n)\) in \textbf{any} window of length \(L^\eta\) for these quantities. The balanced window \(|\log(b/a)|\le(1+L)^{3/50}\) gives exponent \(-(\delta-3/50)\) in (5). On the even-even part of the physical sum, (4) instead allows \textbf{every} \(\eta<1\). As \(p,l\) are odd, the other possible parity is odd-odd; it cannot be ignored. None of these \(o(n)\) conclusions covers the full original separated region for the two deep sums at every even integer.
+
+\subsection{2. The precise obstruction to discarding signs}
+
+Use the marking construction in Section 3, with fixed mesh parameter \(\varepsilon\) and fixed positive integer \(k\). Let \(T_\pm^{\rho,\rho'}(n,I)\) denote (1) with the tests (2), both labels \textbf{unmarked}, and the signed factor \(\alpha(a)\alpha(b)\) replaced by \(\max(0,\pm\alpha(a)\alpha(b))\). All prime and label restrictions are unchanged.
+
+\textbf{Theorem 2.} Given any \(\xi>0\), one can fix \(\varepsilon>0\) sufficiently small and then \(k\) sufficiently large so that for all large even \(n\) \[
+ \begin{aligned}
+  T_\pm^{\rho,\rho'}(n,I)&\ll
+           n(1+|I|)L^{1-r_\rho-r_{\rho'}+\xi},\\
+  P_I^{\rho,\rho'}(n)&=T_+^{\rho,\rho'}(n,I)
+              -T_-^{\rho,\rho'}(n,I)+O(nL^{-10}).
+ \end{aligned}                                                       \tag{6}
+\] For the converse take equal tests \(\rho'=\rho\), including \(*\). For \(0<\eta\le1\) fixed put \[
+             I_n=[L/48,L/48+L^\eta].
+\] For \textbf{every} fixed \(0<\varepsilon<1,\ k\ge1\), and fixed \(J>0\), apart from \(O_J(N/(\log N)^J)\) even integers \(n\in[N,2N]\), both signs satisfy \[
+             T_\pm^{\rho,\rho}(n,I_n)
+                  \ge n L^{1+\eta-2r_\rho-o(1)}.                \tag{7}
+\] Constants may also depend on all fixed parameters. In particular for the unrestricted labels the exponent on \(L\) in (7) is \(\eta-\delta\); for the two even labels it is \(\eta-1\). These are lower bounds on two nonnegative collections of \textbf{actual solutions} of \(ap+bl=n\), not on a local-density model. The entire interval in (7) lies on the separated side for large \(n\). Taking \(\eta=1\) gives the same obstruction for the full separated region. This proves sharpness at the exponent level for estimating the double-unmarked part by absolute values. It does \textbf{not} prove a lower bound for the absolute value of the signed total, or decide a borderline with exponent zero.
+
+\subsection{3. What the marked-row input removes}
+
+We recall the data to make the changes from Note 31 explicit. For \(0<\varepsilon<1\), put \[
+ T=\exp(L^{\varepsilon/8}),\qquad
+ J_0=\lfloor(1/2-\varepsilon/4)\log L/\log2\rfloor,\qquad
+ W=2^{J_0}L^{\varepsilon/8},\quad Z=\exp W .
+\] Bands \(0\le j<J_0\) consist of primes \(t\nmid n\) with \(2^j L^{\varepsilon/8}<\log t\le2^{j+1}L^{\varepsilon/8}\). A band occupied by a label contains a prime divisor of it. Omit from the eligible list any band straddling either boundary \(\exp(L^\rho),\exp(L^{\rho'})\) in force in (2); one may omit the band containing the boundary itself. At most two bands are omitted, using the left-open, right-closed convention. A label is marked if it occupies \(2k\) eligible bands with pairwise index differences of absolute value at least three. Otherwise it is unmarked.
+
+The marked contribution to (1), with (2) and arbitrary label intervals, is \(O(nL^{-10})\). Here and below this refers to the union of the two marked conditions, counting it just once. To see this, use precisely Note 31, Section 4, with its Section 2 marked-row input {[}P, M{]}. This input is for \textbf{any} \(\varepsilon\in(0,1)\); the particular choice needed by the old unmarked-mass bound is not needed here. We detail why the new restrictions introduce no additional coefficients depending on the active variables.
+
+For the left-marked sum select the first admissible \(2k\) eligible indices, average one witness prime in each, expand \(d\mid a,\ d\le U\) in \(\alpha(a)\), and select \(k\) active primes of common membership status in \(d\). As there, outside the discarded square events write \(a=yr,\ q=rp\), where \(y\) is the active product. Eligibility and the occupation tests depend on the pattern and \(r\), and the least-prime test on \(a\) is the disjunction of that on \(r\) and the existence of an active band entirely below or up to its threshold. This uses exactly the omitted-band convention. On the other side write \(\alpha(b)=\sum_{e\mid b,\ e>U}\mu(e)\) and \(b=smj\), with \(e=sm\), all primes in \(s\) at most \(z=\exp(L^{3/4})\), and \(m\) free of primes up to \(z\). Since (2) has thresholds below \(z\), its condition on \(b\) depends on \(sj\) alone, as does the optional unmarked test. It is part of the record for \(v=sjl\), not a new test on \(m\). Thus no new numerical condition on \(yq+mv=n\) is introduced. The witness-cell completion, endpoint strips, multiplicity bounds and choice of \(k\) in Note 31, Sections 4.1--4.3, apply without an increase in any counting exponent. The reverse orientation with an unmarked restriction on the other side finishes the union. This proves the second line of (6) with the \(k\) supplied by the marked-row input. One may also first request an arbitrarily large lower bound for the marking threshold: if needed, select the active witnesses from the first \(2k_0\) of \(2k\) marked indices, where \(k_0\) is the number supplied by the input, retaining the other indices only as occupation conditions. There is no need for a larger row theorem.
+
+\subsection{4. The unmarked upper bound}
+
+On a dyad \([A,2A)\) put \[
+ R_A(g;\rho)=\sum_{\substack{a\ {\rm unmarked},\ g\mid a\\
+                 A\le a<2A,\ a\ {\rm passes}\ (2)}}
+                 {|\alpha(a)|\over a}.
+\] Here the original label limits apply, and the test is absent for \(*\). We claim, for \(g\le G=\exp((\log L)^3)\), \[
+       R_A(g;\rho)
+           \ll {\tau(g)\over g}\,L^{-r_\rho+O(\varepsilon)+o(1)}.
+                                                                    \tag{8}
+\] When \(\rho<1/2\) choose \(\varepsilon\) small enough that \(\rho<1/2-\varepsilon/8\); for \(\rho=1/2\) it suffices here to drop the test. The \(O(\varepsilon)\) in the exponent has an absolute implied constant.
+
+Write \(a=sm\) with \(s\) composed of primes \(\le Z\) and \(P^-(m)>Z\). Since \(G<Z\), \(g\mid s\). By greedy selection, an unmarked label occupies at most \(O(k)\) eligible bands and at most two further ones. For the possible \(s\) we have \[
+               \sum_{g\mid s}{\tau(s)\over s}
+                       \ll {\tau(g)\over g}L^{\varepsilon/4+o(1)}.
+                                                                    \tag{9}
+\] In fact split off \(g\) by submultiplicativity, sum over \(O_k((1+\log L)^{O(k)})\) choices of bands, and use the Euler product with local factor \((1-1/t)^{-2}\) on primes \(t\le T\), primes dividing \(n\) and the chosen bands. These three sources cost \(O((\log T)^2)\), \(L^{o(1)}\) and \(O_k(1)\), respectively, by Mertens and \(\sum_{t\mid n,\ t\ {\rm prime}}1/t=O(\log\log L)\). The part \(s>n^{1/100}\) is negligible in (8): use Rankin at \(1/\log Z\) after splitting off \(g\), even using all primes up to \(Z\), at cost \[
+      \ll{\tau(g)\over g} L^{O(1)}\exp(-L/(200 W)).
+\] This absorbs the factor \(O(L)\) from the unrestricted harmonic sum of \(\tau(m)\) in a dyad (including a dyad starting below 1).
+
+For \(s\le n^{1/100}\), expand the divisor from \(s\), say \(d\mid s\). In the unrestricted case the absolute label weight is bounded by \(\sum_{d\mid s}|M_{U/d}(m)|\). Apply Note 49, (4), at \(X=A/s,\ D=U/d\), and divide by \(X\). Its size conditions hold with a sufficiently small fixed constant since \(\log X\ge(1/4-1/100)L-O(1)\) and \((1/16-1/100)L-O(1)\le\log D\le L/16\). The bound per \(d\) is \[
+                  W^{-1}(L/W)^{-\delta}L^{o(1)}
+                          =L^{-r_*+O(\varepsilon)+o(1)} .
+\] For a test with \(\rho<1/2\), let \(t=P^-(a)=P^-(s)\) on the summation set. Pairing the squarefree divisors containing \(t\) with those not containing it gives \[
+ |\alpha(sm)|\le
+        \sum_{\substack{d\mid s\\t\nmid d}}
+                     |A_{U/d,\log t}(m)|.
+\] This remains true if \(t^2\mid s\). Now apply Note 49, (2), in the same range at \(w=\log t\le L^\rho\le W\). For fixed \(R=L/W\), the factor \(w R^{f(c)}\) there is increasing in \(w\): its log derivative with respect to \(\log w\) is either one or \(1-\log(2/c)/\log2>0\). Evaluating at \(w=L^\rho\), using \(\log R=(1/2+\varepsilon/8)\log L+O(1)\) and bounded derivatives of \(f\) on \([\lambda,2]\), gives per \(d\) the bound \(L^{-r_\rho+O(\varepsilon)+o(1)}\). Summing with (9) proves (8).
+
+For all \(g\) the trivial dyadic estimate is \(R_A(g;\rho)\ll \tau(g)L/g\). Also \[
+ \sum_{g\mid n}{\tau(g)^2\over g}=L^{o(1)},\qquad
+ \sum_{\substack{g\mid n\\g>G}}{\tau(g)^2\over g}
+                \ll_J L^{-J}
+\] for any \(J\): use Rankin on the second sum at \(1/\log L\) and split the Euler factors over \(t\mid n\) at \(t=L^2\). The sum of \(t^{-1+1/\log L}\) there is \(O(\log\log L)\); the Rankin saving is \(\exp(-(\log L)^2)\).
+
+Finally, as proved by the elementary two-residue sieve in Note 31, Section 3, for fixed labels and \(g=(a,b)\) the weighted prime-line count is zero unless \(g\mid n\), and otherwise is \(\ll n g L^{o(1)}/(ab)\). Summing positive terms and only then relaxing the exact gcd condition gives the bound \[
+            n L^{o(1)}
+                   \sum_{g\mid n} g R_A(g;\rho)R_B(g;\rho')
+           \ll n L^{-r_\rho-r_{\rho'}+O(\varepsilon)+o(1)}
+\] on two dyads. The number of dyad pairs meeting \(I\) is \(O(L(1+|I|))\). Taking the mesh parameter sufficiently small before choosing the marking threshold gives (6) and Theorem 1.
+
+\subsection{5. Sign-stable labels for a whole dyadic block of targets}
+
+Write \(L_0=\log N\), and \(D=\lfloor N^{1/16}\rfloor\). For \(N\le n\le2N\), eventually \[
+                     D\le U_n\le D e^{(\log 2)/8}.
+\] Use any label dyad \([A,2A)\) with \(N^{0.26}\le A\le N^{0.30}\). We construct for either sign \(\sigma\) a set of at least \[
+                     A L_0^{-r_\rho-o(1)}                       \tag{10}
+\] labels \(a\) in this dyad, all passing (2) on that side and having \(\alpha_n(a)=\sigma\) simultaneously throughout the block. They are unmarked for every \(n\) here because they have at most one distinct prime in the entire eligible range.
+
+For \(\rho=0\) take either fixed \(h=2\) or fixed \(h=4\), and \(t=2\). For \(0<\rho\le1/2\) take \(h=t\), a prime with \(L_0^\rho/2<\log t<3L_0^\rho/4\). For \(*\) take \(h=t\) a prime with \(2\sqrt{L_0}<\log t<3\sqrt{L_0}\). In all cases set \[
+       a=h y,\quad W=4\sqrt{L_0},\quad Z=\exp W,\qquad
+                    P^-(y)>Z.
+\] All primes other than \(t\) exceed the largest marking cutoff. We have exactly \[
+                \alpha_n(a)=-A_{U_n,\log t}(y)
+\] regardless of the power of \(t\) in \(h\). Thus take the construction (3) of Note 49 with sign \(-\sigma\), parameters \(L_0,D,X=A/h,W,w=\log t\). The inequalities (1) there hold uniformly for small fixed constants, and the logarithmic power on dividing its count by \(X\) is \(-r_\rho-o(1)\), by (3) here and \(\log(L_0/W)=\tfrac12\log L_0+O(1)\). The possible \(h\)'s have reciprocal sum bounded below by an absolute positive constant, by Mertens in the variable cases. Their label sets are disjoint since \(t\) is recoverable. This proves (10). After division by \(h\) in the two even cases, the quotient is coprime to all moduli at most \(L_0^C\) for any fixed \(C\) eventually. In the other cases the label itself has that property.
+
+\subsection{6. Actual prime pairs on almost all targets}
+
+We supply the counting argument to avoid making any hypothesis about prime pairs on a fixed affine line. Choose dyads \([A,2A),[B,2B)\), \(A,B\) powers of two, with \[
+ \begin{gathered}
+  N^{0.26}\le A\le N^{0.27},\\
+  L_0/48+2\le\log(B/A)\le L_0/48+2+L_0^\eta/200 .
+ \end{gathered}
+\] For sufficiently large \(N\) these fit Section 5, and all the label pairs in them lie in \(I_n\) for every \(n\) in the block. There are \(\gg L_0^{1+\eta}\) pairs of dyads.
+
+For either desired sign for the product, choose sets \(\mathcal A,\mathcal B\) by Section 5 with first sign \(+1\) and second the desired one. In the odd-label cases put \(d=1,\ j=1\). For \(\rho=0\) put \(d=2\), use \(h=2\) on the first side and \(h=2j\) on the second, where \(j=1\) if \(n/2\) is even and \(j=2\) if \(n/2\) is odd. Work in each target class separately; the sets are now fixed. Write \(m=n/d\). Thus \(a/d\) is coprime to all small moduli, and \(b/d\) is \(j\) times an integer coprime to all small moduli. We have \(m\) even for \(j=1\), odd for \(j=2\).
+
+Use the sums \[
+ S_A(\theta)=\sum_{a\in\mathcal A}
+    \sum_{\substack{N/(100A)\le p\le 2N/A\\p\ {\rm prime}}}
+                      \log p\, e((a/d)p\theta)
+\] and \(S_B\) defined in the same way with the second set. The coefficient of \(S_A S_B\) at \(m\) counts only desired pairs, as both primes exceed \(U_n\). We show that apart from \(O_J(N L_0^{-J})\) targets (with arbitrarily large fixed \(J\)) it is at least \[
+            c_0 N\,{|\mathcal A|\over A}{|\mathcal B|\over B}
+                                                                    \tag{11}
+\] for an absolute \(c_0>0\).
+
+Take \(K=\lfloor L_0^C\rfloor\) with \(C\) sufficiently large in terms of \(J\). Major arcs about reduced \(u/q\) with \(q\le K\) have radius \(2K/N\) on the circle, and are disjoint. On their complement Dirichlet approximation supplies \(K<q\le N/K,\ |\theta-u/q|\le1/q^2\). Cauchy on the long variable, extending its unweighted second moment to all integers, gives, with \(P=N/A\), \[
+ |S_A|^2\ll P L_0^2
+       \left(AP+A\sum_{1\le v\le2A}
+                       \min(P,\|v\theta\|^{-1})\right)
+       \ll N^2 L_0^3(A^{-1}+P^{-1}+q^{-1}+q/N).
+\] Indeed the short indices \(a/d\) are distinct and bounded by \(2A\). In blocks of length \(\lfloor q/2\rfloor\) the residues \(v\theta\) have separation \(\ge1/(2q)\), giving \(O(P+q\log(2q))\) on each. Also \(\int_{\mathbb T}|S_B|^2\ll N L_0^5\) by the divisor second moment on the product index. Bessel's inequality therefore bounds the sum of squared minor-arc coefficients by \(O(N^3 L_0^8/K)\). Outside the allowed exceptional set the minor part is \(O(N L_0^{-8})\) on choosing \(C\) large enough.
+
+For \(c_q(x)=\sum_{u\bmod q}^* e(ux/q)\), the classical Siegel--Walfisz theorem and partial summation give, on the major arcs, for any \(H>0\) \[
+ \begin{aligned}
+ S_A(u/q+\beta)&={\mu(q)\over\varphi(q)}V_A(\beta)
+                         +O_{C,H}(N L_0^{-H}),\\
+ V_A(\beta)&=\sum_{a\in\mathcal A}{d\over a}
+     \int_{aN/(100Ad)}^{2aN/(Ad)} e(x\beta)\,dx .
+ \end{aligned}
+\] The second side has \(c_q(j)\) instead of \(\mu(q)\). Indeed every reduced numerator induces the same unit-class average by the coprimalities above. Long prime scales are fixed powers of \(N\) or larger, and the phase variation is \(O(K)\). The total arc length is \(O(K^3/N)\), so approximation errors can be made \(O(N L_0^{-8})\).
+
+The major main term is the product of \[
+    \sum_{q\le K}{\mu(q)c_q(j)c_q(m)\over\varphi(q)^2},
+      \qquad
+    \int_{-2K/N}^{2K/N}V_A(\beta)V_B(\beta)e(-m\beta)\,d\beta.
+                                                                    \tag{12}
+\] Extending the integral to the real line costs \(O(N/K)\) before multiplication by the series, since \(V_A,V_B\ll
+\min(N,|\beta|^{-1})\). The full integral is bounded below by a constant times the right-hand side of (11), by Fourier inversion: for every pair the two intervals overlap after reflection in a segment of length at least \(N/(2d)\). Indeed one can take \(N/(4d)\le x\le3N/(4d)\) for the first interval and \(m-x\) for the second.
+
+The series extended to infinity is absolutely convergent for each \(m\). At odd primes its factors are \(1+(p-1)^{-1}\) for \(p\mid m\) and \(1-(p-1)^{-2}\) otherwise; at 2 the factor is 2 for both chosen parity classes. It is therefore bounded below by an absolute positive constant. The mean of the absolute tail over \(1\le m\le2N\) is \[
+       \ll \sum_{q>K}{\tau(q)\over\varphi(q)^2}
+         \ll K^{-1+o(1)}.
+\] Here \(|c_q(j)|\le2\) and \(|c_q(m)|\le\sum_{s\mid q,\ s\mid m}s\). Thus except for \(O_J(N L_0^{-J})\) targets the partial series itself is bounded below by an absolute positive constant. Since both factors in (12) are real, one may first lower-bound the truncated integral and then multiply by that partial series. This avoids any uniform upper-bound requirement on the full singular series. Using (10), the errors are negligible against (11), proving the assertion.
+
+Finally enlarge \(J\) before the union bound over \(O(L_0^2)\) dyad pairs, two product signs and the target classes. Distinct dyad pairs give disjoint label records. Sum (11) using (10); this proves (7).
+
+\subsection{Inputs and scope}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}P{]} The project \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/8794}{balanced short-factor proof} by skayla2007, in particular the external theorem marked\_row\_pairing\_verified in \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0289fff902091c3fd642b3aa24edab05cd260261/lean/Conjectures/Goldbach/B22BalancedShortFactorResidual/ShortWindowScales.lean}{ShortWindowScales.lean} at the indicated commit. The upstream marked/unmarked strategy is prior work. Its Lean proof trees have not been rebuilt here.
+\item
+  Note 31, \emph{Moving ratio windows in the B22 correlation}, Sections 1--5 only, frozen text in the archive. The unmarked estimate in its Section 2 is replaced here, not used as input. Its comparison (11) includes the earlier mixed bound for the bilateral Vaughan coefficient.
+\item
+  Note 49, \emph{Signed divisor windows on rough integers}, frozen text in the archive. Its references discuss the earlier tilted divisor bounds and isolated-divisor methods.
+\item
+  This paper argument is not a Lean formalization or a solution of the all-target, full separated signed estimate.
+\end{itemize}
+
+\end{document}

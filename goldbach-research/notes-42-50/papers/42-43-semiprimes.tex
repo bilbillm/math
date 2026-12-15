@@ -1,0 +1,458 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,top=24mm,bottom=24mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{Ink}{HTML}{14263C}
+\definecolor{Marine}{HTML}{00645F}
+\definecolor{Dim}{HTML}{34566B}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=Marine,linkcolor=Marine,
+ pdftitle={Semiprime discrepancies and a correlation transition},
+ pdfauthor={AI-assisted research draft},
+ pdfsubject={Analytic number theory, mean squares, bilinear sums}}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.8pt plus .35pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.7pt}\setlength{\parskip}{0pt}}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2ex \@plus -.4ex \@minus -.25ex}{.65ex \@plus .1ex}%
+  {\normalfont\sffamily\Large\bfseries\color{Ink}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.7ex \@plus -.25ex \@minus -.25ex}{.45ex \@plus .2ex}%
+  {\normalfont\sffamily\large\bfseries\color{Marine}}}
+\makeatother
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\allowdisplaybreaks[2]
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\noindent\fontsize{24.88}{27.8}\selectfont\bfseries\color{Ink}A sign change on removing\\[.12em]the small-factor restriction\par}
+\vspace{.35em}
+{\noindent\small\sffamily\color{Dim}Research note 42\quad / \quad15 December 2026\quad / \quad AI-assisted research draft\par}
+\vspace{.7em}
+\noindent{\bfseries\color{Marine}Abstract.}
+We study ordinary, unrestricted semiprimes in two additive
+counts: one with a prime as the second summand, the other
+with a second semiprime. For almost all even targets both
+counts fall below their product-of-densities predictions.
+The empirical correlation of their discrepancies tends to
+\(+1\); we give the first nonzero term in its gap from one.
+Both sums and differences are covered. The proof is unconditional
+and uses the classical Siegel--Walfisz theorem.
+\par\vspace{.35em}
+\subsection{1. Ordinary counts and an arithmetic profile}
+
+Write \(L=\log N,\ R=\log L,\ X=4N\) as the integer \(N\) tends to infinity, with natural logarithms. Let \(\mathcal N=[N,2N]\cap2\mathbb Z\). Use \[
+       \ell_+(t)=t,\qquad \ell_-(t)=4-t,\qquad
+       l_\sigma(n)=N\ell_\sigma(n/N) .
+\] Let \(f\) be the indicator of integers with exactly two prime factors counted with multiplicity, and \(g\) the prime indicator. For \(n\in\mathcal N,\ \sigma=\pm1\) set \[
+ \begin{aligned}
+ T_1(n)&=\sum_{\substack{x+\sigma y=n\\1\le x,y\le X}}f(x)g(y),\\
+ T_2(n)&=\sum_{\substack{x+\sigma y=n\\1\le x,y\le X}}f(x)f(y).
+                                                               \end{aligned}\tag{1}
+\] These are ordered counts, with neither weights nor factor restrictions. In a difference the first argument is the larger.
+
+Use the ordinary singular series on even integers \[
+ \mathfrak S(n)=2C_*\prod_{p\mid n,\ p>2}\frac{p-1}{p-2},
+       \qquad C_*=\prod_{p>2}(1-(p-1)^{-2}).
+\] Throughout \(p\) runs over primes. Let \(B_1\) denote the Meissel--Mertens constant for primes and put \[
+ d=R+B_1,\qquad
+ D_i(n)= T_i(n)-\frac{l_\sigma(n)\mathfrak S(n)}{L^2}d^i
+                      \quad (i=1,2).                           \tag{2}
+\] Here \(d/L\) and \(1/L\) are the usual first density approximations for semiprimes (including the constant \(B_1\)) and primes. The statements concern these predictions, without conditioning the two densities on which small primes divide the target.
+
+For \(p>2\) set \(c_p=(p-1)/(p(p-2))\), and define \[
+ \begin{aligned}
+ c&=\frac12-\sum_{p>2}\frac1{p(p-2)},\qquad
+ F(n)=-c-\sum_{p>2,\ p\mid n} c_p,\\
+ Z(n)&=\tfrac12{\bf1}_{4\mid n}+
+       \sum_{p>2}\left(
+          \frac{{\bf1}_{p^2\mid n}}p
+          +\frac{p-2}{p(p-1)}{\bf1}_{p\parallel n}
+          -c_p^2 {\bf1}_{p\nmid n}\right).
+                                                               \end{aligned}\tag{3}
+\] We have \(c>0\): the sum of \(1/(m(m-2))\) over all odd integers \(m\ge3\) telescopes to \(1/2\), and the prime sum omits at least the term \(m=9\).
+
+\textbf{Theorem 1.} For any fixed \(B>0\), outside \(O_B(N/L^B)\) even targets, simultaneously for both signs, \[
+ \begin{aligned}
+ \frac{L^2 T_1(n)}{l_\sigma(n)\mathfrak S(n)}
+      &=d+F(n)+O_B(R^2/L),\\
+ \frac{L^2 T_2(n)}{l_\sigma(n)\mathfrak S(n)}
+      &=(d+F(n))^2+Z(n)+O_B(R^3/L).
+                                                               \end{aligned}\tag{4}
+\] In particular \(D_1(n),D_2(n)<0\) there for large \(N\). Indeed \(|F|+|Z|=O(1+\log R)\), by splitting \(\sum_{p\mid n}1/p\) at \(L\) and using Mertens' theorem below \(L\), and \(F\le-c\). Thus \(2dF\) dominates \(F^2+Z\). The constants from Siegel--Walfisz need not be effective.
+
+The formula with \(Z\) is on an absolute, not just a relative, scale after the displayed normalizations. The equal-label diagonal, in particular \(4\mid n\), is visible on this scale.
+
+\subsection{2. The joint limit and the correlation}
+
+Let \(T\) be uniform on \([1,2]\). Independently take a fair bit \(J\), and for each odd prime take independent variables \(E_p\), independent also of \(T,J\), with \[
+ {\bf P}(E_p=0)=1-1/p,\qquad
+ {\bf P}(E_p=1)=1/p-1/p^2,\qquad
+ {\bf P}(E_p=2)=1/p^2 .
+\] Let \(\mathcal S,\mathcal F,\mathcal Z\) be given by the formulas for \(\mathfrak S,F,Z\) with \(p\mid n\) replaced by \(E_p\ge1\), \(p\parallel n\) by \(E_p=1\), \(p^2\mid n\) by \(E_p=2\), and \({\bf1}_{4\mid n}\) by \(J\). Define \[
+ U=\ell_\sigma(T)\mathcal S\mathcal F,\qquad
+ V=\ell_\sigma(T)\mathcal S(\mathcal F^2+\mathcal Z).
+\]
+
+\textbf{Theorem 2.} For uniform \(n\in\mathcal N\), jointly in both signs and with convergence of every fixed mixed moment, \[
+    \frac{L^2}{N}\big(D_1(n),D_2(n)-2d D_1(n)\big)
+                  \ \longrightarrow\ (U,V)
+                  \quad\text{in distribution}.                \tag{5}
+\] For each sign the centered empirical Pearson coefficient \(\rho_N=\operatorname{corr}_{n\in\mathcal N}(D_1,D_2)\) satisfies \[
+  1-\rho_N\ \sim\
+       \frac{\operatorname{Var}(V)-
+            \operatorname{Cov}(U,V)^2/\operatorname{Var}(U)}
+            {8\operatorname{Var}(U)(\log\log N)^2}.             \tag{6}
+\] The coefficient is finite and strictly positive. This is about the two discrepancies, not the raw counts. The positive limiting correlation contrasts with the negative one for the narrow polynomial bands in Note 41. The difference in density conventions is addressed in Section 6.
+
+\subsection{3. A classical circle-method estimate}
+
+Write \(e(t)=\exp(2\pi it)\), \(c_q(m)=\sum_{s\bmod q}^* e(sm/q)\) for Ramanujan sums (two arguments, as distinct from \(c_p\) in (3)). Represent a semiprime as \(ap\), \(a\le p\) both prime; each occurs once, including squares. Put \[
+ \mathcal A=\{a\le\sqrt X:a\ {\rm prime}\},\quad
+ \mathcal B_1=\{1\},\quad\mathcal B_2=\mathcal A,\quad
+ z_a=\begin{cases}2&a=1,\\a^2&a\in\mathcal A.\end{cases}
+\] For \(y=\sigma(n-x)\) let \[
+ \begin{aligned}
+ I_{a,b}(n)&=\int_{\substack{z_a\le x\le X\\z_b\le y\le X}}
+                        \frac{dx}{\log(x/a)\log(y/b)},\\
+ \mathfrak S_{a,b}(n)&=\sum_{q\ge1}
+           \frac{c_q(n)c_q(a)c_q(b)}{\varphi(q)^2}.
+                                                               \end{aligned}\tag{7}
+\] The series is absolutely convergent for fixed positive arguments by \(|c_q(m)|\le(q,m)\) and the usual totient bound.
+
+\textbf{Lemma 3.} Given \(C>0\), outside \(O_C(N/L^C)\) targets, \[
+ T_i(n)=\sum_{a\in\mathcal A,\ b\in\mathcal B_i}
+         \frac{\mathfrak S_{a,b}(n)}{ab}\,I_{a,b}(n)
+                 +O_C(N/L^C).                                 \tag{8}
+\] All four choices of \(i,\sigma\) are simultaneous.
+
+\textbf{Proof: minor arcs.} Let \(P=C+10,\ W=L^{10P},\ Q=W^5\). The major arcs are \(|\theta-s/q|\le Q/N\) on the circle, over reduced centers with \(q\le Q\), disjoint for large \(N\). Let \(S_f,S_g\) be the sums of \(f(m)e(m\theta)\) and \(g(m)e(m\theta)\) up to \(X\). On the complement we show \[
+                 |S_f(\theta)|\ll N L^{-2P}.                   \tag{9}
+\] For \(1\le j\le W\) take a reduced approximation to \(j\theta\) by \(b/q\) from Dirichlet's lemma at height \(\lfloor N/(jW^2)\rfloor\). Then \[
+ W^2<q\le N/(jW^2),\qquad |j\theta-b/q|\le q^{-2}
+\] with distance on the circle. Otherwise if \(q\le W^2\), \(\theta\) is within \(2W^2/(qN)\) of a rational of denominator at most \(jq\), a contradiction.
+
+Here is the bilinear estimate used twice below. For variables \(m\asymp M,\ k\asymp K\), coefficients of modulus at most one, phase \(jmk\theta\), and a region whose \(m\)-sections for each \(k\) are intervals, the square of the resulting bilinear sum is \[
+ \ll MK\left(M+K+\frac{MK}{q}+q\right)L                       \tag{10}
+\] for \(M,K\le X\). Indeed apply Cauchy in \(m\) and sum the resulting geometric progressions on intersections of intervals. This gives \[
+ \ll MK\left(M+\sum_{1\le h\ll K}
+                     \min(M,\|hj\theta\|^{-1})\right).
+\] In each block of \(\lfloor q/2\rfloor\) consecutive \(h\)'s the points are spaced by at least \(1/(2q)\) by the approximation. Each block costs \(O(M+q\log(2q))\), giving (10). We only use (10) when both variables exceed \(W\) and \(mk\le X/j\). On any contributing dyad \(MK\ll N/j\) and \(M,K\ll N/(jW)\), so the sum is \(O((N/j)\sqrt{L/W})\).
+
+Apply this first with \(j=1\) to semiprimes with \(a>W\), using \(a\le p,\ ap\le X\) and the two prime indicators; there are \(O(L^2)\) dyads. For \(a=j\le W\) bound the remaining prime sum at \(j\theta\) by the following short argument. With subscripts indicating restriction of an arithmetic function and \(*\) Dirichlet convolution, Vaughan's identity reads \[
+  \Lambda=\mu_{\le W}*\log-\mu_{\le W}*\Lambda_{\le W}*1
+              +\Lambda_{\le W}+\mu_{>W}*(\Lambda_{>W}*1).
+\] It follows by splitting \(\mu*\log\) and using \(\log=\Lambda*1,\ \mu*1={\bf1}_{\{1\}}\). For any prefix ending at most \(X/j\), the last term costs \(O((N/j)L^3\sqrt{L/W})\) by (10) and \((\Lambda_{>W}*1)(k)\le\log k\). The short term costs \(O(WL)\). For a short product \(d\le W^2\) the minor-arc condition gives \(\|jd\theta\|>jdQ/N\), since \(jd\le W^3\). By geometric summation, partial summation of the logarithm, and \(\sum_{m\mid d}\Lambda(m)=\log d\), the first two terms together cost \[
+             \ll L\sum_{d\le W^2}\frac{N}{jdQ}
+                                  \ll NL^2/(jQ).
+\] Removing higher prime powers costs \(O(\sqrt X L^2)\) per \(j\). Partial summation with \(1/\log m\) on \(m\ge2\) and subtraction of the prefix below \(j\) give the required unweighted prime sum. Summing these estimates over \(j\le W\) proves (9).
+
+The minor-arc contribution is a Fourier coefficient of \(S_f(\theta) S_{g\ {\rm or}\ f}(\sigma\theta)\) restricted to those arcs. By (9) and Parseval its squared sum over targets is \(O(N^3 L^{-4P})\), sufficient for (8) by Chebyshev.
+
+\textbf{Major arcs.} On \(\theta=s/q+\beta\) use the model \[
+    M_{\mathcal B,q}(\beta)=
+      \sum_{a\in\mathcal B}\frac{c_q(a)}{a\varphi(q)}
+              \int_{z_a}^{X}\frac{e(\beta x)}{\log(x/a)}\,dx
+\] for \(S_f\) with \(\mathcal B=\mathcal A\) and for \(S_g\) with \(\mathcal B=\{1\}\). For every fixed \(D>0\) the pointwise error is \(O_{D,C}(NL^{-D})\). Indeed for each \(a\) sum the prime variable to \(X/a\) in the unit classes modulo \(q\). The classical Siegel--Walfisz theorem gives for each reduced class \(b\) and arbitrary fixed \(D'>0\) \[
+ \pi(t;q,b)=\frac{\operatorname{Li}(t)}{\varphi(q)}
+                     +O_{D',C}((X/a)L^{-D'})
+               \qquad (2\le t\le X/a,\ q\le Q).
+\] Use the usual logarithmic-modulus theorem for \(t\ge N^{1/4}\) and the trivial bound below it, since \(X/a\ge\sqrt X\). Primes dividing \(q\) contribute at most \(O(1+\log q)\) per label. Partial summation of the phase costs \(O(1+Q)\) and the number of residue classes is at most \(Q\). The reduced-residue sum is \(c_q(a)\) independent of \(s\). Changing variables \(x=ap\) in the integral gives the model. Taking \(D'\) sufficiently large proves the assertion, including the possible lower endpoint. The same model at \(\sigma\theta\) uses \(\sigma\beta\). As the total arc length is \(O(Q^3/N)\), replacing the two sums by their models costs \(O_C(N/L^C)\) per coefficient, by taking \(D\) sufficiently large.
+
+To extend the integrals put \[
+       B_q=\frac1{\varphi(q)}
+              \sum_{a\in\mathcal A\cup\{1\}}\frac{|c_q(a)|}{a}
+                 \ll_\epsilon (1+R)q^{-1+\epsilon}.
+\] Indeed \(\sum_{a\in\mathcal A}(q,a)/a\ll 1+R+\omega(q)\), where \(\omega\) counts distinct prime divisors. The integrands without the phase are bounded monotone on their intervals. Hence \(|M_{\mathcal B,q}(\beta)|\ll
+B_q\min(X,|\beta|^{-1})\). The total error from extending \(|\beta|\le Q/N\) to the real line is at most \[
+       \ll (N/Q)\sum_{q\le Q}\varphi(q)B_q^2
+                \ll N(1+R)^2Q^{-3/4},
+\] using, for example, \(\epsilon=1/8\). Fourier inversion for the convolution of the two interval densities (reflecting the second for \(\sigma=-1\)) yields \(I_{a,b}(n)\). The transform product is integrable and the convolution continuous, so exact endpoints cause no ambiguity. Summing the center phases gives \(c_q(n)\). This proves (8) with (7) truncated at \(Q\).
+
+Finally, by \(\sum_{n\le2N}(n,q)\le2N\tau(q)\), with \(\tau\) the divisor count, the average absolute cost of the missing tail on \(\mathcal N\) is \[
+       \ll N\sum_{q>Q}\tau(q)B_q^2
+               \ll N(1+R)^2Q^{-1/2}.
+\] Here \(I_{a,b}\ll N\); take \(\tau(q)\ll q^{1/8}\). Markov's inequality finishes the proof of (8).
+
+\subsection{4. Local factors and the constant-order term}
+
+For prime labels \(a,b\) the factors of (7) are particularly simple. At an odd prime \(p\) not present as a label the factor is \(1+c_p(n)/(p-1)^2\), using Ramanujan notation with the argument displayed. If only one label equals \(p\), the factor is \(1-c_p(n)/(p-1)\). Dividing by the ordinary factor and by the label \(p\) leaves precisely \(c_p{\bf1}_{p\nmid n}\) with \(c_p\) of (3). If both labels equal \(p\) the factor is \[
+                   1+c_p(n)+c_{p^2}(n)/(p-1)^2 .
+\] Indeed \(c_{p^2}(p)=-p\), and higher powers give zero. Thus \(\mathfrak S_{p,p}(n)=p\mathfrak S(n/p)\) if \(p\mid n\), and zero otherwise. After division by \(p^2\mathfrak S(n)\) this gives \(1/p\) for \(p^2\mid n\) and \((p-2)/(p(p-1))\) for \(p\parallel n\). At \(2\), the ordinary factor is \(2\) on even targets. One label \(2\) gives zero; two give \(1+c_2(n)+c_4(n)=4{\bf1}_{4\mid n}\). After division by the ordinary factor and both labels we obtain \({\bf1}_{4\mid n}/2\). These calculations follow by multiplicativity in \(q\) and absolute convergence.
+
+For a prime \(p\) write \(P_p(x)=L/\log(x/p)\) if \(p^2\le x\le X\), and zero otherwise. Take \(P_1(x)\) defined in the same way with lower endpoint 2. Let \[
+ A_n(x)=\sum_{p>2,\ p\nmid n} c_p P_p(x),\qquad
+ Z_n(x,y)=\sum_{p} z_p(n)P_p(x)P_p(y),
+\] where \(z_p(n)\) is the summand of \(Z(n)\) in (3), including \(z_2(n)={\bf1}_{4\mid n}/2\). On dividing the main terms of (8) by \(\mathfrak S(n)/L^2\) we get exactly \[
+ \begin{gathered}\int_{\Omega_n} A_n(x)P_1(y)\,dx,\qquad
+ \int_{\Omega_n}\big(A_n(x)A_n(y)+Z_n(x,y)\big)\,dx,
+\\
+ \Omega_n=\{x:x,y\in(0,X)\},\quad y=\sigma(n-x).\end{gathered}\tag{11}
+\] In the second expression the negative part of \(z_p(n)\) removes the erroneous equal-label contribution of the product.
+
+For \(x\ge N/L^{12},\ x\le X\) we have \[
+ \begin{aligned}
+  P_1(x)&=1+O(R/L),\\
+  \sum_p \frac{P_p(x)}p
+       &=\frac{L}{\log x}\left(
+          \sum_{p\le\sqrt x}\frac1p+
+          \sum_{p\le\sqrt x}\frac{\log p}{p(\log x-\log p)}
+                              \right)=d+O(R^2/L).
+                                                               \end{aligned}\tag{12}
+\] Indeed the first sum in parentheses is \(\log\log x-\log 2+B_1+O(1/L)\), and the second is \(\log 2+O(1/L)\) by partial summation from \(\sum_{p\le z}(\log p)/p=\log z+O(1)\). These are the classical Mertens estimates. In the same range \(P_p(x)\) is bounded and, on its support, \[
+            |P_p(x)-1|\ll (R+\log p)/L.
+\] Consequently for \(x,y\in[N/L^{12},X]\), \[
+       A_n(x)=d+F(n)+O(R^2/L),\qquad
+       Z_n(x,y)=Z(n)+O(R^2/L),                                 \tag{13}
+\] uniformly for even \(n\in[N,2N]\). In fact \(A_n\) is the sum in (12) with \(P_2(x)/2\) removed and the adjustments \(P_p(x)/(p(p-2))\) added over odd primes, then the terms \(c_pP_p(x)\) removed at odd divisors \(p\mid n\). The coefficients in these adjustments and in \(Z\) are bounded by a constant times \(p^{-2}+{\bf1}_{p\mid n}p^{-1}\). Their log-weighted absolute sum is \(O(1+R)\), by splitting the divisor sum at \(L\), using Mertens below \(L\) and \(\sum_{p\mid n}\log p\le\log n\) above. The tail with \(p>\sqrt{N/L^{12}}\) is \(O(L^7/\sqrt N)\) in unweighted absolute value. This proves (13).
+
+Everywhere on \(\Omega_n\) the integrands in (11) are \(O(L^2(1+R)^2)\) by the same coefficient bounds and \(P_p\ll L\). Thus \(x<N/L^{12}\) or \(y<N/L^{12}\) matters negligibly. The length of \(\Omega_n\) is \(l_\sigma(n)\). Combining (11)--(13) with (8) for \(C=B+10\) proves Theorem 1, since \(\mathfrak S(n)\gg1\) on even targets.
+
+\subsection{5. Convergence of moments and the angle}
+
+For the even-target profinite model of the ordinary singular series, including its moment convergence, compare \href{https://hexagonmath.org/pdf/2612.01859v1}{Aquila, pages 1 and 6--7}. We include details to handle the additional variables \(F,Z\) jointly.
+
+For uniform \(n\in\mathcal N\), write \(H_n=\sum_{p>2,\ p\mid n}1/p\). For each fixed \(b>0\), \[
+ {\bf E}_N e^{bH_n}
+    \ll\prod_{p>2}\left(1+\frac{e^{b/p}-1}{p}\right)
+    \ll_b1 .
+\] Indeed expand the product and use \({\bf P}_N(m\mid n)\ll1/m\) for every positive integer \(m\), by counting multiples up to \(2N\). The same bound holds in the independent model. The tails with \(p>P_0\) in \(H_n\) have expectation \(O(1/P_0)\), uniformly in \(N\). These statements imply convergence of the random series and product defining \(\mathcal F,\mathcal Z,\mathcal S\) almost surely, with every finite moment. More explicitly the errors of truncating \(F,Z,\log\mathfrak S\) at \(P_0\ge2\) are \(O(P_0^{-1}+\sum_{p>P_0,\ p\mid n}1/p)\), retaining the constant part \(2C_*\) in the product. They tend to zero in every fixed \(L^k\) norm by the exponential bounds and interpolation. This remains true for the product itself by the mean value inequality for the exponential and Hölder, and likewise in the random model.
+
+For each fixed truncation, the Chinese remainder theorem and Riemann summation on residue classes imply joint convergence in distribution and moments of \(n/N\), \({\bf1}_{4\mid n}\) and the truncated odd-prime valuations (capped at two) to \(T,J,(E_p)\). We use that \(n\) is even and hence the two allowed residues modulo 4 are equally frequent in the limit. Passing to the full expressions is justified by the uniform tail bounds. In particular for \[
+ U_n=\ell_\sigma(n/N)\mathfrak S(n)F(n),\qquad
+ V_n=\ell_\sigma(n/N)\mathfrak S(n)(F(n)^2+Z(n))
+\] we have the asserted convergence to \(U,V\), jointly in the signs.
+
+By (4), the two quantities on the left of (5) differ from \(U_n,V_n\) by \(o(1)\) in every fixed \(L^k\) norm. Indeed on the good targets the errors are \(O_B(\mathfrak S(n)R^3/L)\), and \(\mathfrak S\) has bounded moments. On the remaining set use \(T_i\le X\), the same moment bounds, Hölder and a sufficiently large fixed \(B\) for the desired \(k\). This proves (5).
+
+To prove (6), write \(A_N=L^2 D_1/N\) and \(B_N=L^2(D_2-2dD_1)/N\) as random variables on the even targets. Their second moments converge as just proved. We have \(\operatorname{Var}(U)>0\), since \(\mathcal S\mathcal F\ne0\) and \(\ell_\sigma(T)\) is independent and nonconstant. Moreover \[
+ \inf_{a,b\in\mathbb R}{\bf E}(V-aU-b)^2
+  =\operatorname{Var}(V)-\frac{\operatorname{Cov}(U,V)^2}
+                              {\operatorname{Var}(U)}
+  \ge\frac1{16}{\bf E}[\ell_\sigma(T)^2\mathcal S^2]>0 .
+\] For the inequality condition on \(T,(E_p)\), leaving the independent bit \(J\) with coefficient \(\ell_\sigma(T)\mathcal S/2\). The correlation of \(A_N\) and \(2d A_N+B_N\) tends to 1. One minus its square is \[
+ \frac{\operatorname{Var}_N(B_N)-
+       \operatorname{Cov}_N(A_N,B_N)^2/\operatorname{Var}_N(A_N)}
+      {\operatorname{Var}_N(2d A_N+B_N)}.
+\] The denominator is asymptotic to \(4d^2\operatorname{Var}(U)\). Divide by \(1+\rho_N\sim2\), and use \(d\sim R\). This proves Theorem 2.
+
+\clearpage\subsubsection{A parity consequence} In the limit, the conditional mean of \(L^2(D_2-2dD_1)/N\) on \(4\mid n\) exceeds the one on \(n\equiv 2\bmod4\) by \(3/2\) for sums and \(5/2\) for differences. The limiting mean of \(L^2D_1/N\) is the same on these two classes. Indeed the joint argument above retains the bit \(J\), so the first difference of means is \({\bf E}[\ell_\sigma(T)\mathcal S]/2\). Here \({\bf E}\mathcal S=2\), since for each odd prime \((1-(p-1)^{-2})(1+1/(p(p-2)))=1\).
+
+\subsection{6. Exact continuous baseline and comparison}
+
+Both the sign conclusion and (5)--(6) remain true if the prediction subtracted in (2) is instead \[
+        \mathfrak S(n)\sum_{a\in\mathcal A,\ b\in\mathcal B_i}
+                                      \frac{I_{a,b}(n)}{ab}.
+\] In fact (12) and the same strip bounds as for (11) give this prediction after division by \(l_\sigma(n)\mathfrak S(n)/L^2\) as \(d+O(R^2/L)\) and \(d^2+O(R^3/L)\), respectively. Thus the change of correlation direction compared with the restricted semiprimes in Note 41 persists with the analogous continuous baselines. Terms classifying divisibility have \textbf{not} already been subtracted in either comparison.
+
+\begin{itemize}
+\tightlist
+\item
+  Classical inputs: the Siegel--Walfisz theorem as in \href{https://doi.org/10.1017/CBO9780511618314.013}{Montgomery and Vaughan, Chapter 11}, the Mertens prime sum formulas, and the Vaughan identity and circle-method framework of \href{https://www.cambridge.org/core/books/abs/hardylittlewood-method/goldbachs-problems/E49244D482D09C24007BC8895CDC0161}{Vaughan, Chapter 3}. For the semiprime density constant see \href{https://arxiv.org/pdf/2006.16491}{Cri\c{s}an and Erban, Theorem 2.3}.
+\item
+  \href{https://doi.org/10.1017/S0305004122000251}{Evans} proves averaged asymptotics for related differences, including much shorter shifts and restricted factors. \href{https://hexagonmath.org/pdf/2612.02050v1}{Li} obtains fixed-target lower bounds on a harmonic sum over cofactors. Here the averaging is over full-scale targets, and the lower-order profile in (4) is essential.
+\item
+  For comparison only, Note 41, \emph{How fast do the unweighted discrepancies become opposite?} (frozen in the archive). The local-factor calculation for odd labels also occurs in Note 39, (14); it is included here for completeness.
+\end{itemize}
+
+A separate \href{https://www.preprints.org/manuscript/202510.2442}{preprint by Caraccioli Abrego} states a pointwise claim with smooth weights. We use neither that claim nor its proposed proof; the joint ordinary-count profile is a different statement.
+
+This is an unconditional paper argument, not a Lean proof. It gives no assertion about every even target and no proof of pointwise binary Goldbach.
+
+\clearpage
+{\noindent\fontsize{24.88}{27.8}\selectfont\bfseries\color{Ink}A tunable correlation transition\\[.12em]for semiprime discrepancies\par}
+\vspace{.35em}
+{\noindent\small\sffamily\color{Dim}Research note 43\quad / \quad15 December 2026\quad / \quad AI-assisted research draft\par}
+\vspace{.7em}
+\noindent{\bfseries\color{Marine}Abstract.}
+Count semiprimes whose smaller prime lies in a prescribed
+interval. By changing only the upper endpoint of that interval
+we realize every limiting correlation in \([-1,1]\) between
+two additive discrepancies. The transition occurs as the
+reciprocal prime sum in the interval passes through \(1/2\).
+At the center an exact cancellation leaves a quadratic
+fluctuation from distinct primes. We use Note 42's
+unconditional circle-method lemma.
+\par\vspace{.35em}
+
+
+\subsection{1. One interval for all semiprimes}
+
+Take \(N\to\infty\) through integers. Put \(L=\log N,\ X=4N,\ \mathcal N=[N,2N]\cap 2\mathbb Z\). Let \[
+     A=L^\alpha,\qquad 0<\alpha<1,\qquad
+     \frac{\log U}{\log A}\longrightarrow\kappa>1
+\] with \(\alpha,\kappa\) fixed and \(\kappa\) finite. Throughout \(p\) denotes a prime. Use the band \(\mathcal P=\{p:A<p\le U\}\) and define \[
+       h=\sum_{p\in\mathcal P}\frac1p,\qquad
+       \delta=2h-1,\qquad
+       k=\sum_{p\in\mathcal P}\frac1{p^3}
+                   \sim\frac1{2 A^2\log A}.                    \tag{1}
+\] By Mertens' theorem \(h\to\log\kappa\); the equivalent for \(k\) is by the prime number theorem and partial summation.
+
+Let \(f\) be the indicator of semiprimes whose smaller prime factor belongs to \(\mathcal P\), including squares with that factor. Put \(g={\bf1}_{\mathbb P}\). For \(\sigma=\pm1,\ n\in\mathcal N\) count the ordered representations \(x+\sigma y=n,\ 1\le x,y\le X\) with weights \(f(x)g(y)\) and \(f(x)f(y)\), obtaining respectively \(T_1(n),T_2(n)\). These are ordinary counts, one per admissible ordered pair. Use the predictions \[
+ \begin{aligned}
+ M_i(n)&=\mathfrak S(n)\sum_{a\in\mathcal P,\ b\in\mathcal B_i}
+       \frac{I_{a,b}(n)}{ab},
+       \qquad \mathcal B_1=\{1\},\quad\mathcal B_2=\mathcal P,\\
+ I_{a,b}(n)&=\int_{\substack{a^2\le x\le X,\ z_b\le y\le X\\
+                      y=\sigma(n-x)}}\frac{dx}{\log(x/a)\log(y/b)},
+       \qquad z_1=2,\quad z_b=b^2\ (b>1).
+                                                               \end{aligned}\tag{2}
+\] Here \(\mathfrak S(n)=2\prod_{p>2}(1-1/(p-1)^2)
+\prod_{p>2,\ p\mid n}(p-1)/(p-2)\) is the ordinary singular series on even targets. As in Note 42, Section 6, we use the full continuous density integrals but do not already insert label-dependent local corrections.
+
+Write \(D_i=(L^2/N)(T_i-M_i)\). Expectation, variance and covariance below are with respect to uniform \(n\in\mathcal N\). Use \[
+ \ell_+(t)=t,\qquad \ell_-(t)=4-t,\qquad
+ C_\sigma=4\int_1^2\ell_\sigma(t)^2\,dt\
+                  \prod_{p>2}(1+(p-1)^{-3}).
+\]
+
+\textbf{Theorem 1.} For either sign, set \(D_*=D_2-\delta D_1\). Then \[
+   \operatorname{Var}(D_1)\sim C_\sigma k,\qquad
+   \operatorname{Var}(D_*)\sim 2C_\sigma k^2,\qquad
+   \operatorname{Cov}(D_1,D_*)=o(k^{3/2}).                     \tag{3}
+\] In particular for the empirical Pearson correlation \(\rho_N=\operatorname{corr}(D_1,D_2)\), \[
+       \rho_N-\frac{\delta}{\sqrt{\delta^2+2k}}\to0,\qquad
+       1-\rho_N^2\ \sim\ \frac{2k}{\delta^2+2k}.                 \tag{4}
+\]
+
+For \(\kappa\ne\sqrt e\), the limit is the sign of \(2\log\kappa-1\), and \(1-|\rho_N|\sim k/(2\log\kappa-1)^2\). For \(\kappa=\sqrt e\), an exponent alone does not give the precision required by (4): the position of the \textbf{actual} sum \(h\) relative to \(1/2\) matters.
+
+\textbf{Corollary 2.} For every prescribed \(w\in[-1,1]\) one can choose a deterministic upper endpoint \(U=U_N\) with \(\log U/\log A\to\sqrt e\) such that \(\rho_N\to w\) simultaneously for sums and differences. The endpoint does not depend on any observed representation counts.
+
+Indeed for \(|w|<1\) take \(c=\sqrt2\,w/\sqrt{1-w^2}\) and let \(U\) be the first prime for which \[
+             \sum_{A<p\le U}\frac1p
+                   \ge \frac12\left(1+
+                        \frac{c}{A\sqrt{2\log A}}\right).       \tag{5}
+\] For \(w=\pm1\) replace \(c/(A\sqrt{2\log A})\) by \(w/\sqrt A\). In every case \(U\) exists and \(\log U/\log A\to\sqrt e\), by Mertens on the two sides of that exponent. The overshoot is at most \(1/U=o(\sqrt k)\). Thus \(\delta/\sqrt k\to c\) for interior \(w\), or tends to the corresponding signed infinity for the endpoints. Apply (4).
+
+\subsection{2. The exact local cancellation}
+
+We use Lemma 3 of Note 42 with \(\mathcal A\) there replaced throughout by \(\mathcal P\). Here is why this restriction costs nothing in that proof. All labels are at most \(L^{K_0}\) for a fixed \(K_0\). Given any requested logarithmic accuracy we can raise \(C\) in that lemma until \(W=L^{10(C+10)}\) exceeds \(L^{K_0}\). Then only its small-label minor-arc proof is needed; it bounds each relevant prime sum separately. On major arcs the approximation is summed absolutely over labels, and the rational tail bound only decreases. Thus the same conclusion holds, with the formula (7) of Note 42 for \(\mathfrak S_{a,b}\). In particular \[
+ D_i=\sum_{a\in\mathcal P,\ b\in\mathcal B_i}
+       \frac{\mathfrak S_{a,b}(n)-\mathfrak S(n)}{ab}
+                        \frac{L^2 I_{a,b}(n)}N
+                 +O_2(L^{-B})                                 \tag{6}
+\] for every fixed \(B>0\), where \(O_2\) refers to the root mean square under uniform \(n\). Indeed \(T_i\le X\), and the normalized predictions, ordinary or corrected, are bounded by a fixed power of \(L\) by (2), the local formulas of Note 42, Section 4, and \(\mathfrak S(n)\ll\log L\). Take the exceptional-set exponent there sufficiently large.
+
+Temporarily replace \(L^2 I_{a,b}/N\) by \(\ell_\sigma(n/N)\). Write \[
+ \begin{aligned}
+ W_n&=\ell_\sigma(n/N)\mathfrak S(n),\\
+ m_p&=\frac{p-1}{p(p-2)}{\bf1}_{p\nmid n},\qquad
+ f_p=m_p-\frac1p,\qquad
+ H=\sum_{p\in\mathcal P} f_p,\\
+ K&=\sum_{\substack{p,q\in\mathcal P\\p\ne q}} f_p f_q,\qquad
+ J=\sum_{p\in\mathcal P}
+      \left(\frac{{\bf1}_{p^2\mid n}}{p^2}
+            -\frac{{\bf1}_{p\parallel n}}{p^2(p-1)}\right).
+                                                               \end{aligned}\tag{7}
+\] In (7), \(p,q\) are primes and \(K\) uses \textbf{ordered} pairs. The two expressions on the right of (6), ignoring the error and with lengths substituted, are exactly \[
+              W_n H,\qquad W_n(\delta H+K+J).                  \tag{8}
+\] Indeed for one band label the corrected density divided by \(\mathfrak S(n)\) is \(m_p\), and for distinct labels it is \(m_p m_q\). For two equal labels it is instead \[
+      b_p=\frac{{\bf1}_{p^2\mid n}}p+
+                 \frac{p-2}{p(p-1)}{\bf1}_{p\parallel n}.
+\] Thus the second discrepancy after factoring out \(W_n\) is \(2hH+H^2+\sum_p(b_p-m_p^2)\), the sum over the band. For each band prime, \[
+     f_p+f_p^2+b_p-m_p^2
+       =\frac{{\bf1}_{p^2\mid n}}{p^2}
+            -\frac{{\bf1}_{p\parallel n}}{p^2(p-1)}.
+\] This is an exact identity in all three valuation cases. It proves (8) and explains why the coefficient is \(2h-1\), rather than \(2h\).
+
+To restore the integrals, uniformly in \(a,b\), \[
+        L^2 I_{a,b}/N=\ell_\sigma(n/N)+O((\log L)/L).
+\] Use \(x,y\ge N/L^6\), where both log denominators equal \(L+O(\log L)\), and bound the two remaining strips by \(O(L^{-4})\) after normalization. The sum of the absolute differences of the corrected and ordinary density coefficients after removing \(\mathfrak S(n)\) is bounded by \[
+           \ll B_n:=\sum_{p\in\mathcal P}
+                    (p^{-2}+p^{-1}{\bf1}_{p\mid n}).
+\] Indeed \(|f_p|\ll p^{-2}+p^{-1}{\bf1}_{p\mid n}\); for distinct labels expand the difference of products, using \(0\le m_p\ll1/p\) and \(h=O(1)\), and for equal ones use \(|b_p-p^{-2}|\le p^{-2}+p^{-1}{\bf1}_{p\mid n}\).
+
+We have \(\|B_n\|_2\ll\sqrt k\), since \({\bf P}_N(m\mid n)\ll1/m\) and \(\sum_{p\in\mathcal P}p^{-2}\ll1/(A\log A)\). The elementary uniform bound \(\mathfrak S(n)\ll\log L\) follows by splitting at \(L\) as in Note 42, or directly by Mertens' product estimate and \(\sum_{p\mid n,\ p>L}1/p=O(1)\). The restoration therefore costs \[
+                  O_2(\sqrt k\,(\log L)^2/L)=o_2(k)
+\] since \(\alpha<1\). Similarly, by the divisibility probability bound and Cauchy or expansion of the square, \[
+  \|J\|_2\ll
+    \left(\sum_{p>A}p^{-6}\right)^{1/2}+\sum_{p>A}p^{-4}
+                         \ll A^{-5/2}.
+\] For the diagonal terms use \(p^2\mid n\) or \(p\mid n\) as appropriate, and for distinct primes multiply the divisibility bounds up to an absolute constant. Consequently \(\|W_n J\|_2=o(k)\) and (6)--(8) yield \[
+            D_1=W_n H+o_2(k),\qquad D_*=W_n K+o_2(k).          \tag{9}
+\] The notation \(o_2(k)\) means root mean square \(o(k)\).
+
+\subsection{3. Weighted divisibility as a product calculation}
+
+We record explicitly the arithmetic input for the moments. For \(j=1,2,\ p>2\) let \[
+  b_j(p)=\left(\frac{p-1}{p-2}\right)^j-1,\qquad
+  \pi_j(p)=\frac{1+b_j(p)}{p+b_j(p)}
+                      =\frac1p+O(p^{-2}).
+\] Let \({\bf E}_j\) be expectation when the indicators \({\bf1}_{p\mid n}\) in \(H,K\) are replaced by independent Bernoulli variables of parameters \(\pi_j(p)\). Writing \(C_*=\prod_{p>2}(1-(p-1)^{-2})\), one has \[
+ \begin{aligned}
+  {\bf E}_N W_n^j P(H,K)
+     &=C_{\sigma,j}\,{\bf E}_j P(H,K)+O_\epsilon(N^{-1+\epsilon}),\\
+  C_{\sigma,j}
+     &=(2C_*)^j\int_1^2\ell_\sigma(t)^j\,dt
+                             \prod_{p>2}(1+b_j(p)/p)
+                                                               \end{aligned}\tag{10}
+\] for every fixed real polynomial \(P\). Here \(C_{\sigma,2}=C_\sigma\) since \((1-(p-1)^{-2})^2(1+b_2(p)/p)=1+(p-1)^{-3}\).
+
+For completeness, extend \(b_j\) multiplicatively on odd squarefree integers and put it zero elsewhere. On even \(n\) we have \(\mathfrak S(n)^j=(2C_*)^j\sum_{d\mid n}b_j(d)\). Insert the condition \(s\mid n\) for a squarefree product of band primes. On multiples of \(2\,{\rm lcm}(s,d)\), the sum of \(\ell_\sigma(n/N)^j\) is \[
+       \frac{N}{2\,{\rm lcm}(s,d)}
+             \int_1^2\ell_\sigma(t)^j\,dt+O(1)
+\] uniformly, with closed endpoints. Since \(b_j(d)\ll_\epsilon d^{-1+\epsilon}\), total error up to \(2N\) and cost of completing the main term in \(d\) are both \(O_\epsilon(N^\epsilon)\), using \({\rm lcm}(s,d)\ge d\). The Euler factors for \(p\mid s\) give exactly \(\pi_j(p)\) relative to the case \(s=1\). Divide by \(|\mathcal N|=N/2+O(1)\). Expanding \(P(H,K)\) reduces to such indicators with total absolute coefficients \(O_P(1)\): each \(f_p\) has coefficient mass \(O(1/p)\) and \(h=O(1)\). This proves (10).
+
+For \(p\) in the band the first and second moments under either product law are \[
+       \mu_p={\bf E}_j f_p=O(p^{-3}),\qquad
+       v_p={\bf E}_j f_p^2=p^{-3}+O(p^{-4}).
+\] Indeed \(f_p=1/(p(p-2))\) if the indicator is zero and \(-1/p\) otherwise. Hence \(\sum|\mu_p|\ll k,\ \sum v_p\sim k,\ \sum v_p^2=o(k^2)\); the last bound follows from \(\max v_p\ll A^{-3}=o(k)\). Independence now gives \[
+ \begin{aligned}
+  {\bf E}_j H&=O(k),\qquad {\bf E}_j K=O(k^2),\\
+  {\bf E}_j H^2&\sim k,\qquad
+  {\bf E}_j HK=O(k^2),\qquad {\bf E}_j K^2\sim2k^2.             \end{aligned}\tag{11}
+\] For \(HK\) the terms with one repeated index cost \(O((\sum v_p)\sum|\mu_p|)\); the rest cost \(O(k^3)\). In \(K^2\) matching unordered pairs contribute \(2\sum_{p\ne q}v_p v_q\). Single overlaps contribute \(O((\sum v_p)(\sum|\mu_p|)^2)\), and disjoint pairs \(O(k^4)\). This proves the last two estimates, including the factor two.
+
+Apply (10) with \(j=1\) for means and \(j=2\) for products. By (11), centering does not change the leading variances or create a covariance of order \(k^{3/2}\). The errors in (9) are negligible at all three scales by Cauchy. This proves (3).
+
+\clearpage\subsection{4. From the determinant to the transition}
+
+The covariance determinant of \((D_1,D_2)\) equals that of \((D_1,D_*)\), hence is asymptotic to \(2C_\sigma^2 k^3\). By (3), \[
+ \operatorname{Var}(D_2)\sim C_\sigma k(\delta^2+2k),
+ \qquad
+ \operatorname{Cov}(D_1,D_2)=
+     \delta\operatorname{Var}(D_1)+o(k^{3/2}).
+\] Indeed \(|\delta|k^{3/2}\ll k(\delta^2+2k)\) even in the transition region. The variance product is positive for large \(N\). Dividing the covariance by its square root and the determinant by the product itself gives (4).
+
+\subsection{5. What is being tuned?}
+
+No representation is reweighted, and the interval is the same on both sides of the two-semiprime count. The tuning is of a single endpoint, chosen from reciprocal prime sums. At the center of the transition, the exact equal-label correction in (8) cancels the linear effect. The fluctuation that remains has leading squared mass from pairs of \textbf{distinct} band primes. It is asymptotically orthogonal to the first discrepancy. The correlation is not being assigned to the two raw counts or to errors after the local corrections themselves have already been subtracted.
+
+\begin{itemize}
+\tightlist
+\item
+  The classical estimate used in (6) is Lemma 3 of Note 42, \emph{A sign change on removing the small-factor restriction} (frozen in the archive). Formula (10) is also proved here without a critical-line input.
+\item
+  \href{https://doi.org/10.1017/S0305004122000251}{Evans} already studies difference correlations involving small-factor restrictions, including logarithmic ranges and substantially shorter shifts. The transition here concerns the second-order discrepancies across full-scale targets, not an improvement in the length of the shift interval.
+\item
+  \href{https://hexagonmath.org/pdf/2612.02050v1}{Li} studies harmonic lower bounds over varying cofactors at one fixed even target. Our covariance is over varying targets.
+\end{itemize}
+
+This paper argument is not a Lean formalization. It gives no pointwise conclusion on the binary Goldbach problem.
+
+\subsubsection{Three choices in the same transition window}
+Use a common lower endpoint \(A\) as above and stop at the
+first prime where \(h\) reaches the prescribed threshold.
+Let \(\epsilon_A=1/(2A\sqrt{2\log A})\). Formula (5) gives
+the following examples:
+\[
+ \begin{array}{c|ccc}
+  \text{threshold for }h&1/2-\epsilon_A&1/2&1/2+\epsilon_A\\[2pt]
+  \hline
+  \text{limiting correlation}&-1/\sqrt{3}&0&1/\sqrt{3}.
+ \end{array}
+\]
+All three choices give \(\log U/\log A\to\sqrt e\).
+Thus their leading endpoint exponents agree even though their
+limiting correlations do not. The zero in the middle represents
+asymptotic lack of linear correlation, not independence.
+
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=25mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={看的是总量，还是配得匀不匀？}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{9pt}
+\setlength{\parindent}{0pt}
+\begin{document}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt
+\thispagestyle{empty}
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 看的是总量，还是配得匀不匀？}
+
+\large
+先不看论文里的复数。想象两个成分占比是 \(x,y\)，二者合起来不超过 \(1\)。
+我们记两件事：
+\[
+ \underbrace{h=x+y}_{\text{总量}}\qquad\text{和}\qquad
+ \underbrace{q=4xy=(x+y)^2-(x-y)^2}_{\text{同一个总量下，配得有多匀}}.
+\]
+例如 \((x,y)=(1/2,0)\) 和 \((1/4,1/4)\)，总量都是 \(1/2\)，但前者 \(q=0\)，后者 \(q=1/4\)。知道总量，不等于知道配比。
+
+\section*{数值都非负，为什么还要证明？}
+有一种证明办法，是把式子写成「若干平方」加上「每个合法边界量乘若干平方」。这里合法的边界量就是 \(x,y,1-x-y\)。它们在三角形里都非负，所以这样的账一算就明白：整个式子一定非负。
+
+但如果只准用低次数的算式，能够写成这种样子的式子就有限。比如 \(1+c\cdot 4xy\) 在三角形里一直正，然而给每一项连同边界量一起只准用到三次时，对 \(c\ge0\)，分界恰好是 \(48\)：
+\[
+ c=48\text{ 可以写出证书；}\qquad c=49\text{ 在这个次数不行。}
+\]
+这里判的是「这套证明格式够不够用」，不是 \(c=49\) 时式子突然变成了负数。
+
+\section*{这篇从一个数字变成一整条判据}
+现在把上面的 \(1\) 换成任意允许次数的 \(P(h)\)，把配比项换成 \(cW(h)q\)。在论文明确列出的权重条件下，还是能算出准确分界，而且不限多少个成分。
+
+前一篇只看了总量的一次、二次信息。这次可以把 \(h,h^2,h^3,\ldots\) 一直问到允许的最后一个奇次数，一起检查一张数学意义上的「统计表」能不能扩到指定阶。那些表来自放宽后的数学规则，不一定是真实概率数据。
+
+\newpage
+\thispagestyle{empty}
+
+{\color{ink}\LARGE\bfseries 为什么最后只挑两个根？}
+
+方法是先把多变量的难题压成一条单变量的式子。然后把复数根想成图上的点：先选左半边的根，再只留下其中两个，其余的移到对边。能不能选出这么一对，使两个方向的斜率恰好接上，是这篇找出来的分界条件。
+
+\textbf{可行的一侧}，移动后的根帮我们拼出真正的平方证书。  
+\textbf{超出分界}，沿两条边和中间那条斜线分别看同一处斜率：边上说它不能更陡，斜线却要求它更陡。于是该次数下不可能写出证书。
+
+\section*{为什么要写「权重条件」？}
+不是为了把题说复杂。论文还给出一个具体例子：换成 \(W(h)=1-h\) 的一组参数后，照抄旧的「根方程」会出现三个正答案。最大的那个甚至能直接证明不合法。
+
+所以这篇给了两件事：\textbf{什么时候可以放心用一个唯一的根；条件失效时，为什么不能随便挑一个根当答案。} 反例里真正的最优数目前没有算出来。
+
+\section*{如果只想挑一段读}
+\begin{itemize}
+ \item 正文第 1 节：看题面的总量、配比、权重和准确的判据。
+ \item 第 4 节：看「两条边与中间斜线」怎样把分界卡死。
+ \item 最后一节的具体例子：看三个候选如何出现，以及最大的那个为何不合格。
+\end{itemize}
+
+\smallskip
+\noindent\color{accent}\rule{\textwidth}{.5pt}
+
+\normalsize
+这是一篇 AI 协作的数学证明稿，三部分都经过两轮独立内部数学复核。小程序精确复算了反例中的有理数符号与区间，不负责证明整篇。尚未做 Lean 全文形式化，也未经过期刊同行评审。
+\end{document}

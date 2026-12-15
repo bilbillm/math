@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,top=24mm,bottom=24mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{Ink}{HTML}{14263C}
+\definecolor{Marine}{HTML}{00645F}
+\definecolor{Dim}{HTML}{34566B}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=Marine,linkcolor=Marine,
+ pdftitle={A fourth-moment test behind the raw B22 second moment},
+ pdfauthor={AI-assisted research draft},
+ pdfsubject={Analytic number theory, mean squares, bilinear sums}}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.8pt plus .35pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.7pt}\setlength{\parskip}{0pt}}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2ex \@plus -.4ex \@minus -.25ex}{.65ex \@plus .1ex}%
+  {\normalfont\sffamily\Large\bfseries\color{Ink}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.7ex \@plus -.25ex \@minus -.25ex}{.45ex \@plus .2ex}%
+  {\normalfont\sffamily\large\bfseries\color{Marine}}}
+\makeatother
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\allowdisplaybreaks[2]
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\noindent\fontsize{20.74}{25.8}\selectfont\bfseries\color{Ink}A fourth-moment test behind the\\[.12em]raw B22 second moment\par}
+\vspace{.35em}
+{\noindent\small\sffamily\color{Dim}Research note 46\quad / \quad15 December 2026\quad / \quad AI-assisted research draft\par}
+\vspace{.7em}
+\noindent{\bfseries\color{Marine}Abstract.}
+We compare the dyadic second moment of a signed,
+labelled pair count to a fourth-power integral of
+partial M\"obius sums. This gives an extra logarithm
+in the lower bound on every sufficiently large scale,
+including intervals of length at least \(N^{7/8+\delta}\).
+The power exponent previously obtained as a limsup
+is a limit, for both signs and all three ratio windows.
+A matching logarithmic upper estimate would imply
+that all nontrivial zeta zeros are simple and on the
+critical line. We characterize but do not prove that estimate.
+\par\vspace{.35em}
+\subsection{1. Results}
+
+Take the six raw physical sums \(P_\sigma\) from Note 45, equation (3). Thus \(N\to\infty\) through the integers, \(\mathcal N=[N,2N]\cap2\mathbb Z\), \(\sigma=\pm1\), \(U(t)=\lfloor t^{1/16}\rfloor\), and \[
+   P_\sigma(n)=\sum_{\substack{ap+\sigma bl=n,\ 1\le ap,bl\le4N\\
+             p,l>U(n)\ {\rm prime},\ (\log a,\log b)\in\mathcal R_n}}
+            \alpha_n(a)\alpha_n(b)\log p\log l,\qquad
+   \alpha_t(a)=-\sum_{d\mid a,\ d\le U(t)}\mu(d).
+\] Here \(\mathcal R_t\) requires \(t^{1/4}<a,b\le t^{1/3}\) with no further restriction, or \(|\log(b/a)|>(1+\log t)^{3/50}\), or the complementary closed ratio condition. Write \(A(t)\) for the area of this log region. Its order is \((\log t)^2\) in the first two cases and \((\log t)^{1+3/50}\) in the third. All statements apply to each case separately.
+
+Use the partial sums and fourth-power integrals \[
+ \begin{aligned}
+ M(x)&=\sum_{d\le x}\mu(d),& m(x)&=\sum_{d\le x}\mu(d)/d,\\
+ F_M(X)&=\int_1^X |M(x)|^4\frac{dx}{x^3},&
+ F_m(X)&=\int_1^X x\,|m(x)|^4\,dx .
+ \end{aligned}
+\] Below \(\ll\) and \(\asymp\) have their ordinary meanings \textbf{without} power losses. Write \(\lesssim\) only to allow every fixed positive power loss in \(N\).
+
+\textbf{Theorem 1.} Put \(Y=N^{1/16}\). With fixed absolute constants \(0<c<1<C\), unconditionally \[
+ F_m(cY)\ll
+     \frac{\sum_{\mathcal N} P_\sigma(n)^2}{N^{23/8} A(N)^2}
+         \ll F_m(CY).                                          \tag{1}
+\] For any fixed \(a\ge0\), the two bounds below are equivalent: \[
+ \begin{aligned}
+ \sum_{\mathcal N}P_\sigma(n)^2
+           &\ll_a N^{23/8}A(N)^2(\log N)^a,\\
+              F_M(X)&\ll_a(\log X)^a\qquad(X\ge2).
+                                                               \end{aligned}\tag{2}
+\] The choice \(a=1\) is a fourth-power version of the weak Mertens estimate, not a consequence asserted here of RH alone.
+
+\textbf{Theorem 2.} Let \(\Theta\) be the supremum of the real parts of the nontrivial zeros of \(\zeta\). For \(Z=|P_\sigma|\) or \(Z=\max(P_\sigma,0)\), and each fixed \(1\le j\le2\), one has the unconditional limit \[
+    \lim_{N\to\infty}
+     \frac{\log\big((N^{-1}\sum_{\mathcal N}Z(n)^j)^{1/j}\big)}
+           {\log N}=\frac{7+\Theta}8.                           \tag{3}
+\] In particular the exponent of \(\sum_{\mathcal N}P_\sigma^2\) is \((11+\Theta)/4\). For any real interval \(J\subset[N,2N]\) of length \(H\ge N^{7/8+\delta}\), fixed \(\delta>0\), unconditionally \[
+       \sum_{n\in J\cap 2\mathbb Z}P_\sigma(n)^2
+                 \gg_\delta H N^{15/8}A(N)^2\log N.             \tag{4}
+\] In particular for the whole and separated windows the full dyadic lower bound is \(\gg N^{23/8}(\log N)^5\).
+
+If \(\rho=\beta+i\gamma\) is a nontrivial zero of multiplicity \(k\) with \(\beta\ge1/2\), the ratio in (1) is bounded \textbf{below}, for every sufficiently large \(N\), by a constant depending on \(\rho\) times \[
+  \begin{cases}
+    (\log N)^{4k-3},&\beta=1/2,\\
+    N^{(4\beta-2)/16}(\log N)^{4k-4},&\beta>1/2 .
+  \end{cases}                                                   \tag{5}
+\] Thus (2) with \(a=1\) would imply RH and simplicity of \textbf{all} nontrivial zeros. No such upper estimate is proved in this note.
+
+\subsection{2. The arithmetic quantity from Note 45}
+
+For real \(u\ge1\), set \[
+  m_q[u]=\sum_{d\le u,\ q\mid d}\frac{\mu(d)}d,\quad
+  b_q[u]=m_q[u]^2+m_{2q}[u]^2,\quad
+  S_0(u)=\sum_{q\ {\rm odd}}\varphi(q)b_q[u]^2.
+\] These are the quantities in Note 45, (5) when \(u=t^{1/16}\). Note 45, (7) gives \[
+     \sum_{n\in J\cap 2\mathbb Z}P_\sigma(n)^2
+           \asymp_\delta N^2 A(N)^2
+                      \int_J S_0(t^{1/16})\,dt                 \tag{6}
+\] for the lengths in (4), since the physical lengths \(t\) and \(4N-t\) are both comparable to \(N\). On the full dyad the ratio in (1) is therefore comparable to \[
+                \int_Y^{\kappa Y} u^2 S_0(u)\,\frac{du}u,
+                \qquad\kappa=2^{1/16}.                         \tag{7}
+\] Indeed \(t=u^{16}\) and \(t^{7/8}\asymp N^{7/8}\) there. There is no uncontrolled power loss in (6) or (7).
+
+Define \(E(x)=\sqrt x\,m(x)\), extended by zero below 1, and \[
+ E_q(x)=\sqrt x\sum_{j\le x,\ (j,q)=1}\frac{\mu(j)}j
+        =\sum_{d\mid q^\infty}d^{-1/2} E(x/d).                  \tag{8}
+\] Here \(d\mid q^\infty\) means all prime factors divide \(q\), including the empty product. The coefficient identity is \(\sum_{d\mid j,\ d\mid q^\infty}\mu(j/d)=
+{\bf1}_{(j,q)=1}\mu(j)\). For squarefree \(q\), \(m_q[u]=\mu(q)E_q(u/q)/\sqrt{qu}\); otherwise \(m_q[u]=0\). Since \(\varphi(2q)=\varphi(q)\) for odd \(q\), we have \[
+    u^2 S_0(u)\asymp
+          \sum_{q\ {\rm squarefree}}\frac{\varphi(q)}{q^2}
+                               |E_q(u/q)|^4.                   \tag{9}
+\] The comparison factors can be taken as 1 and 2, from \(x^4+y^4\le(x^2+y^2)^2\le2(x^4+y^4)\).
+
+\subsection{3. Fourth-power comparison on a multiplicative interval}
+
+Put \[
+ B(q)=\prod_{p\mid q}(1-p^{-1/2})^{-3},\qquad
+ D(d)=\prod_{p\mid d}p .
+\] By Hölder, \[
+   |E_q(x)|^4\le B(q)\sum_{d\mid q^\infty}d^{-1/2}|E(x/d)|^4.     \tag{10}
+\] The same estimate with \(d>1\) on the right bounds \(|E_q(x)-E(x)|^4\). The following bounds are useful: \[
+ \begin{aligned}
+ \sum_{v\le Z}B(v)&\ll Z,\\
+ \sum_{\substack{Z\le q\le\kappa Z\\D\mid q}}\frac{B(q)}q
+                            &\ll B(D)/D,\\
+ \sum_{d\ge1} d^{-1/2}\frac{B(D(d))}{D(d)}&<\infty.               \end{aligned}\tag{11}
+\] For the first, write \(B={\bf1}*h\), where \(h\) is multiplicative, supported on squarefrees, and \(h(p)=O(p^{-1/2})\ge0\). Then \(\sum h(v)/v<\infty\). The second follows by \(B(Dv)\le B(D)B(v)\) and the first, also for short initial ranges. In the last sum the nonconstant local contribution at \(p\) is \[
+          \frac{B(p)}p\frac{p^{-1/2}}{1-p^{-1/2}}
+                         \ll p^{-3/2}.
+\] Thus the part on \(d>1\) having \textbf{all} prime factors greater than \(R\) is \(O(R^{-1/2})\), by an Euler product.
+
+For the upper bound in (1), insert (10) in (9) and (7) and put \(x=u/(qd)\). For fixed \(d,x\) the remaining sum of \(B(q)/q\) has \(D(d)\mid q\) and \(Y/(dx)\le q\le\kappa Y/(dx)\). Use (11). This bounds (7) by a constant times \(\int_1^{\kappa Y}|E(x)|^4 dx/x=F_m(\kappa Y)\).
+
+For the lower bound fix a sufficiently large constant \(R\). Use only squarefree \(q\) with no prime divisor \(\le R\) and \(q\ge Q_0=Q_0(R)\) in (9). Uniformly for \(Z\ge Q_0\), \[
+ \sum_{\substack{Z\le q\le\kappa Z\\ q\ {\rm squarefree}\\
+                       p\mid q\ \Rightarrow\ p>R}}
+                 \frac{\varphi(q)}{q^2}\gg\frac1{\log R},        \tag{12}
+\] where the implied constant does not depend on \(R\). Indeed a proportion \(\prod_{p\le R}(1-1/p)\gg1/\log R\) avoid the fixed small primes by periodicity, with an endpoint error absorbed by increasing \(Q_0\). The cost of a square of a larger prime is \(O(Z/R)\) in count by summing up to \(\kappa Z\). The loss in replacing \(\varphi(q)/q\) by 1 is also \(O(Z/R)\) on these integers by summing \(\sum_{p\mid q}1/p\). This proves (12).
+
+On the indicated \(q\)'s use \[
+       |E_q(x)|^4\ge |E(x)|^4/8-|E_q(x)-E(x)|^4 .
+\] With \(x=u/q\), (12) shows that the first part in (7), (9) contributes \(\gg F_m(Y/Q_0)/\log R\), restricting \(1\le x\le Y/Q_0\). For the subtracted term use the upper-bound argument with \(d>1\). All its prime factors exceed \(R\), and now \(u/(qd)\le \kappa Y/(Q_0 d)
+\le Y/Q_0\). Thus the subtracted term is \(O(R^{-1/2} F_m(Y/Q_0))\). Taking \(R\) large first proves (1).
+
+\subsection{4. Partial summation and a zero detector}
+
+Write \(B_0(t)=e^{-t/2}M(e^t)\) and \(E_0(t)=E(e^t)\) for \(t\ge0\). Partial summation in both directions gives \[
+ \begin{aligned}
+   B_0(t)&=E_0(t)-\int_0^t e^{-v/2}E_0(t-v)\,dv,\\
+   E_0(t)&=B_0(t)-\int_0^\infty e^{-v/2}B_0(t+v)\,dv.             \end{aligned}\tag{13}
+\] For the second use \(m(x)\to0\) and \(M(x)/x\to0\) by the prime number theorem, taking the partial summation identity to infinity. Young's inequality in the first line gives \[
+                       F_M(X)\le 3^4 F_m(X).
+\] If \(F_M(X)\ll_a(1+\log X)^a\), the second line gives \(F_m(X)\ll_a(1+\log X)^a\) by Minkowski, integrating \(e^{-v/2}(1+\log X+v)^{a/4}\) on \(v\ge0\). This and (1) prove (2), using monotonicity and choosing integer \(N=\lceil (X/c)^{16}\rceil\) for the reverse bound.
+
+Here is a direct lower estimate for \(F_M\) from a single zero. Write \(s=z+1/2\). The Laplace transform of \(B_0\), extended by zero on \(t<0\), equals \(1/(s\zeta(s))\) for \(\Re z>1/2\). Given \(\rho\) and \(k\) as in (5), form \[
+       H_\rho(z)=
+        \frac{s(s-1)\zeta(s)}{(s-\rho)^k(s+2)^K}
+\] with \(K\) a sufficiently large integer. This is analytic on a neighborhood of \(\Re z\ge-1/4\), by removal of the pole at 1 and the zero at \(\rho\). In this half-plane it is \(O_\rho((1+|z|)^{-2})\), by polynomial growth in the fixed strip up to \(\Re s=2\) and absolute convergence to the right. Its inverse Laplace transform \(h_\rho\) is supported on \([0,\infty)\) and bounded by \(O_\rho(e^{-t/4})\) there: move the inversion line to the right for \(t<0\) and to \(-1/4\) for \(t\ge0\). The shifts are justified by the stated uniform decay; Fourier inversion on a fixed vertical line verifies the transform identity.
+
+The causal convolution \(B_0*h_\rho\) has transform \((s-1)/((s-\rho)^k(s+2)^K)\). Its inverse on \(t>0\) is \[
+             e^{(\rho-1/2)t}P(t)+e^{-5t/2}Q(t)
+\] for polynomials with \(\deg P=k-1\) and nonzero leading coefficient, by partial fractions. On \([0,T]\) its fourth-power integral is bounded above by \(\|h_\rho\|_1^4 F_M(e^T)\), by causality and Young. For large \(T\) the first term dominates on \([T/2,T]\); if \(\beta>1/2\) use just \([T-1,T]\). We obtain, on \textbf{every} large scale, \[
+ F_M(X)\gg_\rho
+  \begin{cases}
+   (\log X)^{4k-3}, &\beta=1/2,\\
+   X^{4\beta-2}(\log X)^{4k-4}, &\beta>1/2 .
+  \end{cases}                                                   \tag{14}
+\] By zero symmetry and existence we always have \(F_m(X)\gg F_M(X)\gg\log X\). Combining (1) and (14) proves (5), including the assertion about simplicity.
+
+\subsection{5. Shorter intervals: sample each step of the sum}
+
+A pointwise lower bound which avoids varying \(u\) is \[
+ u^2\big(S_0(u)-b_1[u]^2\big)\gg F_m(V+1)\gg\log u,
+                   \qquad V=\lfloor u^{1/5}\rfloor .           \tag{15}
+\] Here and below \(u\) is sufficiently large. The left side still dominates the part of the sum (9) with \(q>2\), since the omitted term accounts exactly for \(q=1,2\) and their cross term.
+
+Again fix a large \(R\). Use only squarefree \(q\) in \((u/(V+1),u]\) having no prime divisor \(\le R\) and \(\sum_{p\mid q}p^{-1/2}\le1\). On these integers \(B(q)\ll1\) and \(\varphi(q)/q\gg1\) with absolute constants. In every interval \[
+             I_j=(u/(j+1),u/j],\qquad 1\le j\le V ,
+\] a proportion \(\gg 1/\log R\) meet these conditions, uniformly in \(j\). Indeed the length \(L=|I_j|\gg u^{3/5}\) allows periodic counting for the small primes, with error depending only on \(R\). Squares of larger primes remove \(O(L/R+\sqrt u)\) integers by summing \(L/p^2+1\) up to \(\sqrt u\). For the last restriction the loss is at most \[
+        \sum_{R<p\le u} p^{-1/2}(L/p+1)
+                      \ll L/\sqrt R+\sqrt u .
+\] Thus the surviving mass of \(\varphi(q)/q^2\) on \(I_j\) is \(\gg 1/(j\log R)\).
+
+As in Section 3, use \(|E_q|^4\ge |E|^4/8-|E_q-E|^4\) with argument \(u/q\). On \(I_j\) the first term is comparable to \(j^2 |m(j)|^4\), so the first contribution is \(\gg F_m(V+1)/\log R\), using \[
+              F_m(V+1)=\sum_{j=1}^{V}(j+1/2)|m(j)|^4 .
+\] For the subtracted term use (10) with \(d>1\), now with \(B(q)\ll1\). If \(x=u/(qd)\ge1\), then \(j=\lfloor x\rfloor\) satisfies \(dj<V+1\). For each such \(d,j\) the possible \(q\)'s are multiples of \(D(d)\) in \[
+                (u/(d(j+1)),u/(dj)].
+\] The length \(u/(dj(j+1))\gg d u^{3/5}\) exceeds \(D(d)\), so their reciprocal sum is \(O(1/(j D(d)))\). Hence the subtracted contribution is at most a constant times \[
+       F_m(V+1)
+       \sum_{\substack{d>1\\p\mid d\Rightarrow p>R}}
+                       \frac{d^{-1/2}}{D(d)}
+                   \ll F_m(V+1)R^{-1/2}
+\] by (11). Taking \(R\) large enough proves the first part of (15); the second follows from (14) and (13). Now (6) proves (4).
+
+\subsection{6. From a single zero to a limit, including the positive part}
+
+Use the Ramanujan sum \(c_q(n)\) and put \[
+                R(n)=\sum_{q\ {\rm odd}}c_q(n)b_q[n^{1/16}].
+\] The letter \(R\) no longer denotes a fixed prime threshold. Recall from Note 45, (4), (6) and Section 6 that its positive volume factor \(G_\sigma(n)\asymp N A(N)\) satisfies \[
+ \begin{aligned}
+ \sum_{\mathcal N}|P_\sigma/G_\sigma-R|^2&\lesssim N^{3/4},\\
+ \sum_{\mathcal N}R(n)^2
+  &=\tfrac12\int_N^{2N}S_0(t^{1/16})\,dt+O_\varepsilon(N^\varepsilon),\\
+ \sum_{\mathcal N}R(n)
+  &=\tfrac12\int_N^{2N}b_1[t^{1/16}]\,dt+O_\varepsilon(N^\varepsilon).
+                                                                  \end{aligned}\tag{16}
+\] In particular the last main term is nonnegative. By (5), (6) and (16) we have for each zero of real part \(\beta\ge1/2\) \[
+                       \sum_{\mathcal N} R(n)^2
+                                      \gg_\rho N^{(3+\beta)/4}.   \tag{17}
+\] The estimate of Note 44, (15) and (19), gives for \(u\asymp N^{1/16}\), \(q\le u\), \[
+                    |m_q[u]|\lesssim u^{\Theta-1}q^{-\Theta}.
+\] Indeed for \(\Theta<1\), take \(q\) squarefree, remove its Euler factors and estimate the tail of the coprime sum at 1, whose full value is zero. For \(\Theta=1\) use absolute summation. Since \(2\Theta\ge1\) and \(|c_q(n)|\le(q,n)\), we obtain \[
+       \max_{\mathcal N}|R(n)|\lesssim N^{(\Theta-1)/8},          \tag{18}
+\] using \(\sum_{q\le u}(q,n)/q\le\tau(n)(1+\log u)\). This and the first line of (16) give the upper bound in (3) for \(j=2\), hence for the stated range.
+
+For the lower bound, divide (17) by (18), and use the last line of (16) to retain the positive part: \[
+     \sum_{\mathcal N}R(n)_+
+        \ge\tfrac12\sum_{\mathcal N}|R(n)|-O_\varepsilon(N^\varepsilon)
+        \gg_{\rho,\varepsilon} N^{(7+2\beta-\Theta)/8-\varepsilon}
+\] for small \(\varepsilon>0\). Choose \(\beta\) close enough to \(\Theta\) that \(2\beta>\Theta\). By Cauchy and (16), replacing \(R\) with \(P_\sigma/G_\sigma\) inside the positive part costs \(\lesssim N^{7/8}\), strictly less in power for sufficiently small \(\varepsilon\). Since \(G_\sigma\gg N\), the lower limit in (3) for \(j=1\) is at least \((7+2\beta-\Theta)/8\). Let \(\beta\) tend to \(\Theta\), allowing equality if attained. The power-mean inequality finishes (3) in full.
+
+\subsection{7. Scope and sources}
+
+\begin{itemize}
+\tightlist
+\item
+  The usual weak Mertens conjecture bounds \(\int_1^X |M(x)|^2 dx/x^2\) by \(O(\log X)\). The fourth-power upper bound in (2) with \(a=1\) implies it by Cauchy. Its consequences for zeros are classical: see Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, Chapter XIV, and \href{https://arxiv.org/pdf/math/0310381}{Ng, equation (8) and Theorem 1(iv)}. Ng's conditional quadratic result uses RH and an upper bound of Gonek--Hejhal type. For further relations with negative moments at zeros see \href{https://doi.org/10.1112/blms.13092}{Negative discrete moments of the derivative of the Riemann zeta-function}. The quantitative filter (14) and the positive sampling in (9)--(12), (15) explain the transfer here.
+\item
+  This note uses the raw moments, not the corrected residuals, of the B22 cuts. Note 44 gives a limsup via a signed projection on multiples and a lower bound without the extra log. Note 45 supplies the mean-square lattice comparison and keeps the real Möbius partial sums in its reference term. These two private drafts are included as dependencies. References there distinguish earlier additive Mangoldt and truncated-divisor results.
+\end{itemize}
+
+This is a paper argument, not a Lean proof. It assumes no zero hypothesis in (1)--(5); the upper assertion with \(a=1\) is characterized, \textbf{not} established. No pointwise bound resolving B22 is claimed.
+
+\end{document}

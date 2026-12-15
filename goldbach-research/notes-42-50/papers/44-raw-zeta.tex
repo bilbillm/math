@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,top=24mm,bottom=24mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{Ink}{HTML}{14263C}
+\definecolor{Marine}{HTML}{00645F}
+\definecolor{Dim}{HTML}{34566B}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=Marine,linkcolor=Marine,
+ pdftitle={The zeta exponent of the raw physical B22 sum},
+ pdfauthor={AI-assisted research draft},
+ pdfsubject={Analytic number theory, mean squares, bilinear sums}}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.8pt plus .35pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.7pt}\setlength{\parskip}{0pt}}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2ex \@plus -.4ex \@minus -.25ex}{.65ex \@plus .1ex}%
+  {\normalfont\sffamily\Large\bfseries\color{Ink}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.7ex \@plus -.25ex \@minus -.25ex}{.45ex \@plus .2ex}%
+  {\normalfont\sffamily\large\bfseries\color{Marine}}}
+\makeatother
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\allowdisplaybreaks[2]
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\noindent\fontsize{24.88}{27.8}\selectfont\bfseries\color{Ink}The zeta exponent of the\\[.12em]raw physical B22 sum\par}
+\vspace{.35em}
+{\noindent\small\sffamily\color{Dim}Research note 44\quad / \quad15 December 2026\quad / \quad AI-assisted research draft\par}
+\vspace{.7em}
+\noindent{\bfseries\color{Marine}Abstract.}
+For the signed physical sum in B22, let \(\Theta\) denote the
+supremum of the real parts of the nontrivial zeros of the Riemann
+zeta function. The upper growth exponent of the even-target dyadic
+second moment is exactly \((11+\Theta)/4\). We prove an unconditional
+lower bound on every large dyadic interval and recover the same
+zeta parameter from positive parts alone. The upper estimate sums
+over a short factor before the prime; no Dirichlet critical-line
+assumption is used in the equivalence.
+\par\vspace{.35em}
+\subsection{1. The precise quantity}
+
+Use positive integers, natural logarithms, and \(e(z)=\exp(2\pi iz)\). For real \(t\ge 2\), write \[
+ \begin{aligned}
+ U(t)&=\lfloor t^{1/16}\rfloor,\qquad
+ \alpha_t(a)=-\sum_{d\mid a,\ d\le U(t)}\mu(d),\\
+ H(t)&=\tfrac1{12}\log t,\qquad
+ D(t)=(1+\log t)^{3/50}.
+ \end{aligned}
+\] Let \(\mathcal R_t\) be the region in the coordinates \((\log a,\log b)\) given by \(t^{1/4}<a,b\le t^{1/3}\) and any one of these three choices: \[
+ \begin{array}{ll}
+ \text{whole:}&\text{no further cut};\\
+ \text{separated:}&|\log(b/a)|>D(t);\\
+ \text{balanced:}&|\log(b/a)|\le D(t).
+ \end{array}
+\] Write \(A(t)\) for its area and \(g(t)=tA(t)\). For large \(t\) the respective areas are \(H^2,(H-D)^2,2HD-D^2\). The raw physical sum is \[
+ P(n)=\sum_{\substack{(\log a,\log b)\in\mathcal R_n\\
+                        ap+b\ell=n,\ p,\ell>U(n)\ {\rm prime}}}
+       \alpha_n(a)\alpha_n(b)\log p\log\ell.                   \tag{1}
+\] This is the signed physical center of Note 38, not the deep-arc sum, not the bilateral Vaughan remainder and not a count of representations by two primes. In particular \textbf{no singular series has been subtracted}.
+
+Take integer \(N\to\infty\) and \(\mathcal N=[N,2N]\cap2\mathbb Z\). Set \[
+ \Theta=\sup\{\Re\rho:\zeta(\rho)=0,\ 0<\Re\rho<1\}.
+\] The classical zero symmetry and existence give \(1/2\le\Theta\le1\). We write \(\lesssim\) for a bound with every fixed positive power loss in \(N\), and \(\ll\) in the ordinary sense.
+
+\textbf{Theorem 1.} For each of the three choices in (1), for either \(Y(n)=|P(n)|\) or \(Y(n)=\max(P(n),0)\), and every fixed \(1\le j\le 2\), \[
+ \limsup_{N\to\infty}
+  \frac{\log\bigl((N^{-1}\sum_{n\in\mathcal N}Y(n)^j)^{1/j}\bigr)}
+       {\log N}
+     =\frac{7+\Theta}{8}.                                       \tag{2}
+\] Use \(\log0=-\infty\) if necessary. In particular \[
+ \limsup_{N\to\infty}
+   \frac{\log\sum_{n\in\mathcal N}P(n)^2}{\log N}
+       =\frac{11+\Theta}{4}.                                    \tag{3}
+\] Thus the upper bound \(\sum_{\mathcal N}P^2\lesssim N^{23/8}\) for any one of these windows is equivalent to the Riemann hypothesis for \textbf{ordinary} zeta. No Dirichlet critical-line input is used in the equivalence.
+
+\textbf{Theorem 2.} Unconditionally, on every sufficiently large dyad, \[
+                    \sum_{\mathcal N}P(n)^2
+                       \gg N^{23/8} A(N)^2.                     \tag{4}
+\] The same argument gives a projection formula and positive averages on multiples of short moduli, stated in Section 3. In particular the exponent \(19/8\) for a corrected sum cannot hold for (1) itself. Under ordinary RH, (3) is a limit, by (4).
+
+\subsection{2. An elementary projection over moving labels}
+
+Put \(U_+=U(2N)\). The Ramanujan sum is \(c_r(n)=\sum_{h\bmod r}^* e(nh/r)\). Write \[
+ m_r(t)=\sum_{d\le U(t),\ r\mid d}\frac{\mu(d)}d,\qquad
+ b_q(t)=m_q(t)^2+m_{2q}(t)^2\qquad(q\ {\rm odd}).
+\] On the real interval \([N,2N]\), with norm \(\|w\|_*\) equal to supremum plus total variation, we have \[
+  \|m_r\|_*\lesssim 1/r,\qquad
+  \|b_q\|_*\lesssim 1/q^2,\qquad \|g\|_*\lesssim N.              \tag{5}
+\] Indeed absolute summation suffices, also for the jumps. The value \(m_r(t)\) vanishes for \(r>U(t)\) or \(r\) not squarefree. Its negative is exactly the finite Ramanujan coefficient of \(a\mapsto\alpha_t(a)\), by \(\sum_{r\mid d}c_r(a)=d{\bf1}_{d\mid a}\).
+
+For \(0<x<t\) put \[
+ \begin{aligned}
+ R(t,x)&=\sum_{p,\ell>U(t)\ {\rm prime}}
+   \frac{\log p\log\ell}{p\ell}\,
+   {\bf1}_{(\log(x/p),\log((t-x)/\ell))\in\mathcal R_t},\\
+ G(t)&=\int_0^t R(t,x)\,dx .
+ \end{aligned}
+\] For every fixed \(B>0\), uniformly on the dyad, \[
+                G(t)=g(t)\big(1+O_B((\log N)^{-B})\big).         \tag{6}
+\] For \(x,t-x\ge\sqrt{t}\), the primes permitted by the label ranges are at least \(t^{1/6}\). On any log-interval there the measure with masses \(\log p/p\) at \(\log p\) up to \(\log t\) has discrepancy from length \(O_C((\log N)^{-C})\), by partial summation of the classical prime number theorem with its usual remainder. Use this first on vertical fibers (at most two intervals) and then on their length as a function of the other coordinate, of variation \(O(\log N)\). This gives \(A(t)+O_B((\log N)^{-B})\) on the interior. On the omitted pieces \(R(t,x)\ll(\log N)^2\), proving (6).
+
+\textbf{Lemma 3.} Let \(J\subset[N,2N]\) be any interval with either endpoint convention. If \(r\le2U_+\) and \(w\) has bounded variation and is supported where every prime divisor of \(r\) is at most \(U(t)\), then \[
+ \left|\sum_{n\in J\cap\mathbb Z}P(n)c_r(n)w(n)
+      -\varphi(r)\int_J G(t)m_r(t)^2 w(t)\,dt\right|
+                  \lesssim r N^{29/16}\|w\|_*.                 \tag{7}
+\] It suffices here for \(w\) to vanish pointwise outside that range; multiplying by its interval indicator makes no difference. All our applications use step functions times smooth functions.
+
+\textbf{Proof.} Expand both short sums with variables \(d,f\) and fix the primes \(p,\ell\). Use the real variables \(a,b\) with \(t=pa+\ell b\). The conditions on the region are \(t\in J\), membership in \(\mathcal R_t\), \(d,f\le U(t)<p,\ell\), and the support restriction on the prime factors of \(r\). On a nonempty region the two primes are coprime to \(r\).
+
+Both horizontal and vertical sections consist of a bounded number of intervals. Indeed the moving power bounds are monotone comparisons along a section: for instance \(a/t^\lambda\) increases with \(a\) for \(0<\lambda<1\), and \(b/t^\lambda\) decreases. The tests \(\log(a/b)\pm D(t)\) increase with \(a\), since \(pD'(t)<1/a\) for large \(t\); use symmetry for \(b\). All other cuts are intervals in \(t\).
+
+For integer \(b\) sum first over \(d\mid a\). On any interval, the Ramanujan sum \(c_r(pd i+\ell b)\), as a function of integer \(i=a/d\), has mean \({\bf1}_{r\mid d}c_r(\ell b)\), with discrepancy at most \(O(r\tau(r))\) from this mean times real length. The mean follows by additive characters. For the discrepancy expand \(c_r(z)=\sum_{h\mid(r,z)}h\mu(r/h)\): each soluble linear congruence is one residue class modulo \(h/(h,pd)\), costing \(O(h)\) at the endpoints. Partial summation gives the weighted integral in \(a\) with multiplier \({\bf1}_{r\mid d}c_r(\ell b)/d\) and error \(O(r\tau(r)\|w\|_*)\) per section. Now interchange the integral and the sum over \(f\mid b\), and use the vertical sections. This replaces \(c_r(\ell b)\) by \({\bf1}_{r\mid f}\varphi(r)/f\) against real \(db\), at the same section cost before the outer factor \(1/d\).
+
+For the first replacement the number of sections, summed over \(d,f\) at fixed primes, is at most \(U_+\sum_{b\le2N/\ell}\tau(b)\lesssim U_+N/\ell\). For the second the corresponding integrated cost factor is at most \(\sum_{d,f\le U_+}d^{-1}(2N/p)
+\lesssim U_+N/p\). Both primes are \(O(N^{3/4})\), so summing these factors with log weights costs \(\lesssim U_+N^{7/4}\lesssim N^{29/16}\). In the main term summing \(d,f\) gives \(m_r(t)^2\); the change \(x=pa,\ t=pa+\ell b\) gives \(da\,db=dx\,dt/(p\ell)\). This proves (7). \(\square\)
+
+For odd \(q\le U_+\), \(2{\bf1}_{2\mid n}c_q(n)=
+c_q(n)+c_{2q}(n)\). If \(w\) vanishes for \(U(t)<q\), we obtain \[
+ \sum_{n\in J\cap 2\mathbb Z}P(n)c_q(n)w(n)
+    =\tfrac12\varphi(q)\int_J G(t)b_q(t)w(t)\,dt
+              +O_\varepsilon(q N^{29/16+\varepsilon}\|w\|_*).  \tag{8}
+\]
+
+\subsection{3. A projection of nonzero energy on every scale}
+
+On even integers define \(K(n)\), and on the real dyad define \(S(t)\), by \[
+     K(n)=g(n)\sum_{q\le U_+,\ q\ {\rm odd}} b_q(n)c_q(n),
+ \qquad S(t)=\sum_{q\le U_+,\ q\ {\rm odd}}\varphi(q)b_q(t)^2.
+\] Let \(\mathcal E(J)=\tfrac12\int_J g(t)^2 S(t)\,dt\). For every large \(t\), \[
+                S(t)\gg U(t)^{-2}.                              \tag{9}
+\] Indeed if \(U(t)/2<q\le U(t)\) is odd squarefree, then \(m_q(t)=\mu(q)/q,\ m_{2q}(t)=0\). A positive proportion of integers in this interval are odd squarefree, by the elementary squarefree density formula (or a union bound over odd prime squares on the odd integers). A positive proportion also meet \(\varphi(q)/q\gg1\) among these: the sum of \(\sum_{p\mid q}1/p\) over \(q\le U(t)\) is \(O(U(t))\), so discard those above a sufficiently large fixed constant. The remaining terms \(\varphi(q)/q^4\) prove (9).
+
+For \(|J|\ge N^{15/16+\delta}\) with fixed \(\delta>0\) and every fixed \(B>0\), \[
+ \begin{aligned}
+ \sum_{n\in J\cap2\mathbb Z} K(n)^2
+     &=\mathcal E(J)+O_\varepsilon(N^{2+\varepsilon}),\\
+ \sum_{n\in J\cap2\mathbb Z} P(n)K(n)
+     &=\mathcal E(J)(1+O_{B,\delta}((\log N)^{-B})).
+                                                               \end{aligned}\tag{10}
+\] For the first line use odd \(q,r\) and \[
+ \sum_{n\in J\cap2\mathbb Z}c_q(n)c_r(n)
+   =\tfrac12|J|\varphi(q){\bf1}_{q=r}
+        +O(qr\tau(q)\tau(r)).
+\] The mean is orthogonality on a common odd period, since doubling permutes residues. Expanding by divisors gives the error as in Lemma 3. The bound (5) and partial summation give the first line even without the restriction on \(|J|\). For the second line use (8) with \(w(t)=g(t)b_q(t)\), then (6). The summed error in (8) is \(\lesssim N^{45/16}\), whereas \(\mathcal E(J)\gg |J|N^{15/8}A(N)^2\) by (9). This proves (10). Cauchy's inequality gives (4), and more generally \[
+           \sum_{n\in J\cap2\mathbb Z}P(n)^2
+                   \ge(1-o(1))\mathcal E(J).                    \tag{11}
+\]
+
+There is also a signed consequence. For every odd squarefree \(U_+/2<q\le U(N)\) and these same \(J\), \[
+ \sum_{\substack{n\in J\cap\mathbb Z\\2q\mid n}}P(n)
+ =\frac{1+o(1)}{2q}\int_J g(t)
+             \sum_{r\mid 2q}\varphi(r)m_r(t)^2\,dt
+ \gg |J| N A(N)\frac{\varphi(q)}{q^3}.                           \tag{12}
+\] Use \(\sum_{r\mid 2q}c_r(n)=2q{\bf1}_{2q\mid n}\) and (7), whose total error after division by \(2q\) is \(\lesssim N^{29/16}\). The \(r=q\) term alone gives the lower bound for the integral, dominant by the length assumption and the elementary bound \(q/\varphi(q)\lesssim1\). Summing over primes \(q\) in this range and noting that each \(n\le 2N\) has only a bounded number of such prime divisors gives, by the prime number theorem, \[
+ \sum_{n\in J\cap2\mathbb Z}\max(P(n),0)
+              \gg |J| N^{15/16} A(N)/\log N.                    \tag{13}
+\]
+
+\textbf{Consequence of (13).} Under ordinary RH, every limsup in (2) is a limit. Indeed (13) gives the lower exponent \(15/16\) on every dyad already for the mean of the positive part, hence for both choices of \(Y\) and all the stated moments by the power mean inequality. The upper exponent of Section 6 then matches it.
+
+\subsection{4. Recovering a zero-free half-plane}
+
+Suppose the limsup in (2), already for the positive part and \(j=1\), were smaller than \((7+\Theta)/8\). Choose \(\lambda\) strictly between them and larger than \(7/8\). By (8) with \(q=1,\ w=1\), (6), and nonnegativity, \[
+   \int_N^{2N} t\ m_1(t)^2\,dt
+     \ll \sum_{\mathcal N}\max(P(n),0)+O(N^{29/16+o(1)})
+     \ll N^{1+\lambda}.
+\] Put \(m(x)=\sum_{d\le x}\mu(d)/d\). Sum the last bound on the sixteen consecutive dyads covering \([M^{16},(2M)^{16}]\) with integer \(M\) and change variables \(t=x^{16}\). Then \[
+  \int_M^{2M}m(x)^2\,dx\ll M^{16\lambda-15},\qquad
+  \int_M^{2M}|m(x)|\,dx\ll M^{8\lambda-7}.
+\] The Mellin integral \[
+     \int_1^\infty m(x)x^{-s}\,dx
+                      =\frac1{(s-1)\zeta(s)}                    \tag{14}
+\] holds first for \(\Re s>1\). The left side is now absolutely and locally uniformly convergent for \(\Re s>8\lambda-7\), precluding zeros of zeta there. This contradicts \(8\lambda-7<\Theta\), and proves the lower direction of (2) by the power mean inequality.
+
+\subsection{5. Upper bound: the moving cuts}
+
+For the upper bound in (3) it suffices to treat the larger quantity with \(\sup_I |P_I(n)|\) inside the square, where \(P_I\) uses either convention on any real interval \(I\) in the coordinate \(\log(b/a)\), even chosen separately at each target. The separated choice uses two intervals. The case \(\Theta=1\) is immediate: at each \(x=ap\le n\) the absolute weights sum to \(\lesssim1\) by the divisor bound. Hence suppose \(\Theta<1\).
+
+We recall a consequence of the definition of \(\Theta\). For \(1\le x\le 2N,\ r\le2N,\ |v|\le 2N^2\), \[
+       \left|\sum_{k\le x,\ (k,r)=1}\mu(k)k^{iv}\right|
+                           \lesssim x^\Theta .                  \tag{15}
+\] Here is a proof to specify the uniformity. For every small fixed \(\eta>0\), in \(\sigma\ge\Theta+\eta\) the reciprocal of zeta is \(O_{\eta,\varepsilon}((2+|t|)^\varepsilon)\) at \(s=\sigma+it\), for all \(\varepsilon>0\). For large \(|t|\), take the logarithm continued from the Euler product on the disk centered at \(2+it\) of radius \(2-\Theta-\eta/4\). The real part is \(O(\log |t|)\) from above by classical polynomial growth. Borel--Carath\'eodory gives the same bound for the modulus of the logarithm at radius \(2-\Theta-\eta/2\). The radius \(1/2\) has bounded logarithm, so three circles gives \(O_\eta((\log |t|)^{1-c_\eta})\) at radius \(2-\Theta-\eta\), with \(c_\eta>0\). Compact heights for the reciprocal cause no problem, the pole of zeta being removable for this purpose. Omission of the primes of \(r\) multiplies the reciprocal by \(\prod_{p\mid r}(1-p^{-s})^{-1}\), of modulus \(O_\varepsilon(r^\varepsilon)\), by bounding each large prime's factor by \(p^\varepsilon\).
+
+Apply truncated Perron at \(y=\lfloor x\rfloor+1/2\) on the line \(1+1/\log(2N)\) with height \(N^6\), using this Dirichlet series at \(s-iv\). The truncation error is \(O(N^{-3})\): in \([y/2,2y]\) sum \(O(y/(N^6|k-y|))\) and elsewhere use absolute convergence. Move to \(\Theta+\eta<1\); there is no residue. The horizontal integrals are \(\lesssim N^{-5}\), and the remaining integral is bounded by \(O_{\eta,\varepsilon}(N^\varepsilon
+x^{\Theta+\eta})\). Taking \(\eta,\varepsilon\) arbitrarily small proves (15).
+
+Let \(0<\xi<1/100\) be fixed. We may require \(p,\ell>
+2N^{1/8}\), at cost \(\lesssim N^{1/3+1/8}\) per target, since the other side has at most divisor multiplicity. Work in the fixed ranges \[
+   N^{1/4}<a,b\le(2N)^{1/3},\qquad ap,b\ell\le2N.
+\] The desired cuts in \(\log a,\log b,\log(b/a)\) are intervals of length \(O(\log N)\) after intersecting with ambient ranges. Smooth each by convolution with \(T\psi(Tz)\), where \(T=N^{1/16-\xi}\), \(\psi\) is nonnegative Schwartz of integral one with Fourier transform supported in \([-1,1]\) (using radian frequencies). One can square the modulus of a band-limited Schwartz function and normalize. Off the endpoint strips of width \(\Delta=N^{-1/16+2\xi}\) the cost per weight is \(O_C(N^{-C})\) for every \(C\), and inside it is bounded.
+
+For fixed \(a,b\), ignoring primality in a strip gives at most \(1+n(a,b)/(ab)\) pairs when \((a,b)\mid n\), and none otherwise. The 1 costs \(\lesssim N^{2/3}\) in total. To sum the other term, bound the gcd by the sum of \(h\mid n,\ h\mid a,b\) weighted by \(h\). In the restricted coordinate the harmonic sum on multiples of \(h\) is \(O(\Delta/h+N^{-1/4})\); in the other it is \(O((1+\log N)/h)\). For a ratio strip fix the other coordinate first. Thus the total per target, including all weights, is \(\lesssim N^{15/16+2\xi}\). This also handles exact ties and intervals narrower than a strip.
+
+For the divisor cut use the fixed part \(d\le U_0=U(N)\) and the remainder \(U_0<d\le U_+\) cut at \(U(n)\). On this last block take an interval in \(\log d\) with endpoints \(\log(U_0+1/2),\log(U(n)+1/2)\) and smooth as above with bandwidth \(N^2\). Every candidate integer is far enough from its endpoints for error \(O_C(N^{-C})\). Use the same procedure for \(f\).
+
+All smooth interval transforms are bounded by \(O(\min(\log(2N),1/|u|))\) on their frequency ranges. The majorant is independent of the target and each integral has \(O(\log N)\) mass in this bound. Fourier inversion and the triangle inequality in the target \(\ell^2\) norm therefore reduce the problem, up to logarithms and the preceding strip error, to bounding the Fourier coefficients of \(S_1 S_2\). Each factor has the form \[
+ \begin{aligned}
+ S(\theta)&=\sum_{a,p:\ ap\le2N}
+      a^{iu}\eta(a)\log p\, e(\theta ap),\\
+ \eta(a)&=-\sum_{d\mid a,\ d\in\mathcal D}\mu(d)d^{iv},\\
+ (\mathcal D,v)&=([1,U_0],0)
+       \quad\text{or}\quad ((U_0,U_+],v),\quad |v|\le N^2 ,
+                                                               \end{aligned}\tag{16}
+\] with \(|u|\le 2T\) and the fixed label and prime ranges above. The ratio frequency adds opposite twists to the two sides. For clarity, the bound on the absolute value of each target coefficient is by the integral of the absolute fixed-frequency coefficient against the same product majorant, so taking the supremum over windows does not change the argument. By Parseval and Cauchy we need only show \[
+               \int_0^1 |S(\theta)|^4\,d\theta
+                         \lesssim N^{(11+\Theta)/4}.            \tag{17}
+\]
+
+\subsection{6. Upper bound: major arcs through the short factor}
+
+We have \(\int_0^1|S|^2\lesssim N\) by divisor multiplicity. Take \(Q=\lfloor N^{1/8}\rfloor\) for this section, not the \(n^{1/3}\) denominator cap in the deep-arc problem. Use arcs centered at reduced \(r/q\), \(q\le Q\), of radius \(2Q/(qN)\).
+
+Off these arcs Dirichlet approximation with height \(\lfloor N/Q\rfloor\) gives a reduced \(r/q\) with \(Q<q\le N/Q,\ |\theta-r/q|\le q^{-2}\). On a contributing dyad \(a\asymp A,\ p\asymp B\), \(AB\ll N\), the usual bilinear bound for the square of the sum is \[
+             \lesssim AB\left(A+B+AB/q+q\right).
+\] Indeed Cauchy in \(a\) and geometric summation over the intersection of two \(a\)-sections reduce to \(AB\) times \(O(A+\sum_{1\le h\le 2B}\min(A,\|h\theta\|^{-1}))\), up to subpower factors. Blocks of length \(\lfloor q/2\rfloor\) have spacing at least \(1/(2q)\), giving the bound. Since \(A\ll N^{1/3},B\ll N^{3/4}\), it follows that \(|S|\lesssim N^{15/16}\) off the arcs.
+
+On an arc write \(\theta=r/q+\beta\). \textbf{Hold the prime fixed} and sum over \(a=d i\). The prime is coprime to \(q\) by our preliminary cut. If \(q\nmid d\), the phase in cycles, apart from a constant, is \[
+         \frac{rpd}q i+\beta pd i+\frac{u}{2\pi}\log i .
+\] Its derivative is monotone and stays at distance at least \(1/(2q)\) from the integers: indeed \[
+ q|\beta|pd\ll QN^{-1}N^{3/4}U_+\ll N^{-1/16},
+ \qquad q|u|/i\ll Q T U_+ N^{-1/4}\ll N^{-\xi}.
+\] Thus the first derivative test gives \(O(q)\) for this sum. If \(q\mid d\), the rational phase disappears. Replacing the sum by the integral in \(a\) divided by \(d\) costs \(O(1+|u|\log N+N|\beta|)\) by total variation. Summed over all \(d,p\), both types of errors together are \(\lesssim U_+ N^{3/4}Q
+\lesssim N^{15/16}\). Hence, on every arc, \[
+ \begin{aligned}
+ S(\theta)&=M_q(\beta)+O_\varepsilon(N^{15/16+\varepsilon}),\\
+ M_q(\beta)&=-\left(\sum_{d\in\mathcal D,\ q\mid d}
+                        \mu(d)d^{iv-1}\right)
+     \sum_p\log p\int_{\mathcal A_p} a^{iu}e(\beta p a)\,da,
+                                                               \\
+ \mathcal A_p&=(N^{1/4},(2N)^{1/3}]\cap(0,2N/p].
+ \end{aligned}\tag{18}
+\] The prime range in (18) is unchanged. The first factor vanishes unless \(q\le U_+\) is squarefree. Otherwise, writing \(d=qk\), (15) and partial summation give \[
+   \left|\sum_{d\in\mathcal D,\ q\mid d}\mu(d)d^{iv-1}\right|
+                   \lesssim U_+^{\Theta-1}q^{-\Theta}.          \tag{19}
+\] For the high block \(k\asymp U_+/q\), use (15) with the twist already present; do not differentiate it. For the fixed low block there is \textbf{no twist} and the full coprime series \(\sum_{(k,q)=1}\mu(k)/k\) converges to zero, by (15) extended to infinity with the same zero-free half-plane, or by the prime number theorem and the finite Euler factors. For precision, on \(x\ge1\) the argument of (15) with ambient parameter \(N+\lceil x\rceil\) gives \(O_\eta((N+x)^\eta x^\Theta)\). Partial summation from \(U_0/q\ge1\) to infinity with \(\eta<1-\Theta\) gives (19), using \((N+x)^\eta\ll N^\eta x^\eta\); the value at 1 is the limit of the reciprocal Dirichlet series with the Euler factors removed. For \(q>U_0\) the low block is empty.
+
+On a dyad \(a\asymp A\) the integral in (18) is \(O(A/\sqrt{1+|\beta|pA})\), uniformly in \(u\). For \(|\beta|pA>1\) use the first derivative estimate when \(|u|\) is smaller than a sufficiently small multiple of \(|\beta|pA\), and the second derivative estimate otherwise. Since \(A\ll N/p\), summing over dyads and primes gives \[
+        |M_q(\beta)|\lesssim
+        \frac{NU_+^{\Theta-1}q^{-\Theta}}
+             {\sqrt{1+N|\beta|}} .
+\] The total fourth power integral of these models is at most \[
+       \lesssim N^3 U_+^{4\Theta-4}
+                \sum_{q\le U_+}q^{1-4\Theta}
+             \lesssim N^{(11+\Theta)/4},                         \tag{20}
+\] since \(\Theta\ge1/2\). Where \(|S|\le 2|M_q|\) use (20); on the rest of the circle, including the minor arcs, \(|S|\lesssim N^{15/16}\), so its fourth power integral there is \(\lesssim N^{15/8}\int|S|^2
+\lesssim N^{23/8}\). This proves (17). In Section 5 the squared strip error sums to \(\lesssim
+N^{23/8+4\xi}\). Letting \(\xi\) be arbitrarily small gives the asserted upper bound. Together with Section 4 this proves Theorem 1.
+
+\subsection{7. Sources and scope}
+
+\begin{itemize}
+\tightlist
+\item
+  The cutoffs in (1) come from the B22 project. See \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/9933}{PR 9933} on the separated Vaughan decomposition and \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/9996}{PR 9996} on further catalogue results. Our notation is that of Note 38, equation (1), taking its \textbf{physical} line only.
+\item
+  Finite Ramanujan expansions of truncated divisor sums are classical material: see \href{https://arxiv.org/pdf/1612.03136}{Coppola, Murty and Saha} and \href{https://arxiv.org/pdf/1705.07193}{Coppola and Murty}. For moments of Möbius divisor weights see \href{https://arxiv.org/abs/1606.06781}{Granville, Koukoulopoulos and Maynard}; for the single sharp weight on integers and reflected primes see \href{https://hexagonmath.org/pdf/2611.01098v1}{Aquila}.
+\item
+  Relations between average Goldbach formulas and the zeros of zeta precede this work; see \href{https://arxiv.org/pdf/1711.06442}{Bhowmik and Ruzsa} and \href{https://arxiv.org/pdf/2110.14250}{Goldston and Suriajaya}. See also \href{https://dms.umontreal.ca/~andrew/PDF/GoldbachFinal.pdf}{Granville} with his \href{https://dms.umontreal.ca/~andrew/PDF/CorriGoldbach.pdf}{corrigendum}, \href{https://arxiv.org/abs/2405.04315}{Ikeda and Suriajaya} on multiples and \href{https://arxiv.org/abs/2409.13368}{Nguyen} on several primes. The usual additive prime convolution and its cumulative error are different from the signed, labelled physical moment in (2).
+\item
+  The corrected comparison in Note 38 and the corrected \(19/8\) moment in Note 39 use stronger inputs. Neither estimate is needed here. In particular no input about nonprincipal Dirichlet characters is used to derive (2).
+\end{itemize}
+
+This is a paper argument, not a Lean formalization. It does not prove RH from an independent upper bound, or the pointwise cancellation required in the B22 project.
+
+\end{document}

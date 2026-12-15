@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={误差的下一项，记住了整条路}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{9pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\thispagestyle{empty}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 误差的下一项，记住了整条路}
+
+\large
+设两个成分的占比是 \(x,y\)。总量 \(h=x+y\) 不超过 1，同一个总量下，
+\(q=4xy\) 会随配得匀不匀而改变。给这个配比乘上权重 \(W(h)\)，我们问：
+在允许最高 \(n\) 次的算式里，最少加一点什么，才能把它写成规则允许的一串平方？
+
+前一篇给了用复数根判断分界的办法。这次把次数 \(n\) 越拉越大，看这个分界到底按什么节奏下降。
+
+\section*{同一个起跑线，后面却不同}
+把权重在角点都对齐，我们得到同一个第一项：对本文的 \(q=4xy\) 而言，
+最低余量约为 \(1/(4n^4)\)。但想多算一位，就不能只看角点。
+
+比如 \(W(h)=1\) 和 \(W(h)=1+a h^r\)，只要把 \(r\) 选得足够大，两者
+在 \(h=0\) 任意预先指定的几阶变化都一样。可离开角点，新权重一路比 1 大。
+正是这整条路上的差异，改变了 \(1/n^5\) 的系数。正文把差异写成一个对 \(0\) 到 \(1\) 的积分。
+
+\section*{误差也会冒出分数次幂}
+如果权重在区间中间压到零，后面的误差还会变一种减法。固定同一个三角形，
+固定同一个八次式子 \(4xy(1-2(x+y))^6\)，允许次数沿奇数增大时：
+\[
+ \text{最低余量}
+ =\frac{1}{4n^4}+\frac{4}{n^5}
+   -\frac{2}{n^{17/3}}+\text{比最后一项更小的余量}.
+\]
+\(17/3=5+\tfrac23\)。这不表示证书里有分数次的多项式；
+它说的是，允许的整数次数 \(n\) 增大时，误差的下一档按这个速度衰减。
+
+\newpage
+\thispagestyle{empty}
+{\color{ink}\LARGE\bfseries 两个大根照旧，小根在中途分开了}
+
+一开始，只有一对很大的根决定主要分界。权重在中间有零点时，
+还有几颗根挤在一起；把次数拉大，它们按零点的重数分开。
+分开的幅度虽小，传回分界就留下了一个 \(5+2/m\) 次的修正。
+上面例子的零点重数是六，所以 \(m=3\)。
+
+论文还给出一个更好算的特例：如果目标项和所加的余量都乘同一个正权重，
+那么在足够高的阶，公式和无权版长得一模一样，只是把次数里的一个数字换成了
+「原数字加上一个由整段权重决定的量」。这部分是逐阶精确公式，不只是近似。
+
+\section*{范围在哪里}
+\begin{itemize}
+ \item 这是固定的一类目标和权重，不是任意多元多项式，也不是任意凸区域。
+ \item 权重可以在 \(0<h<1\) 取零，但这篇要求两端都为正。
+ \item 式子沿奇数总次数来写。下一偶数阶和它成对，数值相同。
+\end{itemize}
+
+\noindent\color{accent}\rule{\textwidth}{.5pt}\par\smallskip\color{black}
+\normalsize
+这是 AI 协作数学证明稿，两个独立内部复核均通过。复算脚本只检查例子里的精确
+代数，不代替正文证明。未做 Lean 全文形式化，未经过期刊同行评审。
+\end{document}

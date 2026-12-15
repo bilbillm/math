@@ -1,8 +1,8 @@
 # 数学前沿研究稿 · Frontier manuscripts
 
-这里按编号汇集 23 份英文稿：3 份已在本仓库的公开稿，20 份论文与补充稿。不是 23 道互相独立的题：若干编号是同一问题的加强、另一种证明或不同阶的完整分类。每份都链接 PDF 和 TeX，可从论文内找到原问题和前人的结果。
+这里按编号汇集 24 份英文稿：3 份已在本仓库的公开稿，21 份论文与补充稿。不是 24 道互相独立的题：若干编号是同一问题的加强、另一种证明或不同阶的完整分类。每份都链接 PDF 和 TeX，可从论文内找到原问题和前人的结果。
 
-This collection contains 23 manuscripts and supplements: three existing repository papers and twenty papers supplied in this directory. The count is by manuscript, not independent solved problems. The research, drafting, and internal mathematical checks were AI-assisted with OpenAI systems. None of these internal checks is journal peer review. The table labels what Lean or each exact checker actually covers. No new blanket reuse license is added by this archive; see the original terms for third-party software and cited material.
+This collection contains 24 manuscripts and supplements: three existing repository papers and twenty-one papers supplied in this directory. The count is by manuscript, not independent solved problems. The research, drafting, and internal mathematical checks were AI-assisted with OpenAI systems. None of these internal checks is journal peer review. The table labels what Lean or each exact checker actually covers. No new blanket reuse license is added by this archive; see the original terms for third-party software and cited material.
 
 **Read first.** No. 09 preserves the reviewed manuscript and must be read with its [correction to §5](09-bk-corner-limits/EvenAxisCorrection.pdf). No. 10 already includes that correction. The correction is not counted as a separate manuscript.
 
@@ -31,12 +31,13 @@ This collection contains 23 manuscripts and supplements: three existing reposito
 | 21 | [A three-moment body on the simplex](21-simplex-moment-body/) · [PDF](21-simplex-moment-body/SimplexMomentBody.pdf) · [TeX](21-simplex-moment-body/SimplexMomentBody.tex) | Exact all-order extendibility of permutation-invariant quadratic moment tables on the standard simplex via one 3×3 matrix and scalars. Also a specific class of nonsymmetric vector projections, not all nonsymmetric tables. | Paper proof; exact rational example checker. |
 | 22 | [A spectral root criterion for radial Putinar certificates](22-radial-root-criterion/) · [PDF](22-radial-root-criterion/RadialRootCriterion.pdf) · [TeX](22-radial-root-criterion/RadialRootCriterion.tex) | Exact cutoff for full-degree radial objectives in the stated weight class; all radial moments through degree 2N−1 and one angular coordinate. A counterexample excludes the unrestricted root test. | Paper proof; exact rational example checker. |
 | 23 | [A three-corner obstruction for the triangle product](23-triangle-product/) · [PDF](23-triangle-product/TriangleCubic.pdf) · [TeX](23-triangle-product/TriangleCubic.tex) | Exact first two odd orders for the triangle barycentric product; strict lower and matching-order upper bounds at all larger orders. Not the finite exact shift above degree five. | Paper proof; exact example checker. |
+| 24 | [Global weights and fractional corrections in a Putinar hierarchy](24-weighted-radial-limits/) · [PDF](24-weighted-radial-limits/WeightedRadialLimits.pdf) · [TeX](24-weighted-radial-limits/WeightedRadialLimits.tex) | Exact eventual cutoff for fixed radial weights positive at the endpoints, global next coefficients, and fractional corrections for interior zeros. Does not cover weights vanishing at the upper endpoint. | Paper proof; exact spectral and multiplicity examples. |
 
 ## Reading paths
 
 - **Closely tied to a named conjecture:** [01](../004-tight-cycles/) and [02](../005-tight-cycle-gap/); [05](05-weighted-jets/), [06](06-simplex-transfer/), [13](13-simplex-five-squares/), and [16](16-boundary-degree/).
 - **Exact finite-order calculations:** [10](10-even-classification/), [11](11-odd-classification/), [12](12-linear-square/), [13](13-simplex-five-squares/) [21](21-simplex-moment-body/) [22](22-radial-root-criterion/) and [23](23-triangle-product/).
-- **General frameworks:** [04](04-local-limits/) and [08](08-putinar-limits/) on sharp convergence; [17](17-moment-stability/)–[20](20-moment-exponents/) on what near-optimal moment tables can reveal.
+- **General frameworks:** [04](04-local-limits/), [08](08-putinar-limits/), and [24](24-weighted-radial-limits/) on sharp convergence; [17](17-moment-stability/)–[20](20-moment-exponents/) on what near-optimal moment tables can reveal.
 
 ## Integrity and rebuilding
 

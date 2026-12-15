@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=blue!48!black,urlcolor=blue!48!black,pdftitle={Global weights and fractional corrections in a Putinar hierarchy}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Global weights and fractional corrections in a Putinar hierarchy}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\definecolor{ink}{HTML}{102D3D}
+\definecolor{accent}{HTML}{346473}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{accent}\textbf{Polynomial optimization}\hfill Research manuscript \enspace$\cdot$\enspace December 2026}
+
+\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink} Global weights and fractional\\[2pt] corrections in a Putinar hierarchy}
+
+\smallskip
+\noindent\textbf{Abstract.}
+For a family of weighted quadratic objectives on a simplex, we determine the exact sufficiently high order cutoff in the ordinary Putinar hierarchy and expand its vanishing error. The quartic leading term is universal after normalization. The next term depends on a logarithmic integral of the weights over an entire interval, not on a finite corner jet. Positive weights give a convergent series in inverse order. An interior zero of multiplicity \(2m\ge6\) produces a nonzero correction at the fractional inverse power \(5+2/m\). In particular a fixed degree-eight objective on the triangle has an explicit \(n^{-17/3}\) term. The proof separates a large conjugate pair of roots from small perturbations of finite roots. A real-axis comparison supplies the polynomial certificate even when the weight does not obey the earlier sufficient sign test outside the interval.
+
+\section{Statement}
+Let \(p\ge2\), \(h=\sum_i x_i\), and use the individual linear generators \(x_i,1-h\) of the standard simplex. Denote by \(\Q_n\) their quadratic module truncated at degree \(n\) on each \emph{whole} term. As in \cite{radial}, consider
+\[
+ q=h^2-\Big\|\sum_i x_i v_i\Big\|^2 ,
+\]
+for Euclidean vectors of norm at most one, with zero in the convex hull of the unit vectors among them. With \(v_1=1,v_2=-1\) we have \(q=4xy\).
+Fix \(P,W\in\R[h]\) independently of \(n\), normalized by \(P(0)=W(0)=1\). We assume \(P>0\) on \([0,1]\), \(W\ge0\) on \([0,1]\), and \(W(1)>0\). No sign condition on \(W\) outside \([0,1]\) is imposed. Define, for odd \(n=2k+1\),
+\begin{gather*}
+ \varepsilon_n=\inf\{\varepsilon\ge0: W(h)q+\varepsilon P(h)\in\Q_n\},\\
+ \tau(U)=\frac1{2\pi}\int_0^1\frac{\log U(h)}{h^{3/2}\sqrt{1-h}}\,dh,
+ \qquad L_n=2n-2+\tau(P)+\tau(W).
+\end{gather*}
+Here \(\tau(U)\) is for \(U=P,W\); isolated logarithmic singularities are integrable.
+For the spectral test normalize the stable factors \(A,B_y\) of the respective transforms of \(P\) and \(P+yh^2W\) to have constant one:
+\[
+ B_y(w)B_y(-w)=(1-w^2)^n
+ \left[ P\!\left(\frac{-w^2}{1-w^2}\right)
+       +y\,\frac{w^4}{(1-w^2)^2} W\!\left(\frac{-w^2}{1-w^2}\right)\right],
+ \qquad A=B_0 .
+\]
+They have degree \(n\) and all roots in the open left half-plane, since the transformed objectives are positive along the imaginary axis and at the end value \(h=1\).
+Write \(B_y(w)=\prod_j(1+b_jw)\), \(S_y=\sum_j b_j\), \(\sigma=A'(0)\), and
+\begin{equation}\label{Delta}
+ \Delta_n(y)=\prod_{i<j}[S_y+\sigma-2(b_i+b_j)].
+\end{equation}
+
+\begin{theorem}\label{main}
+For every sufficiently large odd \(n\), \(\Delta_n\) has a unique positive zero \(c_n\).
+For \(c\ge0\), \(P+cWq\in\Q_n\) if and only if \(c\le c_n\), equivalently \(\Delta_n(c)\ge0\).
+The same criterion holds at budget \(n+1\), and \(\varepsilon_n=1/c_n>0\) is attained.
+
+If \(W>0\) on \([0,1]\), the error extends to a real analytic function of \(1/L_n\) near zero on the sufficiently high odd tail. With \(M=2+P'(0)-W'(0)\),
+\begin{equation}\label{positive}
+ c_n=L_n^4/4-M L_n^2/2+O_{P,W}(1),\qquad
+ \varepsilon_n=4L_n^{-4}+8M L_n^{-6}+O_{P,W}(L_n^{-8}).
+\end{equation}
+In particular the coefficients at \(n^{-4},n^{-5},n^{-6}\) are, respectively,
+\[
+ \tfrac14,\qquad 1-\tfrac12(\tau(P)+\tau(W)),\qquad
+ \tfrac18\big[5(\tau(P)+\tau(W)-2)^2+M\big].
+\]
+
+If \(W\) has interior zeros, then \(\varepsilon_n=4L_n^{-4}+o(L_n^{-5})\)
+and the error extends analytically as a function of a suitable fixed
+fractional power of \(1/L_n\). If the largest multiplicity is \(2m\ge6\), then
+\begin{equation}\label{frac}
+ \varepsilon_n=4L_n^{-4}-2^{4+1/m} C L_n^{-5-2/m}+o(L_n^{-5-2/m})
+\end{equation}
+for the explicit \(C>0\) in \eqref{C}. Thus \(5+2/m\) is the first nonintegral inverse power under these assumptions.
+\end{theorem}
+
+Without the normalization of \(P,W\), multiply the normalized error by \(W(0)/P(0)\).
+The formulas with \(n\) use odd whole-degree units; an even budget uses its preceding odd budget.
+For \(q/4=xy\) on the triangle these shifts are divided by four. For \(P=1\), replacing \(W=1\)
+by \(1+a h^r\) with \(a>0\) preserves any prescribed finite jet at the corner \(h=0\) if \(r\) is large enough, but changes \(\tau(W)\) and the \(n^{-5}\) coefficient. This is a nonlocal correction.
+
+\paragraph{Relation to earlier work.}
+Goel \cite{goel} treats the triangle and weighted face slices, and Taveira Blomenhofer et al.~\cite{tav} obtain earlier quartic-order degree estimates. Baldi--Ko\v cvara \cite{bk} ask separate square benchmark questions. The classical spectral tools, the Szeg\H{o} factor in strong weighted Chebyshev asymptotics \cite{kroo}, and weighted Chebyshev lower bounds permitting zeros \cite{alpan} are nearby methods or univariate extrema. They do not give the exact degree-bounded quadratic module cutoff considered here.
+We build on the angular lift and two derivative interpolations in \cite{radial}, but do not need its hypothesis on an exterior polynomial. The new ingredients are a direct large-order real-axis comparison and the contribution of interior zero clusters to the cutoff. No exhaustive priority claim is made.
+
+\section{Spectral derivative of a fixed weight}
+For \(U=P,W\) of degree \(d_U\), let \(A_U\) be the normalized stable factor of \((1-w^2)^{d_U}U(-w^2/(1-w^2))\).
+At interior zeros split the imaginary roots with half the multiplicity at each point, equivalently take the limit from strictly positive normalized regularizations.
+Then
+\begin{equation}\label{tau}
+ A_U'(0)-d_U=\tau(U).
+\end{equation}
+For strictly positive \(U\), the log modulus of \(A_U(w)/(1+w)^{d_U}\) is a bounded harmonic function in the right half-plane. Its boundary value at \(it\) is \(\frac12\log U(t^2/(1+t^2))\). The Poisson kernel at a positive real \(x\) is \(x/[\pi(x^2+t^2)]\). Divide the harmonic extension by \(x\) and send \(x\) to zero, using the dominating integrable function \(\lvert\log U(t^2/(1+t^2))\rvert/t^2\). The derivative of the log at zero is \(A_U'(0)-d_U\), and changing variables gives \eqref{tau}. For \(W\) with zeros, positive regularization and coefficient convergence give the same equation. The normalized log functions are uniformly \(O(h)\) near zero and dominated by an integrable logarithm near each interior zero. Positivity at \(h=1\) ensures no endpoint singularity in this proof.
+
+\section{Root clusters and the unique candidate}
+Put \(d=\deg P\), \(D=\max\{d,\deg W+2\}\). Remove the factor \((1-w^2)^{n-D}\) from the even polynomial to get
+\begin{equation}\label{FJ}
+ F(w)+y w^4 J(w^2),\quad
+ F(w)=(1-w^2)^D P(-w^2/(1-w^2)),\quad
+ J(t)=(1-t)^{D-2} W(-t/(1-t)).
+\end{equation}
+For \(r=y^{-1/4}\) small, put \(w=-r/z\). The equation becomes
+\[
+ F(-r/z)+z^{-4}J(r^2/z^2)=0 .
+\]
+At \(r=0\) the four roots have \(z^4=-1\). The two with positive real part, \(e^{\pm i\pi/4}\), give a large conjugate pair of stable reciprocals \(b,\overline b\), analytic in \(r^2\) after multiplying by \(r\). Set \(T=b+\overline b\), \(K=|b|^2\). Thus \(T\sim\sqrt2/r\), \(K\sim1/r^2\). All other roots of \eqref{FJ} in the \(w\) variable stay near roots of \(J(w^2)\), by Rouch\'e on fixed disjoint disks for the perturbation \(r^4F+w^4J(w^2)\). There are no further roots at zero or infinity because these polynomials have the full limiting degree and \(J(0)=1\).
+Let \(R(r)\) be the sum of the remaining \(D-2\) stable reciprocals and \(H_r(w)\) their normalized factor product. Their roots stay bounded and bounded away from zero in either reciprocal coordinate.
+
+\paragraph{Imaginary-axis splitting.}
+At the interior zero \(h_j\) of multiplicity \(2m_j\), let \(a_j=\sqrt{h_j/(1-h_j)}\), \(w_j=ia_j\). The coefficient of \((w-w_j)^{2m_j}\) in \(w^4J(w^2)\) is \((-1)^{m_j}\rho_j\) with \(\rho_j>0\), since \(h'(w_j)=-2ia_j/(1+a_j^2)^2\), the local leading coefficient of \(W\) is positive and \(w_j^4,(1-w_j^2)^{D-2}>0\).
+Set \(w=w_j+r^{2/m_j}u\). After dividing by \(r^4\) the limiting equation is
+\begin{equation}\label{spliteq}
+ u^{2m_j}=(-1)^{m_j+1} F(w_j)/\rho_j .
+\end{equation}
+The roots are simple and none purely imaginary. The \(m_j\) roots on the left are exactly the stable choices, given by analytic branches in \(r^{2/m_j}\). The cluster at \(-w_j\) is their conjugate. This proves the half-multiplicity description in \eqref{tau}; it is also obtained by perturbing \(W\) by a positive constant in this calculation. Away from the imaginary-axis clusters, the sum of stable reciprocals over a contour is analytic in \(r^4\), via the integral of \(-1/w\) times the logarithmic derivative of \(r^4F+w^4J(w^2)\). It follows that \(R(r)\) is analytic in \(r^4\) when \(W>0\), and otherwise in \(r^{1/b_0}\), where one may take \(b_0\) to be the least common multiple of the \(m_j\). In either case
+\[
+ R(0)=D-2+\tau(W)
+\]
+by \eqref{tau} and degree padding.
+
+At a zero from the large pair, \eqref{Delta} reduces exactly to
+\begin{equation}\label{pair}
+ T(r)-[R(r)-R(0)]=L_n .
+\end{equation}
+The left side is asymptotic to \(\sqrt2/r\), with derivative asymptotic to \(-\sqrt2/r^2\). Hence there is a unique small solution \(r_n\sim1/(\sqrt2 n)\) for large \(n\).
+Every zero for large \(n\) is from this pair: for bounded \(y\) the fixed-degree reciprocals are bounded and the \(n-D\) coefficients equal to \(1\) make vanishing impossible. Along any sequence of zeros with \(n\to\infty\) we therefore have \(y\to\infty\). A pair with no large reciprocal cannot cancel the full real sum; with just one large reciprocal it has nonzero imaginary part of order \(y^{1/4}\). Only the large pair can occur, and \eqref{pair} is unique near zero. Since \(\Delta_n(0)>0\) and \(\Delta_n(y)<0\) for large \(y\) (the single real factor from the large pair changes sign), the sign test will follow once sharp membership is shown.
+
+\section{Real-axis comparison at the candidate}
+At \(r=r_n\) reflect every reciprocal except \(b,\overline b\).
+The two factors compared in the residual of \cite{radial} are
+\[
+ B(-w)=(1+w)^{n-D}H_r(w)(1-Tw+K w^2),\qquad
+ A(-w)=(1-w)^{n-d}A_P(-w).
+\]
+The pair condition guarantees agreement of the two polynomials through degree two at zero. Put \(G=(B(-w)-A(-w))/w^3\). We show \(G>0\) on \(\R\). Note \(T\sim 2n\), \(K\sim 2n^2\), and \(1-Tw+K w^2>0\) on \(\R\) because the pair is nonreal.
+
+\paragraph{Outside a neighborhood of zero.}
+For \(w\) in a fixed compact interval \([\delta,R_0]\) with \(\delta>0\), \(B(-w)>0\) and its magnitude dominates \(|A(-w)|\). Indeed the ratio \(|1-w|/(1+w)\) is uniformly strictly below one, and the difference of exponents only contributes the fixed power \(|1-w|^{D-d}\) after extracting the \((n-D)\)-th power of that ratio. The factors involving \(A_P,H_r\) are bounded, and \(H_r(w)\) is bounded below by a positive constant on this interval, since its reciprocals have nonnegative limiting real parts. The pair polynomial is of order \(n^2\) there. For \(w=-t\) with \(t\in[\delta,R_0]\), the same geometric ratio gives \(|B(t)|<A(t)\), with fixed remaining factors growing no faster than \(O(n^2)\).
+Choose \(R_0>1\) beyond the positive real zeros of \(A_P(-w)\) and uniformly of \(H_r(-w)\), possible since the finite reciprocals stay away from zero. For \(w\ge R_0\), \(A(-w)<0<B(-w)\) by parity of the leading terms; for \(t\ge R_0\) the sign of \(B(t)\) is \((-1)^{n-2}=-1\), while \(A(t)>0\).
+
+\paragraph{Near zero.}
+For \(|w|\le\delta_0\) with a fixed small \(\delta_0>0\), all factors of
+\[
+ \ell(w)=(n-D)\log(1+w)-(n-d)\log(1-w)+\log H_r(w)-\log A_P(-w)
+\]
+are positive. Set \(\Psi(w)=\ell(w)+\log(1-Tw+K w^2)=\log(B(-w)/A(-w))\).
+Quadratic matching gives \(\Psi(0)=\Psi'(0)=\Psi''(0)=0\). Thus
+\(\ell'(0)=T\), \(E:=\ell''(0)=T^2-2K\). We have \(E=O(1)\) because the two power-log derivatives of second order cancel up to a fixed degree difference, and the finite factors have bounded derivatives near zero. The uniform third derivative bound is \(O(n)\), giving \(\ell'(w)=T+Ew+O(nw^2)\). Combining the derivatives exactly yields
+\begin{equation}\label{Psi}
+ \Psi'(w)=w^2\,\frac{TK-ET+EKw}{1-Tw+K w^2}+O(n w^2).
+\end{equation}
+For all large \(n\) the numerator in brackets is at least \(c_0 n^3\), and
+the positive denominator at most \(C_0(1+n^2w^2)\).
+For \(|w|\le\delta\le\delta_0\) and \(n\delta\ge1\), the main term is at least \(c_1 nw^2/\delta^2\). Choose \(\delta\) small so that it exceeds the uniform error bound. Then \(\Psi\) has the sign of \(w\) off zero, proving positivity of \(G\) in this last region. At zero, the third coefficient gives \(G(0)=(TK-ET+\ell'''(0)/2)/3\sim 4n^3/3>0\).
+
+\section{Feasible and sharp}
+Apply the profile construction and angular lift of \cite[\S3]{radial} at the matched pair. It needs whole-real-line positivity of \(G\): the residual is
+\((1-h)^{n-3}G(w)G(-w)\) with \(w^2=-h/(1-h)\) off the interval, and a manifestly nonnegative expression on the interval. Our comparison supplies this without an exterior sign condition on \(W\). Thus \(P+y_n Wq\in\Q_n\).
+
+For sharpness the axis derivative argument of \cite[\S4]{radial} is unchanged.
+The diagonal argument uses the positive derivative of the odd profile \(P_D\):
+\(P_D'(0)=G(0)-A_3-k\sigma>0\) for large \(n\), since \(A_3\sim n^3/6\), \(k\sigma=O(n^2)\). The phase argument therefore gives its one negative node and the positive nodes with their prescribed signs. At the negative node \(h_0\), put \(w=\sqrt{-h_0/(1-h_0)}>0\). The odd profile is zero, so \(B(w)=B(-w)>0\) by the latter's displayed factorization. The even profile at \(h_0\), proportional to \(B(w)+B(-w)\) by a positive factor, is consequently positive. This supplies the remaining sign used by the lower derivative interpolation, without a positive-even-coefficient hypothesis. The two interpolations force equality in the axis norm comparison. If a larger \(y\) were feasible, mixing with a coefficient-zero certificate of \(P\) that has a separate nonzero constant slack row would make that inequality strict, as in \cite[\S4]{radial}. Thus \(y_n=c_n\). A degree-\((n+1)\) certificate cannot keep a leading free square at degree \(n+1\) for a target of degree at most \(n\), so the even cap is unchanged. Inversion gives the positive error \(\varepsilon_n=1/c_n\).
+
+\section{Corrections, and closed forms}
+For strictly positive \(W\), put \(a_2=[w^2]F=-D-P'(0)\), \(j_1=J'(0)=-(D-2)-W'(0)\).
+In the equation for \(z\), the \(r^2\) term is \(a_2 z^{-2}+j_1 z^{-6}\).
+At the simple root \(z_0=e^{\pm i\pi/4}\), the derivative term is
+\((j_1-a_2)z_0^{-1}/4=M z_0^{-1}/4\). Consequently
+\[
+ T(r)=\frac{\sqrt2}{r}+\frac{\sqrt2 M}{4}r+O(r^3),\qquad R(r)-R(0)=O(r^4).
+\]
+Inverting \eqref{pair} gives \eqref{positive}, since with \(s=1/r\),
+\(L_n/\sqrt2=s+M/(4s)+O(s^{-3})\). Binomial expansion yields the coefficients
+in Theorem~\ref{main}.
+
+If the largest interior half-multiplicity is \(m\), put \(\nu=2/m\).
+By \eqref{spliteq}, the expansion of the reciprocal \(-1/w\) at \(w_j\) gives
+\begin{equation}\label{C}
+ R(r)-R(0)=C r^\nu+o(r^\nu),\qquad
+ C=\sum_{\substack{j\\m_j=m}}\frac{-2}{a_j^2}
+                \sum_{\substack{u\text{ solves }\eqref{spliteq}\\\Re u<0}}\Re u>0 .
+\end{equation}
+The factor two combines the conjugate groups. For \(m\ge3\), \(\nu<1\).
+Then \eqref{pair} implies \(L_n r=\sqrt2-Cr^{1+\nu}+o(r^{1+\nu})\);
+raising the resulting expansion of \(r\) to the fourth power gives
+\eqref{frac}. Even when \(m\le2\), \eqref{pair} gives
+\(\varepsilon_n=4L_n^{-4}+o(L_n^{-5})\).
+In all cases convergence of the expansion follows from the analytic inverse
+function theorem: multiply the right-hand side of \(L_n=T-(R-R(0))\) by \(r\),
+obtaining an analytic function of \(r^{1/b_0}\) with value \(\sqrt2\) at zero.
+Thus \((1/L_n)^{1/b_0}\) has a local analytic inverse in \(r^{1/b_0}\).
+In the strictly positive case take \(b_0=1\); if \(m\le2\) the split powers \(r^{2/m_j}\)
+are already integral and \(b_0=1\) also suffices.
+
+\paragraph{An explicit fractional example.}
+For \(P=1\), \(W=(1-2h)^{2m}\) with \(m\ge3\),
+\(J(w^2)=(1+w^2)^{2m}\) and \(\tau(W)=-2m\), since its limiting factor is \((1+w^2)^m\).
+At \(w_j=i\), \(F(i)=2^{2m+2}\) and \(\rho_j=2^{2m}\). The stable split roots in \eqref{spliteq}
+have radius \(2^{1/m}\) and angles \(\pi+(j-(m-1)/2)\pi/m\), \(0\le j<m\).
+Summing the real parts gives \(C=2^{1+1/m}/\sin(\pi/(2m))\). Therefore
+\begin{equation}\label{example}
+ \varepsilon_n=\frac1{4n^4}+\frac{m+1}{n^5}
+ -\frac{\csc(\pi/(2m))}{n^{5+2/m}}+o(n^{-5-2/m})
+\end{equation}
+for \(Wq\) at odd whole degree \(n\). For \(m=3\) the fixed degree-eight triangle
+objective \(4xy(1-2(x+y))^6\) thus has the explicit correction \(-2n^{-17/3}\).
+This is an exact asymptotic, not a numerical fit.
+
+\paragraph{A shared weight translates the degree.}
+If \(P=W=U>0\) on \([0,1]\), then at all sufficiently high orders the result is exact:
+\begin{equation}\label{shared}
+ \varepsilon_n=\frac{1}{4(n-1+\tau(U))^2[(n-1+\tau(U))^2-1]} .
+\end{equation}
+Indeed the even polynomial splits into the fixed weight's transform padded
+by \((1-w^2)^{n-\deg U-2}\) and \((1-w^2)^2+yw^4\). Keep the two reciprocal roots of the latter stable factor \(1+Tw+\sqrt{1+y}\,w^2\). The other stable reciprocals sum to \(n-2+\tau(U)\); the comparison derivative is \(n+\tau(U)\). Hence \(T=2(n-1+\tau(U))>2\), and \(y=T^4/4-T^2\).
+This also applies to earlier odd budgets under the weight conditions of \cite{radial} when these degrees fit and \(T>2\).
+
+\paragraph{Two affine weights at every order.}
+Take \(P=1+\alpha h\), \(W=1+\lambda h\), with \(\alpha>-1\) and \(\lambda\ge-1/2\).
+For every odd \(n\ge3\) the exact \(1/\varepsilon_n\) is \(a+2u d_0\), where
+\begin{gather*}
+ u=2n-4+\sqrt{1+\alpha},\qquad v=(u^2-3-\alpha)/2,\qquad a=v^2-3-2\alpha,\\
+ d_0=(1+\lambda)u+\sqrt{(1+\lambda)^2u^2+1+\alpha+(1+\lambda)a}.
+\end{gather*}
+Indeed \(a>0\), as is already seen at \(n=3\) by setting \(t=\sqrt{1+\alpha}>0\):
+\(v=1+2t\) and \(a=4t+2t^2\); \(v\) only increases. Match the coefficients of the core cubic \(1+u w+v w^2-d_0 w^3\) and its reflection. Their product is
+\((1-w^2)^2(1-(1+\alpha)w^2)+y w^4(1-(1+\lambda)w^2)\), with \(y=a+2ud_0\).
+The first cubic has exactly one positive root \(R\) and \(d_0R>v\); the other two roots are therefore on the left as in the ordinary cubic sum/product test.
+Multiply by \((1-w)^{n-3}\) to match the derivative \(u-(n-3)=n-1+\sqrt{1+\alpha}\).
+For this \(W\), \(K_n(t)=(1-t)^{n-3}(1-(1+\lambda)t)\le1\) for every \(t>0\):
+before the last factor vanishes, \(t\le2\); afterwards the product is nonpositive.
+Thus the original weak-weight criterion of \cite{radial} gives the exact cutoff for every odd \(n\) here, not only the eventual regime.
+
+\paragraph{Disclosure.}
+OpenAI AI systems contributed to the research, drafting and two separate internal mathematical checks of the proof components. This manuscript is not a Lean formalization or external peer review. The optional exact checker verifies example coefficients and finite algebra identities, not the analytic proof. This manuscript makes no claim on weights vanishing at \(h=1\).
+
+\begin{thebibliography}{9}
+\bibitem{radial} \emph{A spectral root criterion for radial Putinar certificates}. AI-assisted companion manuscript, December 2026. \href{https://github.com/bilbillm/math/tree/main/frontier-archive/22-radial-root-criterion}{Manuscript and sources}.
+\bibitem{goel} D. Goel. \emph{Where Schm\"udgen Needs Degree 2, Putinar Can Need Unbounded Degree}. \href{https://hexagonmath.org/pdf/2612.00320v2}{Hexagon:2612.00320v2}.
+\bibitem{tav} A. Taveira Blomenhofer et al. \emph{Optimal degree bounds for sum-of-squares representations}. \href{https://arxiv.org/html/2610.24638v1}{arXiv:2610.24638v1}.
+\bibitem{bk} L. Baldi and M. Ko\v cvara. \emph{Conjectures in Real Algebra and Polynomial Optimization through High Precision Semidefinite Programming}. \href{https://arxiv.org/html/2612.07255v1}{arXiv:2612.07255v1}.
+\bibitem{kroo} A. Kro\'o. \emph{A note on strong asymptotics of weighted Chebyshev polynomials}. Journal of Approximation Theory 181 (2014). \href{https://www.sciencedirect.com/science/article/pii/S0021904514000112}{Article}.
+\bibitem{alpan} G. Alpan and M. Zinchenko. \emph{Lower Bounds for Weighted Chebyshev and Orthogonal Polynomials}. \href{https://arxiv.org/abs/2408.11496}{arXiv:2408.11496}.
+\end{thebibliography}
+\end{document}

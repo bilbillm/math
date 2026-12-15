@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!60!black]{hyperref}
+\setlength{\emergencystretch}{1.7em}
+\title{Dunkl limits at all root strata of the real-root coefficient body}
+\author{AI-assisted research manuscript}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the microscopic polynomial evaluation kernel on the
+real-root coefficient body at every root stratum under a local
+Vandermonde--Jacobi lift hypothesis. In particular a positive
+density in the coefficient variables is allowed at a collision,
+where its lift to root space vanishes. Interior root clusters give
+type-\(A\) factors, endpoint clusters give type-\(B\) factors, and
+the full limiting kernel is a single invariant Dunkl band over the
+coordinate frequency cube. The proof uses angular localization,
+sharp weighted trigonometric evaluation, and exact-norm recovery
+of band-limited test functions. Total degree is measured in the
+coefficients.
+\end{abstract}
+\section{Main theorem and normalization}
+
+Let \(Q=[-1,1]^d\), let \(\Phi=(e_1,\ldots,e_d)\) be the elementary
+symmetric map, and let \(\Gamma=\Phi(Q)\). Let \(\mu\) be a finite positive
+Borel measure on \(\Gamma\) with the sup-norm \(L^2(\mu)\) Bernstein--Markov
+property for polynomials in the coefficient variables: there are constants
+\(B_n=e^{o(n)}\) such that
+\(\|p\|_\Gamma\le B_n\|p\|_{L^2(\mu)}\) for \(\deg p\le n\).
+Use the unweighted evaluation kernel \(K_n^\mu(y,z)\) for this polynomial
+space (a real orthonormal basis, analytically continued in both arguments).
+Let \(\nu\) be the symmetric lift of \(\mu\) to \(Q\), obtained by choosing an
+ordered tuple of the roots and averaging over all \(d!\) permutations with
+multiplicities. Its mass is exactly that of \(\mu\).
+
+Fix \(a\in Q\), \(\theta^0=(\arccos a_i)_i\in[0,\pi]^d\), \(I=\{i:|a_i|<1\}\),
+and suppose that on a relative neighbourhood of \(a\),
+\begin{equation}
+ d\nu(x)=b(x)\prod_{i<j}|x_i-x_j|^{2\kappa}
+       \prod_{a_i=1}(1-x_i)^{\alpha_+}
+       \prod_{a_i=-1}(1+x_i)^{\alpha_-}\,dx,                     
+\end{equation}
+where \(\kappa\ge0\), \(\alpha_+,\alpha_-\ge-1/2\), and \(b\) is continuous
+at \(a\) with \(b(a)>0\). A condition with an unused endpoint parameter
+does not restrict the measure there. No global factorization is assumed.
+Consider the partition of the coordinates into clusters having equal \(a_i\).
+
+Let \(G\) be the signed permutation group of the torus \(\mathbb T^d\)
+(period \(2\pi\)), and let \(G_a\) be the stabilizer of \(\theta^0\) modulo
+\(2\pi\), acting linearly on the tangent coordinates. It is the product
+of symmetric groups on the interior clusters and signed permutation
+groups on the two endpoint clusters (empty clusters are omitted). Let
+\(R=|G|/|G_a|\). Give the following roots their indicated multiplicities:
+\begin{itemize}
+\item On an interior cluster, the positive roots \(e_i-e_j,\ i<j\), have
+  multiplicity \(\kappa\);
+\item On an endpoint cluster, \(e_i-e_j,e_i+e_j,\ i<j\), have multiplicity
+  \(\kappa\); the short roots \(e_i\) have multiplicity
+  \(\alpha_\pm+\tfrac12\), with the sign of the endpoint.
+\end{itemize}
+Thus the real weight on tangent space is
+\begin{equation}
+ W(u)=\prod_{\beta>0}|\langle\beta,u\rangle|^{2k_\beta},
+ \qquad M=d+2\sum_{\beta>0}k_\beta .                           
+\end{equation}
+Use no multiplicity factor in a coordinate on which the group is trivial.
+Let \(B=[-1,1]^d\) and set \(c_W=\int_{\mathbb R^d}e^{-|u|^2/2}W(u)\,du\).
+Let \(\mathcal E_k(z,\xi)\) be the Dunkl exponential for this root
+system and normalization, with \(\mathcal E_0(z,\xi)=e^{z\cdot\xi}\).
+Write \(J_a\) for the average of \(\mathcal E_k(gz,\xi)\) over \(g\in G_a\).
+For each interior coordinate write \(s_i=\sqrt{1-a_i^2}\). Define
+\begin{equation}
+\begin{aligned}
+ C_a={}&2^{-d}b(a)\prod_{i\in I}s_i
+ \prod_{\substack{i<j\\a_i\ne a_j}} |a_i-a_j|^{2\kappa}
+ \prod_{\substack{i<j\\a_i=a_j\in(-1,1)}}s_i^{2\kappa}\\
+ &{}\times\prod_{\substack{i<j\\a_i=a_j=\pm1}}2^{-2\kappa}
+ \prod_{a_i=\pm1}2^{-\alpha_{\pm}}.
+\end{aligned}
+\end{equation}
+For \(Y_n(u)=\Phi(\cos(\theta^0+u/n))\), with coordinatewise cosine, the
+limit locally uniformly on \(\mathbb C^d\times\mathbb C^d\) is
+\begin{equation}
+ \boxed{\displaystyle
+ n^{-M}K_n^\mu(Y_n(u),Y_n(v))\ \longrightarrow\
+   \frac{1}{R\,C_a\,c_W^2}\int_B J_a(iu,\xi)J_a(-iv,\xi)W(\xi)\,d\xi .}          
+\end{equation}
+This is not a determinant formula for random matrix eigenvalue
+correlations as the number of roots grows: \(d\) stays fixed and
+the polynomial degree \(n\) grows.
+
+In particular, if \(\mu\) has a positive continuous density \(h\)
+relative to coefficient Lebesgue measure near \(y=\Phi(a)\), then
+\(b(a)=h(y)/d!\), \(\kappa=1/2\) and \(\alpha_\pm=0\) in (1). This follows
+from the Vandermonde Jacobian and the \(d!\) regular sheets, with the
+zero-measure discriminant and endpoint hyperfaces omitted for change
+of variables. The assertion includes these boundary points themselves
+as kernel evaluation points, not just points off the discriminant.
+The cluster elementary deviations of order \(j\) then have scales
+\(n^{-j}\) at an interior cluster and \(n^{-2j}\) at an endpoint cluster;
+indeed the root deviations from the cluster centre have scale
+\(n^{-1}\) and \(n^{-2}\), respectively. Formula (4) gives the whole
+limit in this root-based chart, including all limiting ties and real
+root configurations. If \(h\) is globally bounded below by a positive
+constant, the assumed BM property follows by the elementary argument
+at the end of the proof.
+
+\section{Torus lift and local reflection density}
+
+Let \(\lambda\) be the lift of \(\nu\) to the torus obtained by choosing
+each angle in \([0,\pi]\) and averaging over sign changes. It is
+\(G\)-invariant. Put \(Y(\theta)=\Phi(\cos\theta)\); then
+\(\int |p(Y(\theta))|^2\,d\lambda=\|p\|_\mu^2\).
+These pullbacks are exactly the \(G\)-invariant trigonometric
+polynomials with Fourier indices in \([-n,n]^d\).
+In fact the coordinate sign invariances first give products of
+Chebyshev polynomials in the separate \(\cos\theta_i\), of separate
+degrees at most \(n\). A symmetric polynomial of separate degrees
+at most \(n\) is a polynomial of ordinary degree at most \(n\) in the
+elementary symmetric polynomials. To see the nontrivial inclusion,
+order symmetric monomials by the lexicographically leading sorted
+exponent \(\lambda_1\ge\cdots\ge\lambda_d\ge0\). The product
+\(\prod_{j=1}^d e_j^{\lambda_j-\lambda_{j+1}}\),
+\(\lambda_{d+1}=0\), has exactly that leading monomial with coefficient
+one, and its coefficient-degree is \(\lambda_1\le n\). All its
+root variable degrees are at most \(n\). Subtract and descend in the
+finite set of allowed exponent partitions. The reverse direction
+is immediate since each \(e_j\) is multilinear. This also proves the
+isometry of the finite-order spaces.
+
+At \(\theta=\theta^0+v\), the angle density is
+\(c(v)W(v)\,dv\) with \(c(v)\to C_a\) as \(v\to0\), and with \(c\)
+bounded above and below on a fixed small box. Each interior
+Jacobian contributes \(s_i\), each endpoint angular
+Jacobian contributes \(|v_i|\), and the individual endpoint
+factor contributes \(2^{-\alpha_\pm}|v_i|^{2\alpha_\pm}\).
+Each same-interior-cluster pair contributes
+\(s_i^{2\kappa}|v_i-v_j|^{2\kappa}\), each same-endpoint
+pair contributes \(2^{-2\kappa}|(v_i-v_j)(v_i+v_j)|^{2\kappa}\),
+and distinct-cluster factors tend to the positive distances in (3).
+All these expansions factor exactly through a nonvanishing continuous
+multiplier by the cosine difference through two sines; writing
+sine divided by its argument at zero makes the product valid at the
+hyperplanes. There is also the factor \(2^{-d}\) from the symmetric
+lift. This proves (3). In particular, \(\lambda\) has these densities on
+\(R\) disjoint orbit neighbourhoods. Homogeneity in (2) gives the
+Jacobian factor \(n^{-M}\) after dilation \(v=u/n\).
+
+\section{A weighted trigonometric evaluation lemma}
+
+Let \(L\) be a fixed finite set of nonzero integer covectors of the
+forms above and let \(\gamma_\beta=2k_\beta\ge0\). On \(\mathbb T^d\) put
+\(W_*(\theta)=\prod_{\beta\in L}|\sin(\langle\beta,\theta-\theta^0\rangle/2)|^{\gamma_\beta}\)
+and \(\gamma=\sum\gamma_\beta=M-d\). For every trigonometric polynomial
+\(q\) with Fourier indices in \([-m,m]^d\), \(m\ge1\), there is a constant
+independent of \(m,q\) such that
+\begin{equation}
+ \|q\|_\infty^2\le C\,m^{d+\gamma}
+           \int_{\mathbb T^d}|q(\theta)|^2W_*(\theta)\,d\theta. 
+\end{equation}
+To prove (5), let \(S=\|q\|_\infty\) and take a maximum point on the
+torus. The one-variable trigonometric Bernstein inequality on each
+coordinate gives \(\|\partial_{\theta_j}q\|_\infty\le mS\), so
+\(|q|\ge S/2\) throughout a cube of side \(c/m\) about that point.
+In that cube remove the portions within distance \(\eta/m\) of
+each mirror of \(W_*\). For each fixed nonzero integer covector,
+only a bounded number of its periodic mirrors can meet this cube,
+and Fubini in a coordinate with nonzero coefficient gives a
+relative volume at most \(C\eta\). With \(\eta\) a sufficiently small
+fixed constant the remaining cube has at least half the volume
+and \(W_*\ge c' m^{-\gamma}\). Integrating gives (5).
+
+\section{Compactness with the precise bandwidth}
+
+Write \(P_n(\theta)=p_n(Y(\theta))\) and take
+\(n^M\|p_n\|_\mu^2\le1\). Fix one small relative box of
+the torus where the above density comparison is valid.
+The quotient BM bound gives
+\(\|P_n\|_{\mathbb T^d}\le B_n n^{-M/2}\).
+For \(m_n=o(n)\), \(m_n\to\infty\), multiply \(P_n\) in this
+proof by
+\[
+ D_n(\theta)=\prod_j\left[\tfrac{1+\cos(\theta_j-\theta_j^0)}2\right]^{m_n}.
+\]
+It is bounded by one on the entire real torus and by
+\(e^{-c m_n}\) off the fixed box. Take \(m_n\) large enough
+that \(B_ne^{-c m_n}\le1\); this is possible since \(\log B_n=o(n)\).
+Inside the box \(W_*\) is comparable to the density of \(\lambda\).
+Outside, its integral is finite and use the BM sup bound.
+Consequently \(\|D_nP_n\|_{W_*}^2\le C n^{-M}\), and (5)
+at degree \(n+m_n\) gives \(\|D_nP_n\|_\infty\le C\).
+A trigonometric polynomial of coordinate degrees at most \(N\)
+satisfies the complex bound
+\[
+ |q(\theta+it)|\le\|q\|_{\mathbb T^d}\exp(N\sum_j |t_j|),
+\]
+by successive one-variable Laurent polynomial maximum principles.
+On compact sets of complex \(z\), \(D_n(\theta^0+z/n)\to1\).
+We obtain local normality and every subsequential limit \(f\)
+of \(P_n(\theta^0+z/n)\) is entire with
+\(|f(z)|\le C\exp(\sum_j|\Im z_j|)\). It is \(G_a\)-invariant
+because the original \(P_n\) are \(G\)-invariant. By (2)--(3),
+Fatou's lemma and the \(R\) disjoint orbit boxes,
+\begin{equation}
+             R C_a\int_{\mathbb R^d}|f(u)|^2W(u)\,du\le 1.   
+\end{equation}
+Indeed for each fixed radius the \(R\) scaled boxes carry equal
+prelimit mass, and then the radius tends to infinity. No norm
+mass near other orbit points is lost in this inequality.
+
+\section{Exact norm recovery}
+
+Take an ordinary smooth Fourier density \(A\) supported strictly
+inside \(B\), invariant under \(G_a\), and set
+\(f(z)=\int A(\xi)e^{i\xi\cdot z}\,d\xi\).
+Use the trigonometric packet
+\[
+ L_n(\theta)= n^{-d}\sum_{k\in\mathbb Z^d}
+              A(k/n)e^{ik\cdot(\theta-\theta^0)},
+ \quad
+ P_n(\theta)=|G_a|^{-1}\sum_{g\in G} L_n(g^{-1}\theta).
+\]
+These frequencies lie in \([-n,n]^d\), and \(P_n\) descends
+to a coefficient polynomial of degree at most \(n\) by Section 2.
+The normalization is by the stabilizer rather than the group size:
+at \(\theta^0+z/n\) exactly \(|G_a|\) terms have a nonvanishing
+limit, each \(f(z)\). For these terms the Riemann-sum
+convergence is uniform on complex compacta. For non-stabilizer
+terms after removing the fixed translated phase, discrete summation
+by parts gives rapid decay on the same compacta, as follows.
+On the real torus Poisson summation gives a sum of terms
+\(f(n(\theta-\theta^0+2\pi\ell))\) over \(\ell\in\mathbb Z^d\)
+(with this convention for \(A,f\)); hence for each \(L\)
+\[
+ |L_n(\theta)|\le C_L(1+n\operatorname{dist}_{\mathbb T^d}
+                       (\theta,\theta^0))^{-L}.
+\]
+One can apply the same formula if \(\Im\theta=O(1/n)\)
+by doing Poisson summation with the smooth symbol
+\(A(\xi)\exp(-n\xi\cdot\Im\theta)\), whose Schwartz estimates
+are uniform for the compact set of shifts. Thus the sum converges
+to \(f(z)\) on complex compacta at the target orbit point.
+Using the decay, the local density \(c(v)W(v)\), and boundedness
+of \(c\) near zero, dominated convergence gives
+\begin{equation}
+ \lim_n n^M\|p_n\|_\mu^2
+              =R C_a \int_{\mathbb R^d}|f(u)|^2W(u)\,du .     
+\end{equation}
+Explicitly, on each orbit box weighted integrands are dominated
+by \(C(1+|u|)^{-2L}W(u)\) for large \(L\); off their union
+\(n^M|P_n|^2\) tends uniformly to zero and \(\lambda\) is
+finite. This does not require bounded positive density off these
+orbits.
+
+\section{Identify the model and pass to the reproducing kernels}
+
+The closed band in \(L^2(W)\) is the inverse Dunkl transform of
+\(L^2(B,W)\), with the \(G_a\) invariance imposed. The transform
+is unitary with factors \(c_W^{-1}\) in its integral and inverse.
+On smooth functions, the geometric Paley--Wiener theorem of
+Amri--Anker--Sifi, Corollary 3.2, equates the compact convex ordinary
+band and Dunkl band for a \(G_a\)-invariant convex body in this
+crystallographic case. More precisely, a Schwartz function whose
+ordinary Fourier support is compact inside \(B\) has
+the same allowed support for the Dunkl transform, and conversely,
+using its entire Schwartz decay description. The same equivalence
+applies to any smaller dilation of \(B\). For a nonessential
+root system one can either use that theorem on the product with the
+fixed Euclidean space, or prove its use here as follows. Decompose
+space into the root span \(E\) and its fixed orthogonal
+complement; take the ordinary partial Fourier transform in the
+complement. For each fixed complementary spectral coordinate
+\(\eta\), use the essential theorem on the convex section \(B_\eta\)
+in \(E\). For interior \(\eta\) in the projection its section
+is full dimensional, \(G_a\)-invariant and contains the origin in
+its relative interior by averaging any interior point over \(G_a\)
+in \(E\). Exterior sections vanish, and boundary \(\eta\) have
+measure zero. This works for either transform direction;
+an inverse transform uses the reflected section if needed.
+It also follows directly that the Dunkl transform here is the
+ordinary transform on the fixed complement. If \(E=\{0\}\),
+everything is the ordinary Paley--Wiener theorem.
+
+For completeness an entire \(f\) from Section 4 is in the closed
+band just described: take \(f((1-\varepsilon)z)\) times a
+\(G_a\)-invariant Schwartz Fourier cutoff \(\chi(\varepsilon z)\),
+where \(\chi(0)=1\), \(\chi\) is bounded on the real space and has
+smooth Fourier support in \(\tfrac12 B\). By the entire growth
+bound and ordinary PW, these products have smooth ordinary Fourier
+density supported in \((1-\varepsilon/2)B\). They tend to \(f\) in
+\(L^2(W)\): dilation is strongly continuous for the homogeneous
+weight (by first testing continuous compactly supported functions),
+multiplication by the uniformly bounded cutoff tends strongly
+to the identity, and the difference after dilation is bounded
+by the same uniform multiplier norm. Conversely the smooth
+compactly supported Dunkl densities inside \(B\) are dense in
+\(L^2(B,W)\), and can be averaged over \(G_a\); their inverse
+transforms are exactly among the admissible recovery tests of
+Section 5 by the geometric theorem. Their point evaluations
+converge with their norms, by the inverse kernel and Cauchy--Schwarz:
+R\"osler's probability representation of the Dunkl kernel and
+\(G_a\)-invariance of \(B\) give
+\(|\mathcal E_k(iz,\xi)|\le \exp(h_B(\Im z))\) for \(\xi\in B\),
+where \(h_B(t)=\sum_j |t_j|\). The weight on \(B\) is integrable,
+so this bound holds for the inversion formula on a whole
+complex compact set.
+
+Give the resulting model band the norm \(R C_a\|f\|_{L^2(W)}^2\).
+For any finite linear combination of evaluations at complex points,
+its dual norm for the scaled polynomial norm \(n^M\|p\|_\mu^2\)
+converges to the dual norm in this model. The upper bound
+comes by applying the compactness result to unit norm maximizing
+polynomials along a limsup subsequence, then (6); the lower bound
+comes from (7) and the dense band tests. Polarization gives the
+pairwise reproducing kernel limit. Uniform convergence on complex
+compact subsets follows from normality of the two-variable kernels
+using the evaluation bounds and Cauchy--Schwarz; every subsequential
+holomorphic limit has those pointwise values. Express the model
+kernel by Dunkl inversion and Plancherel as
+\((R C_a c_W^2)^{-1}\int_B\mathcal E_k(iu,\xi)
+\mathcal E_k(-iv,\xi) W(\xi)d\xi\), then orthogonally project
+to the invariant subspace by averaging over \(G_a\).
+The projection is equivalently averaged in both arguments
+(idempotence). This gives (4).
+
+To verify the promised BM property for arbitrary globally positive
+bounded-below \(h\) times coefficient Lebesgue measure, pull back
+a coefficient polynomial of degree \(n\) to \(Q\) and let
+\(S\) be its maximum modulus there. The coordinate Markov inequality
+on \([-1,1]\) bounds each derivative by \(n^2 S\); hence on the
+intersection of \(Q\) with a cube of side comparable to \(n^{-2}\)
+around a maximum its modulus is at least \(S/2\).
+This intersection contains a product box of each side comparable
+to \(n^{-2}\). Remove from this box the regions where
+\(|x_i-x_j|\) is less than a sufficiently small constant times
+\(n^{-2}\) for any pair. Their combined relative volume is
+less than one half by Fubini, uniformly in the box centres.
+On the remainder \(|\Delta(x)|\ge c n^{-2\binom d2}\).
+The root lift thus gives a squared norm at least
+\(c S^2 n^{-2d-2\binom d2}\). That polynomial loss
+implies the required subexponential property.
+
+\section{Normalizations and relation to prior work}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+root tuple, coefficient Lebesgue & \(M\) & \(W(u)\) & diagonal limit\\
+\midrule
+\(d=1,\ a\in(-1,1)\) & \(1\) & \(1\) & \(1/(\pi\sqrt{1-a^2})\)\\
+\(d=1,\ a=1\) & \(2\) & \(|u|\) & \(1/2\)\\
+\(d=2,\ (0,0)\) & \(3\) & \(|u_1-u_2|\) & \(1/(3\pi)\)\\
+\(d=2,\ (1,1)\) & \(6\) & \(|u_1u_2(u_1^2-u_2^2)|\) & \(1/12\)\\
+\(d=2,\ (1,-1)\) & \(4\) & \(|u_1u_2|\) & \(1/8\)\\
+\(d=2,\ (1,0)\) & \(3\) & \(|u_1|\) & \(1/(2\pi)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+These constants use \(n^{-M}\), not dimension normalization, and
+the elementary symmetric coefficient coordinates as written. As checks:
+for \(d=1,a=1\) the constants are \(R=1,C_a=1/2,c_W=2,\int_B W=1\),
+in agreement with the Legendre formula. At the double interior root
+\((0,0)\), \(R=4,C_a=1/8,c_W=4\sqrt\pi,\int_BW=8/3\).
+At \((1,1)\), \(R=1,C_a=1/16,c_W=8,\int_BW=1/3\),
+as follows by squaring the two absolute coordinates in the weighted
+integrals. At the other two points the integrals factor by coordinate.
+
+The finite correspondence and Gaussian cubature support are classical:
+Berens--Schmid--Xu and Xu, \emph{Fields Institute Communications}
+\textbf{14} (1997), 247--270. The Koornwinder bivariate weights and
+the general symmetric differential operators are reviewed by
+Bracciali and Pi\~nar \href{https://doi.org/10.1007/s11075-022-01434-4}{(2023)}.
+Yuan Xu's \href{https://arxiv.org/pdf/1012.5268v2#page=8}{formulas
+(3.14)--(3.15)} give exact finite kernels when \(d=2\) and
+\(\kappa=0,1\) for product factors. In the squared-Vandermonde
+case with a product factor, the arbitrary-dimensional determinant
+is classical: multiplication by the Vandermonde takes symmetric
+separate degrees \(\le n\) to alternating separate degrees
+\(\le n+d-1\); see van Diejen--Emsiz
+\href{https://arxiv.org/html/1903.00868#S3}{Prop.~3.1}.
+Known contractions of individual type-\(BC\) functions to rational
+Dunkl functions include R\"osler--Voit
+\href{https://arxiv.org/abs/1402.5793}{arXiv:1402.5793}
+and Jiaming Xu \href{https://arxiv.org/pdf/2303.13812v1}{arXiv:2303.13812v1,
+Prop.~2.16}. None of those precedents is the arbitrary locally deformed,
+all-strata evaluation-kernel limit of \((4)\). Langen's recent 
+\href{https://arxiv.org/abs/2612.22427}{convexity/integral formula}
+concerns the trigonometric Cherednik--Opdam kernel, not polynomial
+universality for locally weighted quotients.
+
+The geometric Paley--Wiener input is Amri--Anker--Sifi,
+\href{https://arxiv.org/pdf/0904.3608v2#page=6}{Corollary~3.2}.
+Compare Huang's \href{https://arxiv.org/html/2611.25844v4}{latest
+v4}, Lemma~2.5 for Fourier-packet recovery and Further Problem~2
+for the nonconvex domain \(\Gamma\). His cubature example uses a
+positive root lift (\(\kappa=0\)); Theorem~19.2 has positive
+local density and convex physical support. Earlier work in
+archive No.~28 treats \(\Gamma\) with positive root-lift density.
+The results here account in particular for genuinely positive
+coefficient-Lebesgue densities across all strata, where the lift
+has a Vandermonde zero at root collisions. They are not for
+negative multiplicities or all nonconvex sets.
+
+\paragraph{Verification.}
+OpenAI AI systems assisted in proof development, exposition and two
+independent internal mathematical checks; the local theorem is neither
+Lean-formalized nor externally peer reviewed. The optional
+rational-arithmetic program checks finite \(d=2\) Lebesgue moments by
+two integrations and sample finite exact kernels, not the asymptotics.
+\end{document}
+

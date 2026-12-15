@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\hypersetup{unicode,colorlinks,urlcolor=blue!45!black,pdftitle={两个根碰上，重量去哪了}}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{accent}{HTML}{267E7A}
+\setlength{\parskip}{10pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\thispagestyle{empty}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 0.45pt
+{\color{accent}\bfseries 数学研究导读\hfill 2026 年 12 月}
+
+{\color{ink}\huge\bfseries 两个根碰上，重量去哪了}
+
+\large
+看一个根在 \([-1,1]\) 里取值的二次式。两个根是 \(r,s\)，
+把它们写成两个系数：和 \(r+s\)，积 \(rs\)。前一稿问过：把这些系数画成图，
+用多项式做一支探针，靠近根重合的边界时，它怎样分辨两个位置？
+
+现在有个更自然的要求：\textbf{直接在系数那张图上均匀取点。}
+这件事乍一看和「让两个根各自均匀」差不多，其实并不一样。
+拿 \(r=a+t,\ s=a-t\)，根只动了 \(t\)，但积只动了 \(t^2\)。
+根快碰到一起时，根坐标的一小片会被压成系数图上一条更薄的带。
+倒过来换坐标，在根那张图上，正确的重量正比于 \(|r-s|\)。
+两根相遇，密度甚至掉到零。
+
+\section*{一条会消失的重量，如何改变整支探针？}
+不只是探针整体乘个数字。两根靠近的方向和两根一起移动的方向，
+会以不同方式影响结果。数学上，把「两根相等」的线当作镜子，
+用一种考虑镜面反射的广义波（Dunkl 波）来替代普通平面波。
+碰上区间端点时，又多了根不能越过端点这条折叠。
+论文先把这些镜子认出来，再给出每对探针位置之间的完整极限公式。
+
+\newpage\thispagestyle{empty}
+{\color{ink}\LARGE\bfseries 最简单的例子也能看见差别}
+
+假如两根都在 0 附近，系数图上均匀取点。
+随着可用的多项式次数 \(n\) 变大，两根恰好重合的那个点上，
+探针的读数按 \(n^3\) 长大；除以 \(n^3\)，最后趋向 \(1/(3\pi)\)。
+若两根不是重合在 0，而是一起顶在 1，增长的就成了 \(n^6\)，
+对应常数是 \(1/12\)。不能用同一把普通尺去放大。
+
+\section*{这次补上的是什么}
+前一稿允许在根图上给不同位置设不同重量，但在观测点附近，
+仍要求这个重量连续、为正。它因此不能把「系数图上都一样重」
+直接带到重根的位置。本稿补的正是这块空白。它也允许你在系数图上
+改变重量，只要观察点附近是连续、为正，并且满足论文里的全域条件。
+并非所有凹形区域都能这样做：这里借的是「交换同一批根，
+系数不会变」这个具体对称性。
+
+\noindent\color{accent}\rule{\textwidth}{.5pt}\par\smallskip\color{black}
+\normalsize
+本稿是 AI 协作研究，经两次独立内部数学核查。旧的积分公式和广义波
+已经有文献；这里是新的局部极限定理。复算脚本只检查有限次数的例子，
+不是 Lean 全形式化或期刊同行评审。
+\end{document}
+
